@@ -8,6 +8,7 @@ import Carrier
 import Register
 import Filtered
 import SavedResult
+import ClockResult
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -301,3 +302,42 @@ import SavedResult
 #print axioms Presentation.Choice.Saved.machine
 #print axioms Presentation.Choice.Saved.machineOutside
 #print axioms Presentation.Choice.Saved.allLetters
+
+#print axioms Clock.erasePaint
+#print axioms Clock.eraseClosed
+#print axioms Clock.white
+#print axioms Clock.Round.eraseRed
+#print axioms Clock.forget
+#print axioms Clock.square
+#print axioms Clock.strip
+#print axioms Clock.commute
+#print axioms Clock.liftStep
+#print axioms Clock.liftPath
+#print axioms Clock.fibers
+#print axioms Clock.painted
+#print axioms Clock.blackRound
+#print axioms Clock.blackRun
+#print axioms Clock.frozen
+#print axioms Clock.survive
+#print axioms Clock.unique
+#print axioms Clock.extract
+#print axioms Clock.codeClosed
+#print axioms Clock.closed
+#print axioms Clock.update
+#print axioms Clock.bracket
+#print axioms Clock.iterShift
+#print axioms Clock.history
+#print axioms Clock.marked
+#print axioms Clock.unmark
+#print axioms Clock.recover
+#print axioms Clock.frequent
+#print axioms Clock.atOne
+#print axioms Clock.recurrence
+#print axioms Clock.resets
+#print axioms Clock.iffBounded
+#print axioms Clock.empty
+#print axioms Clock.positive
+#print axioms Clock.retained
+#print axioms Clock.negative
+#print axioms Clock.chain
+#print axioms Clock.control
