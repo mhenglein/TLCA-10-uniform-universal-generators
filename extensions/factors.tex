@@ -264,6 +264,8 @@ Write $y=h\,a_1\cdots a_m$ with $h$ an atom. Then
 \]
 The same $N$ works for every $m$ and every $j$.
 \end{theorem}
+The estimate stops at the arguments $a_j$. Their proper subterms
+can escape every bound, as in \cref{orig:4} below.
 
 \begin{example}\label{ex:long}
 The lengths can be unbounded even for fixed $X,C$ and a fixed
@@ -408,8 +410,8 @@ of Peng's weak obstruction~\cite[Theorem~1.3]{peng}.
 \subsection{A converse for families}
 
 \begin{corollary}\label{cor:profile}
-Let $\mathcal F$ be a family of ordinary terms with a common
-exit budget. It has a common source budget if and only if
+Fix $b$ and suppose $\Ext(b,t)$ holds for every $t$ in a family
+$\mathcal F$. This family has a common source budget if and only if
 its spine prefixes occupy finitely many conversion classes
 and its spine arguments have a common source budget.
 \end{corollary}
@@ -419,9 +421,10 @@ For sufficiency no exit assumption is needed. Choose a pool
 containing representatives of the prefix classes, at a budget
 large enough for all arguments. In each $h\,a_1\cdots a_m$
 replace $a_j$ by the pool member $s_j$ in its source join.
-Each resulting prefix is convertible to the original one.
-All other subterms belong to the pool, which is closed under
-taking subterms. By finite control the new terms have a common
+Each rebuilt prefix is convertible to its old prefix, hence to a
+pool member. Every subterm off this spine lies in some $s_j$
+and belongs to the pool by subtree closure. Thus finite control
+gives the new terms a common
 source budget. Reduce the $s_j$ to their respective joins.
 The original term has a cheap path to this same tree, at the
 argument budget, independently of $m$. Prepend that path.
@@ -576,7 +579,10 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 
 For \cref{thm:all}, the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineTrace.lean\#L81-L155}{projection} gives
 the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineTrace.lean\#L157-L191}{entry-time bound}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L77-L108}{bounded case}
-uses all subterms of head states. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L153-L222}{root and context arguments}
+uses all subterms of head states. In Lean, \texttt{Whole.cost}
+is zero if no budget fails for a consumed argument. Otherwise it
+is one plus the largest failing index, exactly the maximum of the
+least successful budgets. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L153-L222}{root and context arguments}
 give \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L225-L245}{\texttt{Interval.simultaneous}}.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L247-L288}{converse} uses finite control.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L312-L336}{examples} check unbounded lengths
