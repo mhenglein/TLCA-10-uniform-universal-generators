@@ -32,7 +32,10 @@ its entire call and use a second slot for the output. We give
 a necessary condition on prefixes without responses and prove
 halting hardness even when that condition holds.
 With one reset and simultaneous filtered updates, generation
-is equivalent to a directed cycle. The full degrees remain
+is equivalent to a directed cycle. With a live call and a separate
+filtered slot we give an exact readability test. Both switches can
+express repeated reachability of one finite term under ordinary
+iteration. The full degrees remain
 between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
 \end{abstract}
 
@@ -2975,6 +2978,458 @@ hence cannot reach a bare letter. The first reaches precisely
 $a$ among the letters by confluence.
 \end{proof}
 
+\section{A filtered slot beside a live call}\label{sec:live}
+
+Does the filter test survive if the reset is replaced by a program
+that can return an input? An ordinary call can already hold the
+entire target in an argument, so one cannot discard it from the
+analysis. We arrange for a prefix of the call to stay visible at
+every stage of head reduction. This lets us control the whole
+call independently of the filtered state.
+
+For arbitrary closed ordinary $A,F$ put
+\begin{equation}\label{eq:live}
+\begin{aligned}
+ d&=[r,f,t]\,S\,([x]\,r\,r\,f\,(x\,(f\,t))), & D&=d\,d\,F,\\
+ B&=D\,I\,A, & M&=E\,(E\,I\,A)\,B .
+\end{aligned}
+\end{equation}
+Thus $D\,t\,s\,x\steps D\,(x\,(F\,t))\,(s\,x)$.
+We supply $s$ directly to $S$. In particular this is a different
+implementation from \cref{eq:saved}.
+
+\begin{theorem}\label{thm:live}
+Suppose $A\cdot w\steps R$ for a nonempty word of closed
+ordinary arguments, as in \cref{thm:saved}. For the literal
+pair $Z\to A\mid B$ and both switches at $M$, generation holds
+exactly when $F$ is readable. For each such fixed $A$ the
+three predicates of $F$ are $\Sigma^0_1$-complete at every
+positive hole count. Failure of \cref{eq:applied} and necessity
+of readability hold for every closed ordinary $A$.
+\end{theorem}
+
+\begin{proof}[Generation and failure of the two-path test]
+With $J,m$ from \cref{eq:readable}, close unrelated variables
+and put $L(q)=K^m q$. Use the stream of \cref{thm:register}
+with instructions
+\[
+ U=K\,L(q_0),\qquad V=[z]\,L(P\,J[z]),\qquad W=[z]\,G\,J[z].
+\]
+Write $Y_n$ for $Z$ applied to $w$, then $U$, then $n$ copies
+of $V$. We have $Y_n\,V\steps R$ by the first choice. By the
+second, $Y_n\,W\steps D\,u\,R$ for the $n$th entry $u$.
+Indeed $J[F\,L(q)]\steps q$, and $U$ initializes the filtered
+slot regardless of $w$. The last slot reduces to $R$ after
+$w$ and absorbs every subsequent input. With
+$T=[r,y]\,K\,(r\,r\,(y\,V))\,(y\,W)$ the same fork as in
+\cref{thm:saved} gives
+\[
+              T\,T\,Y_0\steps K\,(T\,T\,R)\,(D\,u\,R).
+\]
+Both choices have an input. This includes $u=Z$ and
+\cref{prop:counts} gives repetition.
+
+On \emph{every} supplied list $l$ the second alternative
+reaches $S\,p\,(A\cdot l)$ for some $p$. This partial $S$
+persists under reduction. In particular the second alternative
+never responds. If it has a covered reduct on $l$, join it
+with the displayed term. The last argument of the join must
+itself be covered. This proves the implication in
+\cref{lem:saved}, also for the actual selectors. Use unary
+inclusion for the remaining case.
+\end{proof}
+
+\begin{example}
+Take $A=K$ and $w=(R,I,I)$. For $F=S\,I\,I$ use $J[z]=z$ and
+$m=1$. For $F=K\,I$, confluence with $J[I]$ excludes a
+response to $v$. Yet on inputs $K,K^n I$ the last slot can
+literally hold the marker $N_n=K\,K\,(K^n I)$, even with
+this unreadable filter.
+\end{example}
+
+\subsection{Recovering an exit from the actual endpoint}
+
+Project the literal choice to $A$. Use unbounded frames only
+for $B$, as in \cref{lem:unbounded}. The other choice has a
+structural derivation. The frame stability proof uses no
+response assumption on this structural choice. We must supply
+our own exit argument, since $A$ need not reset on all inputs.
+A frame $P\mathrel{\mathcal R}t$ records
+\[
+ P\steps A\,a_1\cdots a_k,\qquad
+ B\,x_1\cdots x_k\steps Q
+\]
+with the disjoint marks and their witnesses as before.
+We record explicitly why this projection works at all arities.
+
+\begin{lemma}\label{lem:livestable}
+The relation is preserved under concrete reduction. Reduction
+inside a frame retains the outer frame and its saved input count.
+No mark meets the outer spine and no frame responds.
+\end{lemma}
+\begin{proof}
+For every $k$ the partial $S$ above excludes a variable head
+by confluence. A bare primitive is impossible since further
+arguments would give a response. Thus every mark lies inside
+an argument. Apply the induction of \cref{lem:keep}. Inside a
+frame contract symbolically, copying or erasing mark witnesses,
+or absorb a crossing of a mark into one larger variable-headed
+site. Independent copies have independent subsequent paths.
+A crossing of the frame itself appends fresh singleton marks
+with their given witnesses before the symbolic step. There
+is no upper limit on $k$. To test a response, append the
+entire fresh list in this way before taking any steps. All
+steps then preserve a frame with primitive head.
+\end{proof}
+
+\begin{lemma}\label{lem:liveprefix}
+For some $0\le j\le k$, the last $1+k-j$ argument positions
+of $t$ have respective witnesses with ordinary left sides
+\[
+       A\,a_1\cdots a_j,\quad a_{j+1},\ \ldots,\ a_k.
+\]
+At least one argument precedes these positions. If exactly one
+precedes them, the head is not $K$.
+\end{lemma}
+\begin{proof}
+By the head factorization of \cref{sec:filterdepth}, on
+formal variables there are fixed expressions with
+\begin{align*}
+ d\,r\,f\,t&\to_h^* S\,H, &
+ H&\steps [x]\,r\,r\,f\,(x\,(f\,t)),\\
+ H\,x&\to_h^* r\,U\,V\,T, &
+ U&\to_h^* r,\qquad V\to_h^* f,\qquad T\steps x\,(f\,t).
+\end{align*}
+For the second line factor the reduction to $r\,r\,f\,(x\,(f\,t))$,
+then the first two argument reductions to atoms. Starting at
+$(d,F,I)$, update $(r_i,f_i,t_i)$ simultaneously by $(U,V,T)$
+on $x_{i+1}$. We have $r_i\to_h^*d$ and $f_i\to_h^*F$.
+At a boundary the head term is
+\[
+       d\,r_i\,f_i\,t_i\,s_i\,x_{i+1}\cdots x_k,\qquad
+       s_i=A\,x_1\cdots x_i.
+\]
+Reach $S\,H_i$ before the displayed $s_i$. When $i<k$,
+the next contraction leaves $H_i\,x_{i+1}$ applied to the
+\emph{literal} $s_i\,x_{i+1}$ and the remaining inputs.
+The second line and the path from $r_i$ to $d$ give the next
+boundary. At $i=k$ stop at the partial $S$.
+
+Consequently every intermediate head state has the form
+$L\,s_j\,x_{j+1}\cdots x_k$ with $L\steps S\,p$ independently
+of the displayed arguments. Before an $S$ update finish the
+current partial $S$, and just afterwards finish the next one.
+Thus $L$ cannot be an atom or a partial $K$ with one argument.
+
+Now factor the \emph{given} path to $Q$. After its head steps
+only separate argument reductions remain, preserving the head
+and arity of that state. This transports the restrictions on
+the preceding prefix to $Q$. They also hold for $t$, since
+the marks lie inside arguments. Substitute the $a_i$ in the
+component reduction from $s_j$ and assemble the mark witnesses
+under that argument. Each remaining singleton is itself
+marked. These are separate addresses even for equal fillings.
+\end{proof}
+
+\begin{lemma}\label{lem:liveexit}
+For any fixed tree or fixed one-hole $C$ filled by $N_n$, the
+ordinary left image reduces to one of finitely many terms,
+uniformly in $n$. At a root frame this holds already for the
+recorded $A\,a_1\cdots a_k$.
+\end{lemma}
+\begin{proof}
+Induct on the fixed syntax, counting the entire marker as one
+leaf. Every subtree of the marker responds, so structural
+projection there gives $N_n$ itself and hence $K$. Other
+atoms are immediate. At a structural application combine the
+two finite lists.
+
+At a frame use \cref{lem:liveprefix}. A selected argument
+strictly inside the marker would require the marker to be a
+function prefix and this argument to be its first or second
+argument. The first is excluded by position and the second
+by the head $K$. This works also at $n=0$. Thus each selected
+child is a proper part of the fixed syntax with the marker
+intact if present. Their number is bounded by the maximum
+spine length $c$ of subtrees of this family, since $K^{n+1}I=K\,(K^n I)$
+has one argument and $N_n$ has two. Apply induction at the
+selected addresses and apply the first resulting term to
+the others in order. This gives finitely many possible reducts
+of the recorded call, however large $j$ is.
+\end{proof}
+
+\subsection{Transferring the bound to the competing call}
+
+We use the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/extensions/factors.pdf\#page=4}{simultaneous estimate}~\cite{project}.
+If $Y$ has bounded source budget and reaches a term with a
+distinguished subtree at bounded depth, assume a uniform exit
+budget for that subtree and its siblings along the path. Then
+one source budget works for every spine prefix and every direct
+argument of that subtree, independently of arity.
+
+\begin{proof}[Necessity in \cref{thm:live}]
+Assume $F$ unreadable. Repeat the induction in the completion
+of \cref{thm:readable}. For a fixed context of depth $d_0$,
+only finitely many $n$ are possible at any fixed source budget
+on $Y$ if
+\[
+ P\mathrel{\mathcal R}C[N_n],\qquad P\preceq_{e+2d_0+1}Y .
+\]
+Choose $e$ larger than the tree heights of the initial
+arguments of $A$, $K\,K$, and all the finite exits in
+\cref{lem:liveexit} for the subcontexts and fixed siblings.
+Each can therefore be matched exactly by the application
+observation down to its atoms.
+Follow structural edges as before, matching each sibling exit.
+With no frame, match the last split of $N_n$, using level zero
+for $K^n I$. The exit $K$ gives a common source budget for
+$K^n I$, impossible for infinitely many distinct normal forms.
+
+At the first frame use one whole-spine observation. Match
+the initial arguments of $A$ exactly. We have now reached
+$A\,b_1\cdots b_k$ at bounded depth in a reduct of $Y$,
+where $a_i\preceq_l b_i$ at the remaining level $l\ge e$.
+By compatibility and transitivity,
+\[
+       A\,a_1\cdots a_k\preceq_l A\,b_1\cdots b_k.
+\]
+This costs no level per argument. The recorded call on the
+left reaches one of the terms of \cref{lem:liveexit}, so the
+matched call on the right reaches that same term. Apply the
+simultaneous estimate \emph{at that call}. We obtain a common
+source budget for all $b_i$ and all $A\,b_1\cdots b_i$.
+
+Open the frame at $Q[\vec a/\vec x]$. Its outer spine length
+is at most $c$. As before \cref{lem:levelbudget}, the path
+to $Q$ can be taken through the boundary after
+$i=\max(0,k-c-1)$ updates. In every earlier block there are
+more than $c$ untouched inputs even after the current input
+is used, so each head step is forced and can go first.
+Substitute the $a_j$ in this factorization.
+
+Approximate the delayed triple at level $l$ using the $b_j$
+as in \cref{lem:levelbudget}. The proof applies verbatim
+to the three expressions above. With true parameters and
+formal state $v$ their reducts are $r_i,f_i$ and
+$a_{i+1}\,(F\,v)$, so the level gain applies first to the
+state. Then change the other parameters by compatibility.
+Over finite representatives of the inputs the approximate
+roots occupy finitely many classes at each level by induction
+from the level-zero replacement $I$. Include every template
+subexpression applied to those classes, and all subterms of
+the inputs and initial triple. This gives finite control
+even for discarded arguments. Passing back through the joins
+gives a uniform source bound as in that lemma.
+
+The live slot has never entered those templates. Adjoin the
+actual matched prefix $A\,b_1\cdots b_i$, already bounded,
+and at most $c+1$ further arguments. Combining source joins
+under these applications gives a uniformly bounded term $Y'$.
+Compatibility and reduction on the left give
+$Q[\vec a/\vec x]\preceq_l Y'$. The mark witnesses furnish a
+structural root here. For its first edge, match the two
+ordinary children by the application observation at level $l$.
+Keep their original derivations on the left, with the matching
+children of the new reduct on the right at level $l-1$. Match
+the sibling exit and descend into the other child. Each edge costs one
+level and each frame one more outside the marker. As before,
+prove the structural case first at each positive depth with
+one fewer level. This completes the induction.
+
+For a fixed generator substitute $A$ for $Z$ and take $Y=P$,
+contradicting the finiteness just proved. Use \cref{lem:replace}
+for the immediate encoding and inclusion for the unary case.
+Finally enumerate readability witnesses and take $F=T_e$
+as in \cref{thm:readable} for hardness.
+\end{proof}
+
+\section{Repeated finite outputs of an ordinary iterator}\label{sec:iter}
+
+A second application of the method gives a lower bound in terms
+of a question with no switch. For finite closed ordinary $D,t$
+write $W_0=t$ and $W_{n+1}=D\,W_n$ as literal applications.
+Consider the predicate
+\begin{equation}\label{eq:iter}
+ \operatorname{Rec}(D,t)\quad\Longleftrightarrow\quad
+ \exists e\ \forall m\ \exists n\ge m\quad W_n\steps e .
+\end{equation}
+Equivalently, some size bound on a reduct is met at infinitely
+many times. There are only finitely many closed terms of
+bounded size. Coding the path with $n$ puts this question
+in $\Sigma^0_3$.
+
+\begin{theorem}\label{thm:iter}
+There are computable many-one reductions
+$\operatorname{Rec}\le_m U$ and $\operatorname{Rec}\le_m N$,
+at every positive hole count. Each image has a reset and a
+second program with no variable response, up to the selectors.
+\end{theorem}
+
+\begin{example}\label{ex:iter}
+Pairwise conversion does not suffice. Take $D=K$ and
+$t=g\,g$ for $g=[r]\,K\,(r\,r)$. Then $t\steps K\,t$, so
+$W_n\steps W_{n+1}$. Yet every reduct of $W_n$ retains $n$
+partial $K$ ancestors. There is no common finite reduct
+at infinitely many times.
+\end{example}
+
+Use $R$ from \cref{sec:late}. For each input put
+\begin{equation}\label{eq:clock}
+\begin{aligned}
+ d&=[r,f,s,q,x]\,r\,r\,f\,(f\,s)\,(x\,q),&
+ H&=d\,d\,D,\\
+ B&=H\,t\,I,& M&=E\,(E\,I\,B)\,R .
+\end{aligned}
+\end{equation}
+One slot counts instructions by $D$. The other accepts
+arbitrary updates from the caller.
+\[
+               H\,s\,q\,x\steps H\,(D\,s)\,(x\,q).
+\]
+We show that the literal choice $Z\to B\mid R$ and both
+switches at $M$ generate exactly under \cref{eq:iter}.
+
+\subsection{Reading at sparse times}
+
+\begin{proof}[Sufficiency]
+Fix a successful $e$. Dovetail the finite paths from all
+$W_n$ to $e$. Choose a first successful $n_0\ge2$, then
+a successful $n_1>n_0$, and so on. This gives a computable
+strictly increasing sequence even if the gaps are unbounded.
+For any $k$ compute the least $i$ with $n_i\ge k+2$. In
+particular the answer at $k=n_i-2$ is $i$. Only the source
+needs to know $e$. The parameter in \cref{eq:clock} uses
+just $D,t$.
+
+Represent $k$ by a stack of $k$ copies of a fixed symbol.
+There is a reader $J$ on these stacks that takes entry $i$
+of the stream in \cref{thm:register}. For detail, use the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/choice/choice.pdf\#page=4}{two-stack simulation}~\cite{project}
+for the search above, with unary input and unary output. A
+machine can finish with $i$ copies of the symbol on the
+output stack. Replace its halting instruction by returning
+this stack. With the same constructors, put
+\[
+        f=[r,l]\,l\,q_0\,([z,b]\,P\,(r\,r\,b)).
+\]
+The empty stack selects $q_0$ and a nonempty one passes the
+symbol and tail to the second handler. Thus $f\,f$ on the
+output stack reaches $P^i q_0$. Apply $G$ to read the entry.
+No step need fire a $Z$ inside the data. This proves the
+required forward path for $J$.
+
+Let $U_0=K\,\Nil$ and let $V$ push the fixed symbol. Set
+$Y_k=Z\,U_0\,V\cdots V$ with $k$ copies of $V$. For
+$T=[r,y]\,K\,(r\,r\,(y\,V))\,(y\,J)$ continue $k$ times
+and keep the next fork. Given a target $u$, use a position
+$i$ of $u$ and take $k=n_i-2$. Then
+\[
+ T\,T\,Y_0\steps K\,(T\,T\,(Y_k\,V))\,(Y_k\,J)
+            \steps K\,(T\,T\,R)\,(H\,e\,u).
+\]
+Choose the reset on the left and $B$ on the right. The
+second computation has exactly $k+2$ inputs, counting
+initialization and reading, so the first slot reaches $e$.
+All choices have arguments. The source and proper pattern
+are closed and fixed. This includes $u=Z$. Use \cref{prop:counts}.
+\end{proof}
+
+\subsection{A fixed address and two kinds of contraction}
+
+Write $B\cdot R^k$ for $B$ applied to $k$ copies of $R$.
+After $k$ inputs the first slot may be left literally
+$W_k$. For second slot $u$, expand $H\,W_k\,u$ through
+the last supplied argument. The unoptimized bracket gives
+\begin{equation}\label{eq:white}
+ S\,\bigl(S\,(S\,(S\,(K\,d)\,(K\,d))\,(K\,D))
+                \,(S\,(K\,D)\,(K\,W_k))\bigr)
+         \,(S\,I\,(K\,u)).
+\end{equation}
+All ancestors of $W_k$ here are partial primitives. The
+partial root excludes any variable response by confluence,
+also on the empty input list.
+
+\begin{lemma}\label{lem:clock}
+If $B\cdot R^k$ reaches one of finitely many terms for
+unbounded $k$, then $\operatorname{Rec}(D,t)$.
+\end{lemma}
+\begin{proof}
+Color the initial atoms of the parameters $D,t$ black and
+all other atoms white. Carry each color under copying.
+Mixed steps ignore color, so every actual path lifts.
+A white step contracts only a white head.
+
+A white path and a mixed path from the same term commute,
+with a white path remaining on the mixed side. Indeed for
+two rounds of disjoint steps contract the residuals of each
+round after the other. Coincident redexes agree. At nested
+sites the inner one lies in an argument of the outer one.
+Use its residual in every surviving copy, with head color
+unchanged. These residuals remain disjoint. Iterate these
+squares, allowing empty rounds. With both paths white this
+also proves confluence of white reduction.
+
+There is a white path to \cref{eq:white} with $W_k$
+entirely black. Only bracket computations are needed.
+Among the actual endpoints fix one \emph{colored} term
+reached at infinitely many $k$. For each such $k$ the
+commutation square gives a white path from this fixed
+endpoint to a mixed reduct of \cref{eq:white}. At the
+same address each time there is a wholly black reduct
+of $W_k$. Join any two of these results by white steps.
+The ancestors at the address remain partial and the black
+subtree admits no white step. Thus the two subtrees are
+literally equal. Forgetting colors gives the required
+common finite reduct.
+\end{proof}
+
+\subsection{Extracting an unbounded set of times}
+
+\begin{proof}[Necessity in \cref{thm:iter}]
+Use the literal pair and project $Z$ to $R$, with unbounded
+frames only for $B$. The proof of \cref{lem:livestable}
+applies since $B$ never responds. Request $N_m=K\,K\,(K^m I)$
+in a fixed one-hole $C$. As before, a frame cannot lie in
+the marker.
+
+Consider any frame with concrete result $C'[N_m]$ on the
+hole path, including any such frame met after opening others.
+On a separate path contract just the marker to $K$. This
+retains the frame with the same $k$ inputs. Its symbolic
+endpoint now has marked fillings giving the fixed tree
+$C'[K]$. Substitute $R$ for every formal input. Each marked
+subtree can reduce to $R$, since its head is now $R$.
+Consequently $B\cdot R^k$ reaches a tree obtained from
+$C'[K]$ by replacing disjoint subtrees by $R$. There are
+only finitely many such trees over all the subcontexts.
+
+If \cref{eq:iter} fails, \cref{lem:clock} therefore bounds
+$k$ uniformly. Return to the original observation with the
+marker intact. Fixed siblings have finite lists of exits,
+as every recorded $R\,a_1\cdots a_k$ reaches $R$. Start
+at the fixed ordinary image of the source. At a first frame
+the simultaneous estimate gives a common source budget for
+the $a_i$ using that same exit $R$. Since $k$ is bounded,
+combining source joins under application now bounds
+$B\,a_1\cdots a_k$. Open the frame with this source,
+obtaining a structural root. Descending one edge decreases
+the remaining depth, so only boundedly many increases of
+the budget occur. With no frame left the exact marker and
+its exit $K$ force a common source budget on $K^m I$,
+impossible for unbounded $m$. This argument allows open
+sources and fixed siblings. Apply \cref{lem:replace} to
+the immediate selectors, then unary inclusion and
+\cref{prop:counts}.
+\end{proof}
+
+The iteration problem is itself at least as hard as halting.
+Take $D=T_e$ of \cref{lem:machine} and $t=I$. On halting
+all iterates reach $I$. Otherwise no copy of the dark $D$
+can contract with its argument, so every reduct retains
+at least $n$ applications. The exact degree of
+\cref{eq:iter} remains open. Hardness at the third level
+would settle both switch questions by \cref{thm:iter}.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -2986,7 +3441,11 @@ covers the earlier roots. The
 adds thirty roots. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/four-axioms.txt}{register audit}
 adds 55 more and the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/four-axioms.txt}{filter audit}
 adds 22. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/FourAudit.lean\#L263-L303}{saved-call audit}
-adds 41, bringing the combined count to 474. The union is
+adds 41, bringing the combined count to 474. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/results/spine.log}{next replay}
+adds 39 roots including the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/weak/SpineSource.lean\#L227-L245}{simultaneous bound}.
+The union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -3098,7 +3557,12 @@ head identities in \cref{eq:delayed} with
 \texttt{python3 experiments/check\_depth.py}.
 The vector theorem (\cref{thm:graph}) is on paper.
 Run \texttt{python3 experiments/check\_graph.py} for the
-two-slot example.
+two-slot example. The use of the simultaneous estimate in
+\cref{sec:live} is on paper. Run
+\texttt{python3 experiments/check\_live.py} to replay the
+four head paths of \cref{lem:liveprefix} and test intermediate
+states and markers. The reduction from ordinary iteration
+in \cref{sec:iter}, including the color argument, is on paper.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
