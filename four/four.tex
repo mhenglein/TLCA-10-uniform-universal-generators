@@ -3583,6 +3583,179 @@ The restriction is substantial. Every open iterate of the
 fixed $L$ in \cref{prop:return} is readable, since
 $L^n v\steps v\cdot R^n$.
 
+\section{Starting with a certified fixed point}\label{sec:certified}
+
+The problem of \cref{eq:iter} survives another restriction.
+We can give a proof that all the iterates are convertible before
+asking whether infinitely many of them reach one literal term.
+
+\begin{definition}
+Keep $L=S\,I\,(K\,R)$ of \cref{prop:return}. Let
+$\operatorname{Fix}$ consist of the pairs $(Y,\pi)$ where $Y$ is
+closed and ordinary, $\pi$ exhibits two finite paths witnessing
+$L\,Y\simeq Y$ by a common reduct, and
+$\operatorname{Rec}(L,Y)$ holds. Invalid certificates are rejected.
+\end{definition}
+
+\begin{theorem}\label{thm:certified}
+$\operatorname{Fix}$ and $\operatorname{Rec}$ have the same
+Turing degree. One is computably enumerable if and only if the
+other is. They are $\Sigma^0_3$-complete under computable many-one
+reductions simultaneously. In the lower bounds for
+$\operatorname{Fix}$ the certificate can always be valid and the
+seed $Y$ can be required never to respond.
+\end{theorem}
+
+\begin{proof}
+The easy reduction checks the certificate and uses $(L,Y)$
+if valid, $(K,I)$ otherwise. The difficulty in the other
+direction is that a search for two convertible iterates
+need not terminate. We first give a partial transformation.
+
+\paragraph{Taking a progression.}
+For every $a\ge0$ and $p>0$ recurrence is equivalent to
+recurrence along the progression $W_{a+pk}$. Indeed, among
+the hits of $e$ choose a residue class modulo $p$ with
+infinitely many hits. Shift them forward by the same $r<p$
+to reach the residue of $a$. The new hits reach $D^r e$.
+Discard times below $a$. The converse is immediate.
+
+Put $F_0=I$ and $F_{j+1}=S\,(K\,D)\,F_j$. Then
+\[
+ F_p^k W_a\steps W_{a+pk},\qquad
+ \operatorname{Rec}(F_p,W_a)\iff\operatorname{Rec}(D,t).
+\]
+For the forward implication of the equivalence, color $W_a$
+and all copies of $D$ black, with the auxiliary syntax white.
+Expansion takes only white steps to an entirely black tree.
+The argument of \cref{prop:return} gives a single literal
+reduct of the progression at unbounded times. The reverse
+implication uses the displayed paths.
+
+\paragraph{The search.}
+Dovetail proofs of $W_a\simeq W_{a+p}$ for all $a\ge0$, $p>0$.
+Every positive instance supplies such a pair. On finding any
+one, take $F=F_p$ and $u=W_a$. We now have a witness of
+$F\,u\simeq u$. For any such $F,u$ use \cref{eq:clock}
+with $D=F$, $t=u$, and take $Y=B\,R$. Then
+\[
+ Y\steps H\,(F\,u)\,R,\qquad
+ L\,Y\steps H\,(F\,(F\,u))\,R.
+\]
+Applying $F$ to the given join inside $H\,\hole\,R$ gives
+the certificate. The partial $S$ after any further inputs
+excludes a response. The reset words for $Y$ are precisely
+the positive lengths for $B$. By \cref{lem:clock,prop:return},
+$\operatorname{Rec}(L,Y)$ is equivalent to
+$\operatorname{Rec}(F,u)$.
+
+\paragraph{Turing reductions.}
+The halting problem reduces to $\operatorname{Fix}$.
+Take $F=T_e$ from \cref{lem:machine}, $g=[r]\,F\,(r\,r)$
+and $u=g\,g$. Use the known path $u\steps F\,u$ in the
+construction of $Y$ without running the machine. On halting
+$F\steps I$, so all iterates of $F$ on $u$ reach $u$.
+Otherwise each dark copy of $F$ retains its application,
+excluding recurrence. Thus a $\operatorname{Fix}$ oracle
+first decides whether the search halts. If it does, run it
+and ask the resulting question. Otherwise reject. For the
+enumerability assertion, if $\operatorname{Fix}$ is computably
+enumerable, simply run the partial search followed by its
+semidecision procedure.
+
+\paragraph{Many-one hardness.}
+Suppose $\operatorname{Rec}$ is $\Sigma^0_3$-hard. Fix any
+$\Sigma^0_3$ set $A$. In an effective numbering of two-input
+programs the predicate
+\[
+ P(i,x)\iff x\in A\ \lor\
+               \text{program $i$ diverges on $(i,x)$}
+\]
+is $\Sigma^0_3$ since the second disjunct is $\Pi^0_1$.
+Take a total computable reduction $f$ from $P$ to
+$\operatorname{Rec}$. Now choose an index $j$ of the program
+which, given $(i,x)$, runs the search on $f(i,x)$ and halts
+exactly when a witness is found. It must halt on every
+$(j,x)$. Otherwise $P(j,x)$ holds, so $f(j,x)$ is positive
+and the search terminates. Hence $P(j,x)$ agrees with $x\in A$
+and the partial transformation on $f(j,x)$ is total in $x$.
+This gives the required many-one reduction to
+$\operatorname{Fix}$. The other direction follows from the
+easy reduction. Both sets lie in $\Sigma^0_3$.
+\end{proof}
+
+\subsection{A bounded cost and a literal cycle}
+
+Let $c(X,Y)$ be the least number of disjoint parallel rounds
+from $X$ to any common reduct of $X,Y$, with no bound on the
+$Y$ side. Use infinity in the absence of a join. Thus
+$c(X,Y)=0$ exactly when $Y\steps X$. We have
+\[
+ c(X,Z)\le c(X,Y)+c(Y,Z),\qquad
+ c(D\,X,D\,Y)\le c(X,Y).
+\]
+Indeed, given joins of $X,Y$ and of $Y,Z$, commute the two
+paths out of $Y$ as in \cref{lem:clock}. At most the round
+count of the second path is needed to extend the first.
+The second inequality follows by application.
+
+When $F\,u\simeq u$, the sequence $c(u,F^n u)$ is finite
+and subadditive. Recurrence means precisely that the costs
+are bounded on an unbounded set of indices. A given bound
+leaves finitely many endpoints from $u$ by finite branching.
+Conversely, a repeated endpoint is convertible to $u$,
+so one join with $u$ supplies a bound on all its hits.
+The fixed point hypothesis matters. For $D=K\,I$ and $t=K$
+all positive iterates reach $I$ but none is convertible to $t$.
+
+Call $W_i\steps y$, $D^p y\steps y$ for $p>0$ a
+\emph{literal cycle}. This is a finite certificate for recurrence.
+If two different times reach some $y$ whose every reduct can
+return to $y$, the difference of the times gives such a $p$.
+Indeed, confluence joins $D^p y$ with $y$, then the join
+returns to $y$. Thus recurrence at a normalizable endpoint
+suffices, as does recurrence at an endpoint with finitely many
+reducts. In the latter case choose $y$ in a terminal strongly
+connected component. The cycle test is halting-complete even
+on the certified inputs. In the halting case above
+$Y\steps H\,u\,R$ and $L\,(H\,u\,R)\steps H\,u\,R$.
+On divergence recurrence fails.
+
+\begin{proposition}\label{prop:survivor}
+Recurrence holds exactly when for some $i,s,q,b$ we have
+\[
+ W_i\steps s,\qquad s\text{ reaches }q\text{ in }b
+ \text{ disjoint rounds},\qquad
+ D^n s\steps q\text{ for unbounded }n.
+\]
+The minimum $b$ is zero exactly in the presence of a literal
+cycle. If positive, for any minimizing witnesses and all
+sufficiently large $n$, every path $D^n s\steps q$ leaves
+a residual at $q$ of some redex in the first round at $s$.
+\end{proposition}
+\begin{proof}
+The displayed conditions give hits at $i+n$. Conversely take
+an early hit $W_i\steps s$ of a repeated endpoint in $k$
+rounds. For each later hit $W_{i+n}\steps s$, commute
+$D^n W_i\steps D^n s$ past it. Thus $D^n s$ reaches one of
+the finitely many results of at most $k$ rounds from $s$.
+One such $q$ works at unbounded lengths.
+
+Zero rounds mean $s=q$, giving exactly the cycle test by
+iteration. Otherwise let $s'$ follow the first round.
+If that round has no residual along a path to $q$, projecting
+it along the path gives $D^n s'\steps q$ with the very same
+endpoint. This cannot happen for unbounded $n$, since $s'$
+is reachable and has only $b-1$ rounds left to $q$.
+\end{proof}
+
+It remains open here whether recurrence always yields a literal
+cycle, or even a cycle with $W_i\simeq y$ in place of
+$W_i\steps y$. The latter still suffices by
+\cref{prop:parameters}. Either converse would give the halting
+degree for recurrence. An upper bound for the general switches
+would require another argument.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -3732,7 +3905,7 @@ $D,t$ may even be open. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockResult.lean\#L159-L207}{controls}
 include \cref{ex:iter}. The sparse reader and frame argument
 in \cref{thm:iter}, and the further claims in
-\cref{sec:return}, are paper proofs.
+\cref{sec:return,sec:certified}, are paper proofs.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
