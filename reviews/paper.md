@@ -8,7 +8,7 @@ The reader who had examined the formal proof compared the revised argument to th
 
 ## Production checks
 
-The integrator inspected all four pages rendered with Poppler. Extracted text on each page matched its Markdown after removing formatting and normalizing whitespace. The PDF contains ten link annotations. The original TLCA statement and the preprint were fetched, and every linked Lean path was checked at the pinned proof commit. See the [build instructions and length comparison](../research/approaches/A005.md).
+The integrator inspected all four pages rendered with Poppler. Extracted text on each page matched its Markdown after removing formatting and normalizing whitespace. The PDF contains twelve link annotations. The original TLCA statement and the preprint were fetched, and every linked Lean path was checked at the pinned proof commit. See the [build instructions and length comparison](../research/approaches/A005.md).
 
 ## A skeptical reconstruction
 
@@ -21,3 +21,11 @@ A fresh reader used Statman's PDF and the paper without opening the Lean sources
 - The reader asked for the exact grammar, closure convention and the two context cases. The paper states all three constructors, permits open sources and contexts, and uses closed SK markers. I is present throughout the proof of the larger system. Only the final restriction to SK uses inclusion.
 
 The [formal review](lift.md) independently checked the relevant Lean steps.
+
+## Follow-up reading
+
+The first reader withdrew the cutoff objection. They continued to regard the intermediate draft as an outline, especially the lift and the argument which can wait forever. The [revision](../negative/README.md) now gives the explicit induction on lifts and the threshold max(t(c), L). [liftedStable](../weak/Lift.lean#L34-L52) requires protection only for the input rank. The output protection bound is independent of the witness budget. The first rank is invariant by confluence.
+
+The reader also asked whether S could create a second waiting slot. On the unique head run of X, duplicating the designated argument requires consuming it, hence a hit. Before that, it remains at the same distance from the right. This is exactly the permanent case in [manyHits](../weak/Detour.lean#L76-L91), using [Pending.fixed](https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators/blob/075d307f1acc50eb6585c66221867a56ddab7cd6/WeakCL/Occurrences.lean#L75-L92). The paper now defines the suffix count as input length minus arity, takes the maximum over the finite pool explicitly and identifies the rank and position in both context cases. These are the integrator's responses. The skeptical reader did not certify the final text.
+
+A second fresh reader accepted the interpretation and challenged the passage from high labels to a uniform first-label bound. They requested an explicit position lemma. The [final version](../negative/README.md) gives the lemma, indexes both sets of positions, and calculates the bound using p(t) ≤ x(0). The reviewer did not read Lean. The corresponding checks are [alignAll and projection](../weak/Project.lean), [Match.fixed and rigid](../trace/Rigidity.lean#L71-L115) and [firstBound and detour](../trace/Rigidity.lean#L130-L199). The same time map gives the inequality and the exact bijection on large labels, so no ambiguity between repeated labels remains. This is the integrator's assessment after the revision. Neither fresh reading constitutes independent approval of the final wording.
