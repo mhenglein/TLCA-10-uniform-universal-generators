@@ -1,81 +1,93 @@
-# A rank proof for weak combinatory logic
+# Why one weak combinator cannot generate every insertion
 
-**Theorem.** Fix a finite SKI term X and any finite one-hole context C. Put
-P₀ = S, Pᵢ₊₁ = K Pᵢ and mᵢ = K K Pᵢ. Only finitely many i satisfy X ↠ C[mᵢ].
+**Theorem.** Let X be a finite SKI term and C any fixed one-hole context. Both may contain variables. Put
 
-The point is to give the hole a number that cannot increase in a reduction. The number can depend on C. We will make it tend to infinity on C[mᵢ]. All these terms have the same one-step exit C[K].
+    P₀ = S,     Pᵢ₊₁ = K Pᵢ,     mᵢ = K K Pᵢ.
 
-[Xuyang Peng](https://hexagonmath.org/pdf/2612.01327v1#page=18) proved the negative answer. We retain his markers and the idea of projecting head computations at a fixed argument position. The argument below uses ranks on terms and small ancestors of contractions. It needs neither a finite replacement theorem for conversion classes nor a comparison of two event counts.
+There is a bound B such that X ↠ C[mᵢ] implies i < B. Hence no X and C work for every closed target, in either weak SK or weak SKI.
 
-## 1. Cost and rank
+The first two markers are K K S and K K (K S). All mᵢ reduce to K in one step. Thus every C[mᵢ] is convertible to C[K]. We must reach the literal expression by forward steps. The key is to assign each term a finite set of indices that can only shrink under reduction. We build the test for C from the inside out. For all sufficiently large i, the set at C[mᵢ] contains i. At each layer we use the common exit C[K] to control what happens before erasure.
 
-Use finite application trees on S, K, I. Applications associate to the left. At any position contract K a b to a, S a b c to a c (b c), or I a to a. Write ↠ for zero or more such steps. We may replace free variables uniformly by S, since every step survives and the markers are closed.
+[Richard Statman](https://tlca.di.unito.it/opltlca/problem10.pdf) asked the question. [Xuyang Peng, Theorem 1.3 and Section 8](https://hexagonmath.org/pdf/2612.01327v1#page=18) proved the negative answer. We use his markers, head projections and test for a trailing argument. We replace finite replacement and the comparison of event counts by an order argument and a cutoff for each finite pool.
 
-A step is **cheap at b** if its redex has the same rule as some redex of at most b tree nodes and each current argument is a reduct of the corresponding argument in that small redex. Ignore everything outside the redex. Every finite path has some budget b. Cheapness is inherited by copies and by reducing inside arguments.
+## 1. Small arguments and ranks
 
-**Commutation.** If X → Y is cheap at b and X ↠ V ↠ R, we can complete the diagram
+Terms are application trees over variables, S, K and I. Application associates left. A context replaces one subtree by a hole, possibly the whole tree. Closed terms contain no variables. SK omits I and its rule. Write ↠ for any finite sequence, including none, of contractions anywhere in a tree.
 
-    X  ↠  V  ↠  R
-    ↓     ↓     ↓
-    Y  ↠  V′ ↠  R′
+    K a b → a,     S a b c → a c (b c),     I a → a.
 
-with both remaining vertical paths cheap at b. Mark the original redex. Commute its disjoint copies past the next horizontal step. Identical steps cancel. An inner step changes an argument of a marked redex and is copied or erased on the bottom. An outer step transports the marks in its arguments, possibly twice or zero times. A proper overlap outside an argument is impossible because every shorter prefix of a rule is unsaturated. This proves the claim by iteration. The same cases give a diamond for simultaneous disjoint contractions, by processing each outermost contraction and its disjoint inner ones. Tiling finite paths gives confluence.
+Choose increasing finite pools D(b) exhausting the terms. For instance start with S, K, I. At stage b+1 add variable b and all applications of two terms from stage b. Call an argument small at b if some term in D(b) reduces to it. A move at b contracts disjoint redexes whose arguments are all small at b. Allow the empty move. Any finite reduction uses some finite budget b, since each of its arguments belongs to some pool.
 
-The argument never assigns the old budget to a new redex. For example, after S a b c contracts, a marked redex in c occurs in both a c and b c with unchanged arguments. A newly formed redex at a c receives no mark.
+A **rank** F assigns each term T a finite set F(T) of natural numbers. Require F(Y) ⊆ F(X) if X ↠ Y. Also require that, for each b, some L protects all i ≥ L across every move at b. This means i ∈ F(X) implies i ∈ F(Y) for such a move. Increase L so no small argument at b carries i ≥ L. This works by pullback to the finite pool.
 
-A **rank** f assigns natural numbers to terms. It never increases along a step. For every budget b there is a threshold L such that a cheap step preserves f whenever the source value exceeds L. For the first rank give T value i+1 if T ↠ Pᵢ and 0 otherwise. The Pᵢ are distinct normal forms, so confluence makes this well defined and invariant.
+[Lean definitions](../weak/Budget.lean) · [Theorem statements](../weak/Lift.lean#L96-L116)
 
-## 2. Observe one argument position
+---
 
-Fix a rank f and a natural number k. Run the deterministic head computation. Write the term as its head symbol followed by its list of arguments. If the head has enough arguments, consume the required initial block and continue. Otherwise stop. Record a number whenever the original list has at most k entries after the consumed block. Count that suffix before flattening the result of the contraction. Record the largest f-value of the arguments consumed by that step.
+## 2. What survives a contraction
 
-If there are finitely many recorded steps, also record the f-value of the argument with exactly k arguments to its right if that slot is present after the last recorded step. With no recorded step use the initial state. This final argument stays there, since any further head step leaves more than k arguments unconsumed. If the slot is absent there can be no further step. Call the resulting finite or infinite word W(T). Use zero as the first value of the empty word.
+**Commutation.** A move at b from X to Y can be pushed along any path X ↠ V. There is a move at b from V to V′ with Y ↠ V′.
 
-**Projection.** For any path X ↠ Y, the positions of W(Y) embed in order into those of W(X), with each target value at most its matched source value. For paths cheap at b, one threshold depending only on f and b suffices for this very embedding to match all entries above the threshold bijectively, with equal values.
+To see this, compare two sets of disjoint contractions from X. Process each outermost redex in their union. If both sides select it, both results coincide there. Otherwise all selections of the other side inside it lie in arguments, since every shorter rule prefix is unsaturated. Contracting inside first preserves smallness. Contracting outside first leaves the inner selections in surviving argument copies. K drops its second argument, S copies the third twice and I passes its argument unchanged. These selections are disjoint and keep their budget. This gives a square preserving each side's budget. Iterate along the path. Tiling two paths with these squares also gives confluence.
 
-It suffices to consider a single step. Follow the head computation of X, marking copies of that step. The state on the Y side is obtained by contracting all current marks. If the head redex is marked, take the step on the X side alone. Otherwise all marks lie inside arguments, so the heads and list lengths agree. Take the step on both sides, transporting the marks. A run of skipped steps is finite because each removes one mark without copying another. A matched S step may duplicate marks. The claim about decreasing their number applies only to consecutive skips. A newly created head redex has no mark, so it is matched unless a marked redex is exposed at the head instead. This aligns the two computations even at termination. Each skipped step consumes arguments of a literal copy of the original redex, since a head step never enters a marked redex.
+Our first rank F₀(T) contains exactly the i with T ↠ Pᵢ. The Pᵢ are distinct normal forms. Confluence gives at most one index and preserves it under every reduction.
 
-For the final slot, align the states just after the last recorded target step, skipping any marked head redexes first. In the absence of a recorded target step start at the beginning. If the target stops, the aligned source stops too. Otherwise the target always leaves the slot untouched. At alignment no mark spans that slot. While it waits, marks inside it stay inside, and marks in the prefix stay in the prefix. Thus a skipped redex cannot consume it either. This matches the final entries, including for infinite runs. Infinitely many recorded target steps already have infinitely many matches.
+**Observation.** Fix F and k ≥ 0. Read a term as an atom followed by its arguments. A head step contracts the shortest saturated prefix, consuming the first two arguments of K, three of S or one of I. Count the remaining arguments before flattening the result. If no step is possible, repeat that state forever. At each time record the largest i+1 among the hits defined below, or zero if there are none.
 
-At a matched step, corresponding arguments differ by contractions of disjoint marks. This gives the inequality and preserves large values for cheap steps, including at the final slot. Skipped steps have bounded labels, since the original arguments are reducts of arguments from finitely many small redexes. Take the maximum of that bound and the threshold for f. Composition proves the assertion for paths.
+An argument A carries i if i ∈ F(A). A **hit** at i means that the step leaves at most k arguments and consumes some argument carrying i. A **pending** i means that the argument with exactly k others to its right carries i. A **focus** is either. In S K mᵢ I with k = 1 the marker is pending for any rank carrying i on mᵢ. The first step consumes it and yields K I (mᵢ I). The next step erases the entire argument mᵢ I.
 
-## 3. The first value on a detour
+**Projection.** For a move X to Y, mark the disjoint redexes in X. To match a head state of Y, take marked head steps on the X side alone until none remains. Each removes one mark and contains no others. Any remaining mark lies inside an argument, since the only possible redex on the spine is the head redex. The heads and list lengths now agree, with corresponding arguments related by moves. Step together, transporting argument marks, including both copies under S. Newly formed redexes receive no marks. Stopped states match forever. This matches all Y times in increasing order to X times.
 
-[Lean proof of the order argument](../trace/Rigidity.lean). It encodes labels by their successors, reserving zero for unused positions.
+Hits pull back at matched times and indices ≥ L survive forward. Skipped labels are ≤ L by smallness. Thus the same map sends labels back to at least their value and matches the labels above L exactly, in order and onto. Compose for paths. The threshold L is uniform for paths of moves at b. Every finite path has some threshold.
 
-Fix X and b. Consider all paths
+[Moves and focus](../weak/Events.lean) · [Head alignment](../weak/Project.lean)
 
-    X ↠ V ↠ R     with     U ↠ R cheaply at b,   size(U) ≤ b.
+---
 
-**Claim.** The first values of W(V) are bounded. There is no budget on the path through V.
+## 3. The first positive label on a detour
 
-There are finitely many U. Fix U with a witness X ↠ R₀ and a cheap path U ↠ R₀. Project along those two paths. Above a fixed threshold H, the words of X and U agree after deleting entries at most H. Thus the same holds for X and every allowed R for this U, since U ↠ R is cheap. Choose H large enough for both comparisons.
+Fix a rank F, a position k, a term X and a budget b. Consider all diagrams
 
-If all entries of W(X) are bounded, projection suffices. Otherwise the common filtered word is unbounded. Project along the actual path through V. Above H this gives an increasing injection of the common word's positions into themselves, factoring through the filtered positions of V. This injection fixes an unbounded set of positions. Indeed the actual path has some finite budget, so above an even higher threshold it induces an order isomorphism of the same subsequence with itself. Each position of that subsequence is fixed, by its ordinal position there.
+    X ↠ V ↠ R     and     U ↠ R by moves at b,     U ∈ D(b).
 
-An increasing injection of natural numbers fixing arbitrarily late positions is the identity. Every initial segment ending at a fixed point maps bijectively to itself. Thus both factors are bijections on the filtered positions. For the map into X this follows from surjectivity of the composite, and then injectivity gives it for the other factor. The intermediate labels lie between equal endpoint labels. So the first value of W(V) is at most H or is the first value of that common filtered word. This proves the claim.
+There is no uniform budget on either arrow through V. Write W(T) for the word of labels in Section 2.
 
-## 4. Turn the bound into another rank
+**Order lemma.** The first positive label of W(V), when present, is bounded uniformly over these diagrams.
 
-Let gᵦ(X) be the maximum first value in Section 3, using zero for an empty set. Put
+Fix U, since there are only finitely many. If any diagram exists, choose one with endpoint R₀. Project from X and U to R₀. Above some H the words of X and U agree in order, including multiplicities. Take H at least the uniform threshold for budget b. For every allowed R the words of X and R therefore agree above this same H. Call the common subsequence A.
 
-    t(b) = max { gᵦ(T) | size(T) ≤ b }       (empty maximum 0)
-    g(X) = max ({0} ∪ { gᵦ(X) | gᵦ(X) > t(b) }).
+If W(X) is bounded, projection suffices. Otherwise A has unbounded labels. Identify the positions of A in X and R by their order. Project **along the actual path** from R back through V to X. High labels can only grow going back. Thus we have a strictly increasing injection of the positions of A into themselves.
 
-Only b below size(X) can contribute. Prefixing a path shows that each gᵦ, and hence g, never increases under reduction.
+This very injection is an order bijection on the subsequence above a possibly larger cutoff, by projection on the actual path. It fixes each of those positions by its index in that subsequence. Those fixed positions occur arbitrarily late, since the labels are unbounded. An increasing injection fixing arbitrarily late positions fixes all positions. Indeed it maps each prefix ending at a fixed point bijectively onto itself.
 
-Suppose X → Y is cheap at c. Take g(X) larger than both the projection threshold for c and every t(j) for j ≤ c. Choose an attaining b and path through V. Commute the step along the path as in Section 1. The first value at V exceeds the threshold, so it cannot be skipped, and it stays first with the same value at V′. The path from U to R′ is cheap at d = max(b,c). Thus g_d(Y) ≥ g(X). This value exceeds t(d), by the choice of b if d = b and by the cutoff if d = c. Hence g(Y) = g(X). We have constructed a rank.
+Fix a position n in W(X) whose value exceeds H. Its partner in R projects through a positive position in V back to n. Hence the first positive position in V projects to a position at most n. Its value is bounded by the maximum of the fixed prefix through n in X. This proves the lemma.
 
-In particular if Vᵢ ↠ R for one fixed R and the first values of W(Vᵢ) tend to infinity, then g(Vᵢ) tends to infinity. Take b = size(R), U = R and the empty cheap path. The single threshold t(b) is eventually exceeded.
+**Visit bound.** Write J(b,X) for the indices i for which some such V has an initial focus at i. We claim that J(b,X) is finite.
 
-## 5. Follow the hole
+Suppose it is infinite. Each focus pulls back to a focus somewhere in the head run of X. For one move, use the matched state in Section 2. Both the consumed block and the pending position agree, and the relevant test pulls back on the corresponding argument. Iterate for a path. This works even for a slot that is never consumed.
 
-Induct on the number of right turns from the root to the hole. We construct a rank tending to infinity on C[mᵢ].
+Until a pending argument is consumed, each head step leaves more than k arguments untouched. The argument remains literally the same, with k to its right. Its consumption gives a hit. Therefore all indices seen as foci in X but never hit there belong to the rank of one argument. Indeed any two such pending slots coincide at the later time. That rank is finite.
 
-If there is no right turn, C[mᵢ] is mᵢ followed by k arguments. Use the first rank and this k. The first head step consumes Pᵢ and leaves k arguments, so its label is at least i+1.
+[Order lemma](../trace/Rigidity.lean) · [Pulling back a focus](../weak/Detour.lean)
 
-Otherwise split at the first right turn. The term is A (D[mᵢ]) followed by k arguments. Apply induction to D and use the resulting rank with this k. An unrecorded step leaves a suffix of at least k+1 original arguments. This suffix includes D[mᵢ] unchanged, in the same position counted from the right. A recorded step leaves a suffix of at most k, so the first such step consumes D[mᵢ], even if it then erases or copies it. If there is no such step, the final entry records it. Either way the first value tends to infinity.
+---
 
-In both cases Section 4 applies with R = C[K]. This completes the induction. Every reduct of X has rank at most the rank of X, proving the theorem.
+## 4. From visits to the outer context
 
-The proof excludes SK too, since the markers use only S and K and all SK steps are SKI steps. For a fixed positive number of identical holes, contract all copies of the marker except one to K. This leaves one fixed one-hole context. No conclusion uses convertibility in place of forward reachability.
+Thus if J(b,X) were infinite, W(X) would have unbounded labels. Every W(V) has a positive label by the high bijection for its own path. If V starts with a focus at i, its first positive value exceeds i. An immediate hit suffices. Otherwise the argument must still be pending at the first positive step. This step leaves at most k arguments, so it consumes the argument. This contradicts the order lemma for unbounded i and proves the visit bound.
+
+**Lift.** Choose t(b) strictly above every index in J(b,T) for every T in D(b). Define
+
+    G(X) = { i | for some b,  i ≥ t(b)  and  i ∈ J(b,X) }.
+
+Choose n with X ∈ D(n). For every b ≥ n, X ∈ D(b), so all its visit indices are below t(b). Only b < n can contribute, each with a finite set. Prepending a reduction gives pullback.
+
+Suppose a move at c sends X to Y. Take i ∈ G(X) at least both t(c) and the threshold L of Section 1 for F at c. Choose a witnessing budget b and diagram. Push the move along X ↠ V ↠ R to obtain Y ↠ V′ ↠ R′, with vertical moves at c. The initial focus survives at V′. A skipped head step cannot hit i by smallness, so a pending i persists across skips. At alignment, protection transfers the focus to the corresponding argument. The path from U to R′ now uses budget d = max(b,c). We have i ≥ t(d) since d equals b or c. This proves i ∈ G(Y), as required.
+
+**Follow the hole.** Inductively choose F and k giving an initial focus at i on C[mᵢ] for every sufficiently large i. At the hole use F₀ and k = 0. The K step consumes Pᵢ. Appending a fixed argument increases k by one, preserving both kinds of focus. To put C[mᵢ] on the right of an application, lift F as above. Use X = V = C[mᵢ] and R = U = C[K] at one fixed b with U ∈ D(b). The outside paths are empty and V → R erases the payload. For i ≥ t(b) this visit qualifies. Thus G(C[mᵢ]) contains i eventually. It gives a pending i at k = 0 in the new application.
+
+Lift once more at the root by the same exit. Now every reachable C[mᵢ] with i sufficiently large forces i into a fixed finite set at X. This proves the theorem. All SK steps are SKI steps and every marker is closed SK. This also excludes Statman's nontrivial contexts. The proof covers these two signatures only.
+
+**Corollary on paper.** For a fixed positive number of identical holes, reduce all markers except one to K. This gives a fixed one-hole context, so the same conclusion follows.
+
+[Visit bound](../weak/Detour.lean) · [Rank lift and conclusion](../weak/Lift.lean)
