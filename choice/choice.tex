@@ -1,87 +1,411 @@
-% Build with papers/build.sh choice/choice
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+
+\title{Uniform generation with competing rules}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
+
 \begin{document}
-\paperinfo{COMBINATOR SYSTEMS}{4}{11.25}{14.4}
+\maketitle
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Choice.lean}{Definitions}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Gate.lean\#L75-L141}{Menu proof}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/UnaryChoice.lean\#L88-L148}{Positive arities}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/MachineChecks.lean\#L6-L24}{Bare criterion}}
+\begin{abstract}
+We study finite combinator systems in which a symbol may have several
+competing rewrite rules.  No algorithm decides whether such a system has a
+closed generator, a fixed one-hole generator or a fixed repeated-hole
+generator.  The undecidability already holds with four symbols of positive
+arity and only two alternatives for one symbol.  In the nullary case a finite
+profile saturation decides each property, and the three notions are distinct.
+We give the marker obstruction, the diagonal construction and the finite
+ground criterion, with explicit limits and verification links.
+\end{abstract}
 
-\papertitle{Uniform generation with competing rules}
+\section{Problem, models and results}\label{orig:1}
 
-\textbf{Theorem.} No algorithm decides which finite combinator systems admit a uniform universal generator. Even four symbols of fixed positive arities suffice. Only one needs two rules, and only those two bodies vary. If every symbol instead has arity zero (takes no arguments), a finite test decides the question. In this last class, one hole and repeated holes give different answers.
+In \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman's TLCA problem 10},
+one term must reduce to a fixed context filled by any closed target.  Peng
+answers the question negatively for weak SK and SKI and positively for lambda
+$\beta$ and $\beta\eta$ in Theorem 1.3 of the cited preprint
+\cite{statman,peng}.  The theorem is also available at
+\href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng, page 2}.
+We vary the combinator rules.
 
-\textbf{Setting.} In \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman’s question}, one term must reduce to a fixed context filled by any closed target. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng, Theorem 1.3} answers it for weak SK and SKI (no) and lambda β and βη (yes). We vary the combinator rules. For each symbol F fix an arity k and a finite, possibly empty list of rules F x₁ … xₖ → r. The arguments are distinct variables. The tree r uses only symbols, these variables and binary application. Each contraction substitutes the actual arguments in r. Choose a rule afresh at each contraction. As in weak CL, contract at any tree position. Write →* for zero or more forward steps. Application associates to the left.
+For each symbol $F$ fix an arity $k$ and a finite, possibly empty list of
+rules
+\begin{equation}\label{eq:competing-rule}
+ F x_1\cdots x_k\longrightarrow r.
+\end{equation}
+The arguments are distinct variables.  The tree $r$ uses only symbols, these
+variables and binary application.  Each contraction substitutes the actual
+arguments in one freshly chosen rule.  Contractions may occur at every tree
+position.  Application associates to the left.  We write $\steps$ for zero or
+more forward steps.
 
-\textbf{Single} asks for X and a fixed one-hole pattern C with X →* C[t] for every closed tree t. \textbf{Uniform} allows any positive number of holes, all filled by that same t. X and fixed subtrees can have free variables. We may require a nontrivial pattern in either case by appending the same sibling to both sides. \textbf{Bare} asks for closed G with G →* t for every closed t. The theorem holds for each test. We require the literal target, even if it contains redexes.
+\begin{definition}[Three generation properties]\label{def:properties}
+\emph{Single} asks for a source $X$ and a fixed one-hole pattern $C$ with
+$X\steps C[T]$ for every closed tree $T$.
 
-\textbf{1. A switch.} Keep K x y → x, S x y z → x z (y z) and I x → x. Given a closed SKI tree M, add one of the following two rows for Z.
+\emph{Uniform} allows any positive number of holes, all filled by the same
+closed tree $T$.
 
-\formula{Z → M K\quad |\quad M (K I)\quad or\quad Z x → M K x\quad |\quad M (K I) x}
+\emph{Bare} asks for a closed $G$ with $G\steps T$ for every closed tree $T$.
+The target is literal, even when it contains redexes.  The source and fixed
+subtrees of a pattern may have free variables.  A nontrivial pattern can be
+required in either context property by appending the same sibling to both
+sides.
+\end{definition}
 
-Only the unary row makes all arities positive. Its two alternatives use x once each. K and S keep their usual erasure and duplication. If M →* I then Z a b can select either a or b. For instance, with the unary row the second choice gives M (K I) a b →* K I a b → I b → b. Put δ = S I I and B(u,f) = S (S (K Z) (K u)) f. Then B(u,f) a →* Z u (f a). Form
+\begin{theorem}[Competing rules]\label{thm:choice}
+There is no algorithm deciding any of Bare, Single or Uniform for finite
+combinator systems with competing rules.  The undecidability holds with four
+symbols of fixed positive arities.  Only one symbol needs two rules, and only
+the two bodies in that row vary.
 
-\formula{D = B(K, B(S, B(I, B(Z, S δ δ)))),\quad G = D D.}
+If every symbol has arity zero, a finite profile test decides each property.
+In this nullary class, one hole and repeated holes have different answers.
+\end{theorem}
 
-Skipping each entry gives (S δ δ) D →* (D D)(D D) = G G. Selecting an entry gives the literal atom, including Z. Induction on t now proves Bare. For example, G →* G G →* Z (K I) by splitting the right copy once more. The two copies of G reduce independently. For a closed, nontrivial one-hole witness take G K →* t K.
+The Bare property has a finite certificate even though no total decision
+algorithm exists.  The Single and Uniform properties have the upper bound
+$\Sigma^0_3$ by their quantifier pattern.  The degree paper proves this upper
+bound sharp \cite{project}.  The rest of the paper proves these statements and
+records their scope.
 
-In fact Bare is equivalent to the existence of a closed G reaching every atom and G G. Necessity uses G G as a target. Sufficiency is the same induction. Thus Bare admits a search for finite certificates, even though no total algorithm decides it. Section 4 explains why this certificate misses some generators with a fixed context.
+\section{A switch and a closed generator}\label{orig:1-switch}
 
-\newpage
+Keep the weak SKI rules
+\begin{equation}\label{eq:ski-choice}
+ Kxy\longrightarrow x,\qquad Sxyz\longrightarrow xz\,(yz),
+ \qquad Ix\longrightarrow x.
+\end{equation}
+Given a closed SKI tree $M$, add one of the two following rows for a symbol
+$Z$.
+\begin{equation}\label{eq:switch}
+\begin{array}{rclcrcl}
+ Z&\longrightarrow&MK &\mid& M(KI),\\
+ Zx&\longrightarrow&MKx&\mid& M(KI)x.
+\end{array}
+\end{equation}
+The second row makes all arities positive.  Its alternatives use $x$ once.
+The symbols $K$ and $S$ retain their usual erasure and duplication.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Inert.lean\#L72-L211}{Projection and bound}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/InertTable.lean\#L144-L171}{Repeated holes}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/UnaryChoice.lean\#L40-L64}{Unary inclusion}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Gate.lean\#L20-L74}{Loop}}
+\begin{proposition}[Closed generator from a switch]\label{prop:switch}
+If $M\steps I$, the system in \eqref{eq:switch} has a closed Bare generator.
+\end{proposition}
 
-\section*{2. A bound for divergent alternatives}
+\begin{proof}
+If $M\steps I$, then $Za b$ can select either $a$ or $b$.  Put
+\[
+ \delta= SII,
+ \qquad B(u,f)=S\bigl(S(KZ)(Ku)\bigr)f.
+\]
+Then
+\[
+ B(u,f)a\steps Zu(fa).
+\]
+Form
+\begin{equation}\label{eq:generator}
+ D=B\bigl(K,B\bigl(S,B\bigl(I,B\bigl(Z,S\delta\delta\bigr)\bigr)\bigr)\bigr),
+ \qquad G=DD.
+\end{equation}
+Skipping each entry gives
+$(S\delta\delta)D\steps(DD)(DD)=GG$.  Selecting an entry gives the literal
+atom, including $Z$.  Induction on a target tree now proves Bare.  For
+example, the second choice in the unary row gives
+\[
+ M(KI)ab\steps KIab\steps Ib\steps b.
+\]
+Also, $G\steps GG\steps Z(KI)$ by splitting the right copy once more, and
+the two copies of $G$ reduce independently.
 
-A weak SKI tree is \textbf{idle} if no redex lies on its left spine. It is \textbf{dark} if no reduct is idle. Reducts of a dark tree stay dark. So does M a if M is dark. Indeed, the first contraction consuming the extra argument would need an idle partial head on its left. Until then the two components reduce separately, so the left spine remains active.
+For a closed nontrivial one-hole witness, use $GK\steps TK$ after obtaining
+$T$ from the left component.
+\end{proof}
 
-\textbf{Marker input.} Write P₀ = S, Pᵢ₊₁ = K Pᵢ and Wᵢ = K K Pᵢ. For each fixed ordinary SKI tree X and each fixed one-hole context C, the indices i with X →* C[Wᵢ] are bounded. Open terms are allowed. This is the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Lift.lean\#L96-L116}{earlier marker theorem}, using the obstruction of \href{https://hexagonmath.org/pdf/2612.01327v1\#page=18}{Peng, §8}. We use this stronger input, since mere failure of universality would not exclude a finite union of partial covers.
+\begin{proposition}[Bare finite certificate]\label{prop:bare-certificate}
+Bare is equivalent to the existence of a closed $G$ that reaches every atom
+and $GG$.  Consequently Bare admits a search for finite certificates, even
+though no total algorithm decides it.
+\end{proposition}
 
-\textbf{Lemma.} Add a nullary Z with any finite list of closed, dark SKI alternatives. The same marker bound holds.
+\begin{proof}
+Necessity uses $GG$ as one of the targets.  For sufficiency, use the same
+induction as in Proposition~\ref{prop:switch}.  Section~\ref{orig:4} explains
+why this certificate does not capture all fixed-context generators.
+\end{proof}
 
-\textbf{Proof.} Work only with nullary Z. Initially no subtree is painted. When Z fires, paint the whole inserted tree with its origin. Maintain disjoint painted blocks, each an ordinary reduct of its origin. A step inside a block is ordinary by closed SKI purity and preserves the block. An outside redex cannot use a block as a proper function prefix, since such prefixes are idle. Thus its blocks are in arguments. Carry their labels along, duplicating with S or deleting with K as required. This proves the invariant by induction. Collapse each block and each Z to the same fresh variable. Internal steps and choices project to equality, outside steps to ordinary SKI steps.
+\section{A bound for divergent alternatives}\label{orig:2}
 
-Follow the hole address in C[Wᵢ]. If it meets a block, its origin reaches the fixed suffix of C at that address prefix, filled by Wᵢ. The suffix is pure SKI because the block is. Use the bound for each origin and each prefix. Otherwise no block lies in Wᵢ, whose subterms all reach idle. Every final block root then occupies one of the n nodes of C outside the hole path. Its position alone determines what to collapse. Even after arbitrary copying, at most 2\textasciicircum{}n sets of final positions are possible. With Z always collapsed, these give at most 2\textasciicircum{}n contexts and one fixed projected source X. Take the maximum of their bounds and the suffix bounds.
+A weak SKI tree is \emph{idle} when no redex lies on its left spine.  It is
+\emph{dark} when no reduct is idle.  Reducts of a dark tree remain dark.  So
+does $Ma$ when $M$ is dark.  The first contraction consuming the extra
+argument would need an idle partial head on its left.  Until then, the two
+components reduce separately and the left spine remains active.
 
-For repeated holes reduce all but one copy of Wᵢ to K. The remaining address is fixed. If M is dark, both M K and M (K I) are dark by the first paragraph. The lemma excludes Uniform for the nullary row. Every unary path is also a nullary path. At Z x contract just Z in the left child, keeping x outside the new block. Keep all other steps and outer contexts unchanged. Induction on path length transfers impossibility.
+\begin{lemma}[Marker bound for dark alternatives]\label{lem:marker-choice}
+Write
+\[
+ P_0=S,\qquad P_{i+1}=KP_i,\qquad W_i=KKP_i.
+\]
+For every fixed ordinary SKI tree $X$ and fixed one-hole context $C$, the
+indices $i$ with $X\steps C[W_i]$ are bounded.  Open terms are allowed.  The
+same holds after adding a
+nullary $Z$ with any finite list of closed dark SKI alternatives.
+\end{lemma}
 
-\textbf{A concrete obstruction.} Let Ω = δ δ. Every reduct is U V where each side is δ with zero or more wrappers t ↦ I t. The term δ is normal. A step within a side strips an I, while a step at the root with left side δ yields (I V)(I V). In all cases there is a spine redex. Hence Ω is dark. Any term reducing to Ω is also dark. This last inference uses confluence of ordinary SKI and the fact that reduction preserves idleness. An idle spine has a variable or too few arguments, so only arguments can change. An idle reduct and Ω could have no common reduct.
+\begin{proof}
+The first statement is the earlier marker theorem and uses the obstruction
+in \href{https://hexagonmath.org/pdf/2612.01327v1\#page=18}{Peng's Section 8}
+\cite{peng}.  The earlier marker theorem is recorded in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Lift.lean\#L96-L116}{Lift.lean}.
+For the extension, work only with nullary
+$Z$.  Initially no subtree is painted.  When $Z$ fires, paint the whole
+inserted tree with its origin.  Maintain disjoint painted blocks, each an
+ordinary reduct of its origin.  A step inside a block is ordinary by closed
+SKI purity and preserves the block.  An outside redex cannot use a block as a
+proper function prefix, since such prefixes are idle.  Its blocks are in
+arguments.  Carry their labels along, duplicating with $S$ or deleting with
+$K$ as required.
 
-\newpage
+Collapse each block and each $Z$ to the same fresh variable.  Internal steps
+and choices project to equality, while outside steps project to ordinary SKI
+steps.  Follow the hole address in $C[W_i]$.  If it meets a block, the origin
+reaches the fixed suffix of $C$ at that address prefix, filled by $W_i$.  The
+suffix is pure SKI because the block is.  Apply the original bound for each
+origin and prefix.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Gate.lean\#L143-L189}{Diagonal}  ·  \href{https://courses.cs.cornell.edu/cs4820/2025fa/handouts/turingm.pdf\#page=12}{Two stacks, p. 12}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Machine.lean}{Code}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/MachineRun.lean\#L57-L103}{Simulation}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/MachineChecks.lean}{Controls}}
+Otherwise no block lies in $W_i$, whose subterms all reach idle.  Every final
+block root occupies one of the $n$ nodes of $C$ outside the hole path.  Its
+position determines what to collapse.  Even after arbitrary copying, at most
+$2^n$ sets of final positions are possible.  With $Z$ always collapsed, these
+give at most $2^n$ contexts and one fixed projected source.  The maximum of
+their bounds and the suffix bounds is finite.
 
-\section*{3. A classifier would reverse its own answer}
+For repeated holes, reduce all but one copy of $W_i$ to $K$.  The remaining
+address is fixed.  If $M$ is dark, both $MK$ and $M(KI)$ are dark by the first
+paragraph.  Thus the lemma excludes Uniform for the nullary row.  Every unary
+path is also a nullary path.  At $Zx$, contract just $Z$ in the left child and
+keep $x$ outside the new block.  Keep all other steps and outer contexts
+unchanged.  Induction on path length transfers the impossibility.
+\end{proof}
 
-\textbf{Coding.} Serialize a closed SKI tree t in prefix order using four letters for K, S, I and application. Let Q(t) be that word encoded as the closed SKI stack defined below. Represent a table by the fixed header of arities and row lengths followed by prefix trees for the bodies, with distinct tokens for parameters. Starting at nil, prepend one coded letter per input letter in reverse order. Set M = t Q(t). Its word is the application token followed by the words for t and Q(t), in that order. Insert this word into both fixed body templates from Section 1. All these string operations are computable. The algorithm reads the prefix word directly. It need never decode an SKI value. Composing these operations with any table decider gives a word decider.
+\begin{example}[A concrete dark obstruction]\label{ex:omega}
+Let $\Omega=\delta\delta$.  Every reduct is $UV$, where each side is $\delta$
+with zero or more wrappers $t\mapsto It$.  The term $\delta$ is normal.  A
+step inside a side strips an $I$, while a root step with left side $\delta$
+produces $(IV)(IV)$.  In every case there is a spine redex, so $\Omega$ is
+dark.  Any term reducing to $\Omega$ is also dark by confluence of ordinary
+SKI and preservation of idleness.  An idle reduct and $\Omega$ cannot have a
+common reduct.
+\end{example}
 
-\textbf{Diagonal.} If a total classifier existed for any one of the three properties, there would be a closed SKI reader J such that J Q(t) reduces to K on yes and K I on no for this table. Put E(f,a) = S f (K a), so E(f,a) x →* f x a. Now use the closed input
+\section{A classifier reverses its own answer}\label{orig:3}
 
-\formula{F = E(E(J, Ω), I),\quad F Q(F) →* J Q(F) Ω I.}
+\subsection{Coding the table}
 
-A yes answer gives M →* Ω, so M is dark and Section 2 rules out even Uniform. A no answer gives I and Section 1 gives Bare. This works for either row. No promise on M is assumed.
+Serialize a closed SKI tree $t$ in prefix order using four letters for $K$,
+$S$, $I$ and application.  Let $Q(t)$ be the word encoded as the closed SKI
+stack described below.  Represent a table by a fixed header of arities and
+row lengths followed by prefix trees for the bodies, with distinct parameter
+tokens.  Starting at nil, prepend one coded letter per input letter in reverse
+order.  Set $M=tQ(t)$.  Its word is the application token followed by the
+words for $t$ and $Q(t)$ in that order.  Insert this word into both fixed body
+templates from Section~\ref{orig:1-switch}.  These string operations are
+computable.  A table decider would therefore give a word decider.
 
-\textbf{From algorithms to stacks.} A finite control can halt with a bit, swap two stacks, push a letter onto the second, or pop it and branch by letter or empty. Swaps give access to both stacks. Start with the first empty and input on the second. Store the reversed left tape and the current cell with the right tape. Pop to read, taking blank on empty. To move right push the written letter onto the left. To move left push it onto the right, then transfer the previous left letter there, using blank if needed. Four letters plus blank suffice. For a larger alphabet move the input to the left stack, then push fixed-width binary codes back in reverse input order. Use the same bit order for each block and reserve a blank code. Finite control reads and writes one whole block at a time, interpreting underflow as blank.
+\begin{theorem}[Diagonal obstruction]\label{thm:diagonal}
+No total classifier decides Bare, Single or Uniform for the systems above.
+\end{theorem}
 
-\textbf{From stacks to SKI.} Abstract x by mapping x to I, other leaves u to K u and p q to S ([x]p) ([x]q). Induction proves ([x]e) a →* e[a/x]. Abstract from the last argument first. This yields selectors returning the argument indexed by state or letter j, and stack constructors with nil n c →* n and cons a r n c →* c a r. Q is the literal nested stack, with the first letter on top.
+\begin{proof}
+If a total classifier existed for one of the three properties, there would be
+a closed SKI reader $J$ such that $JQ(t)$ reduces to $K$ on yes and $KI$ on
+no for the encoded table.  Put
+\[
+ E(f,a)=Sf(Ka),
+ \qquad F=E(E(J,\Omega),I).
+\]
+Then
+\begin{equation}\label{eq:diagonal}
+ FQ(F)\steps JQ(F)\Omega I.
+\end{equation}
+On a yes answer, $M\steps\Omega$, so $M$ is dark and the marker lemma rules
+out even Uniform.  On a no answer, $M\steps I$ and Proposition~\ref{prop:switch}
+gives Bare.  The construction works for either row and assumes no promise on
+$M$.
+\end{proof}
 
-Choose H so H h q →* T(q) h by abstracting h and q in the expression that applies selector q to the instruction list and then to h. Match the order of arguments to the selectors. A configuration is H H q L R. Instruction T(q) takes h, L, R. To jump to j with stacks U,V it returns h h j U V. Swap and push just supply the appropriate pair. Pop applies R to two handlers, then to h,L. The empty handler takes h,L and returns h h j L nil. Given a,r,h,L the other returns h h (next a) L r using a letter lookup. Halt returns K or K I, ignoring all three inputs. Only forward simulation of halting runs is needed. Induction on the finite run proves the reader assertion, after supplying the initial state and empty first stack.
+\subsection{From finite control to stacks}
 
-\newpage
+A finite control can halt with a bit, swap two stacks, push a letter onto the
+second stack, or pop it and branch by letter or empty.  Swaps give access to
+both stacks.  Start with the first stack empty and input on the second.  Store
+the reversed left tape and current cell with the right tape.  Pop to read,
+taking blank on empty.  To move right, push the written letter onto the left.
+To move left, push it onto the right, then transfer the previous left letter
+there, using blank when needed.  Four letters plus blank suffice.  For a
+larger alphabet, move the input to the left stack and push fixed-width binary
+codes back in reverse input order.  Use one bit order for each block and
+reserve a blank code.  Finite control reads and writes one whole block at a
+time and interprets underflow as blank.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGround.lean}{Source descent}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGroundProfile.lean}{Profiles}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGroundAction.lean\#L79-L99}{Criterion}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGroundChecks.lean}{Examples}  ·  \href{https://courses.grainger.illinois.edu/cs474/fa2021/fa2020Notes/TreeAutomata.pdf\#page=12}{Ground rewriting, p. 12}}
+\subsection{From stacks to SKI}
 
-\section*{4. Zero arguments give a finite test}
+Abstract $x$ by mapping $x$ to $I$, another leaf $u$ to $Ku$ and an
+application $pq$ to $S([x]p)([x]q)$.  Induction proves
+\[
+ ([x]e)a\steps e[a/x].
+\]
+Abstract from the last argument first.  This yields selectors returning the
+argument indexed by state or letter $j$, and stack constructors with
+\[
+ nil\ n\ c\steps n,
+ \qquad cons\ a\ r\ n\ c\steps c\ a\ r.
+\]
+The code $Q$ is the literal nested stack, with the first letter on top.
 
-Assume a nonempty alphabet and only nullary rules. An application stays an application, with its children reducing independently. A variable cannot generate a varying target. If a source is an application, its pattern cannot be the bare hole, since an atom is a target. Descend to any child of the pattern containing a hole and the corresponding source child. Iteration yields a \textbf{symbol} source. Its outputs are closed, so all fixed parts are closed.
+Choose $H$ so that $Hhq\steps T(q)h$ by abstracting $h$ and $q$ in the
+expression that applies selector $q$ to the instruction list and then to $h$.
+Match the order of arguments to the selectors.  A configuration is
+$HHqLR$.  Instruction $T(q)$ takes $h$, $L$ and $R$.  To jump to $j$ with
+stacks $U,V$, return $hhjUV$.  Swap and push supply the appropriate pair.  Pop
+applies $R$ to two handlers and then to $h,L$.  The empty handler takes $h,L$
+and returns $hhjLnil$.  Given $a,r,h,L$, the other handler returns
+$hh(\mathop{next}a)Lr$ using a letter lookup.  Halt returns $K$ or $KI$ and
+ignores all three inputs.  Only forward simulation of halting runs is needed.
+Induction on the finite run proves the reader assertion after supplying the
+initial state and an empty first stack.
 
-Let U consist of all symbols and all subtrees of all rule bodies. For each t compute the profile P(t) = \{u in U | u →* t\}. Close a subset of U backwards by adding F whenever a body of F belongs to it, until stable. For a leaf t start with \{t\}. For the application t v start with the applications a b in U with a in P(t) and b in P(v), then close backwards. This gives a product on profiles. Indeed, the first application exposed after root steps is permanent. Conversely the root steps and two child paths suffice.
+\section{Nullary rules and a finite test}\label{orig:4}
 
-Close the leaf profiles under product. These are exactly the realized profiles by induction in both directions. If there are d such profiles, d ≤ 2\textasciicircum{}|U|. Generate actions on these d inputs from identity and all constants by pointwise product. Give identity count 1 and constants 0, adding counts up to a cap of 2. There are at most 3 d\textasciicircum{}d pairs. Only realized inputs are needed since the product preserves realizability. Identity represents a hole, a constant represents a fixed tree and product represents application. Hence every pattern has a generated pair, and each generated pair has a witnessing pattern. Accept if some symbol belongs to every output of one action of count 1 for Single or positive count for Uniform. For Bare check identity alone, since a bare source must already be a symbol. With no symbols, Single and Uniform hold vacuously and Bare fails.
+Assume a nonempty alphabet and only nullary rules.
 
-\textbf{Strict differences.} Let A → AA | BB and B → AB | BA. The parity of B is preserved. Conversely, every tree is reached by its parity symbol. At an application use A for equal child parities and B for different ones, then apply induction. Thus A reaches t t for all t. A single hole changes parity between fillings A and B, impossible from any one source, even an open one. Instead let A → AA | AB | BA | BB and B → BB. Then A reaches every application, in particular A t. Choose each child as itself if atomic and A otherwise, and proceed by induction. No source reaches both atoms.
+\begin{lemma}[Descent to a symbol]\label{lem:ground-descent}
+If a source and a fixed pattern generate all closed targets, then some symbol
+source reaches all targets required by the same pattern.  Every subtree of a
+reduct of a symbol is reachable from some symbol.
+\end{lemma}
 
-\textbf{Limits.} For unrestricted rules, enumerating finite certificates recognizes Bare. Its complement cannot also be recognized, as running both searches in parallel would decide it. For Single and Uniform we have the upper bound Σ⁰₃. Choose a source and pattern, then for every closed target require a finite checkable path. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{follow-up paper} proves this bound sharp.
+\begin{proof}
+An application stays an application, with its children reducing independently.
+A variable cannot generate a varying target.  If a source is an application,
+its pattern cannot be the bare hole because an atom is a target.  Descend to
+any child of the pattern containing a hole and the corresponding source child.
+Iteration yields a symbol source.  Its outputs are closed, so all fixed parts
+are closed.
 
-\textbf{Verification boundary.} Lean proves the marker extension, the exclusion of a two-stack decider on explicit prefix inputs, the Single and Uniform ground criterion and both separations. Tape simulation, building the table, saturation bounds and the identity test for Bare are ordinary arguments here. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/choice/ground.md}{executable} is tested separately.
+For the subtree claim, an application starts with a pair of symbols after
+zero or more atomic steps.  Its children then evolve independently.  Descend
+into that pair to prove the assertion by induction on the address.
+\end{proof}
+
+Let $U$ contain all symbols and all subtrees of all rule bodies.  For each
+$t$, compute the profile
+\[
+ P(t)=\{u\in U\mid u\steps t\}.
+\]
+Close a subset of $U$ backwards by adding $F$ whenever a body of $F$ belongs
+to it, until stable.  For a leaf $t$ start with $\{t\}$.  For an application
+$tv$, start with the applications $ab\in U$ with $a\in P(t)$ and
+$b\in P(v)$, then close backwards.  This gives a product on profiles.  The
+first application exposed after root steps is permanent.  Conversely the root
+steps and two child paths suffice.
+
+\begin{proposition}[Finite profile classifier]\label{prop:profiles}
+The closure of leaf profiles under this product is exactly the set of realized
+profiles.  If there are $d$ realized profiles, the Single, Uniform and Bare
+properties have finite tests.
+\end{proposition}
+
+\begin{proof}
+Induction in both directions proves the characterization of realized
+profiles.  Since $d\leq2^{|U|}$, generate actions on these $d$ inputs from
+identity and all constants by pointwise product.  Give identity count $1$ and
+constants count $0$, adding counts up to a cap of $2$.  There are at most
+$3d^d$ pairs.  Only realized inputs are needed because the product preserves
+realizability.  Identity represents a hole, a constant represents a fixed
+tree and product represents application.
+
+Accept if some symbol belongs to every output of one action of count $1$ for
+Single or positive count for Uniform.  For Bare, check identity alone because
+a bare source must already be a symbol.  With no symbols, Single and Uniform
+hold vacuously and Bare fails.
+\end{proof}
+
+\begin{example}[The context properties differ]\label{ex:strict-difference}
+Let $A\to AA\mid BB$ and $B\to AB\mid BA$.  The parity of $B$ is preserved.
+Conversely, every tree is reached by its parity symbol.  At an application,
+use $A$ for equal child parities and $B$ for different parities, then apply
+induction.  Thus $A$ reaches $tt$ for every $t$.  A single hole changes parity
+between fillings $A$ and $B$, which is impossible from one source, even an
+open one.
+
+Instead let $A\to AA\mid AB\mid BA\mid BB$ and $B\to BB$.  Then $A$ reaches
+every application, in particular $At$.  Choose each child as itself when
+atomic and $A$ otherwise, and proceed by induction.  No source reaches both
+atoms.  These examples also establish the claimed strict difference between
+one hole and repeated holes.
+\end{example}
+
+\section{Limits and verification}\label{sec:choice-verification}
+
+For unrestricted rules, enumerating finite certificates recognizes Bare.  Its
+complement cannot also be recognized, since running both searches in parallel
+would decide it.  Single and Uniform have the upper bound $\Sigma^0_3$ by
+choosing a source and pattern and then requiring a finite checkable path for
+every closed target.  The follow-up degree paper proves this bound sharp
+\cite{project}.
+
+Lean proves the marker extension, the exclusion of a two-stack decider on
+explicit prefix inputs, the Single and Uniform ground criterion and both
+separations.  Tape simulation, table construction, saturation bounds and the
+identity test for Bare are ordinary arguments here.  The executable
+implementation is tested separately.
+
+\begin{itemize}
+\setlength{\emergencystretch}{3em}
+\item Definitions and the menu proof are in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Choice.lean}{Choice.lean} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Gate.lean\#L75-L141}{Gate.lean}.
+The positive-arity inclusion is in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/UnaryChoice.lean\#L88-L148}{UnaryChoice.lean} and the bare criterion is in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/MachineChecks.lean\#L6-L24}{MachineChecks.lean}.
+\item Projection, repeated holes, unary inclusion and the loop control are in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Inert.lean\#L72-L211}{Inert.lean},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/InertTable.lean\#L144-L171}{InertTable.lean},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/UnaryChoice.lean\#L40-L64}{UnaryChoice.lean} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Gate.lean\#L20-L74}{Gate.lean}.
+\item The diagonal, machine, simulation and controls are in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Gate.lean\#L143-L189}{Gate.lean},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/Machine.lean}{Machine.lean},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/MachineRun.lean\#L57-L103}{MachineRun.lean} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/MachineChecks.lean}{MachineChecks.lean}.
+\item Nullary source descent is in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGround.lean}{ChoiceGround.lean}.
+\item Profiles are in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGroundProfile.lean}{ChoiceGroundProfile.lean}.
+\item The criterion and examples are in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGroundAction.lean\#L79-L99}{ChoiceGroundAction.lean} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/weak/ChoiceGroundChecks.lean}{ChoiceGroundChecks.lean}.
+\end{itemize}
+
+The conceptual references for two stacks and ground rewriting are the pinned
+notes at
+\href{https://courses.cs.cornell.edu/cs4820/2025fa/handouts/turingm.pdf\#page=12}{the Cornell handout} and
+\href{https://courses.grainger.illinois.edu/cs474/fa2021/fa2020Notes/TreeAutomata.pdf\#page=12}{the Illinois notes}.
+The executable nullary implementation is at
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/65e29fc2aa07df7107e586f70ee3986e74c6b53b/choice/ground.md}{ground.md}.
+The degree follow-up is at
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{degree.pdf}.
+The exact source versions are tracked in \cite{rta,upstream,project}.
+
+The manuscript is built with the shared style and bibliography using
+\texttt{tectonic choice.tex} from this directory after copying those files
+into the working directory.
+
+\paragraph{Disclosure.}
+Codex assisted with research, writing and review.
+
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}
