@@ -6,7 +6,7 @@
 
 \papertitle{Proof details for the degree of uniform generation}
 
-This appendix supplies the two inductions and the computable transformation used in \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/degree/README.md}{the paper}. It uses only the rules displayed in Section 2. No assumption about a reduction strategy is needed.
+This appendix supplies the two inductions and the computable transformation used in \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{the paper}. It uses only the rules displayed in Section 2. No assumption about a reduction strategy is needed.
 
 \section*{1. Trees and quantifiers}
 
@@ -24,7 +24,7 @@ The printer stack operation for an application can be checked directly. Starting
 
 So for each closed tree t and each stack y the printer can extend y by Cell t y. Induct on the tree, doing the left child before the right. Pay one token for each leaf and one per application. No contraction inside an already built piece is needed. Finish, take the chosen number i of increments, then begin. The top reduces to t. The other branch starts on i zeros. Each dispatched machine instruction acts on the canonical stacks by the displayed rules. A pulse applied to P v resumes with v. One applied to V gives U. If i is productive there is a finite run with more pulses than tokens. This gives one closed proper pair with source E V U and pattern D (H\textasciicircum{}i U) □.
 
-For h copies use the application tree of h such sources and the same application tree of h such patterns. Reduce the copies independently in their original positions. This gives exactly h holes. We never extract a one-hole witness from an arbitrary repeated witness. In general that implication fails, as the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/choice/README.md}{two-symbol example} shows.
+For h copies use the application tree of h such sources and the same application tree of h such patterns. Reduce the copies independently in their original positions. This gives exactly h holes. We never extract a one-hole witness from an arbitrary repeated witness. In general that implication fails, as the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{two-symbol example} shows.
 
 \section*{2. Guard estimate at every stopping point}
 

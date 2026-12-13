@@ -9,7 +9,7 @@ trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' INT TERM HUP
 if [ "$#" = 0 ]; then
   set -- lambda/branch negative/ranks extensions/factors classification/classification \
-         choice/choice choice/binary degree/degree degree/details
+         choice/choice choice/binary degree/degree degree/details packing/packing four/four
 fi
 for paper do
   base=${paper##*/}
