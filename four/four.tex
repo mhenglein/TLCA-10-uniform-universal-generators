@@ -2,7 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
 \begin{document}
-\paperinfo{SKI WITH CHOICE}{10}{11.25}{14.7}
+\paperinfo{SKI WITH CHOICE}{11}{11.25}{14.7}
 
 \footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{Pattern definitions} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{Same source and counts} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{Original two rows}}
 
@@ -12,7 +12,7 @@
 
 \formula{Z → M K | M (K I)\quad or\quad Z x → M K x | M (K I) x}
 
-\textbf{Results.} In either family one hole, repeated holes and every prescribed positive count agree on each input. They are Σ⁰₁-hard and in Σ⁰₃. The exact degree remains open here. Direct generation with no surrounding context is Σ⁰₁-complete. Even when direct generation always fails and M is already idle at the head, there is a subfamily on which both context questions are exactly as hard as halting. Sections 6 and 7 characterize two finite tests and compare the switches on each input. The nullary decision problem has exactly the combined Turing degree of the unary one and three cases with a fixed letter as one choice. Sections 8–10 prove this on paper.
+\textbf{Results.} In either family one hole, repeated holes and every prescribed positive count agree on each input. They are Σ⁰₁-hard and in Σ⁰₃. The exact degree remains open here. Direct generation with no surrounding context is Σ⁰₁-complete. Even when direct generation always fails and M is already idle at the head, there is a subfamily on which both context questions are exactly as hard as halting. Sections 6 and 7 characterize two finite tests and compare the switches on each input. The nullary decision problem has exactly the combined Turing degree of the unary one and three cases with a fixed letter as one choice. Sections 8–10 prove this on paper. Section 11 settles the case of competing implementations of a primitive.
 
 \textbf{Convention.} Work with finite binary trees. Application associates left. Any redex can contract. The ordinary rules are S a b c → a c (b c), K a b → a and I a → a. A closed target t may contain redexes and Z, even an unapplied unary Z. We seek X and one fixed pattern C with X →* C[t] for every closed t. All distinguished holes receive t. We allow open X and fixed parts. The path is forward, possibly empty, with literal equality at the end. A fixed extra sibling enforces a nontrivial root. The direct test asks for a closed X reaching every t itself.
 
@@ -174,11 +174,11 @@ Only targets are restricted. X and all fixed parts can still contain every lette
 
 Use b = K or K I. On the nullary side, M′ b reduces to S (K (M b)) I. Applying this term to x gives K (M b) x (I x) →* M b x. Thus every unary path is a nullary path with the same endpoints. For the converse a path can stop after copying x but before choosing the surviving copy.
 
-\textbf{Administrative terms.} For each b, let R,L,H range respectively over ordinary reducts of M′ b, S (K K) M b and K I b. All are closed and contain no Z. The only idle forms in these three classes are respectively
+\textbf{Administrative terms.} For each b, let R,L,H range respectively over ordinary reducts of M′ b, S (K K) M b and K I b. Their reductions are ordinary SKI. None contains Z or a variable. The only idle forms in these three classes are respectively
 
 \formula{S L H,\qquad K d\  with \ M b →* d,\qquad I.}
 
-Indeed the outer S on M′ b must fire before reaching an idle head. It gives (S (K S) (S (K K) m) b) (K I b) with m a reduct of M. The left S must fire and K S b must contract, leaving S L H. For L the corresponding steps give K K b (m b), then K (m b), allowing further steps inside m b. H has only one step available. All these statements allow reductions inside the subterms before any displayed step. The two possible b are normal.
+Indeed the outer S on M′ b must fire before reaching an idle head. It gives (S (K S) (S (K K) m) b) (K I b) with m a reduct of M. The left S must fire and K S b must contract, leaving S L H. For L the corresponding steps give K K b (m b), then K (m b), allowing further steps inside m b. H has only one step available. All these statements allow reductions inside the subterms before any displayed step. The two possible b are normal. In particular, in L x the first two steps just described for L, if still needed, are steps strictly inside L. Only K d x → d can consume x.
 
 \textbf{Simulation.} Write n ∼ u with the nullary term first. Take the least relation containing identical leaves, closed under application and the rule
 
@@ -188,7 +188,7 @@ Add these pairs, using the same b within a rule.
 
 \formula{R ∼ Z\qquad H x ∼ a if x ∼ a\qquad (L x) y ∼ Z a if x ∼ a,\ y ∼ a.}
 
-The last pair keeps a common argument a available. The two histories from it may differ. In particular, if S duplicates this pending expression, the two duplicates can later use different histories. We never require the two current arguments x and y to have a common reduct.
+These are inductive rules. In the last rule the same a is a premise for each copy. For instance if x takes a step to x′ and a can follow it to a′ with x′ ∼ a′, the preceding-path rule gives x′ ∼ a again. Thus the last pair keeps a common argument available. The two histories from it may differ. In particular, if S duplicates this pending expression, the two duplicates can later use different histories. We never require the two current arguments x and y to have a common reduct.
 
 \newpage
 
@@ -196,15 +196,15 @@ The last pair keeps a common argument a available. The two histories from it may
 
 \section*{9. Keeping either copy available}
 
-\textbf{Step lemma.} If n ∼ u and n takes one nullary step to n′, some unary reduct u′ satisfies n′ ∼ u′. Induct on the relation. A preceding unary path is concatenated. A Z step gives R ∼ Z. Steps inside R,L,H keep their classes. In H x, the only boundary step is I x → x, which needs no unary step. In (L x) y the boundary step K d x → d leaves d y. Use Z a → (M b) a →* d a. For a step inside x or y use induction and the preceding-path rule to keep a unchanged. No step can consume the final y before L x supplies a function.
+\textbf{Step lemma.} If n ∼ u and n takes one nullary step to n′, some unary reduct u′ satisfies n′ ∼ u′. Induct on the relation. In a preceding-path case concatenate the paths. A Z step gives R ∼ Z. Steps inside R,L,H keep their classes. In H x, the only boundary step is I x → x, which needs no unary step. In (L x) y the boundary step K d x → d leaves d y. Use Z a → (M b) a →* d a. For a step inside x or y use induction and the preceding-path rule to keep a unchanged. No step can consume the final y before L x supplies a function.
 
 In an ordinary application use induction in either child. For a root redex inspect its proper head prefixes after removing preceding-path rules. All such prefixes are idle. Neither H x nor (L x) y is idle. A prefix R must be S L H, hence it occurs exactly at the crossing S L H x → L x (H x). Given x ∼ a, this gives the last pair on page 8 with y = H x. Otherwise the prefix consists of ordinary applications and the same head letter. Perform that rule on the unary side, with corresponding arguments, copying both images at S. This proves the lemma. Start with X ∼ X and iterate.
 
-\textbf{Read an endpoint.} Given n ∼ u, we may now reduce u further. Follow the relation proof, taking preceding paths and descending both children of an ordinary application. Use Z for R. In H x keep the image of x. In (L x) y choose either x or y and apply Z to its image, reducing under Z. Every such image has at most as many nodes as n and uses only variables from n. Thus a fixed subtree has finitely many possible images, even if its unary source varies.
+\textbf{Read an endpoint.} Given n ∼ u, we may now reduce u further. Follow the relation proof, taking preceding paths and descending both children of an ordinary application. Use Z for R. In H x keep the image of x. In (L x) y choose either x or y and apply Z to its image, reducing under Z. By induction every such final image has at most as many nodes as n and uses only variables from n. Intermediate unary terms need obey no such bound. Thus a fixed subtree has finitely many possible images, even if its unary source varies.
 
 \textbf{Protect a target.} Encode each leaf c as I (K c Z) and keep applications. Inside the encoding no R can occur. Its pure subtrees are letters or K c, all idle and none of form S L H. No pending (L x) y can occur either. It would have a left child L x whose function L is pure. The only applied left children of this shape could have function I or K, impossible for L. An H x can only be I (K c Z). Dropping its I still allows decoding. Thus every image of the encoding reduces to the original tree.
 
-Follow the selected address through the fixed context. The encoded tree contains Z, so it cannot lie inside a pure part. It cannot equal the intermediate L x either. Its root is I applied to a tag, or an application with a left child containing Z. At a pending pair follow the copy containing the address. Each layer adds at most one application with a sibling of bounded size. This yields a finite cover by one-hole contexts. Apply Section 7 with e = K Z and all letters retained. This proves U(M). Thus U reduces many-one to N. The new alternatives cannot reach a letter, by page 8. Section 7 therefore gives U(M) exactly when U(M′) holds too.
+Follow the selected address through the fixed context. The encoded tree contains Z, so it cannot lie inside a pure part. It cannot equal the intermediate L x either. Its root is I applied to a tag, or an application with a left child containing Z. At a pending pair follow the copy containing the address. Inside an ordinary application keep the address and take any image of the fixed sibling. At H x descend into x. Each layer adds at most one application with a sibling of bounded size. This yields a finite cover by one-hole contexts. Apply Section 7 with e = K Z and all letters retained. This proves U(M). Thus U reduces many-one to N. The new alternatives cannot reach a letter, by page 8. Section 7 therefore gives U(M) exactly when U(M′) holds too.
 
 \newpage
 
@@ -226,6 +226,34 @@ Also, any pair A,B can be given by one parameter M = E (E I A) B from Section 3.
 
 \formula{(A →* a\quad and\quad Dₐ(B))\qquad (B →* a\quad and\quad Dₐ(A))}
 
-Each positive answer suffices by inclusion or replacement. If no letter is reachable, Section 7 gives N(M) exactly when U(M) holds. Otherwise replace a successful branch by its letter. Reachability of a letter is enumerable, hence reduces to U by Section 4. This uses at most thirteen queries to J. The exact jump remains open.
+Each positive answer suffices by inclusion or replacement. If no letter is reachable, Section 7 gives N(M) exactly when U(M) holds. Otherwise replace a successful branch by its letter. Letter reachability reduces to U by running the path search as the halting instance in Section 4. This gives one U query on M, six for reachability, and six Dₐ queries. The exact jump remains open.
+
+\newpage
+
+\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{Proof record} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/extensions/factors.pdf}{Finite factors} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{Lean statement of the bound}}
+
+\section*{11. A competing implementation cannot help}
+
+\textbf{Theorem on paper.} In Dₐ suppose B implements the rule of a on distinct free variables, by an ordinary forward path. The applicable test is
+
+\formula{B x y →* x\quad(a = K),\qquad B x y z →* x z (y z)\quad(a = S),\qquad B x →* x\quad(a = I).}
+
+Then generation fails for every fixed positive pattern. For instance, K and B = S (K K) I are different normal forms, yet
+
+\formula{B x y → K K x (I x) y → K (I x) y → I x → x.}
+
+By Section 10 the input M = E (E I K) B fails for nullary Z. It fails for unary Z by inclusion.
+
+\textbf{Projection.} Send Z to B. An occurrence of a may have image a or B. Keep all other leaves and preserve application. The replacement B is literal, even if it contains a. Each fixed term has finitely many images. Start from one such image of the source. A choice of B needs no projected step, since B represents itself. A choice of a needs none either, since B can represent a. Every ordinary contraction projects to the same rule on the images of its arguments or to the given path for B by substitution. At S copy the image of the third argument. Future copies may evolve separately. This lifts any path by induction to ordinary SKI.
+
+\textbf{The difficulty with K.} Projecting a marker can change any of its K leaves. Use instead the following \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/extensions/factors.pdf}{finite-factor theorem}. For fixed ordinary X, one-hole C and term W, the right factors Q of applications P Q satisfying
+
+\formula{X →* C[P Q]\quad and\quad P Q →* W}
+
+belong to finitely many ordinary conversion classes. The context and source may be open. Request K K (Kⁱ I) in one hole as in Section 1. Every projected copy still reduces to the image of its second K, with only finitely many possibilities. Each projected context also comes from a finite list. Thus the projected right factors must meet only finitely many conversion classes.
+
+But images at heights i < j cannot be convertible. Apply each to i copies of K, one fresh variable v, then j−i−1 copies of K. Each wrapper drops one argument. The shorter tower reaches v with trailing arguments, the longer reaches a closed image of I. The first keeps a variable head, and the second stays closed. Ordinary confluence separates them. This proves the theorem.
+
+\textbf{Exact case.} For K or I, suppose B on those arguments can reach any variable head. If the response agrees with the primitive it has zero arguments and the theorem applies. If it differs, Section 6 gives direct generation. Search for the promised response to decide this case. Without the promise the search may never stop. For S, agreement of the head and count alone leaves the two arguments to check.
 
 \end{document}
