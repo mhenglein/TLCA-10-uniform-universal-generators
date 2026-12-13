@@ -258,15 +258,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test for a finite state representation of nonresponding programs returning at two lengths.
 
-- [A064: Count surviving inputs after the marker exit](../research/approaches/A064.md) (active)
+- [A064: Count surviving inputs after the marker exit](../research/approaches/A064.md) (completed)
   - Owner: mhenglein
   - Next: Check whether a bounded nonzero length on the first input suffices.
 
-- [A065: Save the competing application under a partial primitive](../research/approaches/A065.md) (active)
+- [A065: Save the competing application under a partial primitive](../research/approaches/A065.md) (completed)
   - Owner: mhenglein
   - Next: Decide which further slot updates can generate when the live call must survive.
 
-- [A066: Check a second projection for each blocked call](../research/approaches/A066.md) (active)
+- [A066: Check a second projection for each blocked call](../research/approaches/A066.md) (completed)
   - Owner: mhenglein
   - Next: Reuse the projection only after checking its local implication on the actual branches.
 
@@ -468,15 +468,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Characterize reachability of repeated writes when the caller does not have a separate instruction per slot.
 
-- [C064: A late argument test and a halting degree with a live letter](../research/claims/C064.md) (supported)
+- [C064: A late argument test and a halting degree with a live letter](../research/claims/C064.md) (established)
   - Owner: mhenglein
   - Next: Check whether a bounded nonzero length on the first input suffices.
 
-- [C065: Any responding term admits a competing generator outside the applied-variable test](../research/claims/C065.md) (supported)
+- [C065: Any responding term admits a competing generator outside the applied-variable test](../research/claims/C065.md) (established)
   - Owner: mhenglein
   - Next: Decide which further slot updates can generate when the live call must survive.
 
-- [C066: Lean separation for any response and guarded halting equivalences for I K S](../research/claims/C066.md) (supported)
+- [C066: Lean separation for any response and guarded halting equivalences for I K S](../research/claims/C066.md) (established)
   - Owner: mhenglein
   - Next: Reuse the projection only after checking its local implication on the actual branches.
 

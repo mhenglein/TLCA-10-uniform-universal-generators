@@ -2578,7 +2578,7 @@
     {
       "id": "A064",
       "title": "Count surviving inputs after the marker exit",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A064.md",
       "owner": "mhenglein",
       "next_step": "Check whether a bounded nonzero length on the first input suffices.",
@@ -2592,12 +2592,14 @@
         "four/four.tex",
         "four/four.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "C064",
       "title": "A late argument test and a halting degree with a live letter",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C064.md",
       "owner": "mhenglein",
       "next_step": "Check whether a bounded nonzero length on the first input suffices.",
@@ -2613,12 +2615,14 @@
         "four/four.tex",
         "four/four.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "A065",
       "title": "Save the competing application under a partial primitive",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A065.md",
       "owner": "mhenglein",
       "next_step": "Decide which further slot updates can generate when the live call must survive.",
@@ -2636,12 +2640,14 @@
         "weak/SavedWalk.lean",
         "weak/SavedResult.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "C065",
       "title": "Any responding term admits a competing generator outside the applied-variable test",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C065.md",
       "owner": "mhenglein",
       "next_step": "Decide which further slot updates can generate when the live call must survive.",
@@ -2662,12 +2668,14 @@
         "weak/SavedWalk.lean",
         "weak/SavedResult.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "A066",
       "title": "Check a second projection for each blocked call",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A066.md",
       "owner": "mhenglein",
       "next_step": "Reuse the projection only after checking its local implication on the actual branches.",
@@ -2687,12 +2695,14 @@
         "weak/dependencies.py",
         "results/saved.log"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "C066",
       "title": "Lean separation for any response and guarded halting equivalences for I K S",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C066.md",
       "owner": "mhenglein",
       "next_step": "Reuse the projection only after checking its local implication on the actual branches.",
@@ -2715,7 +2725,9 @@
         "weak/dependencies.py",
         "results/saved.log"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

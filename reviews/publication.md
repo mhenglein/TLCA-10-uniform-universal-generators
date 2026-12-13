@@ -139,3 +139,17 @@ Against [5772fb8](https://github.com/mhenglein/TLCA-10-uniform-universal-generat
 | [LaTeX](../four/four.tex) | `bc9beb649199baba868e74d6f1f35b6201bd2488d4285cb614db40b76b4b8db5` |
 | [PDF](../four/four.pdf) | `bbe8a5c8244f7c77dc8a94ed63d3451a860c8596928eb017ed344a7c8e434999` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `2aecdc8665cad889a8c5e22e3f277cbc9ff83721b7bfad2e9cb192b44775414b` |
+
+## Late inputs and a copy of the competing program
+
+13 December 2026. [Section 18](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ac657ff256ba91335736cfd4dd80a6cde50ed2f6/four/four.pdf#page=35) and the [revised source](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ac657ff256ba91335736cfd4dd80a6cde50ed2f6/four/four.tex) add the late-argument test, a promise for each primitive and the separation for every responding branch. [Independent readings](four.md) distinguish the ordinary projection argument, the more general claim in the paper and the stronger local assumptions in the [formal proof](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0). The latter checks the two encoded switches. The earlier results, the authorship and credit to Peng remain unchanged.
+
+Compared with [96f8830](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/96f88307f7a3162215b4fdd3ace8cb94b60f3057), only the abstract, new section and verification discussion changed in the paper. The previous verification section is now Section 19, page 39. An intermediate edit truncated a local source read and failed to compile. We restored the exact committed source, applied only the intended changes and checked the complete diff. No truncated file was committed. Rendered all 41 pages. Pages 2–34 are visually identical to the previous version. Inspected page 1 and pages 35–41, including the two page transitions in the new proof, displays, references and declaration links. The ten manuscripts total 93 A4 pages with 252 link destinations counted by paper. No previous destination was lost. Checks covered glyphs, metadata, references, 114 pinned paths and 97 line ranges.
+
+The [clean checkout](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/2f24825cdf15c91aa8c7fa0f9c54a2fe14869201) and its independently extracted archive rebuilt all ten PDFs identically with `papers/build.sh`. After the formal reader clarified the safety assumptions, [the final revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/ac657ff256ba91335736cfd4dd80a6cde50ed2f6) changed only `four/four.tex` in the archive. Rebuilt that manuscript with `papers/build.sh four/four` from a new public clone and its extracted archive. Rebuilding the package with `python3 papers/package.py` and compiling both copies produced identical bytes without warnings. Rendered every page again and inspected all changes. The only pages changed by this last revision were 37–41.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `7131b87f7f63f8a51dc70810b855bc766e7abffd0071bc85a0c37ce8d0442bea` |
+| [PDF](../four/four.pdf) | `50b7cae062104d1e1919d7861869964e5892cd7cfd2938f1af31dbd963e9551d` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `5ab0ff716bd7812476d80f7aba1359e6bd551aa192bb7f3aa74ca98ea4e8ebd6` |
