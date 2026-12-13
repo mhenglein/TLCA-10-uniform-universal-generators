@@ -126,3 +126,7 @@ For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../resea
 ## Arbitrary filters
 
 [Filtered](Filtered.lean) proves the decoder, existence for every readable filter on both encoded switches and the projection of the open update onto its delayed arguments. [C062](../research/claims/C062.md) maps the statements and controls. The converse and the degree argument are on paper. The [clean verification](../results/filtered.log) covers 433 roots with 191 upstream names and 5,124 declarations. The extra 22 roots use only propext and Quot.sound in total. Run `./weak/verify.sh` as above.
+
+## Saving the competing call
+
+[SavedImage](SavedImage.lean) proves an obstruction to the applied-variable test via a second derivation for each blocked call. [SavedStore](SavedStore.lean) verifies its protected slot. [SavedWalk](SavedWalk.lean) checks generation and a common initializer for all three letters. [SavedResult](SavedResult.lean) extends the separation to every responding program and checks both machine equivalences. See [C066](../research/claims/C066.md) for the exact scope. The [clean audit](../results/saved.log) adds 41 roots, bringing the total to 474, with 191 upstream names and the same three axioms. Both kernels accepted 5,209 declarations.
