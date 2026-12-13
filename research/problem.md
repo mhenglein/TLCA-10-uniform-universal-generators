@@ -1,40 +1,12 @@
-# The research problem
+# TLCA 10. Uniform universal generators
 
-Replace this placeholder before starting substantive work. Keep definitions and
-scope precise enough that two researchers can test the same statement.
+In each system separately, do there exist a finite term M and a fixed context C other than the hole such that for every closed term N there is a finite reduction M ↠ C[N]?
 
-## Exact question
+The arrow allows zero or more contractions. The length and choices of steps can depend on N. The source and context cannot. We need the actual syntax, including any redexes. For instance K K N reduces to K for all N, which would make a question about convertibility trivial.
 
-What must be proved, refuted, decided, constructed, or measured?
+- Weak SK terms are binary applications of S, K and variables. SKI adds I. Closed terms have no variables. At any position contract K a b to a, S a b c to a c (b c), and in SKI contract I a to a. The hole can occur on either side of any application.
+- Lambda terms use variables, applications and abstractions modulo renaming of bound variables. Beta substitutes the argument without capture. Beta-eta also permits λx.f x to contract to f when x is not free in f. Both allow reduction at all positions. Our one-hole contexts include abstractions. Inserting a closed term cannot capture a free variable.
 
-## Input and semantics
+The [original statement](https://tlca.di.unito.it/opltlca/problem10.pdf) specifies closed N. It does not separately demand closed M or spell out hole multiplicity and binding. The positive witness is closed with a single hole outside binders. The negative theorem covers open sources and arbitrary fixed applicative contexts, even the bare hole. Several occurrences of the same hole are covered by erasing all but one marker. No claim concerns arbitrary extra primitive combinators.
 
-Define the input objects, constructors, notation, domains, and boundary cases.
-State the quantifiers. If values can be finite, regular, infinite, partial, or
-unbounded, say which cases are included.
-
-## Intended conclusion
-
-State the strongest desired result and the weakest useful result. Explain what a
-restricted theorem, counterexample, lower bound, or negative result would add to
-the general problem.
-
-## Existing knowledge
-
-Link prior results, exact theorem identifiers, and source files. Map imported
-hypotheses to the objects in this problem. Leave any unproved transfer as an
-explicit obligation.
-
-## Candidate routes
-
-For each route, name its approach ID after creation, core construction, main
-assumption, likely failure mode, and the observation that would change the
-route. Keep decidability, hardness, undecidability, and structural routes live
-until evidence narrows them.
-
-## First investigation
-
-Choose the smallest discriminating question. Give the input family or proof
-obligation, bounds, independent checker, acceptable outcomes, and the next move
-for each outcome. A bounded negative result is `UNKNOWN` unless completeness is
-proved.
+[Peng, theorem 1.3](https://hexagonmath.org/pdf/2612.01327v1#page=2) answers yes in both lambda cases and no in both standard combinatory bases. See [sources](../sources/README.md). The research question here is how simply these answers can be proved.

@@ -33,7 +33,7 @@ def reproduce(root: Path, output: Path, formal: bool = False) -> dict:
                "formal": "NOT_RUN", "gate": "FAIL", "commands": [],
                "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test."}
     try:
-        with tempfile.TemporaryDirectory(prefix="research-reproduction-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="TLCA-10-reproduction-") as temporary:
             clone = Path(temporary) / "checkout"
             subprocess.run(["git", "clone", "--quiet", "--no-local", "--", str(root.resolve()), str(clone)], check=True)
             subprocess.run(["git", "checkout", "--quiet", "--detach", revision], cwd=clone, check=True)

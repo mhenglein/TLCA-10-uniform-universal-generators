@@ -6,11 +6,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Direct branching on a stack](../research/approaches/A001.md) (completed)
+  - Owner: mhenglein
+  - Next: Use C001 as the comparison point for the weak cases.
 
 ## Claims
 
-No records yet.
+- [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
+  - Owner: mhenglein
+  - Next: Keep the proof pinned when comparing alternative constructions.
 
 ## Experiments
 

@@ -1,4 +1,27 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Direct branching on a stack",
+      "status": "completed",
+      "path": "research/approaches/A001.md",
+      "owner": "mhenglein",
+      "next_step": "Use C001 as the comparison point for the weak cases.",
+      "depends_on": [],
+      "evidence": ["lambda/README.md", "lambda/Branch.lean"],
+      "reviews": ["reviews/branch.md"]
+    },
+    {
+      "id": "C001",
+      "title": "One branching term works for both lambda reductions",
+      "status": "established",
+      "path": "research/claims/C001.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the proof pinned when comparing alternative constructions.",
+      "depends_on": ["A001"],
+      "evidence": ["lambda/Branch.lean", "lambda/Check.lean", "results/branch.log"],
+      "reviews": ["reviews/branch.md"]
+    }
+  ]
 }

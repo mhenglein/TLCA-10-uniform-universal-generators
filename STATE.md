@@ -1,37 +1,8 @@
-# Current research state
+# Research state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[Peng settled TLCA 10](sources/README.md). The current question is how to shorten the proofs.
 
-## Problem
+- [A001](research/approaches/A001.md) and [C001](research/claims/C001.md) give a checked branching lambda generator. The same reductions witness both positive cases.
+- [Issue 2](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/2) tracks an alternative proof for weak SK and SKI. The gap is to control arbitrary nested contexts without assuming the marker is visible at the head.
 
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+The integration log and release of the lambda paths are in [issue 1](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/1). Codex coordinates integration on behalf of mhenglein. See the [plan](research/PLAN.md).
