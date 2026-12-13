@@ -1,0 +1,3 @@
+WeakCL.T.app.injEq
+WeakCL.T.var.inj
+WeakCL.T.var.injEq

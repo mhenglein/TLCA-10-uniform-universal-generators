@@ -21,18 +21,24 @@ with open(sys.argv[1], encoding="utf-8") as stream:
 roots = {"RankProof.noSK", "RankProof.noSKI", "RankProof.contextRank",
          "RankProof.markerBound", "Trace.detour", "Trace.firstBound"}
 expected = set(pathlib.Path("weakcl.txt").read_text(encoding="utf-8").splitlines())
-if sys.argv[2:] in (["--extensions"], ["--classification"]):
+if sys.argv[2:] in (["--extensions"], ["--classification"], ["--choice"]):
     inventory = pathlib.Path("extension-axioms.txt").read_text(encoding="utf-8").splitlines()
     roots.update(line.split("'")[1] for line in inventory)
     if len(roots) != 36:
         sys.exit("Expected 6 original and 30 additional distinct roots")
     expected.update(pathlib.Path("extension-names.txt").read_text(encoding="utf-8").splitlines())
-if sys.argv[2:] == ["--classification"]:
+if sys.argv[2:] in (["--classification"], ["--choice"]):
     classification = pathlib.Path("class-axioms.txt").read_text(encoding="utf-8").splitlines()
     roots.update(line.split("'")[1] for line in classification)
     if len(roots) != 79:
         sys.exit("Expected 36 earlier and 43 classification roots")
     # The classification needs no additional upstream names.
+if sys.argv[2:] == ["--choice"]:
+    choice = pathlib.Path("choice-axioms.txt").read_text(encoding="utf-8").splitlines()
+    roots.update(line.split("'")[1] for line in choice)
+    if len(roots) != 142:
+        sys.exit("Expected 79 earlier and 63 choice roots")
+    expected.update(pathlib.Path("choice-names.txt").read_text(encoding="utf-8").splitlines())
 if missing := roots - theorems:
     sys.exit(f"Missing theorem roots: {sorted(missing)}")
 if axioms != {"Classical.choice", "Quot.sound", "propext"}:
