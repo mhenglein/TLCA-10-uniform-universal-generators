@@ -114,7 +114,7 @@ The ten reading copies have 81 A4 pages and 231 link destinations summed by pape
 
 ## Arbitrary filters
 
-13 December 2026. [Section 17](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/8c014c2ebf101a33f4cf2d2ab3d60029990e8de1/four/four.pdf#page=27) adds the decoder, the comparison at finite depth and the full negative argument for the specified update. It removes the filter promise for this family. It uses the earlier finite factor and slot bounds. [Theorem 17.2](../four/four.pdf#page=28) is an ordinary proof. The three finite head paths have a separate [replay](../experiments/records/E061.md). [Section 18](../four/four.pdf#page=32) gives the scope of the [new Lean checks](../research/claims/C062.md), including a proof of the delayed slots independent of the counts.
+13 December 2026. [Section 17](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/8c014c2ebf101a33f4cf2d2ab3d60029990e8de1/four/four.pdf#page=27) adds the decoder, the comparison at finite depth and the full negative argument for the specified update. It removes the filter promise for this family. It uses the earlier finite factor and slot bounds. [Theorem 17.2](../four/four.pdf#page=28) is an ordinary proof. The three finite head paths have a separate [replay](../experiments/records/E061.md). [Section 18](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/8c014c2ebf101a33f4cf2d2ab3d60029990e8de1/four/four.pdf#page=32) gives the scope of the [new Lean checks](../research/claims/C062.md), including a proof of the delayed slots independent of the counts.
 
 The [LaTeX revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/8c014c2ebf101a33f4cf2d2ab3d60029990e8de1) retains the results and page links through Section 16 of [the preceding release](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/4ef279de0dca5717a9c850c261e4fa46130d2878). Rendering all pages gave identical images on pages 2–26. Re-inspected the revised abstract on page 1 and pages 27–34, including the displayed substitutions and argument counts. The ten papers now total 86 A4 pages and 240 link destinations summed by paper. The switch paper has 74. Previous explicit destinations were retained. Checks covered 108 distinct pinned paths and 85 line ranges, metadata, glyphs, page numbering and references.
 
@@ -125,3 +125,17 @@ Both the [first edition of Section 17](https://github.com/mhenglein/TLCA-10-unif
 | [LaTeX](../four/four.tex) | `29b9659733f4a8e6b54f8f035a4b1958cbb92593b1b0fdc6cbd71c698914cc46` |
 | [PDF](../four/four.pdf) | `4ff7c708d9721b101fbdb22e48fd0efa4bdcc232099fb279fb97ffffdbe7c8a5` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `41f9fc45e573677bbbba641aee1471a31719048369b5b279fd67d5c830ea8af8` |
+
+## Several stored values
+
+13 December 2026. [Section 17.4](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/99b3e16584c8ae27a180172e495b6c4003ab5d5a/four/four.pdf#page=32) extends the comparison to simultaneous filtered updates. [Source](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/99b3e16584c8ae27a180172e495b6c4003ab5d5a/four/four.tex) · [Two-slot replay](../experiments/records/E063.md). The new theorem is on paper. The single-filter decoder and head projections retain their [audit](../results/filtered.log). No formal source changed.
+
+Against [5772fb8](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/5772fb8cb6470cae1919e56ef81cc3129a07a128), only the abstract, the new subsection and the verification paragraph changed in the manuscript. The first three subsections, including the substitution invariant and all quantifiers in the earlier results, stayed intact. Section 18 now begins on page 35. Rendered all 36 pages and compared with the previous edition. Pages 2–31 have identical images. Inspected page 1 and pages 32–36, including the block display, case distinction, page transitions and references. Across ten papers there are now 88 A4 pages and 240 link destinations counted by paper. No earlier destination was lost. The checks covered 108 pinned paths and 85 line ranges, metadata, glyphs, page numbers and references.
+
+[Public revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/99b3e16584c8ae27a180172e495b6c4003ab5d5a) passed the clean-clone build with `python3 papers/package.py` and `papers/build.sh four/four`. Both files were byte-identical. The extracted standalone source rebuilt the identical PDF with no warnings. Only `tlca-10/four/four.tex` changed in the archive. The other nine sources, the build files and their verified PDFs remain unchanged.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `bc9beb649199baba868e74d6f1f35b6201bd2488d4285cb614db40b76b4b8db5` |
+| [PDF](../four/four.pdf) | `bbe8a5c8244f7c77dc8a94ed63d3451a860c8596928eb017ed344a7c8e434999` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `2aecdc8665cad889a8c5e22e3f277cbc9ff83721b7bfad2e9cb192b44775414b` |

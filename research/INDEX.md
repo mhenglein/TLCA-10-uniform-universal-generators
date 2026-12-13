@@ -248,15 +248,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A061: Compare stored inputs at a fixed observation depth](../research/approaches/A061.md) (completed)
   - Owner: mhenglein
-  - Next: Test the same depth argument with several stored values.
+  - Next: The vector case is C063. Test whether the depth comparison can handle an arbitrary update.
 
 - [A062: Check the decoder and symbolic delayed terms](../research/approaches/A062.md) (completed)
   - Owner: mhenglein
   - Next: Recheck the observer representation if the syntax or scope changes.
 
-- [A063: Track which states can reach other slots](../research/approaches/A063.md) (active)
+- [A063: Track which states can reach other slots](../research/approaches/A063.md) (completed)
   - Owner: mhenglein
-  - Next: Check the vector comparison and full boundary at partial blocks.
+  - Next: Test for a finite state representation of nonresponding programs returning at two lengths.
 
 ## Claims
 
@@ -446,15 +446,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C061: Exact generation criterion for an arbitrary filter and one reset](../research/claims/C061.md) (established)
   - Owner: mhenglein
-  - Next: Determine which other programs admit the same comparison at all depths.
+  - Next: Identify the effect of restricting which states the caller may write.
 
 - [C062: Readability suffices on both encoded switches and head projection gives the delayed slots](../research/claims/C062.md) (established)
   - Owner: mhenglein
   - Next: Formalize the observational preorder before claiming a checked converse.
 
-- [C063: A directed cycle characterizes generation for simultaneous filtered updates](../research/claims/C063.md) (supported)
+- [C063: A directed cycle characterizes generation for simultaneous filtered updates](../research/claims/C063.md) (established)
   - Owner: mhenglein
-  - Next: Test independent writes and the missing-edge argument under review.
+  - Next: Characterize reachability of repeated writes when the caller does not have a separate instruction per slot.
 
 ## Experiments
 

@@ -14,6 +14,8 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **A complete test for stored data.** Suppose one program resets and the other updates its state by `s ↦ x (F s)` on each input `x`. For [the programs in Theorem 17.2](four/four.pdf#page=28), any closed SKI filter `F` is allowed. Generation works exactly when an ordinary expression can bring a fresh variable `v` in `F v` to the head. This family has the degree of halting. [Proof](research/claims/C061.md) · [Lean sufficiency](weak/Filtered.lean#L221-L227)
 
+[Theorem 17.8](four/four.pdf#page=33) allows several slots, each with a separate instruction and a filter of all the old values. Draw an arrow when one slot can pass a value to another. A directed cycle is necessary and sufficient. Even two slots that only pass data to each other can generate. [Paper proof](research/claims/C063.md) · [Example](experiments/records/E063.md)
+
 [The unary problem reduces to the immediate one](four/four.pdf#page=7). The [remaining comparison](four/four.pdf#page=8) uses rules `Z → a | B` with a fixed to K, S or I. [Requiring complete erasure fails](four/four.pdf#page=10).
 
 **Why the test misses generators.** One program can store a target as its argument without ever returning it. The other discards every input. This [single example](four/four.pdf#page=22) works for both switches and fails the two-path test. [Lean proof](weak/Register.lean#L202-L223) · [Replay](results/register.log)
@@ -52,6 +54,7 @@ python3 -B experiments/check_spines.py
 python3 -B experiments/check_register.py
 python3 -B experiments/check_filter.py
 python3 -B experiments/check_depth.py
+python3 -B experiments/check_graph.py
 papers/build.sh
 ```
 

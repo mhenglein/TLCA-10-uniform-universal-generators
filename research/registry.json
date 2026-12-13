@@ -2380,7 +2380,7 @@
       "status": "completed",
       "path": "research/approaches/A061.md",
       "owner": "mhenglein",
-      "next_step": "Test the same depth argument with several stored values.",
+      "next_step": "The vector case is C063. Test whether the depth comparison can handle an arbitrary update.",
       "depends_on": [
         "C056",
         "C057",
@@ -2405,7 +2405,7 @@
       "status": "established",
       "path": "research/claims/C061.md",
       "owner": "mhenglein",
-      "next_step": "Determine which other programs admit the same comparison at all depths.",
+      "next_step": "Identify the effect of restricting which states the caller may write.",
       "depends_on": [
         "A061",
         "C006",
@@ -2505,10 +2505,10 @@
     {
       "id": "A063",
       "title": "Track which states can reach other slots",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A063.md",
       "owner": "mhenglein",
-      "next_step": "Check the vector comparison and full boundary at partial blocks.",
+      "next_step": "Test for a finite state representation of nonresponding programs returning at two lengths.",
       "depends_on": [
         "C056",
         "C057",
@@ -2522,15 +2522,17 @@
         "experiments/check_letters.py",
         "results/graph.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "C063",
       "title": "A directed cycle characterizes generation for simultaneous filtered updates",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C063.md",
       "owner": "mhenglein",
-      "next_step": "Test independent writes and the missing-edge argument under review.",
+      "next_step": "Characterize reachability of repeated writes when the caller does not have a separate instruction per slot.",
       "depends_on": [
         "A063",
         "C006",
@@ -2549,7 +2551,9 @@
         "experiments/check_letters.py",
         "results/graph.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "E063",
@@ -2567,7 +2571,9 @@
         "experiments/check_letters.py",
         "results/graph.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }
