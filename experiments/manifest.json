@@ -63,6 +63,15 @@
       ],
       "timeout_seconds": 30,
       "mode": "acceptance"
+    },
+    {
+      "id": "E074",
+      "command": [
+        "{python}",
+        "experiments/check_live_clock.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "acceptance"
     }
   ]
 }
