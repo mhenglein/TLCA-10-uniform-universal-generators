@@ -270,6 +270,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Reuse the projection only after checking its local implication on the actual branches.
 
+- [A067: Control the first aligned time on the head run](../research/approaches/A067.md) (completed)
+  - Owner: mhenglein
+  - Next: Apply the estimate only at calls with uniform exits and controlled siblings.
+
+- [A068: Check simultaneous estimates without the fixed slot bound](../research/approaches/A068.md) (completed)
+  - Owner: mhenglein
+  - Next: Test how the estimate transfers to prefixes saved by a competing program.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -479,6 +487,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C066: Lean separation for any response and guarded halting equivalences for I K S](../research/claims/C066.md) (established)
   - Owner: mhenglein
   - Next: Reuse the projection only after checking its local implication on the actual branches.
+
+- [C067: One source bound on every prefix and argument with a converse](../research/claims/C067.md) (established)
+  - Owner: mhenglein
+  - Next: Apply the estimate only at calls with uniform exits and controlled siblings.
+
+- [C068: Lean proof of the simultaneous source estimate and converse](../research/claims/C068.md) (established)
+  - Owner: mhenglein
+  - Next: Test how the estimate transfers to prefixes saved by a competing program.
 
 ## Experiments
 

@@ -2728,6 +2728,102 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A067",
+      "title": "Control the first aligned time on the head run",
+      "status": "completed",
+      "path": "research/approaches/A067.md",
+      "owner": "mhenglein",
+      "next_step": "Apply the estimate only at calls with uniform exits and controlled siblings.",
+      "depends_on": [
+        "C003",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "extensions/factors.tex",
+        "extensions/factors.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/extension-paper.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "One source bound on every prefix and argument with a converse",
+      "status": "established",
+      "path": "research/claims/C067.md",
+      "owner": "mhenglein",
+      "next_step": "Apply the estimate only at calls with uniform exits and controlled siblings.",
+      "depends_on": [
+        "A067",
+        "C003",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "extensions/factors.tex",
+        "extensions/factors.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/extension-paper.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A068",
+      "title": "Check simultaneous estimates without the fixed slot bound",
+      "status": "completed",
+      "path": "research/approaches/A068.md",
+      "owner": "mhenglein",
+      "next_step": "Test how the estimate transfers to prefixes saved by a competing program.",
+      "depends_on": [
+        "C003",
+        "C006",
+        "C007"
+      ],
+      "evidence": [
+        "weak/SpineTrace.lean",
+        "weak/SpineSource.lean",
+        "weak/Audit.lean",
+        "weak/extension-axioms.txt",
+        "weak/dependencies.py",
+        "weak/verify.sh",
+        "results/spine.log"
+      ],
+      "reviews": [
+        "reviews/factors.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "Lean proof of the simultaneous source estimate and converse",
+      "status": "established",
+      "path": "research/claims/C068.md",
+      "owner": "mhenglein",
+      "next_step": "Test how the estimate transfers to prefixes saved by a competing program.",
+      "depends_on": [
+        "A068",
+        "C006",
+        "C007",
+        "C067"
+      ],
+      "evidence": [
+        "weak/SpineTrace.lean",
+        "weak/SpineSource.lean",
+        "weak/Audit.lean",
+        "weak/extension-axioms.txt",
+        "weak/dependencies.py",
+        "weak/verify.sh",
+        "results/spine.log"
+      ],
+      "reviews": [
+        "reviews/factors.md"
+      ]
     }
   ]
 }

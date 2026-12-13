@@ -153,3 +153,15 @@ The [clean checkout](https://github.com/mhenglein/TLCA-10-uniform-universal-gene
 | [LaTeX](../four/four.tex) | `7131b87f7f63f8a51dc70810b855bc766e7abffd0071bc85a0c37ce8d0442bea` |
 | [PDF](../four/four.pdf) | `50b7cae062104d1e1919d7861869964e5892cd7cfd2938f1af31dbd963e9551d` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `5ab0ff716bd7812476d80f7aba1359e6bd551aa192bb7f3aa74ca98ea4e8ebd6` |
+
+## Simultaneous estimates in the finite factors paper, 13 December 2026
+
+Compared [8b7879a](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/8b7879a05c92fffb9cd336802b5605242e4824ee/extensions/factors.tex) to [a46924d](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a46924d5fec0f3472e409c773820f54a03fded6e/extensions/factors.tex). The revision extends the abstract and introduction, adds §§3.2–3.3 on pp. 4–6, clarifies the limit in Example 4.1 and updates the verification section. The earlier statements, proofs, citations, author line and scope of Peng's result remain. See the [paper review](extension-paper.md) and [formal readback](factors.md).
+
+Rebuilt `papers/build.sh extensions/factors` from a clean clone and from the extracted source archive. The PDFs were byte identical. Regenerating the package with `python3.12 -B papers/package.py` gave the same bytes. Only the factors source changed inside the archive. Inspected all nine rendered pages for spacing, line breaks and transitions. No overflow, missing glyphs, unresolved references, missing citations or significant warnings. Across all ten papers the checks covered 96 A4 pages, 260 link destinations counted by paper, including 32 here, and 117 pinned paths with 104 line ranges. No old link target was lost.
+
+| File at a46924d | SHA-256 |
+| --- | --- |
+| [LaTeX](../extensions/factors.tex) | `5276acf4bbb4400fc967b09f4b585441f76548ccc4ba6964369574d3a52744e3` |
+| [PDF](../extensions/factors.pdf) | `f3f5dce1e1cbefee8e4c78c5c9db5018ce415ee99b875452ae1c4c45b77d3cfa` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `6e69171990fd21b0d1de2cdaddb1cb457b3c213501ee30dc010c57dc4c0c5ca8` |
