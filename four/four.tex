@@ -3430,6 +3430,159 @@ at least $n$ applications. The exact degree of
 \cref{eq:iter} remains open. Hardness at the third level
 would settle both switch questions by \cref{thm:iter}.
 
+\section{One fixed iteration and a necessary condition}\label{sec:return}
+
+Even the choice of iterator can be fixed. Call a closed ordinary
+$B$ \emph{returning} if $B\cdot R^n$ reaches one fixed term
+for unboundedly many $n$. Recall that this word is associated
+to the left, whereas $D^{n+1}t=D\,(D^n t)$.
+
+\begin{proposition}\label{prop:return}
+Return on reset inputs has the same many-one degree as
+$\operatorname{Rec}(D,t)$ on arbitrary pairs and as
+$\operatorname{Rec}(L,B)$ with the fixed $L=S\,I\,(K\,R)$.
+The reductions from arbitrary pairs to the two restricted problems
+produce seeds $B$ that never respond.
+\end{proposition}
+\begin{proof}
+Use $B$ from \cref{eq:clock}. A return implies
+$\operatorname{Rec}(D,t)$ by \cref{lem:clock}. Conversely
+for $n>0$ we have $B\cdot R^n\steps H\,(D^n t)\,R$.
+This proves equivalence on the constructed seeds.
+
+For every $B$, reduce $L^n B$ to $B\cdot R^n$. To see that
+no extra returns arise, color $B$ and each displayed $R$
+black. The path uses only white steps and ends in an entirely
+black tree. As in \cref{lem:clock}, from any repeated colored
+endpoint there are white paths to black reducts of $B\cdot R^n$
+at all the corresponding times. White confluence makes them
+equal. Finally the fixed operator gives a special case of the
+original problem. The same proof works for the unoptimized
+$[z]\,z\,R$. Color the original leaves of $R$ black.
+The bracket of each such constant $c$ is a white $K$
+applied to black $c$. The new $S$ and $I$ are white as
+well, so the expansion again takes only white steps.
+\end{proof}
+
+\begin{proposition}\label{prop:parameters}
+Ordinary conversion of either parameter preserves
+$\operatorname{Rec}(D,t)$.
+\end{proposition}
+\begin{proof}
+Consider a fixed reduction of one parameter. At every $n$
+the old iterate reaches the new one in the same bounded
+number of parallel rounds. The $n$ copies of $D$ are at
+disjoint sites, and the seed occurs once. This proves one
+implication. For the other, commute the rounds past a path
+to the common endpoint. The new iterate reaches a term
+obtained from that endpoint by at most the same number of
+rounds by the disjoint residual calculation in
+\cref{lem:clock}. This gives a finite list by finite branching. One
+term occurs infinitely often. Use confluence for conversion.
+This does not replace the literal conclusion in \cref{eq:iter}
+by conversion, as \cref{ex:iter} illustrates.
+\end{proof}
+
+\subsection{Two conditions on the same branch}
+
+\begin{theorem}\label{thm:samebranch}
+Suppose none of a finite list of alternatives responds. If
+generation holds, some single alternative $B$ is returning
+and has infinite $\mathcal P_B(F)$ for some finite ordinary
+alphabet $F$ as in \cref{thm:prefix}. This applies to either
+switch by taking its actual alternatives.
+\end{theorem}
+\begin{proof}
+Use unbounded frames for every alternative with ordinary
+image $R$. In a fixed context request $N_m$. Exactly as in
+the necessity proof of \cref{thm:iter}, contracting the marker
+on a second path preserves the saved length. Thus every
+nonreturning alternative has bounded length at frames
+on the hole path, including after further openings.
+
+On the original path, the simultaneous estimate at a first
+frame bounds all recorded arguments, using the exit $R$.
+For nonreturning branches combine source joins under boundedly
+many applications. For each returning branch suppose
+$\mathcal P_B(F)$ is finite for every $F$. Open the frame.
+Its ordinary source $B\,a_1\cdots a_k$ reaches a term from a
+finite list by induction on the fixed subcontext. Use $K$ at
+the complete marker and $R$ at frames. The argument of
+\cref{thm:prefix} now applies. Include those exits and the
+finite pool for the $a_i$ in $F$. Over their representatives
+the word is successful, so its prefixes occupy finitely many
+classes. Finite control and the argument joins give a source
+bound on the opened application. In either case restart at
+its structural root and descend one edge. This would again
+bound the distinct normal forms $K^m I$. Unary inclusion
+and \cref{prop:counts} finish the proof.
+\end{proof}
+
+\begin{example}
+Use \cref{eq:clock} with $D,t$ of \cref{ex:iter}. The
+prefix on $n$ copies of $K$ has second slot $K^n I$.
+These prefixes lie in distinct classes by the persistent
+partial ancestors of the second slot in \cref{eq:white}.
+One more input $K\,I$ returns the second slot to $I$,
+while the first is convertible to $t$. Thus the prefix
+set is infinite for the alphabet $\{K,K\,I,B\}$. The
+unequal-length test of \cref{prop:necessary} also succeeds.
+Even the positive reset lengths yield pairwise convertible
+terms. But $B$ is not returning, and $R$ has only one
+prefix class. The two conditions cannot be split between
+branches.
+
+In the opposite direction, the filtered program of
+\cref{thm:filter} with $F=T_e$ satisfies both conditions
+regardless of halting. The infinite prefix set was proved
+there, and each positive reset length reaches $D_F\,R$.
+The problem is still halting-hard on pairs satisfying the
+necessary condition.
+\end{example}
+
+\subsection{An iterate hidden from every observer}
+
+\begin{proposition}\label{prop:opaque}
+Suppose some $k>0$ makes $D^k v$ unreadable, meaning that
+no ordinary expression around it avoiding $v$ can expose
+the fresh head $v$. Then the three statements below are equivalent.
+\begin{enumerate}
+\item $\operatorname{Rec}(D,t)$ holds for some closed $t$.
+\item Some $D^j v$, $j>0$, reaches a term omitting $v$.
+\item One $e$ and one $j$ satisfy $D^n t\steps e$ for all
+$n\ge j$ and all closed $t$.
+\end{enumerate}
+Under this promise recurrence has the degree of halting.
+\end{proposition}
+\begin{proof}
+By \cref{lem:gain}, for arbitrary $X,Y$ and $j=k(l+1)$,
+\[
+                 D^j X\preceq_l D^j Y.
+\]
+The first block gives level zero. Each further block gives
+one more level. If $e$ is reached at unbounded times, take $l$
+greater than its tree height and a successful $n\ge j$.
+Use $X=D^{n-j}t$ and $Y=v$. Exact transfer gives
+$D^j v\steps e$, with $e$ closed. Substitution gives the
+third assertion, which implies the first.
+
+Enumerate the erasure paths of the second assertion.
+For hardness take $D=[x]\,T_e\,(K\,I)\,x$ and $t=I$.
+On halting $D\,v\steps I$. Otherwise the head
+$T_e\,(K\,I)$ is dark. A context can copy or erase its
+application to $v$ but cannot use that application as a
+function across the boundary. Internal steps cannot consume
+$v$. Hence no context exposes $v$, also before the bracket
+steps by confluence. Expand all copies of $D$ in $D^j v$.
+The nested dark applications retain $v$ in every reduct,
+excluding erasure by confluence. Both outcomes satisfy
+the promise with $k=1$.
+\end{proof}
+
+The restriction is substantial. Every open iterate of the
+fixed $L$ in \cref{prop:return} is readable, since
+$L^n v\steps v\cdot R^n$.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -3445,7 +3598,9 @@ adds 41, bringing the combined count to 474. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/results/spine.log}{next replay}
 adds 39 roots including the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/weak/SpineSource.lean\#L227-L245}{simultaneous bound}.
-The union is
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a8d7e408305eb844dd85add3fa10e909b8f96a68/results/clock.log}{replay for \cref{lem:clock}}
+adds \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/FourAudit.lean\#L306-L343}{38 roots},
+giving 551 in total and 5,427 checked declarations. The axiom union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -3561,8 +3716,23 @@ two-slot example. The use of the simultaneous estimate in
 \cref{sec:live} is on paper. Run
 \texttt{python3 experiments/check\_live.py} to replay the
 four head paths of \cref{lem:liveprefix} and test intermediate
-states and markers. The reduction from ordinary iteration
-in \cref{sec:iter}, including the color argument, is on paper.
+states and markers.
+
+\paragraph{Repeated outputs.}
+For \cref{lem:clock} see the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockColors.lean\#L10-L83}{two reductions},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockColors.lean\#L146-L199}{commutation proof},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockColors.lean\#L249-L278}{lifting and finite fibers},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockBox.lean\#L65-L106}{unique extraction} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockResult.lean\#L13-L86}{bracket calculation}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockResult.lean\#L88-L157}{equivalence}
+also proves the converse on the constructed seeds in
+\cref{prop:return}. Here $R$ is \texttt{Register.B}. The terms
+$D,t$ may even be open. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockResult.lean\#L159-L207}{controls}
+include \cref{ex:iter}. The sparse reader and frame argument
+in \cref{thm:iter}, and the further claims in
+\cref{sec:return}, are paper proofs.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
