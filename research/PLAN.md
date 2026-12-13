@@ -66,3 +66,5 @@
 64. A064 examines a responding choice against a nonresponding one. Project a late input through the live call. Count retained slots by contracting a marker in a separate path, keeping the original path for the ordinary bound. Test all three letters, including the ignored argument of K.
 65. A065 tries saving the entire live computation without giving up a second slot for the output. Verify the test obstruction after arbitrary copying, a common initialization for I, K and S, and the general response condition.
 66. A066 formalizes this separation for both encoded switches using an inner derivation at each blocked region. Audit the halting equivalences, all new roots and a literal Z path, then replay from a clean public clone.
+67. A067 replaces the fixed trailing count by an estimate for all consumed arguments. Bound the entry time of a whole head run. Test all prefixes and arguments at once, a converse, arbitrarily long spines and deeper subterms.
+68. A068 checks these bounds in Lean. Inspect the proof of the simultaneous estimate separately for use of the old fixed-slot result. Audit the converse, positive and negative controls, then replay from a fresh clone.

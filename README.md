@@ -26,6 +26,8 @@ Every generator must pass a [different finite test](four/four.pdf#page=27). [Pas
 
 With **one rule per symbol**, a nonempty finite system works exactly when its rules can be ordered as `A₁ → A₂ → … → Aₙ → A₁ A₁`. [Lean decision test](weak/Classification.lean) · [Ground systems with competing rules](choice/ground.md)
 
+**Ordinary weak SKI.** [One estimate](extensions/factors.pdf#page=4) controls every initial segment and every argument of an application at once, even with arbitrarily many arguments. This gives a short proof of Peng's negative result. [Hypotheses and converse](research/claims/C067.md) · [Lean proof](weak/SpineSource.lean#L225-L288)
+
 ## Papers
 
 [Download all LaTeX sources](https://raw.githubusercontent.com/mhenglein/TLCA-10-uniform-universal-generators/main/papers/tlca-10-sources.zip) · [Build instructions](papers/README.md) · [Publication checks](reviews/publication.md)
@@ -60,4 +62,4 @@ python3 -B experiments/check_graph.py
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/saved.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/spine.log) · [Contributing](CONTRIBUTING.md)
