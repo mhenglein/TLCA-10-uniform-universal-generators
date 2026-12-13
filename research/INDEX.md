@@ -26,6 +26,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Keep the distinction between a fixed pair and varying controlled families explicit.
 
+- [A006: Finite factors in a reduction interval](../research/approaches/A006.md) (completed)
+  - Owner: mhenglein
+  - Next: Use C006 for the scope of finite control.
+
+- [A007: A boundary for global exits](../research/approaches/A007.md) (completed)
+  - Owner: mhenglein
+  - Next: Compare the two observed positions in C007.
+
+- [A008: Finite recursive presentations](../research/approaches/A008.md) (completed)
+  - Owner: mhenglein
+  - Next: Use C008 for the two sufficient conditions.
+
+- [A009: A companion paper on finite factors and recursive rules](../research/approaches/A009.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the scope and attribution separate from the original problem.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -43,6 +59,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C004: A common marker bound for weak SK and SKI](../research/claims/C004.md) (established)
   - Owner: mhenglein
   - Next: See A005 for the paper and scope comparison.
+
+- [C006: Finite factors with a common local reduct](../research/claims/C006.md) (established)
+  - Owner: mhenglein
+  - Next: Ask whether the number of classes admits a computable upper bound.
+
+- [C007: A global exit does not control an exposed factor](../research/claims/C007.md) (established)
+  - Owner: mhenglein
+  - Next: Keep the common reduct local when applying C006.
+
+- [C008: An obstruction for finite recursive combinator systems](../research/claims/C008.md) (established)
+  - Owner: mhenglein
+  - Next: Investigate systems without erasure separately.
 
 ## Experiments
 

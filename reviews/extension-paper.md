@@ -1,0 +1,28 @@
+# Review of Finite factors in weak reduction
+
+13 December 2026. Internal review of the companion to [the rank note](../negative/README.md).
+
+## Comparison with the formal statements
+
+The integrator checked the order of quantifiers in [finiteFactors](../weak/Factors.lean#L168-L177). The witness list precedes the choice of reduction flag and both factors. The exit is local. Conversion means a common SKI reduct. The [controlled-family comparison](../weak/Controlled.lean#L117-L148) uses a fixed list and depth bound and explicitly adds K to the list for the marker example.
+
+The [pattern definition](../weak/Signatures.lean#L90-L108) requires at least one hole and a common target. The compiler uses the same vector order at the definition and use of each head, with the last argument at index zero. The theorem assumes the K law on open terms, whereas the eraser in the other route only needs closed inputs. See the independent static reviews of [factors](factors.md), [the counterexample](boundary.md) and [the simulation](signatures.md).
+
+## Fresh reading and revisions
+
+The first independent Codex reader started with [Statman's original question](https://tlca.di.unito.it/opltlca/problem10.pdf), then read only the two papers. That reader regarded the conclusions as plausible and the local counterexample as sound but considered the explanations incomplete. The [first public draft](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/effa1c6ec5601985f6b4eb4c00d461efafbdf8b0/extensions/README.md) remains available. The [revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/0f69abe3c0905c6ee971d516a27c557b77ff4ffe) addresses the eight points below.
+
+1. Define O(k,y). The slot proof now inducts on depth for an arbitrary rank, then applies the failure rank to the observed argument. Each sibling has its own exit at the same budget.
+2. Induct on the number k of removed arguments for a single step. Inside the function child, observations at k−1 are included in those at k. At an S contraction the argument classes give an explicit representative for every possible prefix.
+3. State the fixed slot corollary for f t q₁ … qₖ, which directly applies to the translated eraser.
+4. Restrict head preservation to F/G. The ternary projection does expose an argument.
+5. Define the tag as the final argument of an unsaturated S. Weak reductions of the one-argument form preserve a tag of the form K a up to reduction within a.
+6. Prove separation by reducing a join of two successors to a join of their predecessors. For the projection case, the paper follows the formal proof's two-variable test instead of the longer variable sequence suggested by the reader.
+7. Require every trailing argument to be closed. This was explicit in Erases from the start.
+8. State the one-step simulation and give its rule, nullary, unary and application cases. The wrapper applies only from arity two upwards.
+
+## Publication checks
+
+- The five rendered pages at 0f69abe were read as images. After removing markup and whitespace, every Markdown page matched the text extracted from the corresponding PDF page. There are 20 distinct link targets. Each GitHub file matched its pinned tree entry and each line interval was in range.
+- The two external links are the original TLCA statement and Peng's preprint. The preprint was fetched directly again and matched the [recorded SHA-256](../sources/README.md). The original rank paper reproduced byte for byte with the shared renderer.
+- The paper and proof use different conventions for the direction of enumeration of simultaneous arguments. Both supply each abstraction with its own argument in the same order as its definition. The comparison uses the code vector only as a fixed ordered finite list.

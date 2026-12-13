@@ -171,6 +171,146 @@
       "reviews": [
         "reviews/paper.md"
       ]
+    },
+    {
+      "id": "A006",
+      "title": "Finite factors in a reduction interval",
+      "status": "completed",
+      "path": "research/approaches/A006.md",
+      "owner": "mhenglein",
+      "next_step": "Use C006 for the scope of finite control.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "weak/BoundsExt.lean",
+        "weak/Factors.lean",
+        "weak/Controlled.lean"
+      ],
+      "reviews": [
+        "reviews/factors.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "Finite factors with a common local reduct",
+      "status": "established",
+      "path": "research/claims/C006.md",
+      "owner": "mhenglein",
+      "next_step": "Ask whether the number of classes admits a computable upper bound.",
+      "depends_on": [
+        "A006"
+      ],
+      "evidence": [
+        "weak/BoundsExt.lean",
+        "weak/Factors.lean",
+        "weak/Controlled.lean",
+        "results/extension.log"
+      ],
+      "reviews": [
+        "reviews/factors.md",
+        "reviews/extension-paper.md"
+      ]
+    },
+    {
+      "id": "A007",
+      "title": "A boundary for global exits",
+      "status": "completed",
+      "path": "research/approaches/A007.md",
+      "owner": "mhenglein",
+      "next_step": "Compare the two observed positions in C007.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "weak/Boundary.lean"
+      ],
+      "reviews": [
+        "reviews/boundary.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "A global exit does not control an exposed factor",
+      "status": "established",
+      "path": "research/claims/C007.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the common reduct local when applying C006.",
+      "depends_on": [
+        "A007",
+        "C006"
+      ],
+      "evidence": [
+        "weak/Boundary.lean",
+        "results/extension.log"
+      ],
+      "reviews": [
+        "reviews/boundary.md",
+        "reviews/extension-paper.md"
+      ]
+    },
+    {
+      "id": "A008",
+      "title": "Finite recursive presentations",
+      "status": "completed",
+      "path": "research/approaches/A008.md",
+      "owner": "mhenglein",
+      "next_step": "Use C008 for the two sufficient conditions.",
+      "depends_on": [
+        "C006"
+      ],
+      "evidence": [
+        "weak/Compiler.lean",
+        "weak/Signatures.lean",
+        "weak/Examples.lean"
+      ],
+      "reviews": [
+        "reviews/signatures.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "An obstruction for finite recursive combinator systems",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "mhenglein",
+      "next_step": "Investigate systems without erasure separately.",
+      "depends_on": [
+        "A008",
+        "C006"
+      ],
+      "evidence": [
+        "weak/Compiler.lean",
+        "weak/Signatures.lean",
+        "weak/Examples.lean",
+        "results/extension.log"
+      ],
+      "reviews": [
+        "reviews/signatures.md",
+        "reviews/extension-paper.md"
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "A companion paper on finite factors and recursive rules",
+      "status": "completed",
+      "path": "research/approaches/A009.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the scope and attribution separate from the original problem.",
+      "depends_on": [
+        "A005",
+        "C006",
+        "C007",
+        "C008"
+      ],
+      "evidence": [
+        "extensions/README.md",
+        "extensions/factors.pdf",
+        "negative/render.py"
+      ],
+      "reviews": [
+        "reviews/extension-paper.md"
+      ]
     }
   ]
 }

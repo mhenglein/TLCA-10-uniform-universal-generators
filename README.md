@@ -2,6 +2,20 @@
 
 Can one term reduce to a fixed expression containing any closed term you choose? [Xuyang Peng solved TLCA 10](https://hexagonmath.org/pdf/2612.01327v1#page=2) in December 2026.
 
+## Two extensions
+
+[Read the five-page paper](extensions/factors.pdf) · [Read online](extensions/README.md) · [Check the proofs](weak/README.md) · [Verification log](results/extension.log)
+
+**Between two fixed terms, both factors range over finitely many conversion classes.** K K B reduces to K for any B. If one fixed source must reach K K B at one fixed hole, only finitely many B are possible up to conversion. [Theorem 1](research/claims/C006.md) allows the function to vary too. For fixed X, C and Z,
+
+    X ↠ C[A B]     and     A B ↠ Z
+
+put both A and B in a fixed finite set of weak SKI conversion classes. No term has to normalize. [A closed counterexample](research/claims/C007.md) shows why A B itself must have the common exit. It is insufficient for the whole C[A B] to reach it.
+
+**Many finite recursive rule systems have no uniform generator.** [Theorem 2](research/claims/C008.md) applies when any rule has at least two arguments and any rule drops an argument. They can be different rules. It also applies when a closed term implements K on open arguments. The pattern can repeat the same hole. [Examples](weak/Examples.lean) include a system that cannot implement K and a positive case where the sole rule D → D D generates every closed tree.
+
+These results extend the weak case. The [source notes](sources/README.md) credit Peng's method and explain what we checked for earlier results.
+
 ## A rank proof for weak SK and SKI
 
 [Read the four-page paper](negative/ranks.pdf) · [Read online](negative/README.md) · [Check the Lean proof](weak/README.md) · [Review](reviews/paper.md)
