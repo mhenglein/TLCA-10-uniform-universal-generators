@@ -646,14 +646,28 @@ nullary $Z$. It fails for unary $Z$ by inclusion.
 
 \begin{proof}
 Send $Z$ to $B$. Each occurrence of $a$ may have image $a$ or $B$.
-Keep all other leaves and preserve application. A replacement $B$
-is literal even if it contains $a$. Each fixed term has finitely
-many images. Start with one image of the source. Neither choice
-needs a projected step since $B$ represents itself and can also
-represent $a$. Each ordinary contraction projects to the same rule
-on the images or to the promised path for $B$ by substitution.
-At $S$ copy the image of the third argument. Future copies may
-evolve separately. This lifts any path to ordinary SKI.
+Keep all other leaves and preserve application. The $B$ assigned
+to a leaf is a literal block, even if it contains $a$. An image is
+a choice of annotation at each leaf, hence each fixed term has
+only finitely many images.
+
+We claim that from \emph{every} image of the source a step lifts to
+a path ending at an exact image of the successor. Descend through the
+surrounding applications. At $Z\to a$ keep the block as the image
+of $a$. At $Z\to B$ retain the same tree, now annotating the actual
+leaves of the chosen body by themselves. Neither choice needs a step.
+In particular, while a block represents a single leaf we never reduce
+inside it. Once the body is present in the source, internal steps
+are ordinary cases of the induction.
+
+At an ordinary contraction use the corresponding rule on the images.
+If the head $a$ has image $B$, use the promised path instead with
+the argument images substituted for the distinct variables. This
+instance is a path since each open contraction remains a contraction
+after substitution, in the same surrounding applications. At $K$
+discard the unused annotations. At $S$ copy the whole third image,
+giving independent annotations on the two resulting occurrences.
+This proves the claim and iterates from one fixed image of $X$.
 
 Projecting a marker may change any $K$ leaf. Use the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/extensions/factors.pdf}{finite-factor theorem} instead. For fixed ordinary $X$,
@@ -662,9 +676,11 @@ $X\steps C[P\,Q]$ and $P\,Q\steps W$ belong to finitely many
 conversion classes. Context and source may be open.
 Request $K\,K\,(K^i I)$ in one hole by \cref{prop:counts}. Each
 projected copy reduces to the image of its second $K$, with only
-finitely many possibilities. Each projected context is from a
-finite list. Hence the projected right factors must meet only
-finitely many conversion classes.
+finitely many possibilities. The projected context is also from a finite list.
+Thus every endpoint is an exact insertion in one of finitely many
+contexts with one of finitely many exits. Take the union of the finite
+bounds over these pairs for the fixed projected source. All projected
+right factors together meet only finitely many conversion classes.
 
 Images of towers at heights $i<j$ cannot be convertible. Apply each
 to $i$ copies of $K$, one fresh variable $v$, then $j-i-1$ copies
