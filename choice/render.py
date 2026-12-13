@@ -81,7 +81,7 @@ source = Path("README.md").read_text(encoding="utf-8").strip()
 pages = [part.split("\n\n") for part in source.split("\n\n---\n\n")]
 if len(pages) != 4:
     raise ValueError("Unexpected page count")
-SIZE = 11.6
+SIZE = 11.4
 output = "choice.pdf"
 canvas = Canvas(output, pagesize=A4, invariant=True)
 canvas.setTitle(pages[0][0][2:])
