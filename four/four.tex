@@ -2,7 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
 \begin{document}
-\paperinfo{SKI WITH CHOICE}{4}{11.25}{14.7}
+\paperinfo{SKI WITH CHOICE}{5}{11.25}{14.7}
 
 \footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{Pattern definitions} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{Same source and counts} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{Original two rows}}
 
@@ -12,7 +12,7 @@
 
 \formula{Z → M K | M (K I)\quad or\quad Z x → M K x | M (K I) x}
 
-\textbf{Results.} In either family one hole, repeated holes and every prescribed positive count agree on each input. They are Σ⁰₁-hard and in Σ⁰₃. The exact degree remains open here. Direct generation with no surrounding context is Σ⁰₁-complete. Even when direct generation always fails and M is already idle at the head, there is a subfamily on which both context questions are exactly as hard as halting.
+\textbf{Results.} In either family one hole, repeated holes and every prescribed positive count agree on each input. They are Σ⁰₁-hard and in Σ⁰₃. The exact degree remains open here. Direct generation with no surrounding context is Σ⁰₁-complete. Even when direct generation always fails and M is already idle at the head, there is a subfamily on which both context questions are exactly as hard as halting. Section 5 excludes two distinct identity implementations.
 
 \textbf{Convention.} Work with finite binary trees. Application associates left. Any redex can contract. The ordinary rules are S a b c → a c (b c), K a b → a and I a → a. A closed target t may contain redexes and Z, even an unapplied unary Z. We seek X and one fixed pattern C with X →* C[t] for every closed t. All distinguished holes receive t. We allow open X and fixed parts. The path is forward, possibly empty, with literal equality at the end. A fixed extra sibling enforces a nontrivial root. The direct test asks for a closed X reaching every t itself.
 
@@ -80,5 +80,29 @@ Here is why arbitrary internal steps cannot fake termination. If some ordinary r
 \textbf{Apply the lemma.} Taking M = T gives direct generation on halting by the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Gate.lean\#L80-L141}{finite menu} and the unary version. Divergence excludes even a context by the mixed obstruction. More sharply take M = E (E I I) (T (K Ω)). Its head is idle. The first alternative reaches I. The second reaches T (K Ω). On halting it reaches K Ω. Otherwise it is dark, since darkness of T persists under application and pulls back along the path. Section 3 excludes direct generation throughout, while Sections 2 and 3 make context generation equivalent to halting.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{two-stack simulation} uses fixed-width tape blocks and finite control. Tape coding and the hierarchy bounds here use ordinary mathematics. Thus ordinary halting hardness applies. Direct generation is enumerable by checking paths to the four atoms and to X X, sufficient by tree induction. For context generation we still have ∃ X,C ∀ t ∃ finite path. We have no converse to Section 2 and no matching third-jump lower bound on these SKI rows.
+
+\newpage
+
+\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/Lift.lean\#L97-L103}{Ordinary marker bound} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/UnaryChoice.lean\#L40-L65}{Unary inclusion} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L74-L121}{Simulation} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L244-L263}{Both theorems}}
+
+\section*{5. Two ways to return an argument}
+
+\textbf{Theorem.} Neither switch works at M = S K. More generally, for any closed ordinary SKI tree g, the following two alternatives cannot generate in any fixed context, even from an open source.
+
+\formula{Z → S K K \quad | \quad S K g}
+
+Both alternatives return x when applied to x. For g = K I they are different normal forms, so neither darkness nor a common ordinary ancestor explains failure. Returning the same value alone would not justify identifying the alternatives. A path can stop partway through a call.
+
+\textbf{Simulate both choices.} In the ordinary source replace every Z by S K g. Relate subtrees by the following rules. Ordinary leaves stay unchanged, Z maps to S K g and applications can use the relation on both children. Allow two further pairs, writing primes for related trees.
+
+\formula{S K K ↦ S K g \qquad K a (K b) ↦ K a′ (g b′)}
+
+Here the arrow describes a correspondence between trees. Each reduction step has a matching path of zero or more ordinary steps on the image. A choice of either alternative costs zero steps. An ordinary contraction with corresponding children just performs the same contraction, including the two copies of the last argument at S. The exceptional S K K has no internal step. When supplied with x, the S step on its image gives exactly the second exceptional pair, with a = b = x. In that pair only a or b can move internally. Their paths lift under the displayed applications. We leave g b′ untouched except for the corresponding moves in b′. At the outer K step both right arguments disappear. The second exceptional term already has a full redex, so it cannot act as a proper head prefix of any crossing rule. This exhausts the overlaps.
+
+\textbf{Choose a protected target.} A plain K K (K u) could be changed by the second pair. Use instead
+
+\formula{tⱼ = K K (I (Kʲ S)).}
+
+Ask for tⱼ in every hole. Keep one fixed occurrence and reduce the other copies to K. The correspondence changes only Z leaves and certain K leaves. A changed K must be the final K of S K K or the head of the right child in K a (K b). Neither shape occurs inside tⱼ. Across its boundary the only parts of those shapes that can change are K itself or a subtree K b. The whole tⱼ is neither. Thus the selected tⱼ is preserved literally. Each fixed sibling has only finitely many images, since each leaf has finitely many possible replacements. In the ordinary image contract the displayed I, giving the marker of Section 4. Finitely many contexts give a common finite index bound, a contradiction. For g = K I the unary paths are also nullary paths, which proves the other case.
 
 \end{document}
