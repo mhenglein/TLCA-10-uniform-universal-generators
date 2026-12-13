@@ -122,3 +122,7 @@ For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../resea
 ### A state kept inside the output
 
 [Silent](Silent.lean) proves that a list of closed ordinary alternatives without responses fails the two-path test. [Register](Register.lean) gives a pair that still generates and a program family satisfying the same negative condition. The [exact statements](../research/claims/C058.md) apply to both arities. The updated [axiom audit](four-axioms.txt) includes 55 additional roots. The [public-clone run](../results/register.log) checked 222 four-symbol roots, 411 total and 191 upstream names. Lean and Nanoda accepted the combined export with 5,077 declarations. The argument about bounded prefix classes in [Section 16](../four/four.pdf#page=23) is on paper.
+
+## Arbitrary filters
+
+[Filtered](Filtered.lean) proves the decoder, existence for every readable filter on both encoded switches and the projection of the open update onto its delayed arguments. [C062](../research/claims/C062.md) maps the statements and controls. The converse and the degree argument are on paper. The [clean verification](../results/filtered.log) covers 433 roots with 191 upstream names and 5,124 declarations. The extra 22 roots use only propext and Quot.sound in total. Run `./weak/verify.sh` as above.

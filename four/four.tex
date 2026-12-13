@@ -2141,15 +2141,15 @@ $Q[X]\preceq_0 Q[Y]$ for all $X,Y$, and
 \]
 \end{lemma}
 \begin{proof}
-Rename the formal placeholder $v$ fresh for $X,Y$ and the
-surrounding expression. Consider a path from $J[Q[X]]$. Use
-the induction of \cref{lem:substdark} from $J[Q[v]]$, marking
-only occurrences of $v$. In the resulting symbolic reduct $a$,
-each marked $v$-headed subtree $u$ has a concrete replacement
-that is a reduct of $u[X/v]$. This additional invariant holds
-at the start and survives copying, erasure and internal steps.
-When enlarging a mark, first replay the recorded paths at its
-disjoint inner sites and then perform the crossing contraction.
+We use a general fact about substitution, without any darkness
+assumption. For \emph{every} $b[X/v]\steps t$ there is a path
+$b\steps a$ such that $t$ is obtained from $a$ by replacing
+disjoint $v$-headed subtrees $u$ by reducts of $u[X/v]$.
+Indeed, the induction in \cref{lem:substdark} marks the initial
+occurrences of $v$. Copying, erasure and internal steps preserve
+the stated paths. At a crossing, replay the paths at the
+disjoint inner sites before contracting. Now take $b=J[Q[v]]$,
+renaming the placeholder $v$ fresh for $X,Y$ and $J$.
 
 Only marks surviving at the final symbolic endpoint $a$ matter.
 An erasure leaves no mark. Each surviving copy is considered
