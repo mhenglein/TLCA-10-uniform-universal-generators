@@ -197,26 +197,29 @@ theorem second : Red (switch ⬝ (K ⬝ I)) (K ⬝ loop) :=
 
 theorem hidden : Hidden (switch ⬝ (K ⬝ I)) := .inr ⟨_,second,loop_dark⟩
 
-theorem unaryExit : Exit (Unary.system switch) Z loop := by
+theorem makeExit (m : T) (first : Red (m ⬝ K) I)
+    (second : Red (m ⬝ (K ⬝ I)) (K ⬝ loop)) : Exit (Unary.system m) Z loop := by
   let v : Term 4 := .param 0
-  let R := Unary.system switch
+  let R := Unary.system m
   have fork (t : T) (a : t = K ∨ t = K ⬝ I) :
-      Step R (put Z ◇ v) (put (switch ⬝ t) ◇ v) := by
-    have mem : (put (switch ⬝ t) ◇ .param (0 : Fin 1)) ∈ R.bodies 3 := by
+      Step R (put Z ◇ v) (put (m ⬝ t) ◇ v) := by
+    have mem : (put (m ⬝ t) ◇ .param (0 : Fin 1)) ∈ R.bodies 3 := by
       rw [Unary.rules]
       rcases a with rfl|rfl
       · exact .head _
       · exact .tail _ (.head _)
     have e := Step.fire (R := R) 3 (fun _ => v) mem
-    change Step R (put Z ◇ v) (subst (fun _ : Fin 1 => v) (put (switch ⬝ t) ◇ .param 0)) at e
+    change Step R (put Z ◇ v) (subst (fun _ : Fin 1 => v) (put (m ⬝ t) ◇ .param 0)) at e
     rw [subst,subst_put] at e
     exact e
   constructor
-  · refine .cons (fork K (.inl rfl)) ((pair (ordinaryUnary switch first) .refl).trans ?_)
+  · refine .cons (fork K (.inl rfl)) ((pair (ordinaryUnary m first) .refl).trans ?_)
     exact .single (.fire (R := R) 2 (fun _ => v) (r := iBody) (.head _))
-  · refine .cons (fork (K ⬝ I) (.inr rfl)) ((pair (ordinaryUnary switch second) .refl).trans ?_)
+  · refine .cons (fork (K ⬝ I) (.inr rfl)) ((pair (ordinaryUnary m second) .refl).trans ?_)
     let σ : Fin 2 → Term 4 := Fin.cases v (fun _ => put loop)
     exact .single (.fire (R := R) 0 σ (r := kBody) (.head _))
+
+theorem unaryExit : Exit (Unary.system switch) Z loop := makeExit switch first second
 
 theorem gateExit : Exit (gate switch) Z loop :=
   ⟨unaryExit.1.map id (fun e => Unary.refines e),unaryExit.2.map id (fun e => Unary.refines e)⟩
