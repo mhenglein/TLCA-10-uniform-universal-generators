@@ -1,51 +1,169 @@
-% Build with papers/build.sh choice/binary
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+
+\title{Exactly two tables require repeated holes}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
+
 \begin{document}
-\paperinfo{COMBINATOR SYSTEMS}{2}{11.5}{15.4}
+\maketitle
 
-\papertitle{Exactly two tables require repeated holes}
+\begin{abstract}
+We enumerate the two-symbol nullary systems whose rule bodies have at most
+two leaves.  Up to the named symbols there are $1{,}024$ normalized tables.
+Exactly $639$ admit direct generation, $79$ admit a one-hole generator but no
+direct generator, $2$ admit repeated holes but no one-hole generator, and
+$304$ fail even with repeated holes.  The two exceptional repeated-hole tables
+are the parity systems.  We give the ordinary count, its structural proof and
+the reproducible exhaustive check.
+\end{abstract}
 
-Use two \textbf{named} nullary symbols A and B. Each rule replaces a symbol by one symbol or an ordered pair of symbols. Ignore duplicate alternatives, rule order and the identity rules A → A and B → B. These changes preserve all paths up to repetition. Each head now has five optional alternatives. There are 2¹⁰ = 1,024 tables, including empty rows. We keep the two names distinct throughout the count.
+\section{The normalized tables and the count}\label{orig:1}
 
-\begin{center}
+Use two named nullary symbols $A$ and $B$.  Each rule replaces a symbol by one
+symbol or an ordered pair of symbols.  Ignore duplicate alternatives, rule
+order and the identity rules $A\to A$ and $B\to B$.  These changes preserve
+all paths up to repetition.  Each head has five optional alternatives, so
+there are
+\[
+ 2^{10}=1{,}024
+\]
+tables, including empty rows.  The two names remain distinct throughout the
+count.
+
+\begin{table}[ht]
+\centering
+\caption{Strongest generation form available in each normalized table.}
+\label{tab:binary-count}
 \begin{tabular}{lr}
-Strongest form available & Tables \\
-\hline
-A closed generator reaches every target directly & 639 \\
-A single hole works, direct generation fails & 79 \\
-Repeated holes work, one hole fails & 2 \\
-Even repeated holes fail & 304 \\
+\toprule
+Strongest form available & Tables\\
+\midrule
+A closed generator reaches every target directly & 639\\
+A single hole works and direct generation fails & 79\\
+Repeated holes work and one hole fails & 2\\
+Even repeated holes fail & 304\\
+\bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-The two exceptional tables are the same up to swapping A and B.
+The four rows in Table~\ref{tab:binary-count} are disjoint.  Direct generation
+implies one-hole generation by adding a sibling, and one hole is allowed in
+the repeated-hole question.  The two exceptional tables are the same after
+swapping $A$ and $B$.
 
-\formula{A → AA or BB}
-\formula{B → AB or BA}
+\begin{equation}\label{eq:parity-table}
+ A\to AA\ \text{or}\ BB,
+ \qquad
+ B\to AB\ \text{or}\ BA.
+\end{equation}
 
-The four rows above are disjoint. Direct generation implies one-hole generation by adding a sibling, and one hole is allowed in the repeated-hole question.
+\section{Why every target must occur from a symbol}\label{orig:1-descent}
 
-\section*{Why every target must occur from some symbol}
+\begin{lemma}[Ground source descent]\label{lem:binary-descent}
+If a fixed pattern succeeds in one of these tables, its source can be replaced
+by a symbol while retaining a hole in the pattern.  Every subtree of a reduct
+of a symbol is reachable from some symbol.
+\end{lemma}
 
-The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/weak/ChoiceGround.lean\#L80-L113}{ground source lemma} lets us descend from any successful source to a symbol. The pattern at that symbol still contains a hole. Every subtree of a reduct of a symbol is itself reachable from some symbol. Indeed, an application starts with a pair of symbols after zero or more atomic steps. Its children then evolve independently, so descend into that pair to prove the assertion by induction on the address. This uses the two-leaf restriction. Consequently a single tree unreachable from either symbol rules out every fixed pattern.
+\begin{proof}
+The ground source lemma gives the first claim.  An application starts with a
+pair of symbols after zero or more atomic steps.  Its children evolve
+independently, so descend into that pair to prove the second claim by
+induction on the address.  The two-leaf restriction is used here.
+\end{proof}
 
-\newpage
+Consequently a single tree unreachable from either symbol rules out every
+fixed pattern.
 
-\section*{Count by the atomic rules}
+\section{Counting the atomic rules}\label{orig:2}
 
-\textbf{Both directions.} If A → B and B → A, either symbol reaches both atoms. Any available pair rule allows a split followed by two independent copies of the same construction. Without a split no application is reachable from a symbol. Of the 256 choices for the eight pair rules, 255 give direct generation.
+\subsection{Both directions}
 
-\textbf{One direction.} By symmetry assume A → B only. Both atoms are reachable from A. If either row contains AA then A can reach AA and hence all trees. Otherwise even the tree AA is unreachable from a symbol. Its first exposed pair would have to be AA, since B cannot reach A. Out of 256 choices, 64 omit both AA alternatives. The two directions contribute 2 × 192 = 384 direct generators, counting tables.
+If $A\to B$ and $B\to A$, either symbol reaches both atoms.  Any available
+pair rule permits a split followed by two independent copies of the same
+construction.  Without a split, no application is reachable from a symbol.
+Of the $256$ choices for the eight pair rules, $255$ give direct generation.
 
-\textbf{No direction.} No source reaches both atoms. An application never loses its root and no symbol can change to the other atom. Each of the four pairs must therefore occur as a body for some symbol, since no child could change into a different atom. If all four occur, every tree can be generated from at least one symbol. Choose a source for each child by induction, then a parent that produces that ordered pair. Each pair has three nonempty choices of parent sets, giving 3⁴ = 81 tables.
+\subsection{One direction}
 
-Arrange the parent sets in a two-by-two square indexed by the two children. If two cells in one row have a common parent, this parent reaches c t for every t, with c the fixed left child. Use the appropriate right child source for t. A column works in the same way for t c. In the remaining squares, neighbors must have disjoint nonempty parent sets. With just two symbols this forces singleton entries and alternating labels. There are exactly two such squares.
+By symmetry assume $A\to B$ only.  Both atoms are reachable from $A$.  If
+either row contains $AA$, then $A$ reaches $AA$ and hence all trees.  Otherwise
+even $AA$ is unreachable from a symbol.  Its first exposed pair would have to
+be $AA$, since $B$ cannot reach $A$.  Of the $256$ choices, $64$ omit both
+$AA$ alternatives.  The two directions contribute
+\[
+ 2\times192=384
+\]
+direct generators.
 
-For the square displayed above, a tree is reached from A if its number of B leaves is even and from B if odd. Induct on the tree, splitting according to whether child parities agree. Hence A reaches t t for every t. The rules preserve the parity of the B count even when a source contains variables. In a one-hole pattern substituting A or B changes it. No one source can reach both outputs. Swapping names proves the other case. This leaves 81 − 2 = 79 tables with exactly the one-hole advantage. The remainder is 1,024 − 639 − 79 − 2 = 304 failures.
+\subsection{No direction}
 
-\section*{Check}
+No source reaches both atoms.  Every one of the four ordered pairs must occur
+as a body for some symbol, since no child could change into a different atom.
+If all four occur, every tree can be generated from at least one symbol.
+Choose a source for each child by induction, then a parent that produces the
+ordered pair.  Each pair has three nonempty choices of parent sets, giving
+\[
+ 3^4=81
+\]
+tables.
 
-Run \textsf{python3 -B choice/check\_binary.py} from the repository root with Python 3.10 or later. It compares the direct cases with \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/choice/ground.md}{profile saturation} on each of the 1,024 tables, without a target cutoff. The count is an ordinary proof. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/weak/ChoiceGroundChecks.lean}{Lean examples} cover the displayed square and a one-hole example. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{general test} also allows deeper finite bodies.
+Arrange the parent sets in a two by two square indexed by the two children.
+If two cells in one row have a common parent, that parent reaches $ct$ for
+every $t$, with $c$ the fixed left child.  Use the appropriate right child
+source for $t$.  A column works in the same way for $tc$.
+
+In the remaining squares, neighbors have disjoint nonempty parent sets.  With
+two symbols this forces singleton entries and alternating labels.  There are
+exactly two such squares, represented by \eqref{eq:parity-table}.
+
+For the displayed square, a tree is reached from $A$ when its number of $B$
+leaves is even and from $B$ when it is odd.  Induct on the tree, splitting
+according to whether child parities agree.  Thus $A$ reaches $tt$ for every
+$t$.  The rules preserve the parity of the $B$ count even when a source has
+variables.  Substituting $A$ or $B$ into one hole changes that parity, so one
+source cannot reach both outputs.  Swapping names gives the other exceptional
+case.
+
+It follows that $81-2=79$ tables have exactly the one-hole advantage.  The
+remainder is
+\[
+ 1{,}024-639-79-2=304.
+\]
+
+\section{Reproducible check and verification boundary}\label{orig:2-check}
+
+Run \texttt{python3 -B choice/check\_binary.py} from the repository root with
+Python 3.10 or later.  It compares the direct cases with profile saturation
+on all $1{,}024$ tables without a target cutoff.  The count above is an
+ordinary proof.  Lean examples cover the displayed square and a one-hole
+example.  The general test also allows deeper finite bodies.
+
+The relevant source links are retained below.
+
+\begin{itemize}
+\item Ground source descent is in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/weak/ChoiceGround.lean\#L80-L113}{ChoiceGround.lean}.
+\item The Lean examples are in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/weak/ChoiceGroundChecks.lean}{ChoiceGroundChecks.lean}.
+\item Profile saturation is described in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/choice/ground.md}{ground.md}.
+\item The general test is at
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{choice.pdf}.
+\end{itemize}
+
+The executable check and the Lean examples are independent checks of the
+ordinary count.  They do not replace the structural proof.  The manuscript
+is built with the shared style and bibliography using
+\texttt{tectonic binary.tex} after copying those files into the working
+directory.
+
+\paragraph{Disclosure.}
+Codex assisted with research, writing and review.
+
+\nocite{project}
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}
