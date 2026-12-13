@@ -77,3 +77,18 @@ Run the same `./weak/verify.sh` from the root. [ChoiceAudit](ChoiceAudit.lean) a
 | [Ground examples](ChoiceGroundChecks.lean) | Uniform without Single, and Single without Bare. |
 
 The release checks earlier proofs in the same export. For the 79-root classification release alone, see the [earlier record](../results/classification.log).
+
+## Exact degrees
+
+Run `./weak/verify.sh`. The [paper](../degree/README.md) classifies the two existence problems and the supplied-pair test. [RowResult](RowResult.lean#L41-L96) states the formal equivalences. Read Signal.single_iff, uniform_iff, exact_iff and supplied_iff. The last one assumes that a productive input entails productivity at zero. The ordinary proof enforces that hypothesis only for the supplied-pair reduction.
+
+| Files | Scope |
+| --- | --- |
+| [Row](Row.lean) and [RowPrint](RowPrint.lean) | Two stacks, pulse counts, input order and exact printing of every closed term. |
+| [RowStage](RowStage.lean) and [RowGuard](RowGuard.lean) | Every intermediate step with a protected prefix, even when the counter tail can reduce. |
+| [RowCost](RowCost.lean) | Preservation and a numerical obstruction for every starting term. |
+| [RowTable](RowTable.lean) | The bijection on the full alphabet, finite lists of bodies and both directions on single steps and paths. |
+| [RowChecks](RowChecks.lean) | A perpetual signal, silence, and exactly i pulses on input i. |
+| [RowFixed](RowFixed.lean) and [DegreeBound](DegreeBound.lean) | One variable deterministic body. Every successful pattern bounds the least productive input. |
+
+[DegreeAudit](DegreeAudit.lean) compares the [47 axiom reports](degree-axioms.txt) exactly. An isolated export checks the seven upstream names, all from WeakCL.Star. A combined export checks all 189 roots and 191 upstream names before replay in both kernels. The [clean checkout](../results/degree.log) passed with 4,360 declarations. The construction of a fixed search program from a complete predicate, effective coding and arithmetic hierarchy results are ordinary proofs. See [C023](../research/claims/C023.md) and [review](../reviews/degree.md).
