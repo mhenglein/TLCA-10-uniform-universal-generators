@@ -22,7 +22,10 @@ test for erasure are both $\Sigma^0_1$-complete. We give a common
 example that generates in context while failing both tests.
 Even there generation is at least as hard as halting.
 The nullary problem has the combined Turing degree of the unary one
-and three fixed-letter problems. This working paper leaves both
+and three fixed-letter problems. One idle competitor gives a common
+halting reduction for all three. A new sufficient test lets a stopping
+branch keep the variable if it supplies an argument to it. This test
+is also $\Sigma^0_1$-complete. This working paper leaves both
 exact degrees between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
 \end{abstract}
 
@@ -905,13 +908,294 @@ admits $k$-hole generation exactly on halting by \cref{prop:counts}.
 This gives a first-jump upper bound only for this indexed family.
 \end{proof}
 
+\section{One competitor for all three letters}\label{sec:common}
+
+The absence of a response in \cref{sec:implement} leaves room for
+undecidability even when both alternatives are idle.
+
+\begin{theorem}\label{thm:common}
+Given a program and configuration, we can compute a single closed
+idle ordinary term $L$. For every $a\in\{K,S,I\}$ put
+$M_a=E\,(E\,I\,a)\,L$. Then
+\[
+ D_a(L)\quad\Longleftrightarrow\quad N(M_a)
+ \quad\Longleftrightarrow\quad U(M_a)
+ \quad\Longleftrightarrow\quad\text{the program halts}.
+\]
+Each equivalence holds at every positive hole count.
+In all instances $L$ gives no variable response on any list of
+distinct variables. Exactly $a$ is removed in \cref{thm:delay}, and
+none of the nine systems has an erasure certificate.
+\end{theorem}
+
+We will hide a computation inside an idle term. If it runs forever,
+the following implication lets us replace it by the competing letter.
+
+\begin{lemma}\label{lem:darkslot}
+In a nullary pair, replace a designated closed dark subtree of an
+ordinary alternative by any closed ordinary term. Every source that
+generates in context still does so, possibly in a different context.
+\end{lemma}
+\begin{proof}
+Each time the alternative is chosen, box the specified subtree and
+use the replacement as its image. Start with no boxes. A box stays
+pure and dark. Ignore internal steps. No box can supply a proper
+function prefix of a crossing redex, since such a prefix is idle.
+External steps carry the boxes with their arguments, copying and
+discarding them as required. This simulates the path from the same
+source in the modified system.
+
+Use one hole by \cref{prop:counts}. Request targets in which each
+leaf $c$ is replaced by $K\,c\,Z$. A box cannot contain a tag since
+it has no $Z$. Every pure subtree in a tag is idle. The entire
+encoded target therefore survives. There are only finitely many
+images of each fixed sibling, obtained by replacing disjoint subtrees.
+Decode the tags and use \cref{lem:cover} with $e=K\,Z$.
+\end{proof}
+
+We also need a one-way fact about the two observations of
+\cref{lem:read}. Here the notation again refers to lambda calculus.
+
+\begin{lemma}\label{lem:contract}
+If a term has a beta reduct headed by free $v$, so does every
+eta contraction of the term. The same holds for a beta reduct
+omitting free $v$.
+\end{lemma}
+\begin{proof}
+At a peak $U\gets_\beta V\to_\eta W$ there is a term $R$ with
+$U\steps_\eta R$ and $W\to_\beta^{\leq 1}R$.
+Disjoint steps commute. A beta step inside the retained function
+preserves freshness. An eta step in the body or argument of a beta
+redex survives capture-free substitution in each residual copy,
+possibly none. The two boundary overlaps are
+\[
+ (\lambda z.P\,z)\,Q,\qquad \lambda z.(\lambda u.R')\,z.
+\]
+In each case the two results agree up to renaming, by the freshness
+condition on $z$. Induct along an eta chain to transport a single
+beta step, then along a beta path. At the endpoint eta contraction
+cannot introduce a free name, and at a free variable head it can
+act only in the arguments.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:common}]
+Use $T$ from \cref{lem:machine} and the state operations of
+\cref{sec:copies}. In SKI bracket notation set
+\[
+ B=[x_1,x_2,x_3,y]\,\Omega\,x_1\,x_2\,x_3\,(y\,\Omega)\,(y\,G),
+ \qquad d=T\,B,\qquad L=S\,(K\,d)\,I.
+\]
+Here $L\,u\steps d\,u$. On divergence $d$ is dark. If $D_a(L)$
+held, \cref{lem:darkslot} would give $D_a(S\,(K\,a)\,I)$.
+But $S\,(K\,a)\,I\,u\steps a\,u$, contradicting
+\cref{thm:implement}. For $M_a$, the two alternatives
+$M_a\,K$ and $M_a\,(K\,I)$ have the same idle reducts as $a$ and
+$L$, respectively, by the selector calculation in \cref{sec:letters}.
+Apply \cref{lem:replace} twice, then unary inclusion. This excludes
+even open witnesses in either encoding.
+By sufficiency no erasure certificate exists in this case.
+
+On halting $d\steps B$. On three arguments each letter exposes
+$x_1$ followed by $n$ arguments, where $n=1$ for $K$ and $n=2$
+for $S,I$. Abbreviate the list $K^n r,I,I$ by $\vec u(r)$, using
+nested $K$'s. Thus $a\,\vec u(r)\steps r$. For example,
+$S\,(K\,(K\,r))\,I\,I\steps K\,r\,(I\,I)\to r$. Put
+\[
+ H=[h,y]\, Z\,\vec u(h\,h)\,(F\,y),\qquad X=H\,H\,Y_0.
+\]
+From $H\,H\,Y$ the live choice gives $H\,H\,(F\,Y)$.
+The other gives, for the next item $t$,
+\begin{align*}
+ L\,\vec u(H\,H)\,(F\,Y)
+ &\steps \Omega\,\vec u(H\,H)\,((F\,Y)\,\Omega)\,((F\,Y)\,G)\\
+ &\steps \Omega\,\vec u(H\,H)\,K\,(K\,K\,t).
+\end{align*}
+The source and context are fixed for each letter. Every call
+supplies the first argument. Both encodings therefore work as well.
+Use \cref{prop:counts} for the other hole counts.
+
+For non-erasure interpret $Z$ by $a^*$. In the proof of
+\cref{lem:read} use a node with three initial children instead of
+one. Choose fresh binders. Only the first reading uses $r$.
+Suppressing the recursive readings on the children, the images are
+\[
+ w\,p_1\,p_2\,p_3\,(q[w/s])\,r,\qquad
+ (a^*\,p_1\,p_2\,p_3)\,(\lambda s.q).
+\]
+The lifting induction is unchanged. The extra children lie under
+the same looping head in the first reading. In the second each is
+retained once under a closed function. It need not be evaluated.
+This preserves substitution, simulation and free-name inclusion.
+Take $p_i=x_i$, $q=y\,s$ and $r=y\,G^*$ under the four binders.
+The first reading is beta-convertible to $B^*$ and hence to $L^*$,
+since $L^*$ converts to $\lambda u.B^*\,u$. Here the bracket
+translation of $B$ gives $B^*=_\beta\lambda z.J$. Thus
+$\lambda u.(\lambda z.J)\,u\to_\beta\lambda u.J[u/z]$ is a
+renaming of that abstraction. The second reading
+\[
+ \lambda x_1 x_2 x_3 y.(a^*\,x_1\,x_2\,x_3)\,(\lambda s.y\,s)
+\]
+eta-contracts to $a^*$. By \cref{lem:contract} both observations
+therefore pull back separately at a stopping choice. As before this
+works before the selector finishes, and unary paths are included in
+nullary ones. Ordinary beta confluence excludes a certificate.
+No eta step is used in a weak SKI path.
+
+Finally $L$ on four fresh variables is dark in both cases, since
+it reaches a term headed by $d$ on divergence and by $\Omega$ on
+halting. Any earlier variable response would persist on extension.
+Any later one contradicts darkness under application. Each bare
+letter has a response on those four variables. Thus $L$ and the
+selector branch reaching it cannot reach a letter. The other branch
+reaches $a$ and no other letter by confluence.
+\end{proof}
+
+\begin{remark}
+For any fixed closed ordinary $A$ with a response at a given
+positive length $m$, the unwrapped competitor $T\,B$ suffices
+for the same halting equivalence and failure of erasure. Use $m$
+initial children in $B$. If $A$ exposes the $i$th variable with
+$n$ arguments, supply $K^n(H\,H)$ there and $I$ elsewhere.
+Use $A^*$ in the second reading. On divergence use \cref{lem:mixed}.
+The first-jump upper bound is for the program-indexed families.
+For the larger promised classes this gives hardness only.
+\end{remark}
+
+\section{Supplying an argument instead of erasing a variable}\label{sec:carriers}
+
+The output copy can be kept in the caller. This gives a weaker
+finite condition than \cref{eq:cert}. The stopping branch may keep
+the variable, provided that it supplies an argument to it.
+
+\begin{definition}
+Fix a variable $v$. A tree is \emph{covered} if it belongs to
+the following grammar, where $u$ is arbitrary:
+\[
+ R ::= c\mid R\,R\mid v\,u,\qquad c\in\{K,S,I,Z\}.
+\]
+Thus $v\,(v\,v)$ is covered, but $K\,v$ is not.
+For a covered tree let $R_0$ result from replacing every outermost
+$v\,u$ in this grammar by $K$, without entering $u$.
+The test asks for a closed $b$, a covered $R$ and two distinct
+free variables $v,g$ with
+\begin{equation}\label{eq:applied}
+ b\,v\,g\steps v\,g,\qquad b\,v\steps R .
+\end{equation}
+Equivalently one can use an open $p(v)$ in place of $b\,v$.
+For the reverse direction take $b=[v]p(v)$.
+\end{definition}
+
+\begin{theorem}\label{thm:applied}
+Condition~\eqref{eq:applied} suffices for a closed generator with a
+fixed proper one-hole context. For the restricted switches it is
+independent of arity, $\Sigma^0_1$-complete and strictly weaker
+than \cref{eq:cert}.
+\end{theorem}
+
+\subsection{Enumerating with a fixed output position}
+
+Use the levels $L_n$ and $\grow$ of \cref{sec:cert}. Define
+\begin{align*}
+ C&=[t,u,f]\,f\,t\,u,&
+ D&=[d,l]\,l\,C\,(d\,d\,(\grow\,l)),&
+ q_0&=D\,D\,L_0,\\
+ G&=[q]\,q\,K,&
+ P&=[q]\,q\,(K\,I).
+\end{align*}
+In this section $C$ is a list cell. One unfolding gives
+$D\,D\,L_n\steps L_n\,C\,(D\,D\,L_{n+1})$. It produces the
+items of level $n$ with an unevaluated tail for the next level.
+A cell $C\,t\,u$ gives $t$ under $G$ and $u$ under $P$. In
+particular, reducing the initial fold and following the tail three
+times gives a cell with first entry $Z$.
+
+For bookkeeping allow a walk consisting of ordinary reductions
+and skips $C\,t\,u\rightsquigarrow u$ at the root. Every closed
+tree $t$ occurs at a cell reached by a finite walk from $q_0$.
+Indeed the fold of each level reduces to its finite list of cells
+followed by the given tail. This follows by induction from the two
+nested loops in \cref{sec:cert}. Skip earlier levels and the finite
+prefix before $t$ in its level. The skip is not a reduction rule.
+We implement it below.
+
+\begin{proof}[Proof of sufficiency in \cref{thm:applied}]
+Let $Y$ carry $q$ when $Y\,f\steps K\,K\,(f\,q)$ for every closed
+$f$. Then $Y$ also carries any ordinary reduct of $q$. Put
+\begin{align*}
+ Y_0&=[g]\,K\,K\,(g\,q_0),&
+ F&=[y,g]\,y\,(S\,(K\,g)\,P),\\
+ H&=[h,y]\,K\,(h\,h)\,(y\,G)\,(b\,(F\,y)),&
+ X&=H\,H\,Y_0 .
+\end{align*}
+Initially $Y_0$ carries $q_0$. If $Y$ carries $q$, then $V=F\,Y$
+carries $P\,q$, since $S\,(K\,f)\,P\,q\steps f\,(P\,q)$.
+The first path in \cref{eq:applied} gives $b\,V\,f\steps V\,f$
+by substitution. Thus $b\,V$ also carries $P\,q$, without
+requiring $b\,V\steps V$.
+
+Unfold $H\,H\,Y$ once. To skip, contract the indicated $K$ redex:
+\[
+ H\,H\,Y\steps K\,(H\,H)\,(Y\,G)\,(b\,V)
+           \longrightarrow H\,H\,(b\,V).
+\]
+At $q=C\,t\,u$ the new carrier therefore carries $u$.
+By induction every walk to a cell can be followed in this way.
+
+To display its entry, keep that same redex. The second path
+in \cref{eq:applied} gives
+$b\,V\steps R[V/v]\steps R_0$. Indeed, in a clause $v\,u$ we have
+$V\,(u[V/v])\steps K\,K\,((u[V/v])\,(P\,q))\to K$.
+The argument may contain further copies of $V$. The other clauses
+follow by induction. Since $Y\,G\steps K\,K\,t$, the endpoint is
+\[
+                 K\,(H\,H)\,(K\,K\,t)\,R_0 .
+\]
+All parts except $t$ are fixed and closed.
+\end{proof}
+
+\subsection{Comparison and examples}
+
+\begin{proof}[Remaining claims of \cref{thm:applied}]
+Apply the delayed simulation of \cref{thm:delay} to the two paths
+separately. No pure closed box can occur in $v\,g$. In $R$, a box
+can replace a subtree without $v$ by $Z$. This preserves coverage,
+since no box can contain a $v\,u$ node. Thus the same $b$ works in
+the unary system, though the endpoint may change. The converse is
+unary inclusion.
+
+Every old certificate gives \cref{eq:applied} by applying its first
+path to $g$. For strictness take $b=Z\,I$ in \cref{thm:copies}.
+The live choice sends $b\,v$ to $S\,(K\,v)\,I$, which gives
+$v\,g$ on $g$. That intermediate tree is not covered. The other
+choice gives the covered tree $\Omega\,I\,(v\,\Omega)\,(v\,G)$,
+with the reader of \cref{sec:copies}. The earlier theorem excludes
+complete erasure. Enumerate finite witnesses for the upper bound.
+Use $M=T$ of \cref{lem:machine} for hardness. Halting implies the
+old certificate by direct generation. Divergence rules out even
+generation in context.
+\end{proof}
+
+\begin{example}\label{ex:small}
+No state reader need occur in the switch. Put
+\[
+ B=S\,(K\,\Omega)\,(S\,I\,(K\,\Omega)),\qquad M=E\,(E\,I\,I)\,B.
+\]
+Take $b=Z$. One choice gives $Z\,v\steps v$, the other gives
+$Z\,v\steps B\,v\steps\Omega\,(v\,\Omega)$. The remnant is
+$\Omega\,K$. This one occurrence in the stopping program suffices
+because the caller keeps its own copy for display.
+\end{example}
+
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh} at the root~\cite{project} with Git, Python 3.9+ and
 Lean 4.36.0. It fetches Peng's library~\cite{upstream}, audits dependencies
 and axioms and replays exports with Lean and Nanoda. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
-lists each root. The union is
+covers the earlier roots. The current
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/four-axioms.txt}{four-letter audit}
+includes thirty further roots. The union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -933,13 +1217,36 @@ The proofs of \href{https://github.com/mhenglein/TLCA-10-uniform-universal-gener
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L12-L98}{tagged targets}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L100-L161}{finite cover} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L163-L286}{alphabet comparison} give \cref{thm:delay,cor:one}.
 
+\paragraph{The applied-variable test.}
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/CarrierStream.lean\#L9-L97}{stream and coverage proof}
+uses the earlier level definitions. In
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L12-L38}{\texttt{Carrier.Test}},
+variables 0 and 1 stand for $v,g$. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L41-L104}{carrier invariant},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L108-L151}{\texttt{follow}, \texttt{output} and \texttt{generates}}
+give the literal path and both pattern conventions.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L155-L216}{transfer and controls},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L217-L253}{small example} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L254-L260}{\texttt{machine}}
+check the two arities, \cref{ex:small} and the equivalence with
+halting on compiled configurations. The strict separation still
+uses the paper obstruction in \cref{thm:copies}.
+
 \paragraph{Paper proofs.} The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{one-pattern lemma}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{thirteen-query argument}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{one-live-alternative obstruction} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
-These deductions, \cref{thm:copies} and \cref{cor:hidden} remain
-unformalized. A different enumerable test could still work.
+These deductions, \cref{thm:copies,cor:hidden} and
+\cref{sec:common} are paper arguments.
+
+Run \texttt{python3 experiments/check\_letters.py} for a finite
+check of 207 paths across the nine systems of \cref{thm:common}
+with $T=I$. This does not check unbounded coverage or the negative
+claims.
+
+Necessity of \cref{eq:applied} for the nullary system would settle
+both problems at $\Sigma^0_1$ by unary inclusion and \cref{thm:applied}.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
 $\Sigma^0_3$ remains open for each switch.
 

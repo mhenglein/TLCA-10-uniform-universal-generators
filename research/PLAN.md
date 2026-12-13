@@ -50,3 +50,6 @@
 48. A048 reconstructs the two-copy argument from the manuscript and compares the first seven papers in its review scope against their previous editions before reading proof code.
 49. A049 independently checks the formal definitions, exact scope of the choice and deterministic papers, and the two readings of marked terms.
 50. A050 checks whether halting hardness persists for idle inputs when neither choice exposes a bare letter and neither switch passes the erasure test. Separate the program-indexed family from all inputs satisfying the three promises.
+51. A051 tests one idle competitor against all three letters, even when variable responses and erasure both fail. Check the dark-subtree projection and 207 visits to concrete targets in E051.
+52. A052 keeps the output in the caller and supplies an argument to each remaining state variable. Sufficiency is proved. To decide necessity, test whether every successful nullary input allows two such paths.
+53. A053 implements the lazy stream, the fixed output and the two open paths in Lean. Check the transfer separately on each path, then the halting equivalences, negative controls and fresh replay.

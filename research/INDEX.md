@@ -206,6 +206,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test whether a concealed output can be restricted independently of the caller.
 
+- [A051: One idle competitor for all three letters](../research/approaches/A051.md) (completed)
+  - Owner: mhenglein
+  - Next: Test the one-letter case when applying the retained variable also fails.
+
+- [A052: Supply a surviving variable with an argument](../research/approaches/A052.md) (active)
+  - Owner: mhenglein
+  - Next: Is this test necessary for every successful nullary input?
+
+- [A053: Formalize the stream and the test in Lean](../research/approaches/A053.md) (completed)
+  - Owner: mhenglein
+  - Next: Retain both switches and a literal target in future controls.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -290,7 +302,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C028: Bounds for the two SKI switches](../research/claims/C028.md) (established)
   - Owner: mhenglein
-  - Next: Determine the degree outside the erasure test. The C050 reduction still gives a first-jump lower bound.
+  - Next: Determine whether context generation forces the applied-variable test, or find a generator outside it.
 
 - [C029: A finite erasure test suffices](../research/claims/C029.md) (established)
   - Owner: mhenglein
@@ -352,9 +364,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Seek matching bounds for arbitrary inputs outside the erasure test.
 
+- [C051: Halting with one removable letter and no erasure](../research/claims/C051.md) (established)
+  - Owner: mhenglein
+  - Next: Seek an upper bound for arbitrary competitors with no response.
+
+- [C052: A weaker finite sufficient test, complete at the first jump](../research/claims/C052.md) (established)
+  - Owner: mhenglein
+  - Next: Try to separate the test from generation in context.
+
+- [C053: Checked generation, arity transfer and halting for the applied-variable test](../research/claims/C053.md) (established)
+  - Owner: mhenglein
+  - Next: Use the same specification when testing necessity.
+
 ## Experiments
 
-No records yet.
+- [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
+  - Owner: mhenglein
+  - Next: Repeat for changes to the stopping program.
 
 ## Questions
 

@@ -1011,7 +1011,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "mhenglein",
-      "next_step": "Determine the degree outside the erasure test. The C050 reduction still gives a first-jump lower bound.",
+      "next_step": "Determine whether context generation forces the applied-variable test, or find a generator outside it.",
       "depends_on": [
         "A028",
         "C023",
@@ -1834,6 +1834,165 @@
         "four/four.pdf",
         "weak/Mixed.lean",
         "weak/SharpMachine.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A051",
+      "title": "One idle competitor for all three letters",
+      "status": "completed",
+      "path": "research/approaches/A051.md",
+      "owner": "mhenglein",
+      "next_step": "Test the one-letter case when applying the retained variable also fails.",
+      "depends_on": [
+        "C043",
+        "C044",
+        "C050"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "Halting with one removable letter and no erasure",
+      "status": "established",
+      "path": "research/claims/C051.md",
+      "owner": "mhenglein",
+      "next_step": "Seek an upper bound for arbitrary competitors with no response.",
+      "depends_on": [
+        "A051",
+        "C030",
+        "C033",
+        "C040",
+        "C042",
+        "C043",
+        "C044"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_letters.py",
+        "results/letters.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "E051",
+      "title": "Replay 207 literal output visits",
+      "status": "completed",
+      "path": "experiments/records/E051.md",
+      "owner": "mhenglein",
+      "next_step": "Repeat for changes to the stopping program.",
+      "depends_on": [
+        "A051"
+      ],
+      "evidence": [
+        "experiments/check_letters.py",
+        "results/letters.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A052",
+      "title": "Supply a surviving variable with an argument",
+      "status": "active",
+      "path": "research/approaches/A052.md",
+      "owner": "mhenglein",
+      "next_step": "Is this test necessary for every successful nullary input?",
+      "depends_on": [
+        "C029",
+        "C040",
+        "C044"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Carrier.lean",
+        "weak/CarrierStream.lean",
+        "weak/four-axioms.txt",
+        "results/carrier.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "A weaker finite sufficient test, complete at the first jump",
+      "status": "established",
+      "path": "research/claims/C052.md",
+      "owner": "mhenglein",
+      "next_step": "Try to separate the test from generation in context.",
+      "depends_on": [
+        "A052",
+        "C029",
+        "C030",
+        "C033",
+        "C040",
+        "C044"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Carrier.lean",
+        "weak/CarrierStream.lean",
+        "weak/four-axioms.txt",
+        "results/carrier.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A053",
+      "title": "Formalize the stream and the test in Lean",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "mhenglein",
+      "next_step": "Retain both switches and a literal target in future controls.",
+      "depends_on": [
+        "C052"
+      ],
+      "evidence": [
+        "weak/Carrier.lean",
+        "weak/CarrierStream.lean",
+        "weak/four-axioms.txt",
+        "results/carrier.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "Checked generation, arity transfer and halting for the applied-variable test",
+      "status": "established",
+      "path": "research/claims/C053.md",
+      "owner": "mhenglein",
+      "next_step": "Use the same specification when testing necessity.",
+      "depends_on": [
+        "A053",
+        "C030",
+        "C033",
+        "C040"
+      ],
+      "evidence": [
+        "weak/Carrier.lean",
+        "weak/CarrierStream.lean",
+        "weak/four-axioms.txt",
+        "results/carrier.log",
+        "weak/FourAudit.lean"
       ],
       "reviews": [
         "reviews/four.md"

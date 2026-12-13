@@ -105,7 +105,7 @@ Run `./weak/verify.sh`. The [paper](../degree/degree.pdf) classifies the two exi
 | [Mixed](Mixed.lean) | The common-ancestor obstruction and an idle family with no direct generator. |
 | [Pack](Pack.lean) | Literal affine substitution, two-library lookup and token reductions. |
 
-For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../research/claims/C044.md) refutes necessity of the finite test on paper. The exact context degrees remain open. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.
+For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../research/claims/C044.md) refutes necessity of the finite erasure test on paper. The exact context degrees remain open. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.
 
 ### Distinct identity implementations
 
@@ -114,3 +114,7 @@ For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../resea
 ### Response tests and switch arity
 
 [HeadChoice](HeadChoice.lean) proves the two finite tests in [Section 6](../four/four.pdf#page=5). [Delay](Delay.lean) transfers open responses. [Alphabet](Alphabet.lean) compares target alphabets for the same source, including a single pattern obtained from a finite cover. These 47 additional roots bring FourAudit to 137 and the combined count to 326. The [clean replay](../results/response.log) verifies the same three axioms and 191 upstream names. Both kernels accepted 4,893 declarations. The arithmetic hierarchy conclusions remain on paper.
+
+### Keeping the output in the caller
+
+[CarrierStream](CarrierStream.lean) and [Carrier](Carrier.lean) prove the new [two-path criterion](../four/four.pdf#page=15) sufficient. See [C053](../research/claims/C053.md) for the exact assumptions. The closed stream includes Z, and each skip is implemented by actual reductions. The first path preserves the call. The second produces a fixed remnant when the state is supplied. The 30 new roots bring FourAudit to 167 and the combined count to 356. The [clean replay](../results/carrier.log) verifies the same three axioms and 191 upstream names. Lean accepted the export and Nanoda checked 4,958 declarations. Necessity is open.
