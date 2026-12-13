@@ -2,6 +2,16 @@
 
 Can one term reduce to a fixed expression containing any closed term you choose? [Xuyang Peng solved TLCA 10](https://hexagonmath.org/pdf/2612.01327v1#page=2) in December 2026.
 
+## How hard is it to find a fixed context?
+
+**One hole and repeated holes are both Σ⁰₃-complete.** This is the third Turing jump. The tests can disagree on a particular table, but they have the same degree of undecidability. Each exact positive hole count has that degree too. Given the source and pattern, checking that pair is Π⁰₂-complete, one jump lower.
+
+[Four-page paper](degree/degree.pdf) · [Read online](degree/README.md) · [Full proof](degree/details.md) · [Lean equivalences](weak/RowResult.lean#L41-L96) · [Independent readings](reviews/degree.md) · [Clean replay](results/degree.log)
+
+The printer can build any tree. To finish it needs enough pulses from a program on one fixed input. A countdown that gives exactly i pulses on input i will always fall short for some tree. A program that keeps signalling on one input succeeds. The proof handles every possible source, including terms built from the printer's own helpers.
+
+For hardness we can fix the alphabet and every choice rule. Only the number of zeros in one deterministic rule varies. Even with unrestricted sources, [no computable bound](research/claims/C024.md) on the smallest working context exists. Lean checks the [program-to-table reduction](research/claims/C025.md). The [arithmetic hierarchy proof](research/claims/C023.md) uses ordinary computability. Run `./weak/verify.sh` with Git, Python 3.9+ and Lean 4.36.0.
+
 ## What changes when a symbol has several rules?
 
 **There is no algorithm that decides the question in general.** Four symbols suffice, even when every symbol takes at least one argument. Keep the usual S, K and I. Give Z the two rules below, where M is any closed SKI tree.
@@ -24,7 +34,7 @@ In the last row, reductions preserve the parity of the B leaves. Filling one hol
 
 **[All 1,024 two-symbol tables](choice/binary.md)** with bodies of one or two leaves have a short counting proof. After removing duplicate and identity rules, 639 admit a direct generator, 79 need a surrounding context but only one hole, 2 require repeated holes and 304 fail all three tests. The two exceptions differ only by swapping A and B. [Check every table](choice/check_binary.py).
 
-[Exact scope](research/claims/C015.md) · [Machine model](weak/Machine.lean) · [All 142 audited statements](weak/README.md#competing-rules)
+[Exact scope](research/claims/C015.md) · [Machine model](weak/Machine.lean) · [Earlier 142 statements](weak/README.md#competing-rules)
 
 ## Which systems work with one rule per symbol?
 

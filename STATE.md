@@ -2,6 +2,12 @@
 
 [Peng settled TLCA 10](sources/README.md). This repository studies shorter proofs and stronger results in weak combinatory logic. The [classification paper](classification/classification.pdf) gives an exact test for finite deterministic presentations. [Clean replay of 79 roots](results/classification.log) · [Reviews](reviews/classification.md).
 
+The [degree paper](degree/degree.pdf) gives matching upper and lower bounds. [Replay of 189 roots](results/degree.log) · [Independent readings](reviews/degree.md).
+
+- [C023](research/claims/C023.md) classifies one hole, repeated holes and every exact positive count as Σ⁰₃-complete. Checking a supplied pair is Π⁰₂-complete.
+- [C024](research/claims/C024.md) rules out computable bounds on the smallest working pattern, even with arbitrary sources.
+- [C025](research/claims/C025.md) proves the equivalences in Lean for arbitrary pulse programs. The fixed search controller and hierarchy facts are ordinary mathematics. Only the length of a prefix in one deterministic rule needs to vary.
+
 The [competing-rule paper](choice/choice.pdf) separates a decidable ground fragment from an undecidable decision problem. [Clean replay of 142 roots](results/choice.log) · [Reviews](reviews/choice.md).
 
 - [C015](research/claims/C015.md) separates closed bare generation, single and repeated holes and gives the decision boundary.
@@ -21,6 +27,6 @@ The [competing-rule paper](choice/choice.pdf) separates a decidable ground fragm
 
 ## Limits
 
-C010 resolves the classification for one unconditional rule of fixed arity per symbol. There is no remaining case in that grammar. The empty signature works vacuously for open sources. For competing rules C015 settles whether a general decision procedure exists. The exact complexity of Single and Uniform below their direct Σ⁰₃ upper bound remains open here. Pattern matching and strong reduction are separate questions. The finite list in C006 remains existential. The original problem statement is unchanged.
+C010 resolves the classification for one unconditional rule of fixed arity per symbol. There is no remaining case in that grammar. The empty signature works vacuously for open sources. For competing rules C015 settles whether a general decision procedure exists. C023 proves the matching Σ⁰₃ lower bound. The minimum alphabet size for this hardness result is unresolved here. Pattern matching and strong reduction are separate questions. The finite list in C006 remains existential. The original problem statement is unchanged.
 
 [Issues](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues?q=is%3Aissue) record ownership and revisions. The [paper](negative/ranks.pdf) follows the finite tests. The [comparison](research/approaches/A005.md) explains the difference in scope. No priority claim is made.

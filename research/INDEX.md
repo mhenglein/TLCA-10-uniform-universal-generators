@@ -94,6 +94,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Check the limits of the first split argument for larger bodies.
 
+- [A023: Exact degrees for Single and Uniform](../research/approaches/A023.md) (completed)
+  - Owner: mhenglein
+  - Next: Distinguish a given witness from the search for a witness.
+
+- [A024: Test finite certificates for contexts](../research/approaches/A024.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the context obstruction separate from any proposed source bound.
+
+- [A025: Count payments with an inert sibling](../research/approaches/A025.md) (completed)
+  - Owner: mhenglein
+  - Next: Use arbitrary sources when testing any proposed simplification.
+
+- [A026: State the two index problems and audit the boundary](../research/approaches/A026.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the hierarchy argument separate from the kernel-checked reduction.
+
+- [A027: Vary one deterministic body over a fixed alphabet](../research/approaches/A027.md) (completed)
+  - Owner: mhenglein
+  - Next: Ask how small the fixed alphabet can be.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -142,7 +162,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C015: The decision boundary with competing rules](../research/claims/C015.md) (established)
   - Owner: mhenglein
-  - Next: Determine whether Single or Uniform has a tighter arithmetical bound.
+  - Next: Use C023 for exact degrees and C018 for the decidable ground fragment.
 
 - [C016: The marker bound survives dark alternatives](../research/claims/C016.md) (established)
   - Owner: mhenglein
@@ -163,6 +183,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C022: Exactly two binary tables need repeated holes](../research/claims/C022.md) (established)
   - Owner: mhenglein
   - Next: Keep the count for labelled normalized tables separate from a count modulo permutations.
+
+- [C023: Exact degrees for one and repeated holes](../research/claims/C023.md) (established)
+  - Owner: mhenglein
+  - Next: Determine whether the four-symbol undecidable fragment already has this degree.
+
+- [C024: No computable bound on the smallest successful pattern](../research/claims/C024.md) (established)
+  - Owner: mhenglein
+  - Next: Do not infer a lower bound on source size from this estimate.
+
+- [C025: A productive input is equivalent to generation](../research/claims/C025.md) (established)
+  - Owner: mhenglein
+  - Next: Test whether the two symbols with competing rules can be combined.
 
 ## Experiments
 

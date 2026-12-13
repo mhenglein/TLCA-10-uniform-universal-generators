@@ -700,7 +700,7 @@
       "status": "established",
       "path": "research/claims/C015.md",
       "owner": "mhenglein",
-      "next_step": "Determine whether Single or Uniform has a tighter arithmetical bound.",
+      "next_step": "Use C023 for exact degrees and C018 for the decidable ground fragment.",
       "depends_on": [
         "A015",
         "C010",
@@ -780,6 +780,179 @@
       ],
       "reviews": [
         "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A023",
+      "title": "Exact degrees for Single and Uniform",
+      "status": "completed",
+      "path": "research/approaches/A023.md",
+      "owner": "mhenglein",
+      "next_step": "Distinguish a given witness from the search for a witness.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [
+        "research/claims/C023.md",
+        "weak/DegreeAudit.lean",
+        "results/degree.log"
+      ],
+      "reviews": [
+        "reviews/degree.md"
+      ]
+    },
+    {
+      "id": "A024",
+      "title": "Test finite certificates for contexts",
+      "status": "completed",
+      "path": "research/approaches/A024.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the context obstruction separate from any proposed source bound.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [
+        "research/claims/C024.md",
+        "weak/DegreeBound.lean"
+      ],
+      "reviews": [
+        "reviews/degree.md"
+      ]
+    },
+    {
+      "id": "A025",
+      "title": "Count payments with an inert sibling",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "mhenglein",
+      "next_step": "Use arbitrary sources when testing any proposed simplification.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [
+        "weak/Row.lean",
+        "weak/RowCost.lean",
+        "weak/RowChecks.lean"
+      ],
+      "reviews": [
+        "reviews/degree.md"
+      ]
+    },
+    {
+      "id": "A026",
+      "title": "State the two index problems and audit the boundary",
+      "status": "completed",
+      "path": "research/approaches/A026.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the hierarchy argument separate from the kernel-checked reduction.",
+      "depends_on": [
+        "A023",
+        "A024",
+        "A025",
+        "A027"
+      ],
+      "evidence": [
+        "degree/README.md",
+        "degree/details.md",
+        "degree/degree.pdf",
+        "degree/render.py"
+      ],
+      "reviews": [
+        "reviews/degree.md"
+      ]
+    },
+    {
+      "id": "A027",
+      "title": "Vary one deterministic body over a fixed alphabet",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "mhenglein",
+      "next_step": "Ask how small the fixed alphabet can be.",
+      "depends_on": [
+        "A025"
+      ],
+      "evidence": [
+        "weak/RowFixed.lean",
+        "weak/RowTable.lean"
+      ],
+      "reviews": [
+        "reviews/degree.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "Exact degrees for one and repeated holes",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "mhenglein",
+      "next_step": "Determine whether the four-symbol undecidable fragment already has this degree.",
+      "depends_on": [
+        "A023",
+        "A026",
+        "C025"
+      ],
+      "evidence": [
+        "degree/README.md",
+        "degree/details.md",
+        "degree/degree.pdf",
+        "weak/RowResult.lean",
+        "weak/RowFixed.lean",
+        "results/degree.log",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/degree.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "No computable bound on the smallest successful pattern",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "mhenglein",
+      "next_step": "Do not infer a lower bound on source size from this estimate.",
+      "depends_on": [
+        "A024",
+        "C023",
+        "C025"
+      ],
+      "evidence": [
+        "weak/DegreeBound.lean",
+        "degree/README.md",
+        "results/degree.log"
+      ],
+      "reviews": [
+        "reviews/degree.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "A productive input is equivalent to generation",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether the two symbols with competing rules can be combined.",
+      "depends_on": [
+        "A025",
+        "A027",
+        "C015"
+      ],
+      "evidence": [
+        "weak/Row.lean",
+        "weak/RowPrint.lean",
+        "weak/RowStage.lean",
+        "weak/RowGuard.lean",
+        "weak/RowCost.lean",
+        "weak/RowTable.lean",
+        "weak/RowResult.lean",
+        "weak/RowChecks.lean",
+        "weak/RowFixed.lean",
+        "weak/DegreeAudit.lean",
+        "weak/degree-axioms.txt",
+        "results/degree.log"
+      ],
+      "reviews": [
+        "reviews/degree.md"
       ]
     }
   ]

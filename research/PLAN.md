@@ -22,3 +22,8 @@
 20. A020 tests whether the fourth symbol must be nullary. Check both unary bodies and the direction of simulation.
 21. A021 implements saturation, returns witnesses and compares against direct ground reductions.
 22. A022 counts the two-symbol binary case by hand. Compare each of the 1,024 labelled rule tables with saturation.
+23. A023 classifies existence and supplied witnesses separately. Check the effective coding and the quantifier order.
+24. A024 tests finite certificate schemes. Prove the stronger obstruction for patterns of bounded size, even with arbitrary sources.
+25. A025 compiles productive inputs into generation. Account for every printer action on all terms, then test silent, perpetual and finite countdown runs.
+26. A026 reconstructs the argument from the original problem, audits both proof boundaries and verifies the paper, links and rendered PDF.
+27. A027 fixes the alphabet, states and both branching rows. Check an arbitrary number of leading zeros in just one deterministic body.
