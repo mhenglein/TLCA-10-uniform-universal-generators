@@ -16,7 +16,7 @@ export PATH="$prefix/bin:$PATH"
 mkdir -p build
 export LEAN_PATH="$PWD/build:$PWD/source/.lake/build/lib/lean"
 lean -DwarningAsError=true --root=../trace -o build/Rigidity.olean ../trace/Rigidity.lean > build/Rigidity.log
-for m in Budget Events Project Detour Lift Controls; do
+for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled Boundary Compiler Signatures Examples Audit; do
   lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
 done
 cat build/Rigidity.log build/Lift.log
@@ -26,7 +26,13 @@ for root in $roots; do
 done
 leanexport Lift -- $roots > build/weak.ndjson
 python3 dependencies.py build/weak.ndjson
-leanchecker --from-export build/weak.ndjson
-nanoda_bin ../trace/nanoda.json < build/weak.ndjson > build/nanoda.log
+# Audit the original proof separately, then replay the shared dependencies only once.
+diff -u extension-axioms.txt build/Audit.log
+cat build/Audit.log
+extra=$(awk -F"'" '{print $2}' extension-axioms.txt)
+leanexport Audit -- $roots $extra > build/full.ndjson
+python3 dependencies.py build/full.ndjson --extensions
+leanchecker --from-export build/full.ndjson
+nanoda_bin ../trace/nanoda.json < build/full.ndjson > build/nanoda.log
 cat build/nanoda.log
 grep -Eq '^Checked [0-9]+ declarations with no errors$' build/nanoda.log

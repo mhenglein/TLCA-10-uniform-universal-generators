@@ -20,12 +20,18 @@ with open(sys.argv[1], encoding="utf-8") as stream:
 
 roots = {"RankProof.noSK", "RankProof.noSKI", "RankProof.contextRank",
          "RankProof.markerBound", "Trace.detour", "Trace.firstBound"}
+expected = set(pathlib.Path("weakcl.txt").read_text(encoding="utf-8").splitlines())
+if sys.argv[2:] == ["--extensions"]:
+    inventory = pathlib.Path("extension-axioms.txt").read_text(encoding="utf-8").splitlines()
+    roots.update(line.split("'")[1] for line in inventory)
+    if len(roots) != 36:
+        sys.exit("Expected 6 original and 30 additional distinct roots")
+    expected.update(pathlib.Path("extension-names.txt").read_text(encoding="utf-8").splitlines())
 if missing := roots - theorems:
     sys.exit(f"Missing theorem roots: {sorted(missing)}")
 if axioms != {"Classical.choice", "Quot.sound", "propext"}:
     sys.exit(f"Unexpected axioms: {sorted(axioms)}")
 actual = {s for s in names.values() if s.startswith("WeakCL.")}
-expected = set(pathlib.Path("weakcl.txt").read_text(encoding="utf-8").splitlines())
 if actual != expected:
     sys.exit(f"Review changed WeakCL names: {sorted(actual ^ expected)}")
 print(f"Verified {len(roots)} roots, {len(axioms)} axioms and {len(actual)} WeakCL names.")
