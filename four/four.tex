@@ -856,9 +856,9 @@ Treat one occurrence at a time. For the second choice the
 translated successor is convertible to
 the surrounding term containing $b$, even before the selector
 finishes computing. Pull either observation back by conversion and
-then by \cref{lem:read} to the term containing $a$. The same argument
-covers a bare nullary choice and an applied unary choice since the
-argument can be part of the surrounding context.
+then by \cref{lem:read} to the term containing $a$. We need no conversion
+between $a$ and $b$. Every unary path is a nullary path by firing
+$Z$ under application.
 
 Iterate backwards separately from a supposed variable response and
 a reduct omitting that variable. Their translations would give both
@@ -886,10 +886,11 @@ This suffices for the backward argument of \cref{lem:read} at each
 individual choice, even on paths that never finish computing $T$.
 Thus no certificate exists.
 
-On divergence $T\,B$ is dark. The second alternative reduces to it
-and hence is dark. By \cref{lem:mixed} no nullary witness exists.
-Any unary path is simulated by nullary steps under application.
-Sufficiency rules out a certificate in either system.
+On divergence $T\,B$ is dark by closure under application.
+Darkness pulls back to the second alternative by confluence
+(\cref{sec:dark}). By \cref{lem:mixed} even open sources and fixed
+parts fail for nullary choice, hence also for unary choice.
+Sufficiency excludes both certificates.
 
 To test for bare letters, apply each ordinary alternative to fresh,
 distinct $x,y$. The first reaches the normal form $x\,(S\,(K\,y)\,I)$.
@@ -899,20 +900,18 @@ the idle normal forms $x,x\,y,S\,x\,y$, respectively. Confluence
 excludes all three letters. The comparison uses literal weak reduction.
 In particular $S\,(K\,y)\,I$ cannot be identified with $y$.
 
-By \cref{prop:counts} the reduction covers each count. With a program
-and configuration as input, the resulting index set is precisely the
-halting set. No upper bound at the first jump for all parameters
-satisfying the promises follows.
+For each program and configuration and each $k\ge1$, either switch
+admits $k$-hole generation exactly on halting by \cref{prop:counts}.
+This gives a first-jump upper bound only for this indexed family.
 \end{proof}
 
 \section{Verification and the remaining degree question}
 
-Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
-Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
-library~\cite{upstream}, checks the dependency and axiom inventories and
-replays the exports with Lean and Nanoda. The
+Run \texttt{./weak/verify.sh} at the root~\cite{project} with Git, Python 3.9+ and
+Lean 4.36.0. It fetches Peng's library~\cite{upstream}, audits dependencies
+and axioms and replays exports with Lean and Nanoda. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
-lists the exact assumptions by root. The combined inventory is
+lists each root. The union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -923,13 +922,11 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Mixed.lean}{mixed projection} give the obstructions in \cref{sec:dark}.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SharpStop.lean}{head-time bound}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SharpMachine.lean}{machine lemma},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Sharp.lean}{switch reductions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Mixed.lean}{idle family} cover
-program configurations. The external tape coding and hierarchy
-conclusions remain ordinary mathematics.
+program configurations. Tape coding and hierarchy bounds are on paper.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/Lift.lean\#L97-L103}{ordinary marker bound}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/UnaryChoice.lean\#L40-L65}{unary inclusion},
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L74-L121}{simulation} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L244-L263}{identity results} check the
-general nullary result of \cref{thm:identity} and both switches at
-$g=K\,I$. The proofs of \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L60-L116}{response separation},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L74-L121}{simulation} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L244-L263}{identity results} check \cref{thm:identity}, including both switches at $g=K\,I$.
+The proofs of \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L60-L116}{response separation},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L156-L225}{direct generation} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L228-L307}{erasure} include
 \texttt{iff\_bare} and \texttt{iff\_exit}. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L23-L151}{delayed steps}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L154-L229}{responses},
@@ -943,9 +940,8 @@ uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
 These deductions, \cref{thm:copies} and \cref{cor:hidden} remain
 unformalized. A different enumerable test could still work.
-The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{open question} is to close the gap between
-$\Sigma^0_1$-hardness and the $\Sigma^0_3$ upper bound for each
-restricted switch.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
+$\Sigma^0_3$ remains open for each switch.
 
 Codex assisted with research, writing and review.
 
