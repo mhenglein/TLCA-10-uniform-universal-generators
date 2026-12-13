@@ -25,7 +25,9 @@ The nullary problem has the combined Turing degree of the unary one
 and three fixed-letter problems. One idle competitor gives a common
 halting reduction for all three. A new sufficient test lets a stopping
 branch keep the variable if it supplies an argument to it. This test
-is also $\Sigma^0_1$-complete. This working paper leaves both
+is also $\Sigma^0_1$-complete. For a fixed letter against a branch
+with no idle reduct on one fresh argument, the test is exact.
+This working paper leaves both
 exact degrees between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
 \end{abstract}
 
@@ -937,9 +939,12 @@ ordinary alternative by any closed ordinary term. Every source that
 generates in context still does so, possibly in a different context.
 \end{lemma}
 \begin{proof}
-Each time the alternative is chosen, box the specified subtree and
-use the replacement as its image. Start with no boxes. A box stays
-pure and dark. Ignore internal steps. No box can supply a proper
+Start with no boxes. Each time the alternative is chosen, place
+a box around the specified subtree. In the original term each box
+contains a reduct of the designated subtree, hence stays pure
+and dark. In the image it stands for the fixed replacement, on
+which no darkness is assumed. An internal step changes only the
+original contents, so the image need not move. No box can supply a proper
 function prefix of a crossing redex, since such a prefix is idle.
 External steps carry the boxes with their arguments, copying and
 discarding them as required. This simulates the path from the same
@@ -947,7 +952,8 @@ source in the modified system.
 
 Use one hole by \cref{prop:counts}. Request targets in which each
 leaf $c$ is replaced by $K\,c\,Z$. A box cannot contain a tag since
-it has no $Z$. Every pure subtree in a tag is idle. The entire
+it has no $Z$. Nor can it occupy a pure subtree of a tag. Each
+such subtree is a letter or $K\,c$, hence idle. The entire
 encoded target therefore survives. There are only finitely many
 images of each fixed sibling, obtained by replacing disjoint subtrees.
 Decode the tags and use \cref{lem:cover} with $e=K\,Z$.
@@ -1029,7 +1035,9 @@ This preserves substitution, simulation and free-name inclusion.
 Take $p_i=x_i$, $q=y\,s$ and $r=y\,G^*$ under the four binders.
 The first reading is beta-convertible to $B^*$ and hence to $L^*$,
 since $L^*$ converts to $\lambda u.B^*\,u$. Here the bracket
-translation of $B$ gives $B^*=_\beta\lambda z.J$. Thus
+translation of $B$ gives $B^*=_\beta\lambda z.J$, where $z$
+names the first input and $J$ includes the three other binders
+and the body. Thus
 $\lambda u.(\lambda z.J)\,u\to_\beta\lambda u.J[u/z]$ is a
 renaming of that abstraction. The second reading
 \[
@@ -1075,7 +1083,8 @@ the following grammar, where $u$ is arbitrary:
 \]
 Thus $v\,(v\,v)$ is covered, but $K\,v$ is not.
 For a covered tree let $R_0$ result from replacing every outermost
-$v\,u$ in this grammar by $K$, without entering $u$.
+$v\,u$ in this grammar by $K$, without entering $u$. Thus $R_0$
+is closed.
 The test asks for a closed $b$, a covered $R$ and two distinct
 free variables $v,g$ with
 \begin{equation}\label{eq:applied}
@@ -1187,6 +1196,348 @@ because the caller keeps its own copy for display.
 \end{example}
 
 
+\section{A sharp test after one argument}\label{sec:frames}
+
+A branch can keep several copies of its argument, use one of them
+and still leave a different one untouched. We now prove that an
+untouched copy in \emph{every} reduct prevents generation in an
+important case. Recall that a dark term has no idle reduct.
+In particular a variable head, with any number of arguments,
+would contradict darkness.
+
+\begin{theorem}\label{thm:sharpone}
+Fix $a\in\{K,S,I\}$ and a closed ordinary $B$. Assume that $B\,x$
+is dark for a fresh variable $x$. The following are equivalent:
+\begin{enumerate}
+\item some ordinary reduct of $B\,x$ is covered with respect to $x$,
+\item $D_a(B)$ holds,
+\item $N(E\,(E\,I\,a)\,B)$ holds,
+\item $U(E\,(E\,I\,a)\,B)$ holds.
+\end{enumerate}
+Each generation assertion may use any prescribed positive hole count.
+Moreover, the test in \cref{eq:applied} is necessary and sufficient
+in these cases.
+\end{theorem}
+
+\begin{example}
+For $B=[x]\,\Omega\,x$, every reduct of $\Omega\,x$ leaves
+$x$ unapplied. A covered reduct stays covered, since a free
+variable cannot consume its argument. Thus confluence precludes
+even an earlier covered reduct of $B\,x$. For
+$B=[x]\,\Omega\,(x\,\Omega)$ the displayed reduct is covered.
+Both applications are dark. The two answers are opposite for
+each letter.
+\end{example}
+
+\begin{proof}[Positive direction of \cref{thm:sharpone}]
+In \cref{eq:applied} take the following expressions for $p(v)$:
+\[
+ \begin{array}{c|ccc}
+ a&I&K&S\\ \hline
+ p(v)& Z\,v & Z\,v\,I & Z\,V\,I
+ \end{array}
+ \qquad V=[f]\,K\,(v\,f).
+\]
+The live path sends $p(v)\,g$ to $v\,g$. For $S$ it goes through
+$V\,g\,(I\,g)$. In the other path use the covered reduct of $B\,x$.
+For $S$ replace $x$ by $V$. At each outermost occurrence of $x\,u$
+the resulting $V\,u'$ reduces to $K\,(v\,u')$, which covers even
+the copies inside $u'$. Each choice receives an argument, so the
+same two paths work with the Boolean selectors. Apply
+\cref{thm:applied,prop:counts}.
+\end{proof}
+
+For the converse we prove a more general obstruction. Our aim is
+to retain the source of each argument before two copies of it can
+take different paths. Inside a region from which no variable can
+be returned we may then restart the argument with a bounded
+collection of such sources.
+
+\subsection{Several arguments}
+
+Consider finitely many alternative rules $Z\to B$ with closed
+ordinary right sides. For each of some designated alternatives $B$
+fix a positive integer $m=m_B$ such that
+$B\,x_1\cdots x_m$ is dark on distinct fresh variables.
+In a reduct of this expression an occurrence of $x_j$ is
+\emph{untouched} if it lies outside every subterm $x_i\,u$,
+including those with $i\ne j$.
+
+\begin{theorem}\label{thm:frames}
+No source generates in a fixed positive pattern in either case below.
+\begin{enumerate}
+\item A single alternative $A$ is undesignated. For each designated
+$B$, every reduct of $B\,x_1\cdots x_m$ contains an untouched
+occurrence of each $x_j$.
+\item All alternatives are designated. There is no condition on the
+survival of the arguments.
+\end{enumerate}
+The source and fixed siblings may be open.
+\end{theorem}
+
+For $m=1$ the first hypothesis on occurrences is exactly failure
+of coverage in \cref{thm:sharpone}. This excludes $D_a(B)$.
+The two uses of \cref{lem:replace} for the selector in
+\cref{sec:letters} and unary inclusion then exclude the other two
+generation assertions. This completes the converse once we prove
+\cref{thm:frames}.
+
+\subsection{A projection retaining the input slots}
+
+Fix the ordinary image $W$ of $Z$. In case 1 use $W=A$. In
+case 2 take $H=[h,y]\,h\,h$ and $W=H\,H$, so $W\,u\steps W$
+for all $u$. We define a relation $P\mathrel{\mathcal R}t$ from
+ordinary terms to concrete terms of the system. The derivations
+are finite. The reductions on the $P$ side below are ordinary.
+
+\begin{definition}\label{def:frame}
+For a leaf $c\ne Z$ allow $P\steps c$, and for $Z$ allow
+$P\steps W$. At a structural application $t=t_1\,t_2$ require
+$P\steps P_1\,P_2$ and $P_i\mathrel{\mathcal R}t_i$.
+There is one further rule, called a frame.
+\begin{enumerate}
+\item For a designated $B$ and $0\le k\le m_B$ require
+\[
+ P\steps W\,V_1\cdots V_k,\qquad
+ B\,x_1\cdots x_k\steps Q .
+\]
+Use distinct formal variables fresh for the supplied terms.
+\item Mark disjoint occurrences of subtrees
+$s=x_i\,q_1\cdots q_j$ in $Q$, allowing $j=0$.
+Every occurrence of every $x_i$ must lie within a mark.
+\item Obtain $t$ by replacing each such $s$ with a term $t_s$
+with a subderivation $s[\vec V/\vec x]\mathrel{\mathcal R}t_s$.
+\end{enumerate}
+\end{definition}
+
+At $k=0$ this permits any reduct of the chosen $B$.
+We may always prepend an ordinary reduction on the left.
+The head of $Q$ is an ordinary primitive. If idle, it needs at most
+$m_B-k$ further arguments for a head step. Otherwise appending the
+remaining variables would give an idle reduct, contrary to darkness.
+A variable head would persist, with the same contradiction.
+In fact $Q$ cannot be a leaf, since every primitive alone responds
+to a sufficiently long list of fresh variables. Thus every frame
+can be \emph{opened} to a derivation
+\[
+                    B\,V_1\cdots V_k\mathrel{\mathcal R}t
+\]
+with a structural application at its root. Substitute in the path
+to $Q$ and assemble the unmarked syntax above the subderivations.
+
+\begin{lemma}\label{lem:keep}
+If $P\mathrel{\mathcal R}t$ and $t\to t'$, then
+$P\mathrel{\mathcal R}t'$.
+\end{lemma}
+\begin{proof}
+Induct lexicographically on maximum nesting of frames and then
+derivation size. At a choice use a new frame with $k=0$, or the
+structural image of the undesignated $A$.
+At a structural application descend for an inner step.
+For a root redex trace its proper function prefixes. If the spine
+is structural down to the primitive, expose that same primitive
+on the ordinary side and apply its rule to the projected arguments.
+The step at $S$ copies an argument derivation twice. The subsequent
+histories are independent.
+
+If a proper prefix is a frame, it is idle and its head and
+arity are those of $Q$. Suppose the redex supplies $r$ arguments
+beyond the frame. Then $k+r\le m_B$. Extend the saved list by
+the projected sources of those arguments. Append $r$ fresh
+variables to $Q$ with singleton marks for the corresponding
+argument derivations. Make the symbolic head step, transporting
+the marks in the arguments by copying or dropping them as needed.
+This builds the new frame directly, without an induction call.
+
+It remains to handle a step inside a frame. Inside a single
+mark use its subderivation. If the head and all proper prefixes
+of the redex are unmarked, contract in $Q$ and transport the marks
+in its arguments. In the remaining case a marked subtree supplies
+a proper function prefix of the redex. Enlarge this mark to the
+entire redex, subsuming any marks in the additional arguments.
+The enlarged symbolic subtree is still headed by $x_i$.
+Assemble its concrete derivation from the old marks below it
+using only structural applications. Its maximum nesting is strictly
+smaller than in the original frame. Apply induction to the concrete
+contraction there, leaving $Q$ unchanged. These cases also show that
+an internal step preserves the outer frame.
+\end{proof}
+
+By induction on the initial tree,
+$X[W/Z]\mathrel{\mathcal R}X$. Hence the same ordinary source
+projects every concrete reduct of $X$.
+
+\subsection{A family of test terms}
+
+Say an ordinary tree responds if some extension by fresh variables
+reaches a variable head. A pure tree in a frame cannot respond.
+Indeed, after adjoining $m_B-k$ fresh arguments, the symbolic
+tree is dark. Replace the marks by distinct fresh variables.
+It remains dark. An idle primitive head would survive restoration
+of the marks, and a head at a new variable would restore a head
+at $x_i$, still idle.
+
+Darkness persists under arbitrary ordinary substitution.
+A dark term has an infinite deterministic head computation.
+Each of those head steps persists under substitution, since its
+redex begins at an ordinary primitive. By head projection as in
+\cref{lem:machine} the instance therefore has no idle reduct.
+This proves the assertion
+for the actual fillings. A shorter response would persist on
+extension and a longer one contradicts darkness under application.
+
+\begin{lemma}\label{lem:leftmark}
+There are closed ordinary terms $L_i$ and a fixed $J$ such that
+$L_i\,J\steps I$, the $L_i$ are pairwise nonconvertible, all
+subtrees of $L_i\,J$ respond and the right children across the
+family form a finite set.
+\end{lemma}
+\begin{proof}
+Use the unoptimized brackets of \cref{sec:cert} and put
+\begin{align*}
+ D&=[d,n,b]\, b\,(d\,d\,(K\,n))\,n,& J&=K\,(K\,I),\\
+ L_0&=D\,D\,S,& L_{i+1}&=L_i\,K .
+\end{align*}
+Then $L_i\steps D\,D\,(K^i S)$ by induction. A final $J$ returns
+$I$, whereas a final $K\,I$ returns the distinct normal forms
+$K^i S$. Confluence separates the left factors. Only the fixed
+right child $K$ is added in each iteration.
+
+The body defining $D$ and all its subterms respond directly.
+If each subterm of $t$ responds, this remains true after a bracket
+$[x]t$. Supplying a fresh variable to the whole bracket gives a
+renaming of $t$. Induct on $t$ for the subbrackets. The only new
+partial prefix at an application, apart from primitives, is
+$S\,([x]l)$ for the left child $l$. Supply fresh $y,z$ to obtain
+$l[z/x]\,(y\,z)$. If the response of $l$ needs an argument,
+substitute $y\,z$ for its first fresh input and supply the rest
+fresh. A variable-headed argument preserves a variable head.
+If the response needs no argument, one more preserves it.
+The atomic cases use only $I,K$ and the atom. Finally $D\,D$
+responds on fresh $n,b$, and each $L_i$ responds on a fresh $b$.
+This also holds for $J$ and its subterms.
+\end{proof}
+
+Thus no frame can appear anywhere in the pure marker $L_i\,J$.
+In particular $P\mathrel{\mathcal R}L_i\,J$ requires
+$P\steps L_i\,J$ by structural projection.
+
+\subsection{Using the ordinary bounds}
+
+We recall the precise inputs from the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/extensions/factors.pdf}{finite-factor proof},
+\mbox{Sections 2--3}. Use finite pools exhausting ordinary terms,
+including variables. A move at budget $b$ contracts disjoint redexes
+whose arguments are reducts of terms in the $b$th pool. A tree
+has \emph{source budget} $b$ if it reduces by such moves to a
+reduct of a member of that pool. A fixed tree has some budget,
+and applying two trees of bounded source budget preserves a
+bound. Combine the moves under application and enlarge the pool
+to contain all applications of the two finite pools.
+
+Suppose a source of bounded budget reduces to a one-hole context
+of bounded depth filled by an application $Y$. Suppose also that
+each sibling and $Y$ itself can reduce to a member of a fixed
+finite set. This is a special case of the exit hypothesis there.
+The two factors of $Y$ lie in finitely many conversion classes.
+Moreover, for fixed $j$, the argument of $Y$ with $j$ arguments
+following it, when present, has bounded source budget.
+
+\begin{lemma}\label{lem:frameexit}
+For each fixed one-hole context $C$ there is a finite set such
+that every $P\mathrel{\mathcal R}C[L_i\,J]$ reduces to a member
+of that set, uniformly in $i$. The same holds for a fixed tree
+in place of the filled context.
+\end{lemma}
+\begin{proof}
+For a fixed tree induct on size. For a filled context induct on
+hole depth, using the fixed-tree case for siblings. The hole itself
+uses \cref{lem:leftmark}. At structural applications take products
+of finite sets. The leaf case is immediate.
+
+At a frame in case 2, $W\,V_1\cdots V_k\steps W$.
+In case 1, for each $j\le k$ some occurrence of $x_j$ in $Q$
+is untouched. Otherwise appending the remaining fresh variables
+would violate the hypothesis at $m_B$. It must be a singleton
+mark at a proper right child, so its concrete replacement $u$
+satisfies $V_j\mathrel{\mathcal R}u$. For a fixed tree $u$ is
+a proper subtree. In a filled context it is fixed, lies strictly
+inside the marker as one of its finitely many right children,
+or contains the marker in a shallower context. The induction
+therefore supplies finitely many reducts to choose from for each
+$V_j$. Combine them under $W$. Only finitely many values of $k$
+are allowed. In both cases we get the claimed bound for the
+recorded application itself, before opening the frame.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:frames}]
+Reduce to a single hole. We show that with a fixed context and a
+common source budget for $P$, only bounded $i$ can satisfy
+$P\mathrel{\mathcal R}C[L_i\,J]$. Induct on a bound on the number
+of frames along the path to the marker. This is at most the hole
+depth, since marks are proper subtrees and no frame fits inside
+the marker.
+
+Follow the path to the first frame, reducing the projections of
+fixed siblings to their finite images by \cref{lem:frameexit}.
+If there is no frame we obtain an ordinary path to a context
+filled by $L_i\,J$ with a common exit $I$. The factor bound
+gives finitely many classes for $L_i$, proving the assertion.
+
+Otherwise we obtain a context filled by $W\,V_1\cdots V_k$.
+Its exit and the surrounding sibling exits satisfy the same
+uniform hypotheses. If $k>0$, the slot bound at $k-j$ gives a
+common source budget for $V_j$, for each $1\le j\le k$.
+Hence $B\,V_1\cdots V_k$ has bounded source budget too, including
+the trivial case $k=0$. Open the frame and apply induction with
+that source and the remaining context. Opening adds only structural
+applications above the retained subderivations, so the number of
+frames on the path has decreased. All maxima here range over finite
+sets of alternatives, slots and subcontexts.
+
+Take $P=X[W/Z]$ and use \cref{lem:keep}. A fixed source and pattern
+would require every $i$, a contradiction.
+\end{proof}
+
+\subsection{Complexity with and without the promise}
+
+\begin{corollary}\label{cor:promise}
+For each letter in \cref{thm:sharpone}, with darkness promised,
+the problem admits a computably enumerable extension and is
+halting-hard by reductions satisfying the promise. If the input
+must satisfy the promise \emph{and} generate, the resulting index
+set is complete under many-one reductions for differences of
+two computably enumerable sets.
+\end{corollary}
+\begin{proof}
+Enumerate covered reducts of $B\,x$. To impose the promise,
+subtract the enumerable set where $B\,x$ has an idle reduct.
+For the reverse reduction use programs $P,Q$ and their terms
+$T_P,T_Q$ from \cref{lem:machine}. Set
+\[
+ F=[x]\,x\,\Omega,\qquad B=[x]\,T_Q\,(T_P\,F\,x).
+\]
+If $P$ halts we get $T_Q\,(x\,\Omega)$, a covered term. It is
+dark if $Q$ diverges and reaches a variable head otherwise.
+If $P$ diverges, $T_P\,F$ is dark. For divergent $Q$ both
+dark prefixes leave $x$ untouched. For halting $Q$ reduce first
+to $T_P\,F\,x$, where again every reduct leaves $x$ untouched.
+Coverage persists under ordinary reduction, so confluence excludes
+any covered reduct in these cases. Darkness pulls back by confluence.
+
+Thus membership means $P$ halts and $Q$ diverges. For any two
+enumerable sets, compile the two membership searches with the
+given input. This proves the stated completeness in the usual
+difference class~\cite[Section 8.4]{soare}. Holding $Q$ divergent
+gives the promised hardness. The same ordinary $B$ works for
+all three letters. The Boolean encodings are fixed syntactic
+templates from which $B$ can be recovered.
+\end{proof}
+
+The second conclusion tests darkness as part of membership.
+It gives no such lower bound for unrestricted generation. In
+particular a covered reduct already suffices without the promise.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh} at the root~\cite{project} with Git, Python 3.9+ and
@@ -1238,12 +1589,15 @@ uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
 These deductions, \cref{thm:copies,cor:hidden} and
-\cref{sec:common} are paper arguments.
+\cref{sec:common,sec:frames} are paper arguments. The latter uses
+the checked \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/BoundsExt.lean\#L168-L186}{slot bound}
+and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Factors.lean\#L143-L152}{uniform factor bound}.
 
 Run \texttt{python3 experiments/check\_letters.py} for a finite
 check of 207 paths across the nine systems of \cref{thm:common}
 with $T=I$. This does not check unbounded coverage or the negative
-claims.
+claims. Run \texttt{python3 experiments/check\_spines.py} for
+thirteen instances of \cref{lem:leftmark} and finite controls.
 
 Necessity of \cref{eq:applied} for the nullary system would settle
 both problems at $\Sigma^0_1$ by unary inclusion and \cref{thm:applied}.
