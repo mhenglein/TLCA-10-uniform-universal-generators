@@ -1,0 +1,8 @@
+Python 3.12.5
+repeated only [[[0, 1], [1, 0]], [[0, 0], [1, 1]]]
+repeated only [[[0, 0], [1, 1]], [[0, 1], [1, 0]]]
+bare 639
+single only 79
+repeated only 2
+impossible 304
+matched tables 1024
