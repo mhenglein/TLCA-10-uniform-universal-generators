@@ -166,7 +166,7 @@
       "evidence": [
         "negative/README.md",
         "negative/ranks.pdf",
-        "negative/render.py"
+        "negative/ranks.tex"
       ],
       "reviews": [
         "reviews/paper.md"
@@ -306,7 +306,7 @@
       "evidence": [
         "extensions/README.md",
         "extensions/factors.pdf",
-        "negative/render.py"
+        "extensions/factors.tex"
       ],
       "reviews": [
         "reviews/extension-paper.md"
@@ -485,7 +485,7 @@
       "evidence": [
         "classification/README.md",
         "classification/classification.pdf",
-        "negative/render.py"
+        "classification/classification.tex"
       ],
       "reviews": [
         "reviews/classification.md"
@@ -735,7 +735,7 @@
       "evidence": [
         "choice/README.md",
         "choice/choice.pdf",
-        "choice/render.py",
+        "choice/choice.tex",
         "sources/README.md"
       ],
       "reviews": [
@@ -855,7 +855,7 @@
         "degree/README.md",
         "degree/details.md",
         "degree/degree.pdf",
-        "degree/render.py"
+        "degree/degree.tex"
       ],
       "reviews": [
         "reviews/degree.md"
@@ -954,6 +954,36 @@
       "reviews": [
         "reviews/degree.md"
       ]
+    },
+    {
+      "id": "A031",
+      "title": "Publish editable LaTeX and matching PDFs",
+      "status": "active",
+      "path": "research/approaches/A031.md",
+      "owner": "mhenglein",
+      "next_step": "Verify all eight pairs on public main and add the next paper with its source.",
+      "depends_on": [],
+      "evidence": [
+        "papers/build.sh",
+        "papers/tlca.sty",
+        "lambda/branch.tex",
+        "lambda/branch.pdf",
+        "negative/ranks.tex",
+        "negative/ranks.pdf",
+        "extensions/factors.tex",
+        "extensions/factors.pdf",
+        "classification/classification.tex",
+        "classification/classification.pdf",
+        "choice/choice.tex",
+        "choice/choice.pdf",
+        "choice/binary.tex",
+        "choice/binary.pdf",
+        "degree/degree.tex",
+        "degree/degree.pdf",
+        "degree/details.tex",
+        "degree/details.pdf"
+      ],
+      "reviews": []
     }
   ]
 }

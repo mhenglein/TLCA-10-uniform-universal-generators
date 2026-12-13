@@ -27,3 +27,5 @@
 25. A025 compiles productive inputs into generation. Account for every printer action on all terms, then test silent, perpetual and finite countdown runs.
 26. A026 reconstructs the argument from the original problem, audits both proof boundaries and verifies the paper, links and rendered PDF.
 27. A027 fixes the alphabet, states and both branching rows. Check an arbitrary number of leading zeros in just one deterministic body.
+
+31. A031 requires editable LaTeX and matching PDFs for all current papers and later updates, including incomplete working papers. Keep direct source and PDF links and a tested build command. Verify every published pair on the public default branch.

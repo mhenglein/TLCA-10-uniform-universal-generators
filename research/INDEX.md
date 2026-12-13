@@ -114,6 +114,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Ask how small the fixed alphabet can be.
 
+- [A031: Publish editable LaTeX and matching PDFs](../research/approaches/A031.md) (active)
+  - Owner: mhenglein
+  - Next: Verify all eight pairs on public main and add the next paper with its source.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
