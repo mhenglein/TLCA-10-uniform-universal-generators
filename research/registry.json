@@ -39,10 +39,10 @@
     {
       "id": "A002",
       "title": "Transport ranks through cheap contractions",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A002.md",
       "owner": "mhenglein",
-      "next_step": "Check the rank lift and waiting arguments against weak SKI.",
+      "next_step": "See C004 for the application to weak reduction.",
       "depends_on": [],
       "evidence": [
         "negative/README.md"
@@ -54,19 +54,21 @@
     {
       "id": "C002",
       "title": "A rank tending to infinity in each fixed context",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C002.md",
       "owner": "mhenglein",
-      "next_step": "Verify the projection and context proof in Lean.",
+      "next_step": "See C004 for the application to weak reduction.",
       "depends_on": [
         "A002",
-        "C003"
+        "C003",
+        "A004"
       ],
       "evidence": [
-        "negative/README.md"
+        "weak/Lift.lean",
+        "weak/Budget.lean"
       ],
       "reviews": [
-        "reviews/weak-ranks.md"
+        "reviews/lift.md"
       ]
     },
     {
@@ -75,7 +77,7 @@
       "status": "completed",
       "path": "research/approaches/A003.md",
       "owner": "mhenglein",
-      "next_step": "Apply the word bound to weak reduction.",
+      "next_step": "See C004 for the application to weak reduction.",
       "depends_on": [],
       "evidence": [
         "trace/Rigidity.lean"
@@ -90,7 +92,7 @@
       "status": "established",
       "path": "research/claims/C003.md",
       "owner": "mhenglein",
-      "next_step": "Check the mapping from terms to traces.",
+      "next_step": "See C004 for the application to weak reduction.",
       "depends_on": [
         "A003"
       ],
@@ -100,6 +102,52 @@
       ],
       "reviews": [
         "reviews/trace-order.md"
+      ]
+    },
+    {
+      "id": "A004",
+      "title": "Lift finite tests through arbitrary contexts",
+      "status": "completed",
+      "path": "research/approaches/A004.md",
+      "owner": "mhenglein",
+      "next_step": "Align the paper with the checked tests.",
+      "depends_on": [
+        "A002",
+        "C003"
+      ],
+      "evidence": [
+        "weak/Lift.lean",
+        "weak/Detour.lean",
+        "weak/Project.lean",
+        "weak/Events.lean",
+        "weak/Budget.lean",
+        "results/weak.log"
+      ],
+      "reviews": [
+        "reviews/lift.md"
+      ]
+    },
+    {
+      "id": "C004",
+      "title": "A common marker bound for weak SK and SKI",
+      "status": "established",
+      "path": "research/claims/C004.md",
+      "owner": "mhenglein",
+      "next_step": "Align the paper with the checked tests.",
+      "depends_on": [
+        "A004",
+        "C002"
+      ],
+      "evidence": [
+        "weak/Lift.lean",
+        "weak/Detour.lean",
+        "weak/Project.lean",
+        "weak/Events.lean",
+        "weak/Budget.lean",
+        "results/weak.log"
+      ],
+      "reviews": [
+        "reviews/lift.md"
       ]
     }
   ]

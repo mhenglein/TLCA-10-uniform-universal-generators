@@ -1,0 +1,20 @@
+Proof revision 614e9ee04da0c1103e9f483a49389c2def6e6d31
+Upstream 075d307f1acc50eb6585c66221867a56ddab7cd6
+Clean git clone --no-local, ./weak/verify.sh, exit 0
+Build completed successfully (19 jobs).
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Trace.firstBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.contextRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.markerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.noSK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.noSKI' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 6 roots, 3 axioms and 158 WeakCL names.
+Lean default kernel accepts the solution
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2058 declarations with no errors
