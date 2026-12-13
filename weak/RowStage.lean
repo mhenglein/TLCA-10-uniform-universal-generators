@@ -93,6 +93,9 @@ private theorem fire {q : Fin n} {r l : Word} (a : Bounded p ⟨q,r,l⟩ b)
   cases h : p.code q with
   | swap j => exact .ready (smaller a h).2 g
   | push d j => exact .ready (smaller a h).2 g
+  | pad k j =>
+    rw [execute,zeros_stack]
+    exact .ready (smaller a h).2 g
   | pop e u v => exact .read (smaller a h).2 g
   | pulse j =>
     have hi : 1 ≤ b := (smaller a h).1

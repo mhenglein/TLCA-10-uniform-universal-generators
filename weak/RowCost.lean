@@ -57,6 +57,13 @@ theorem Cost.finish (g : Prefix m w) (u : Cost p w i) (v : Cost p y j)
   Cost.keep (.locked (.picking (i := 0) g) (.app (.app (.sym _) u) (.sym _)) (.app v (.sym _))
     (by simp only [price]; omega))
 
+theorem Cost.zeros_cost (u : Cost p a i) (d : Nat) : Cost p (zeros d a) i := by
+  induction d with
+  | zero => exact u
+  | succ _ ih =>
+    have r := Cost.app (.sym (bit false)) ih
+    simpa only [price,Nat.zero_add,zeros] using r
+
 theorem execCost (op : Cmd n) (u : Cost p a i) (v : Cost p b j) (s : Cost p w k) :
     Fits p (execute op a b w) (price (state p.start) + i + j + k) := by
   cases op with
@@ -66,6 +73,8 @@ theorem execCost (op : Cmd n) (u : Cost p a i) (v : Cost p b j) (s : Cost p w k)
   | push x q =>
     exact (Cost.app (.app (.app (.sym (state q)) (.app (.sym (bit x)) u)) v) s).fits
       (by simp only [price]; omega)
+  | pad d q =>
+    exact (Cost.app (.app (.app (.sym (state q)) (u.zeros_cost d)) v) s).keep
   | pop e f t =>
     exact (Cost.app (.app (.app (.app (.app u (.app (.sym (state e)) (.sym Key.nil)))
       (.sym (state f))) (.sym (state t))) v) s).fits (by simp only [price]; omega)

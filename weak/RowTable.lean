@@ -113,10 +113,18 @@ theorem readSubst (xs : α → Term (n+15)) (r : Tree n α) :
     read (Presentation.subst xs (write r)) = instantiate (fun i => read (xs i)) r := by
   induction r <;> simp_all only [write,read,Presentation.subst,instantiate,decode_encode]
 
+theorem substZeros (xs : α → T n) (d : Nat) (t : Tree n α) :
+    instantiate xs (zeros d t) = zeros d (instantiate xs t) := by
+  induction d with
+  | zero => rfl
+  | succ d ih => rw [zeros,instantiate,ih]; rfl
+
 theorem runBody (p : Program n) (q : Fin n) (xs : Fin 3 → T n) :
     instantiate xs (execute (p.code q) (.var 2) (.var 1) (.var 0)) =
       execute (p.code q) (xs 2) (xs 1) (xs 0) := by
-  cases p.code q <;> rfl
+  cases p.code q with
+  | pad k j => simp only [execute,instantiate,substZeros]
+  | _ => rfl
 
 theorem fromBody (a : Key n) (xs : Fin (arity a) → T n)
     {r : Tree n (Fin (arity a))} (h : r ∈ bodies p a) :

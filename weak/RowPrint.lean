@@ -15,6 +15,9 @@ theorem payAll (run : Run p c k d) {m : Nat} (h : m < k) :
     cases op with
     | swap => exact ih (m := m) (by simp [hits] at h; exact h)
     | push => exact ih (m := m) (by simp [hits] at h; exact h)
+    | pad =>
+      rw [execute,zeros_stack]
+      exact ih (m := m) (by simp [hits] at h; exact h)
     | pulse =>
       cases m with
       | zero => exact .single .done

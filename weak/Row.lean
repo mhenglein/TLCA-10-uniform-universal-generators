@@ -8,6 +8,7 @@ open WeakCL
 inductive Cmd (n : Nat) where
   | swap (q : Fin n)
   | push (a : Bool) (q : Fin n)
+  | pad (length : Nat) (q : Fin n)
   | pop (empty zero one : Fin n)
   | pulse (q : Fin n)
 
@@ -27,6 +28,7 @@ variable {n : Nat} {p : Program n}
 def move : Cmd n → Word → Word → Config n
   | .swap j, r, l => ⟨j,l,r⟩
   | .push a j, r, l => ⟨j,a::r,l⟩
+  | .pad k j, r, l => ⟨j,List.replicate k false ++ r,l⟩
   | .pop e _ _, [], l => ⟨e,[],l⟩
   | .pop _ f _, false::r, l => ⟨f,r,l⟩
   | .pop _ _ t, true::r, l => ⟨t,r,l⟩
@@ -99,10 +101,16 @@ scoped infixl:70 " ⋄ " => Tree.app
 scoped prefix:max "♯" => Tree.sym
 open Key
 
+/-- A finite macro expanding to k applications of the zero constructor. -/
+def zeros {α : Type} : Nat → Tree n α → Tree n α
+  | 0, r => r
+  | k+1, r => ♯(bit false) ⋄ zeros k r
+
 def execute {α : Type} (op : Cmd n) (r l w : Tree n α) : Tree n α :=
   match op with
   | .swap j => ♯(state j) ⋄ l ⋄ r ⋄ w
   | .push a j => ♯(state j) ⋄ (♯(bit a) ⋄ r) ⋄ l ⋄ w
+  | .pad k j => ♯(state j) ⋄ zeros k r ⋄ l ⋄ w
   | .pop e f t => r ⋄ (♯(state e) ⋄ ♯Key.nil) ⋄ ♯(state f) ⋄ ♯(state t) ⋄ l ⋄ w
   | .pulse j => w ⋄ (♯(state j) ⋄ r ⋄ l)
 
@@ -134,6 +142,12 @@ theorem pair (u : Path p a b) (v : Path p x y) : Path p (a ⋄ x) (b ⋄ y) :=
 def stack : Word → T n
   | [] => ♯Key.nil
   | a::l => ♯(bit a) ⋄ stack l
+
+theorem zeros_stack (k : Nat) (r : Word) :
+    zeros k (stack (n := n) r) = stack (List.replicate k false ++ r) := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [zeros,ih,List.replicate_succ,List.cons_append,stack]
 
 def machine (c : Config n) (w : T n) := ♯(state c.q) ⋄ stack c.r ⋄ stack c.l ⋄ w
 
