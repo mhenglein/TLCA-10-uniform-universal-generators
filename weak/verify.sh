@@ -20,7 +20,8 @@ for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled
     Closing Ground HeadBound Opaque Prune Observation Align Visits Shield Nonerasing Classification ClassAudit \
     Choice Inert InertTable Gate Machine MachineRun MachineChecks UnaryChoice \
     ChoiceGround ChoiceGroundProfile ChoiceGroundAction ChoiceGroundChecks ChoiceAudit \
-    Row RowPrint RowStage RowGuard RowCost RowTable RowResult RowChecks RowFixed DegreeBound DegreeAudit; do
+    Row RowPrint RowStage RowGuard RowCost RowTable RowResult RowChecks RowFixed DegreeBound DegreeAudit \
+    SharpStop SharpMachine Sharp Splice SpliceStrict PlugOnce FourAudit; do
   lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
 done
 cat build/Rigidity.log build/Lift.log
@@ -53,7 +54,12 @@ leanexport DegreeBound -- $degree > build/degree-only.ndjson
 python3 dependencies.py build/degree-only.ndjson --degree-only
 leanexport DegreeAudit -- $roots $extra $classification $choice $degree > build/degree.ndjson
 python3 dependencies.py build/degree.ndjson --degree
-leanchecker --from-export build/degree.ndjson
-nanoda_bin ../trace/nanoda.json < build/degree.ndjson > build/nanoda.log
+diff -u four-axioms.txt build/FourAudit.log
+cat build/FourAudit.log
+four=$(awk -F"'" '{print $2}' four-axioms.txt)
+leanexport FourAudit -- $roots $extra $classification $choice $degree $four > build/four.ndjson
+python3 dependencies.py build/four.ndjson --four
+leanchecker --from-export build/four.ndjson
+nanoda_bin ../trace/nanoda.json < build/four.ndjson > build/nanoda.log
 cat build/nanoda.log
 grep -Eq '^Checked [0-9]+ declarations with no errors$' build/nanoda.log

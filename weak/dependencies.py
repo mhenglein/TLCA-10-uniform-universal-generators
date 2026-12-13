@@ -21,25 +21,25 @@ with open(sys.argv[1], encoding="utf-8") as stream:
 roots = {"RankProof.noSK", "RankProof.noSKI", "RankProof.contextRank",
          "RankProof.markerBound", "Trace.detour", "Trace.firstBound"}
 expected = set(pathlib.Path("weakcl.txt").read_text(encoding="utf-8").splitlines())
-if sys.argv[2:] in (["--extensions"], ["--classification"], ["--choice"], ["--degree"]):
+if sys.argv[2:] in (["--extensions"], ["--classification"], ["--choice"], ["--degree"], ["--four"]):
     inventory = pathlib.Path("extension-axioms.txt").read_text(encoding="utf-8").splitlines()
     roots.update(line.split("'")[1] for line in inventory)
     if len(roots) != 36:
         sys.exit("Expected 6 original and 30 additional distinct roots")
     expected.update(pathlib.Path("extension-names.txt").read_text(encoding="utf-8").splitlines())
-if sys.argv[2:] in (["--classification"], ["--choice"], ["--degree"]):
+if sys.argv[2:] in (["--classification"], ["--choice"], ["--degree"], ["--four"]):
     classification = pathlib.Path("class-axioms.txt").read_text(encoding="utf-8").splitlines()
     roots.update(line.split("'")[1] for line in classification)
     if len(roots) != 79:
         sys.exit("Expected 36 earlier and 43 classification roots")
     # The classification needs no additional upstream names.
-if sys.argv[2:] in (["--choice"], ["--degree"]):
+if sys.argv[2:] in (["--choice"], ["--degree"], ["--four"]):
     choice = pathlib.Path("choice-axioms.txt").read_text(encoding="utf-8").splitlines()
     roots.update(line.split("'")[1] for line in choice)
     if len(roots) != 142:
         sys.exit("Expected 79 earlier and 63 choice roots")
     expected.update(pathlib.Path("choice-names.txt").read_text(encoding="utf-8").splitlines())
-if sys.argv[2:] in (["--degree"], ["--degree-only"]):
+if sys.argv[2:] in (["--degree"], ["--four"], ["--degree-only"]):
     if sys.argv[2:] == ["--degree-only"]:
         roots = set()
         expected = {"WeakCL.Star", "WeakCL.Star.cons", "WeakCL.Star.refl", "WeakCL.Star.rec",
@@ -49,6 +49,11 @@ if sys.argv[2:] in (["--degree"], ["--degree-only"]):
     roots.update(line.split("'")[1] for line in degree)
     if len(roots) != size + 47:
         sys.exit("Expected 47 additional degree roots")
+if sys.argv[2:] == ["--four"]:
+    four = pathlib.Path("four-axioms.txt").read_text(encoding="utf-8").splitlines()
+    roots.update(line.split("'")[1] for line in four)
+    if len(roots) != 236:
+        sys.exit("Expected 189 earlier and 47 four-symbol roots")
 if missing := roots - theorems:
     sys.exit(f"Missing theorem roots: {sorted(missing)}")
 if axioms != {"Classical.choice", "Quot.sound", "propext"}:
