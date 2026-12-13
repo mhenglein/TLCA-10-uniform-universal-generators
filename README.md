@@ -2,7 +2,31 @@
 
 Can one term reduce to a fixed expression containing any closed term you choose? [Xuyang Peng solved TLCA 10](https://hexagonmath.org/pdf/2612.01327v1#page=2) in December 2026.
 
-## Which finite systems work?
+## What changes when a symbol has several rules?
+
+**There is no algorithm that decides the question in general.** Four symbols suffice, even when every symbol takes at least one argument. Keep the usual S, K and I. Give Z the two rules below, where M is any closed SKI tree.
+
+    Z x → M K x     |     M (K I) x
+
+If M reduces to I, the term Z a b can select either a or b. One closed generator then reaches all trees. If no reduct of M stops at the head, even a fixed pattern with repeated holes fails. A program reading its own code can force the opposite of a proposed classifier’s answer.
+
+[Four-page paper](choice/choice.pdf) · [Read online](choice/README.md) · [Lean theorem](weak/UnaryChoice.lean#L135-L148) · [Review](reviews/choice.md) · [Clean verification](results/choice.log)
+
+**When every symbol takes zero arguments, a finite test works.** The [Python tool](choice/ground.md) returns witnesses. The [Lean criterion](weak/ChoiceGroundAction.lean#L79-L99) proves the underlying equivalence. The [examples](weak/ChoiceGroundChecks.lean) distinguish all three questions.
+
+| Alternative rules | Closed source reaches all trees directly | One fixed hole | Repeated holes allowed |
+| --- | --- | --- | --- |
+| A → AA | Yes | Yes | Yes |
+| A → AA or AB or BA or BB, B → BB | No | Yes, A □ | Yes |
+| A → AA or BB, B → AB or BA | No | No | Yes, □ □ |
+
+In the last row, reductions preserve the parity of the B leaves. Filling one hole with A or B changes that parity. Two copies of any tree always have even parity.
+
+**[All 1,024 two-symbol tables](choice/binary.md)** with bodies of one or two leaves have a short counting proof. After removing duplicate and identity rules, 639 admit a direct generator, 79 need a surrounding context but only one hole, 2 require repeated holes and 304 fail all three tests. The two exceptions differ only by swapping A and B. [Check every table](choice/check_binary.py).
+
+[Exact scope](research/claims/C015.md) · [Machine model](weak/Machine.lean) · [All 142 audited statements](weak/README.md#competing-rules)
+
+## Which systems work with one rule per symbol?
 
 **Exactly the chains of constants that end by making two copies of the first symbol.** Start with A → B and B → A A. From A we can stop at either symbol or split and continue independently on both sides. We get every closed tree, including every t in the nontrivial context □ A.
 

@@ -14,3 +14,11 @@
 12. A012 follows deterministic walks of nullary symbols until the first application and tests whether a unary exception is possible.
 13. A013 projects reachable terms to finitely many head states whenever a required instance reaches idle. Use left combs to force unbounded width.
 14. A014 reconstructs the classification in ordinary mathematics. Review the paper from the original statement and independently audit Lean, its dependencies, controls and clean replay.
+15. A015 compares the three notions of generation and integrates the competing-rule proofs with the prior deterministic classification.
+16. A016 projects choices of closed divergent SKI alternatives. Test a fixed address inside a copied output.
+17. A017 diagonalizes on ordinary SKI programs and compiles two-stack machines on concrete prefix inputs.
+18. A018 computes finite ground profiles and checks the two strict differences between patterns.
+19. A019 states the boundary, checks the machine interpretation and records independent readings.
+20. A020 tests whether the fourth symbol must be nullary. Check both unary bodies and the direction of simulation.
+21. A021 implements saturation, returns witnesses and compares against direct ground reductions.
+22. A022 counts the two-symbol binary case by hand. Compare each of the 1,024 labelled rule tables with saturation.

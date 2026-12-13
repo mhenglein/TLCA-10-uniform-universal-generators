@@ -454,7 +454,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "mhenglein",
-      "next_step": "Investigate competing rules separately.",
+      "next_step": "Compare the singleton specialization in C015.",
       "depends_on": [
         "A010",
         "C011",
@@ -489,6 +489,297 @@
       ],
       "reviews": [
         "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "A015",
+      "title": "Competing rules and uniform generation",
+      "status": "completed",
+      "path": "research/approaches/A015.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the three notions separate when comparing systems.",
+      "depends_on": [
+        "C010"
+      ],
+      "evidence": [
+        "weak/Choice.lean",
+        "weak/ChoiceAudit.lean",
+        "weak/verify.sh",
+        "weak/dependencies.py",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A016",
+      "title": "Inert origins for head-divergent outputs",
+      "status": "completed",
+      "path": "research/approaches/A016.md",
+      "owner": "mhenglein",
+      "next_step": "Check whether any open alternatives admit the same projection.",
+      "depends_on": [
+        "A015",
+        "C004"
+      ],
+      "evidence": [
+        "weak/Inert.lean",
+        "weak/InertTable.lean",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "The marker bound survives dark alternatives",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "mhenglein",
+      "next_step": "Use the fixed-address bound for the two decision reductions.",
+      "depends_on": [
+        "A016",
+        "C004"
+      ],
+      "evidence": [
+        "weak/Inert.lean",
+        "weak/InertTable.lean",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A017",
+      "title": "Two alternatives on one extra symbol",
+      "status": "completed",
+      "path": "research/approaches/A017.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the computability bridge separate from the kernel statement.",
+      "depends_on": [
+        "C016"
+      ],
+      "evidence": [
+        "weak/Gate.lean",
+        "weak/Machine.lean",
+        "weak/MachineRun.lean",
+        "weak/MachineChecks.lean",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Two competing rules suffice for undecidability",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "mhenglein",
+      "next_step": "Compare the positive-arity version in C020.",
+      "depends_on": [
+        "A017",
+        "C016"
+      ],
+      "evidence": [
+        "weak/Gate.lean",
+        "weak/MachineRun.lean",
+        "weak/MachineChecks.lean",
+        "choice/README.md",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A018",
+      "title": "Profiles for ground choice systems",
+      "status": "completed",
+      "path": "research/approaches/A018.md",
+      "owner": "mhenglein",
+      "next_step": "Compare the saturated action tables against direct reductions.",
+      "depends_on": [
+        "A015"
+      ],
+      "evidence": [
+        "weak/ChoiceGround.lean",
+        "weak/ChoiceGroundProfile.lean",
+        "weak/ChoiceGroundAction.lean",
+        "weak/ChoiceGroundChecks.lean",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "An exact finite test for the nullary fragment",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "mhenglein",
+      "next_step": "Investigate the worst-case size of the finite algebra.",
+      "depends_on": [
+        "A018"
+      ],
+      "evidence": [
+        "weak/ChoiceGroundAction.lean",
+        "weak/ChoiceGroundChecks.lean",
+        "choice/README.md",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A020",
+      "title": "All arities positive",
+      "status": "completed",
+      "path": "research/approaches/A020.md",
+      "owner": "mhenglein",
+      "next_step": "Is erasure by some other head essential?",
+      "depends_on": [
+        "C017"
+      ],
+      "evidence": [
+        "weak/UnaryChoice.lean",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Undecidability with positive arities only",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "mhenglein",
+      "next_step": "Investigate systems with no erasing rules.",
+      "depends_on": [
+        "A020",
+        "C017"
+      ],
+      "evidence": [
+        "weak/UnaryChoice.lean",
+        "choice/README.md",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A021",
+      "title": "Run the finite ground test",
+      "status": "completed",
+      "path": "research/approaches/A021.md",
+      "owner": "mhenglein",
+      "next_step": "Keep executable checks separate from the Lean criterion.",
+      "depends_on": [
+        "C018"
+      ],
+      "evidence": [
+        "choice/ground.py",
+        "choice/test_ground.py",
+        "choice/ground.md",
+        "results/ground.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "The decision boundary with competing rules",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "mhenglein",
+      "next_step": "Determine whether Single or Uniform has a tighter arithmetical bound.",
+      "depends_on": [
+        "A015",
+        "C010",
+        "C016",
+        "C017",
+        "C018",
+        "C020"
+      ],
+      "evidence": [
+        "weak/Choice.lean",
+        "weak/ChoiceAudit.lean",
+        "weak/choice-axioms.txt",
+        "weak/choice-names.txt",
+        "choice/README.md",
+        "results/choice.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A019",
+      "title": "Paper and review for competing rules",
+      "status": "completed",
+      "path": "research/approaches/A019.md",
+      "owner": "mhenglein",
+      "next_step": "Preserve the division between ordinary proof, formal proof and executable tests.",
+      "depends_on": [
+        "C015",
+        "A021"
+      ],
+      "evidence": [
+        "choice/README.md",
+        "choice/choice.pdf",
+        "choice/render.py",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "A022",
+      "title": "Count the binary two-symbol systems",
+      "status": "completed",
+      "path": "research/approaches/A022.md",
+      "owner": "mhenglein",
+      "next_step": "Check the limits of the first split argument for larger bodies.",
+      "depends_on": [
+        "C018",
+        "A021"
+      ],
+      "evidence": [
+        "choice/check_binary.py",
+        "results/binary.log",
+        "choice/binary.md"
+      ],
+      "reviews": [
+        "reviews/choice.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "Exactly two binary tables need repeated holes",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the count for labelled normalized tables separate from a count modulo permutations.",
+      "depends_on": [
+        "A022",
+        "C018"
+      ],
+      "evidence": [
+        "choice/binary.md",
+        "choice/check_binary.py",
+        "results/binary.log"
+      ],
+      "reviews": [
+        "reviews/choice.md"
       ]
     }
   ]

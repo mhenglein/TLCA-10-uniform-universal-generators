@@ -36,7 +36,7 @@ The same command checks the [companion paper](../extensions/README.md). The six 
 
 ## Exact classification
 
-The [classification paper](../classification/README.md) treats exactly one unconditional saturated rule per symbol. Read [Rules and Step](Compiler.lean#L6-L42), [Uniform](Signatures.lean#L91-L107) and [classify](Classification.lean#L14-L28) together. The new [audit](ClassAudit.lean) adds 43 roots. The script verifies the previous two inventories separately, checks the exact [axioms per new root](class-axioms.txt) and replays the combined export once. The full export has 79 roots, the same 188 upstream names as the preceding release and three standard axioms. [Fresh run](../results/classification.log) · [Independent reviews](../reviews/classification.md).
+The [classification paper](../classification/README.md) treats exactly one unconditional saturated rule per symbol. Read [Rules and Step](Compiler.lean#L6-L42), [Uniform](Signatures.lean#L91-L107) and [classify](Classification.lean#L14-L28) together. The new [audit](ClassAudit.lean) adds 43 roots. The script verifies the previous two inventories separately, checks the exact [axioms per new root](class-axioms.txt) and replays the combined export once. That release has 79 roots, the same 188 upstream names as the preceding release and three standard axioms. [Fresh run](../results/classification.log) · [Independent reviews](../reviews/classification.md).
 
 | Files | Role |
 | --- | --- |
@@ -61,3 +61,19 @@ LEAN
 ```
 
 The answers are true and false. The two systems differ only in the last symbol of the final rule. See [Check](Classification.lean#L70-L110) to supply another presentation.
+
+## Competing rules
+
+Run the same `./weak/verify.sh` from the root. [ChoiceAudit](ChoiceAudit.lean) adds 63 roots to the three earlier inventories. The combined export checks 142 statements with 191 names from WeakCL. The [three added names](choice-names.txt) are generated facts for injectivity of variable and application constructors. [Exact axiom reports](choice-axioms.txt) are compared on every run. The union is propext, Classical.choice and Quot.sound. The [clean replay](../results/choice.log) checked 3,940 declarations with Lean and Nanoda.
+
+| Read | What to check |
+| --- | --- |
+| [Choice](Choice.lean) | Fixed arity, local alternatives, both hole counts, empty case and the one-rule specialization. |
+| [Inert](Inert.lean) and [InertTable](InertTable.lean) | Closed choices, preserved paint, transfer of the earlier marker theorem and the literal four heads. |
+| [Gate](Gate.lean) | Loop, menu and reader diagonal. |
+| [Machine](Machine.lean), [MachineRun](MachineRun.lean), [MachineChecks](MachineChecks.lean) | Word encoding, forward simulation and no deciding two-stack program on the coded family. [Section 3](../choice/README.md) gives the ordinary reduction from arbitrary algorithms. |
+| [UnaryChoice](UnaryChoice.lean) | Each unary contraction is a legal nullary contraction in its left child. Both competing rules use their argument exactly once. |
+| [Source](ChoiceGround.lean), [profiles](ChoiceGroundProfile.lean), [actions](ChoiceGroundAction.lean) | Exact ground characterization. [The paper](../choice/README.md) proves the finite size bounds. [The Python solver](../choice/ground.md) runs independently. |
+| [Ground examples](ChoiceGroundChecks.lean) | Uniform without Single, and Single without Bare. |
+
+The release checks earlier proofs in the same export. For the 79-root classification release alone, see the [earlier record](../results/classification.log).

@@ -62,6 +62,38 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Keep the source and scope comparison with the paper.
 
+- [A015: Competing rules and uniform generation](../research/approaches/A015.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the three notions separate when comparing systems.
+
+- [A016: Inert origins for head-divergent outputs](../research/approaches/A016.md) (completed)
+  - Owner: mhenglein
+  - Next: Check whether any open alternatives admit the same projection.
+
+- [A017: Two alternatives on one extra symbol](../research/approaches/A017.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the computability bridge separate from the kernel statement.
+
+- [A018: Profiles for ground choice systems](../research/approaches/A018.md) (completed)
+  - Owner: mhenglein
+  - Next: Compare the saturated action tables against direct reductions.
+
+- [A019: Paper and review for competing rules](../research/approaches/A019.md) (completed)
+  - Owner: mhenglein
+  - Next: Preserve the division between ordinary proof, formal proof and executable tests.
+
+- [A020: All arities positive](../research/approaches/A020.md) (completed)
+  - Owner: mhenglein
+  - Next: Is erasure by some other head essential?
+
+- [A021: Run the finite ground test](../research/approaches/A021.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep executable checks separate from the Lean criterion.
+
+- [A022: Count the binary two-symbol systems](../research/approaches/A022.md) (completed)
+  - Owner: mhenglein
+  - Next: Check the limits of the first split argument for larger bodies.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -94,7 +126,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: A decision theorem for finite deterministic combinator systems](../research/claims/C010.md) (established)
   - Owner: mhenglein
-  - Next: Investigate competing rules separately.
+  - Next: Compare the singleton specialization in C015.
 
 - [C011: Opposite head behaviours obstruct generation](../research/claims/C011.md) (established)
   - Owner: mhenglein
@@ -107,6 +139,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C013: Uniformity needs a divergent closed translation](../research/claims/C013.md) (established)
   - Owner: mhenglein
   - Next: Use a symbol to close the diagram first.
+
+- [C015: The decision boundary with competing rules](../research/claims/C015.md) (established)
+  - Owner: mhenglein
+  - Next: Determine whether Single or Uniform has a tighter arithmetical bound.
+
+- [C016: The marker bound survives dark alternatives](../research/claims/C016.md) (established)
+  - Owner: mhenglein
+  - Next: Use the fixed-address bound for the two decision reductions.
+
+- [C017: Two competing rules suffice for undecidability](../research/claims/C017.md) (established)
+  - Owner: mhenglein
+  - Next: Compare the positive-arity version in C020.
+
+- [C018: An exact finite test for the nullary fragment](../research/claims/C018.md) (established)
+  - Owner: mhenglein
+  - Next: Investigate the worst-case size of the finite algebra.
+
+- [C020: Undecidability with positive arities only](../research/claims/C020.md) (established)
+  - Owner: mhenglein
+  - Next: Investigate systems with no erasing rules.
+
+- [C022: Exactly two binary tables need repeated holes](../research/claims/C022.md) (established)
+  - Owner: mhenglein
+  - Next: Keep the count for labelled normalized tables separate from a count modulo permutations.
 
 ## Experiments
 

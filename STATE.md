@@ -2,6 +2,13 @@
 
 [Peng settled TLCA 10](sources/README.md). This repository studies shorter proofs and stronger results in weak combinatory logic. The [classification paper](classification/classification.pdf) gives an exact test for finite deterministic presentations. [Clean replay of 79 roots](results/classification.log) · [Reviews](reviews/classification.md).
 
+The [competing-rule paper](choice/choice.pdf) separates a decidable ground fragment from an undecidable decision problem. [Clean replay of 142 roots](results/choice.log) · [Reviews](reviews/choice.md).
+
+- [C015](research/claims/C015.md) separates closed bare generation, single and repeated holes and gives the decision boundary.
+- [C016](research/claims/C016.md) extends the marker obstruction to a finite list of closed dark alternatives.
+- [C017](research/claims/C017.md) excludes a decision algorithm already for SKI with one extra nullary symbol and two rules. [C020](research/claims/C020.md) proves the same statement with all arities positive.
+- [C018](research/claims/C018.md) proves the exact profile criterion for nullary rules. The [standalone implementation](choice/ground.md) returns witnesses and includes the separation examples.
+- [C022](research/claims/C022.md) counts all 1,024 normalized two-symbol ground tables with right sides of at most two leaves. The [ordinary count](choice/binary.md) agrees with every [solver comparison](results/binary.log).
 - [C010](research/claims/C010.md) classifies precisely the systems of C008. A nonempty system works exactly when its nullary rules form a chain through all symbols ending in two copies of the first. [Decision theorem](weak/Classification.lean#L60-L68).
 - [C011](research/claims/C011.md) rules out two different head behaviours by permitting a guarded deletion in a proof relation.
 - [C012](research/claims/C012.md) classifies the nullary case and proves the bound on the test.
@@ -14,6 +21,6 @@
 
 ## Limits
 
-C010 resolves the classification for one unconditional rule of fixed arity per symbol. There is no remaining case in that grammar. The empty signature works vacuously for open sources. Competing rules, matching inside arguments and strong reduction are separate questions. The finite list in C006 remains existential. The original problem statement is unchanged.
+C010 resolves the classification for one unconditional rule of fixed arity per symbol. There is no remaining case in that grammar. The empty signature works vacuously for open sources. For competing rules C015 settles whether a general decision procedure exists. The exact complexity of Single and Uniform below their direct Σ⁰₃ upper bound remains open here. Pattern matching and strong reduction are separate questions. The finite list in C006 remains existential. The original problem statement is unchanged.
 
 [Issues](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues?q=is%3Aissue) record ownership and revisions. The [paper](negative/ranks.pdf) follows the finite tests. The [comparison](research/approaches/A005.md) explains the difference in scope. No priority claim is made.
