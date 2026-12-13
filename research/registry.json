@@ -110,7 +110,7 @@
       "status": "completed",
       "path": "research/approaches/A004.md",
       "owner": "mhenglein",
-      "next_step": "Align the paper with the checked tests.",
+      "next_step": "See A005 for the paper and scope comparison.",
       "depends_on": [
         "A002",
         "C003"
@@ -133,7 +133,7 @@
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "mhenglein",
-      "next_step": "Align the paper with the checked tests.",
+      "next_step": "See A005 for the paper and scope comparison.",
       "depends_on": [
         "A004",
         "C002"
@@ -144,10 +144,32 @@
         "weak/Project.lean",
         "weak/Events.lean",
         "weak/Budget.lean",
-        "results/weak.log"
+        "results/weak.log",
+        "negative/README.md",
+        "negative/ranks.pdf"
       ],
       "reviews": [
-        "reviews/lift.md"
+        "reviews/lift.md",
+        "reviews/paper.md"
+      ]
+    },
+    {
+      "id": "A005",
+      "title": "Reconstruct the rank proof on paper",
+      "status": "completed",
+      "path": "research/approaches/A005.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the distinction between a fixed pair and varying controlled families explicit.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "negative/README.md",
+        "negative/ranks.pdf",
+        "negative/render.py"
+      ],
+      "reviews": [
+        "reviews/paper.md"
       ]
     }
   ]

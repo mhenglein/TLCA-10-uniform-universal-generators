@@ -8,4 +8,4 @@ A projection maps positive target positions into earlier computation records, in
 
 For example, shifting a constant word one place is a valid projection. A shift of 1,2,3,... fails the high agreement test at every threshold. If the endpoint is empty the source must be bounded. All three cases are checked in Lean.
 
-The proof also checks the passage from one common small source to all its cheap endpoints. Applying the result to SKI still requires head projection, the rank lift and the context argument. See [replay results](audit.log).
+The proof also checks the passage from one common small source to all its cheap endpoints. The [weak proof](../weak/README.md) supplies the head projection, rank lift and context argument. See [replay results](audit.log).

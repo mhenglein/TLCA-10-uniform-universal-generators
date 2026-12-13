@@ -20,7 +20,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A004: Lift finite tests through arbitrary contexts](../research/approaches/A004.md) (completed)
   - Owner: mhenglein
-  - Next: Align the paper with the checked tests.
+  - Next: See A005 for the paper and scope comparison.
+
+- [A005: Reconstruct the rank proof on paper](../research/approaches/A005.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the distinction between a fixed pair and varying controlled families explicit.
 
 ## Claims
 
@@ -38,7 +42,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C004: A common marker bound for weak SK and SKI](../research/claims/C004.md) (established)
   - Owner: mhenglein
-  - Next: Align the paper with the checked tests.
+  - Next: See A005 for the paper and scope comparison.
 
 ## Experiments
 
