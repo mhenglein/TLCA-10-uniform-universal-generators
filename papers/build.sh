@@ -1,8 +1,7 @@
 #!/bin/sh
-# Run one TeX process at a time. Give each input a fresh directory.
+# Build in isolation, one manuscript at a time.
 set -eu
 cd "$(dirname "$0")/.."
-fonts="${DEJAVU_DIR:?Set DEJAVU_DIR to the DejaVu 2.37 font directory}"
 export SOURCE_DATE_EPOCH=1797120000
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/TLCA-10-latex.XXXXXXXX")
 trap 'rm -rf "$tmp"' EXIT
@@ -15,10 +14,10 @@ for paper do
   base=${paper##*/}
   out="$tmp/$base"
   mkdir "$out"
-  cp "$paper.tex" papers/tlca.sty "$fonts"/DejaVuSerif.ttf "$fonts"/DejaVuSerif-Bold.ttf \
-      "$fonts"/DejaVuSans.ttf "$fonts"/DejaVuSans-Bold.ttf "$out/"
-  (cd "$out" && tectonic --keep-logs "$base.tex")
-  if grep -E 'Overfull|Missing character|Undefined control sequence|undefined references' "$out/$base.log"; then
+  cp "$paper.tex" papers/tlca.sty papers/references.bib "$out/"
+  (cd "$out" && tectonic --keep-logs --keep-intermediates "$base.tex")
+  if grep -Ei 'Overfull|Missing character|Undefined control sequence|undefined (references|citations)|LaTeX Warning:|Package (hyperref|cleveref) Warning:' "$out/$base.log" ||
+     { test -e "$out/$base.blg" && grep -E 'Warning--|error message' "$out/$base.blg"; }; then
     echo "Check typesetting in $paper.tex" >&2
     exit 1
   fi

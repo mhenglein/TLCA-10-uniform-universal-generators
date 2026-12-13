@@ -1,105 +1,299 @@
-% Build with papers/build.sh negative/ranks
+% Build with papers/build.sh
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\title{Why one weak combinator cannot generate every insertion}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
 \begin{document}
-\paperinfo{WEAK COMBINATORY LOGIC}{4}{11.25}{14.7}
+\maketitle
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Budget.lean}{Lean definitions} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L96-L116}{Theorem statements}}
+\begin{abstract}
+Fix a source and an applicative context in weak combinatory logic.
+Only finitely many members of a simple family of closed markers can
+occur as the exact output in that context. We give a rank proof of
+Peng's negative answer to Statman's question for SK and SKI.
+The main step bounds the first positive observation on a detour
+by comparing two ordered sequences of high observations.
+\end{abstract}
 
-\papertitle{Why one weak combinator cannot generate every insertion}
+\section{The obstruction}\label{orig:1}
 
-\textbf{Theorem.} Let X be a finite SKI term and C any fixed one-hole context. We prove the stronger version allowing variables in both. Put
+Terms are finite binary applications of variables and $S,K,I$.
+Applications associate to the left. A context is $\hole$, $C\,A$
+or $A\,C$, with $A$ any term and $C$ a smaller context. Write $\steps$
+for zero or more contractions in any position using
+\[
+ K\,a\,b\to a,\qquad S\,a\,b\,c\to a\,c\,(b\,c),\qquad I\,a\to a.
+\]
+SK omits $I$ and its rule. Closed terms have no variables.
 
-\formula{P₀ = S,\quad Pᵢ₊₁ = K Pᵢ,\quad mᵢ = K K Pᵢ.}
+\begin{theorem}\label{thm:bound}
+Put $P_0=S$, $P_{i+1}=K\,P_i$ and $m_i=K\,K\,P_i$.
+For every term $X$ and one-hole context $C$, possibly open, there
+exists $B$ such that in either weak system
+\[
+ X\steps C[m_i]\quad\Longrightarrow\quad i<B.
+\]
+In particular no fixed pair works for every closed target.
+\end{theorem}
 
-There is a bound B such that X ↠ C[mᵢ] implies i < B. Hence no X and C work for every closed target, in either weak SK or weak SKI.
+For example $K\,K\,S$ and $K\,K\,(K\,S)$ both contract to $K$.
+Thus all $C[m_i]$ are convertible to $C[K]$. The question asks us
+to reach the expression itself by forward steps.
 
-The first two markers are K K S and K K (K S). All mᵢ reduce to K in one step. Thus every C[mᵢ] is convertible to C[K]. We must reach the literal expression by forward steps. The key is to assign each term a finite set of indices that can only shrink under reduction. We build the test for C from the inside out. For all sufficiently large i, the set at C[mᵢ] contains i. At each layer we use the common exit C[K] to control what happens before erasure.
+Richard Statman posed the problem~\cite{statman,rta}. The special
+case $P\,\hole$ is recorded there in connection with his earlier
+work~\cite{statman93}. Xuyang Peng proved the full negative result
+\cite[Theorem 1.3]{peng}. We use the markers, head projections and
+trailing argument test from \href{https://hexagonmath.org/pdf/2612.01327v1\#page=18}{Section~8 of his paper}.
+We replace finite replacement and event counts by an order argument
+and a cutoff for each finite pool. We build a finite set of indices for
+each term. It can only shrink under reduction. At each layer of $C$ the
+common exit $C[K]$ lets the next set detect the marker before erasure.
 
-\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Richard Statman} asked the question. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=18}{Xuyang Peng, Theorem 1.3 and Section 8} proved the negative answer. We use his markers, head projections and test for a trailing argument. We replace finite replacement and the comparison of event counts by an order argument and a cutoff for each finite pool.
+\section{Budgets, ranks and head observations}
 
-\section*{1. Small arguments and ranks}
+\begin{definition}
+Fix increasing finite pools $D(b)$ exhausting the terms. For example,
+start with $S,K,I$ and at stage $b+1$ add variable $b$ and every
+application of two terms from stage $b$. An argument is \emph{small}
+at $b$ if some term of $D(b)$ reduces to it. A \emph{move} at $b$
+contracts disjoint redexes whose arguments are all small at $b$.
+The empty move is allowed. Write $\steps_b$ for a finite sequence
+of such moves.
+\end{definition}
 
-Terms are application trees over variables, S, K and I. Application associates left. A context is the hole, C A or A C, where A is any term and C a smaller context. Closed terms contain no variables. SK omits I and its rule. Write ↠ for any finite sequence, including none, of contractions anywhere in a tree.
+Disjoint contractions may be performed in any order. Every finite path
+has some budget since each argument used belongs to some pool.
 
-\formula{K a b → a,\quad S a b c → a c (b c),\quad I a → a.}
+\begin{definition}
+A \emph{rank} $F$ assigns a finite subset of $\mathbb N$ to each term.
+It satisfies pullback, $F(Y)\subseteq F(X)$ whenever $X\steps Y$.
+It also satisfies protection. For each $b$ some $L$ works for every
+move $X\to Y$ at $b$ and every $i\ge L$, so that
+$i\in F(X)$ implies $i\in F(Y)$.
+\end{definition}
 
-Choose increasing finite pools D(b) exhausting the terms. For instance start with S, K, I. At stage b+1 add variable b and all applications of two terms from stage b. Call an argument small at b if some term in D(b) reduces to it. A move at b contracts disjoint redexes whose arguments are all small at b. Such a move is a reduction, since disjoint contractions can be performed in any order. Allow the empty move. Any finite reduction uses some finite budget b, since each of its arguments belongs to some pool.
+Increase $L$ so that no small argument carries an index $\ge L$.
+Indeed its indices lie in $\bigcup_{T\in D(b)}F(T)$ by pullback.
+This finite union alone does not imply protection.
 
-A \textbf{rank} F assigns each term T a finite set F(T) of natural numbers. Require F(Y) ⊆ F(X) if X ↠ Y. Independently require that, for each b, some L protects all i ≥ L across every move at b. This means i ∈ F(X) implies i ∈ F(Y) for such a move. Increase L so no small argument at b carries i ≥ L. Indeed, all indices on small arguments pull back into the finite union of the sets F(T) over T ∈ D(b). This last bound alone does not give protection. We prove protection separately for the first rank and for every lift.
+\begin{lemma}[Commutation]\label{lem:commute}\label{orig:2}
+A move at $b$ from $X$ to $Y$ can be pushed along any $X\steps V$,
+giving a move at $b$ from $V$ to $V'$ with $Y\steps V'$.
+\end{lemma}
+\begin{proof}
+Compare two sets of disjoint contractions at $X$. Process each
+outermost redex of their union. Disjoint regions commute and identical
+selections agree. Otherwise the inner selections on the other side lie
+in arguments, since shorter rule prefixes are unsaturated. Contracting
+inside first preserves smallness. Contracting outside first leaves
+the inner selections in disjoint surviving copies with their original
+budget. The $K$ rule drops the second argument, $S$ copies the third
+twice and $I$ passes its argument through. This gives a square retaining
+each side's budget. Iterate along the path.
+\end{proof}
 
-\newpage
+Tiling two paths with these squares gives confluence. In particular
+$F_0(T)=\{i:T\steps P_i\}$ is a rank. The $P_i$ are distinct normal
+forms, so at most one can be reached. A common reduct of $Y$ and
+$P_i$ must be $P_i$ itself. Thus $F_0$ is invariant and protected
+at every budget.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Events.lean}{Moves and focus} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Project.lean}{Head alignment}}
+\subsection{Reading the head computation}
 
-\section*{2. What survives a contraction}
+Fix a rank $F$ and an integer $k\ge0$. Read a term as its head atom
+and a list of $n$ arguments. A head step contracts the shortest
+saturated prefix, consuming the first $r$ arguments where $r$ is the
+arity of the head. It leaves $n-r$ old arguments, regardless of the
+new output. If no step is possible, repeat the stopped state forever.
 
-\textbf{Commutation.} A move at b from X to Y can be pushed along any path X ↠ V. There is a move at b from V to V′ with Y ↠ V′.
+\begin{definition}
+An argument $A$ \emph{carries} $i$ if $i\in F(A)$. A \emph{hit} at
+$i$ is a step leaving at most $k$ old arguments and consuming one
+carrying $i$. An index is \emph{pending} if the argument with exactly
+$k$ others to its right carries it. A \emph{focus} is either.
+The word $W(T)$ records at each time the largest $i+1$ among hits,
+or zero if there are none.
+\end{definition}
 
-To see this, compare two sets of disjoint contractions from X. Process each outermost redex in their union. Disjoint regions commute. If both sides select the same redex, both results coincide there and no further move is needed in that region. Otherwise all selections of the other side inside it lie in arguments, since every shorter rule prefix is unsaturated. Contracting inside first preserves smallness. Contracting outside first leaves the inner selections in surviving argument copies. K drops its second argument, S copies the third twice and I passes its argument unchanged. These selections are disjoint and keep their budget. This gives a square preserving each side's budget. Iterate along the path. Tiling two paths with these squares also gives confluence.
+\begin{example}
+In $S\,K\,m_i\,I$ take $k=1$ and a rank carrying $i$ on $m_i$.
+The marker is pending. The step consumes it and gives
+$K\,I\,(m_i\,I)$. The next step erases $m_i\,I$.
+\end{example}
 
-Our first rank F₀(T) contains exactly the i with T ↠ Pᵢ. The Pᵢ are distinct normal forms. Two reachable normal forms must agree by confluence. If T ↠ Y and T ↠ Pᵢ, their common reduct must be Pᵢ. Thus F₀ is finite and invariant. It satisfies protection for every budget.
+\begin{lemma}[Positions]\label{lem:pos}
+For $X\steps_b Y$ there is a strictly increasing map from times of
+$Y$ to times of $X$ along which labels can only increase. It restricts
+to a value-preserving bijection on positions with label $>L$ for
+the threshold of $F$ at $b$. A focus pulls back at matched states.
+\end{lemma}
+\begin{proof}
+For one move mark its disjoint redexes in $X$. Before matching a head
+state of $Y$, perform marked head steps on the $X$ side alone until
+none remains. Each such step removes one mark and contains no others.
+All remaining marks lie inside arguments since the only possible redex
+on the spine is the head redex. The heads and list lengths now agree,
+with arguments related by moves. Match this time and step together.
+On $K$ retain only the first argument's marks among the consumed
+arguments. On $I$ pass them through. On $S$ copy the third argument's
+marks twice and keep the others. Contracting all transported marks
+produces precisely the next $Y$ state. New redexes receive no marks.
+Stopped states match forever.
 
-\textbf{Observation.} Fix F and k ≥ 0. Read a term as an atom followed by its arguments. A head step contracts the shortest saturated prefix, consuming the first two arguments of K, three of S or one of I. With n arguments and arity r ≤ n, the remaining count is n−r in the input list, regardless of the output. If no step is possible, repeat that state forever. At each time record the largest i+1 among the hits defined below, or zero if there are none.
+Pullback in corresponding arguments preserves foci going back, even
+for a slot never consumed. Hence the $Y$ label is at most the matched
+$X$ label. If the latter exceeds $L$, its maximizing index $i\ge L$
+survives by protection, forcing equality. Skipped steps have labels
+at most $L$ by smallness. Compose the maps, retaining the same $L$.
+\end{proof}
 
-An argument A carries i if i ∈ F(A). A \textbf{hit} at i means that the step leaves at most k arguments and consumes some argument carrying i. A \textbf{pending} i means that the argument with exactly k others to its right carries i. A \textbf{focus} is either. In S K mᵢ I with k = 1 the marker is pending for any rank carrying i on mᵢ. The first step consumes it and yields K I (mᵢ I). The next step erases the entire argument mᵢ I.
+\section{Detours and a bound on visits}\label{orig:3}
 
-\textbf{Projection.} For a move X to Y, mark the disjoint redexes in X. To match a head state of Y, take marked head steps on the X side alone until none remains. Each removes one mark and contains no others. Any remaining mark lies inside an argument, since the only possible redex on the spine is the head redex. The heads and list lengths now agree, with corresponding arguments related by moves. Step together. On K keep the first argument's marks only. On I pass them through. On S copy the third argument's marks twice and keep the others. Contracting all transported marks therefore produces exactly the next Y state. Newly formed redexes receive no marks. Stopped states match forever. This matches all Y times in increasing order to X times.
+Fix $F,k,X,b$. Allow arbitrary paths through $V$ in the diagram
+\begin{equation}\label{eq:detour}
+ X\steps V\steps R,\qquad U\steps_b R,\qquad U\in D(b).
+\end{equation}
 
-\textbf{Position lemma.} Each Y time matches a distinct X time. Pullback on arguments gives label Y ≤ label X. If the X label exceeds L, its maximizing hit has i ≥ L and survives by protection, forcing equality. Skips have labels ≤ L by smallness. Hence this same map bijects positions above L, preserving order and values. Composition keeps L for any path at b. Every finite path has some budget.
+\begin{lemma}[Order]\label{lem:order}
+The first positive label of $W(V)$, when present, is bounded
+uniformly over \cref{eq:detour}.
+\end{lemma}
+\begin{proof}
+Fix $U$. With no diagram use zero. Otherwise choose one ending at
+$R_0$. Take $H$ at least the threshold of that path from $X$ to
+$R_0$ and the uniform threshold for $b$. Delete labels $\le H$.
+By \cref{lem:pos}, the words of $X$ and $U$ now both equal the
+filtered word of $R_0$. Every allowed $R$ likewise has $U$'s filtered
+word. Denote the common word by $A$, indexed from zero.
 
-\newpage
+If $W(X)$ is bounded, pullback suffices. Otherwise enumerate the
+positions above $H$ in $W(X)$ and $W(R)$ as $x(j)$ and $r(j)$.
+Their labels agree term by term. Let $p$ project times from $V$ to
+$X$ and $q$ from $R$ to $V$ along the actual paths. Since labels
+cannot decrease going back,
+\[
+ p(q(r(j)))=x(h(j))
+\]
+for a strictly increasing map $h$. Take $D\ge H$ above both actual
+path thresholds. On indices $j$ with $A(j)>D$, the map $h$ is an
+order bijection onto that same set by \cref{lem:pos}. It fixes its
+first member, then its second, and so on, even if values repeat.
+These fixed points occur arbitrarily late since $A$ is unbounded.
+Each prefix ending at a fixed point maps increasingly onto itself.
+Thus $h$ fixes every index.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/trace/Rigidity.lean}{Order lemma} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Detour.lean}{Pulling back a focus}}
+The time $q(r(0))$ has positive label in $V$. Its first positive time
+$t$ therefore satisfies $p(t)\le p(q(r(0)))=x(0)$. The maximum
+label of $W(X)$ through $x(0)$ bounds the label at $t$ independently
+of $V,R$. Maximize over $U\in D(b)$.
+\end{proof}
 
-\section*{3. The first positive label on a detour}
+\begin{lemma}[Visits]\label{lem:visits}
+Let $J(b,X)$ be the set of indices with an initial focus at some $V$
+in \cref{eq:detour}. This set is finite.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Every such focus pulls back somewhere in the head
+run of $X$ by \cref{lem:pos}. The two copies after $S$ have their
+own positions and erased arguments need no match.
 
-Fix a rank F, a position k, a term X and a budget b. Consider all diagrams
+Until a pending argument is consumed, each head step leaves more than
+$k$ arguments untouched. The argument stays literally the same with
+$k$ to its right. Consuming it gives a hit. Consequently all indices
+seen as foci but never hit on this run lie in the rank of one argument.
+Indeed, compare two such observations at the later time. The earlier
+argument is still in the unique slot. The $S$ rule can duplicate it
+only by consuming it. Thus only finitely many indices escape hits.
 
-\formula{X ↠ V ↠ R\quad and\quad U ↠ R by moves at b,\quad U ∈ D(b).}
+It follows that $W(X)$ is unbounded. Every $W(V)$ has a positive
+label by the high bijection for its own path. If $V$ starts with a
+focus at $i$, the first positive value exceeds $i$. This is immediate
+for an initial hit. Otherwise the argument remains pending up to that
+first positive step, which leaves at most $k$ old arguments and so
+consumes it. Unbounded $i$ contradict \cref{lem:order}.
+\end{proof}
 
-There is no budget restriction on either arrow through V. Write W(T) for the word of labels in Section 2.
+\section{Lifting through a context}\label{orig:4}
 
-\textbf{Order lemma.} The first positive label of W(V), when present, is bounded uniformly over these diagrams.
+\begin{lemma}\label{lem:lift}
+Choose $t(b)$ strictly above every index in $J(b,T)$ for all
+$T\in D(b)$. Then
+\[
+ G(X)=\{i:\exists b,\ i\ge t(b)\ \text{and}\ i\in J(b,X)\}
+\]
+is a rank.
+\end{lemma}
+\begin{proof}
+Choose $n$ with $X\in D(n)$. For $b\ge n$ all its visit indices
+lie below $t(b)$. Only $b<n$ can contribute, each with a finite set
+by \cref{lem:visits}. Prepending a path gives pullback.
 
-Fix U. With no diagram use bound zero. Otherwise choose one ending at R₀. Take H to be the larger of this path's threshold for X ↠ R₀ and the uniform one for b. Delete labels ≤ H. The words of X and U both equal the filtered word of R₀, by projection. Every allowed R also has U's filtered word, since U ↠ R uses budget b. Call the common word A, indexed from zero.
+Suppose a move at $c$ sends $X$ to $Y$. Take $i\in G(X)$ at least
+$\max(t(c),L)$ where $L$ is the threshold for $F$ at $c$. Choose a
+witnessing budget $b$ and diagram. By \cref{lem:commute} push the
+move along $X\steps V\steps R$ to obtain $Y\steps V'\steps R'$ with
+vertical moves at $c$. The initial focus survives at $V'$. A skipped
+head step cannot hit $i$ by smallness, so a pending $i$ persists
+across skips. At alignment protection transfers the focus.
 
-If W(X) is bounded, projection suffices. Otherwise enumerate the positions above H in W(X) and W(R) as x(j) and r(j). Their labels agree term by term. Project times back along the actual path by p from V to X and q from R to V. Labels cannot decrease going back, so
+The path from $U$ to $R'$ has budget $d=\max(b,c)$. If $b\ge c$,
+then $t(d)=t(b)\le i$ by the witness. Otherwise $t(d)=t(c)\le i$
+by hypothesis. Thus $i\in G(Y)$. This threshold is independent of
+$X,b$ and uses only protection for $F$.
+\end{proof}
 
-\formula{p(q(r(j))) = x(h(j))\quad for a strictly increasing map h.}
+\begin{proof}[Proof of \cref{thm:bound}]
+Induct on $C$ to find $F,k$ giving an initial focus on $C[m_i]$
+for all sufficiently large $i$. At the hole use $F_0$ and $k=0$.
+The $K$ step consumes $P_i$. For $C\,A$ use $F,k+1$. A hit now
+leaves at most $k+1$ arguments and a pending argument has exactly
+$k+1$ to its right.
 
-Take D ≥ H above both actual path thresholds. On indices j where A(j) > D, h is an order bijection onto that same set by the position lemma. It fixes its first member, then its second, and so on, even if values repeat. These fixed points occur arbitrarily late because A is unbounded. Each prefix ending at a fixed point maps increasingly onto itself. Thus h fixes every index.
+For $A\,C$ use \cref{lem:lift} and position zero. Set
+$X=V=C[m_i]$ and $R=U=C[K]$ in \cref{eq:detour} at a fixed $b$
+with $U\in D(b)$. Only the erasure $V\to R$ is needed.
+For $i\ge t(b)$ the visit qualifies, so $i\in G(C[m_i])$
+eventually. This gives a pending index in the new application.
 
-The time q(r(0)) has positive label in V. Its first positive time t therefore satisfies p(t) ≤ p(q(r(0))) = x(0). The maximum label of W(X) through x(0) bounds the label at t independently of V and R. Maximize over U ∈ D(b).
+Lift the final pair once more with $U=C[K]$. The initial focus now
+gives membership in the new rank at $C[m_i]$. Every reachable
+$C[m_i]$ with $i$ sufficiently large forces $i$ into one fixed finite
+set at the source. Every SK step is an SKI step and all markers are
+closed SK terms.
+\end{proof}
 
-\textbf{Visit bound.} Write J(b,X) for the indices i for which some such V has an initial focus at i. We claim that J(b,X) is finite.
+\begin{corollary}
+The bound extends to any fixed positive number of identical holes.
+\end{corollary}
+\begin{proof}
+Erase all inserted markers except one to $K$. This leaves a fixed
+one-hole context, to which \cref{thm:bound} applies.
+\end{proof}
 
-Suppose it is infinite. Each focus pulls back to a focus somewhere in the head run of X. For one move, use the matched state in Section 2. Each target argument corresponds to the source argument at that same position. Pull back its test. Both copies after S have their own positions. Erased arguments need no match. Iterate for a path. This works even for a slot that is never consumed.
+\section{Formal verification}
 
-Until a pending argument is consumed, each head step leaves more than k arguments untouched. The argument remains literally the same, with k to its right. Its consumption gives a hit. Therefore all indices seen as foci in X but never hit there belong to the rank of one argument. Compare two such observations at the later time on the same deterministic run. The earlier argument is still in the unique slot with k to its right. S can duplicate it only by consuming it, which would already give a hit. That argument carries finitely many indices.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Budget.lean}{Lean definitions} define ranks and budgets. The proofs of
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Events.lean}{focus transport} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Project.lean}{head alignment} supply
+\cref{lem:pos}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/trace/Rigidity.lean}{order lemma} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Detour.lean}{detour argument} include \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Detour.lean\#L76-L91}{\texttt{manyHits}}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L34-L52}{protection proof}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L76-L88}{context induction} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L89-L116}{last lift} give the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L96-L116}{one-hole theorems}
+\texttt{RankProof.markerBound}, \texttt{noSK} and \texttt{noSKI}.
+The repeated-hole deduction above is an ordinary corollary.
+The argument concerns these two signatures only.
 
-\newpage
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Detour.lean\#L76-L91}{manyHits} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L34-L52}{liftedStable} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L76-L88}{observe} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/weak/Lift.lean\#L89-L116}{contextRank and conclusion}}
+Codex assisted with research, writing and review.
 
-\section*{4. From visits to the outer context}
-
-Thus if J(b,X) were infinite, W(X) would have unbounded labels. Every W(V) has a positive label by the high bijection for its own path. If V starts with a focus at i, its first positive value exceeds i. An immediate hit suffices. Otherwise the argument must still be pending at the first positive step. This step leaves at most k arguments, so it consumes the argument. This contradicts the order lemma for unbounded i and proves the visit bound.
-
-\textbf{Lift.} Choose t(b) strictly above every index in J(b,T) for every T in D(b). Define
-
-\formula{G(X) = \{ i | for some b,\quad i ≥ t(b)\quad and\quad i ∈ J(b,X) \}.}
-
-Choose n with X ∈ D(n). For every b ≥ n, X ∈ D(b), so all its visit indices are below t(b). Only b < n can contribute, each with a finite set. Prepending a reduction gives pullback.
-
-Suppose a move at c sends X to Y. Take i ∈ G(X) at least both t(c) and the threshold L of Section 1 for F at c. Choose a witnessing budget b and diagram. Push the move along X ↠ V ↠ R to obtain Y ↠ V′ ↠ R′, with vertical moves at c. The initial focus survives at V′. A skipped head step cannot hit i by smallness, so a pending i persists across skips. At alignment, protection transfers the focus to the corresponding argument. The path from U to R′ now uses budget d = max(b,c). If b ≥ c then t(d) = t(b) ≤ i by the witness. Otherwise t(d) = t(c) ≤ i by hypothesis. Thus i ∈ G(Y).
-
-This proves protection for G with threshold max(t(c), L), independent of X and b. The only protection used was that of F. Starting at F₀, induction on the number of lifts now gives all three rank properties at every stage.
-
-\textbf{Follow the hole.} By induction on C, choose a rank F and k giving an initial focus at i on C[mᵢ] for every sufficiently large i. At the hole use F₀ and k = 0. The K step consumes Pᵢ. For C A use the same F and k+1. A hit now leaves at most k+1 arguments. A pending argument now has exactly k+1 to its right. For A C use the lifted rank G and position 0. Use X = V = C[mᵢ] and R = U = C[K] at one fixed b with U ∈ D(b). The outside paths are empty and V → R erases the payload. For i ≥ t(b) this visit qualifies. Thus G(C[mᵢ]) contains i eventually. It gives a pending i at k = 0 in the new application.
-
-For the final pair F,k, lift once more using U = C[K]. This turns the initial focus into membership in the new rank at C[mᵢ]. Now every reachable C[mᵢ] with i sufficiently large forces i into a fixed finite set at X. This proves the theorem. All SK steps are SKI steps and every marker is closed SK. This also excludes Statman's nontrivial contexts. The proof covers these two signatures only.
-
-\textbf{Corollary on paper.} For a fixed positive number of identical holes, reduce all markers except one to K. This gives a fixed one-hole context, so the same conclusion follows.
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

@@ -1,263 +1,902 @@
-% Build with papers/build.sh four/four
+% Build with papers/build.sh
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\title{How much choice does SKI need?}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
+\newcommand{\grow}{\operatorname{Grow}}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\pair}{\operatorname{Pair}}
+\newcommand{\Nil}{\operatorname{nil}}
+\newcommand{\Cons}{\operatorname{cons}}
+\newcommand{\Start}{\operatorname{start}}
+\newcommand{\fv}{\operatorname{FV}}
 \begin{document}
-\paperinfo{SKI WITH CHOICE}{11}{11.25}{14.7}
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{Pattern definitions} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{Same source and counts} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{Original two rows}}
-
-\papertitle{How much choice does SKI need?}
-
-\textbf{Working paper.} Keep the usual weak rules of S, K and I. Let the input be a closed ordinary SKI term M. Add Z with either of the following rows. The vertical bar gives a fresh choice at each use.
-
-\formula{Z → M K | M (K I)\quad or\quad Z x → M K x | M (K I) x}
-
-\textbf{Results.} In either family one hole, repeated holes and every prescribed positive count agree on each input. They are Σ⁰₁-hard and in Σ⁰₃. The exact degree remains open here. Direct generation with no surrounding context is Σ⁰₁-complete. Even when direct generation always fails and M is already idle at the head, there is a subfamily on which both context questions are exactly as hard as halting. Sections 6 and 7 characterize two finite tests and compare the switches on each input. The nullary decision problem has exactly the combined Turing degree of the unary one and three cases with a fixed letter as one choice. Sections 8–10 prove this on paper. Section 11 settles the case of competing implementations of a primitive.
-
-\textbf{Convention.} Work with finite binary trees. Application associates left. Any redex can contract. The ordinary rules are S a b c → a c (b c), K a b → a and I a → a. An ordinary or pure term contains no Z. A closed target t may contain redexes and Z, even an unapplied unary Z. We seek X and one fixed pattern C with X →* C[t] for every closed t. All distinguished holes receive t. We allow open X and fixed parts. The path is forward, possibly empty, with literal equality at the end. A fixed extra sibling enforces a nontrivial root. The direct test asks for a closed X reaching every t itself.
-
-\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman’s TLCA 10} concerns the standard calculi. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng, Theorem 1.3} answered it. We ask a new question for competing rules. M is an input specifying Z. We quantify over X and C. We also study repeated copies of the original one-hole insertion. A freely chosen four-letter alphabet with other rules is a different restriction.
-
-\textbf{Why the hole count disappears.} Suppose X works for a pattern with at least one hole. Pick one occurrence once. Ask for K K t in every hole. Reduce the other copies to K. Leave this occurrence untouched. The new fixed pattern has one designated hole, inside K K □. For example, from C[u] = u u we get (K K t) K. In fact the same source can deliver an ordered tuple of any prescribed number of independent closed targets. Indeed, form the right-associated application of the requested entries. It is a single closed term by induction. Insert it in that hole and leave every application uncontracted. Its designated positions are independent. Equal entries realize every count. This argument works with any fixed one-hole W taking closed inputs to closed terms with one common reduct.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Splice.lean\#L12-L42}{Open test and substitution} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Splice.lean\#L85-L153}{Fold proof} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Splice.lean\#L161-L192}{Generator}}
-
-\section*{2. A finite way to stop}
-
-Suppose closed b and r satisfy both paths below on one free variable v. This test is sufficient.
-
-\formula{b v →* v\quad b v →* r}
-
-Any closed argument can replace v. At the current output t with continuation k, use b (K k) t. The first path lets the search continue at k. The second leaves r t. It does not matter whether r ever returns a value. We now construct the search so that all outputs, including unreduced applications, are available in this way.
-
-Write λ for ordinary SKI bracket abstraction. Use [x]x = I, [x]a = K a for constants and [x](u w) = S ([x]u) ([x]w). Application to z reduces to literal substitution, by induction. Z counts as a constant. No reduction under a binder is needed.
-
-A list L is a fold. Given a callback c and a tail k, the elements t₁,…,tₘ give c t₁ (… (c tₘ k) …). Use the following closed terms.
-
-\formula{L₀ = λc k. c K (c S (c I (c Z k)))\quad H = λc a d k. c (a d) k}
-\formula{G = λl c a k. l (H c a) k\quad Grow = λl c k. l c (l (G l c) k)}
-\formula{Lₙ₊₁ = Grow Lₙ\quad C = λt k. b (K k) t}
-\formula{D = λd l. l C (d d (Grow l))\quad X = D D L₀}
-
-Level zero visits the four atoms. Each new level first visits the old list, then visits all pairs from that list, emitting their applications. Specifically G calls the inner loop with a fixed left child a. H combines a with the current right child d. Thus the callback can skip everything, or reach any selected element with some tail. Induction on the level proves this by skipping the preceding elements and the preceding inner loops. Induction on trees gives each tree by its height. The first part of Grow keeps it at all later levels too.
-
-From D D Lₙ, unfold once. Skip the whole level to get D D Lₙ₊₁, or go to t and stop at r t. For instance at level one, choose the pair Z,I and stop at r (Z I) before using either rule of Z. This proves the result with one fixed closed source and one fixed context.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Gate.lean\#L20-L68}{Loop invariant} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SpliceStrict.lean}{Projection and separation} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Mixed.lean}{Mixed projection}}
-
-\section*{3. A choice with no direct generator}
-
-Define δ = S I I, Ω = δ δ, and E f a = S f (K a). Put M = E (E I I) (K Ω). Then M b →* b I (K Ω). Thus M K →* I and M (K I) →* K Ω. We have the test of Section 2 with b = Z and r = Ω. For clarity, in the unary system the prefix Z (K k) consumes only K k. The last argument t stays outside.
-
-\formula{Z (K k) t → M (K I) (K k) t →* K Ω (K k) t → Ω t}
-
-The other choice gives I (K k) t →* k. The same paths use the nullary choice under application. In contrast \textbf{no term can reach both K and S}.
-
-Call an ordinary term dark if it has no idle reduct. Idle means free of redexes on the left spine. Darkness persists under reduction and further application. Indeed a dark function cannot supply any proper head prefix of a root redex. Darkness also pulls back along a path by confluence, since idle heads stay idle. Ω is dark. Every reduct has two sides each equal to δ with zero or more I wrappers. Removing a wrapper keeps this shape, and contracting S when the left side is δ creates two wrapped copies of the right side. The head always has a step.
-
-\textbf{Projection.} Work first with nullary Z. Replace Z by the first alternative M K. When Z takes the second alternative, hide the inserted closed subtree and keep its old image. Allow any image for a hidden block. A block must be ordinary and closed, and either dark or reducible to K d for dark d. This includes the second alternative before it has done any work. The condition persists by confluence since K d can only reduce inside d.
-
-Internal steps disappear. External ordinary steps project as usual, copying or discarding images as needed. A hidden block cannot supply K, S, I or a partial S prefix of a crossing redex. Those prefixes are idle and cannot join K d. The remaining possibility is K u applied to an outside argument. Then u is dark by confluence. Hide the surviving u with the image of the whole application. Thus a projected path always exists. Neither K nor S can be hidden. Reaching both would contradict ordinary confluence. Each unary step is allowed on the nullary reading, so the same exclusion follows.
-
-\textbf{A stronger obstruction.} Suppose all alternatives are closed ordinary terms, each dark or reachable from one ordinary term a. Replace Z by a. Retain dark blocks only, with image a, and record their origins. No crossing is possible. An ordinary choice projects by reducing a. We use this on the next page.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SharpStop.lean}{Head time} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SharpMachine.lean}{Machine lemma} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Sharp.lean}{Both reductions} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Mixed.lean}{Idle family}}
-
-\section*{4. How the halting problem enters}
-
-For fixed ordinary SKI source and one-hole context, the indices j of reachable markers K K (Kʲ S) are bounded. Here Kʲ means nesting. We use the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/negative/ranks.pdf}{rank proof} following Peng’s Section 8. In the last projection, if a hidden block covers the chosen position, apply the bound to its recorded source and the remaining address. Otherwise the marker survives unchanged. Its subtrees all have idle reducts. Each fixed sibling has finitely many images, since each hidden part is replaced by a. Take the maximum of the finitely many bounds. Thus the mixed case has no generator.
-
-\textbf{Machine lemma.} Effectively form a closed T from a two-stack program and configuration. On halting T reaches I. Otherwise T is dark. Use the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{dispatcher} with the two resulting Boolean answers both applied to I and I. A dispatched transition begins with an S head step, followed by an ordinary path to the next configuration. This includes swap, push and both pop cases.
-
-Here is why arbitrary internal steps cannot fake termination. If some ordinary reduct is idle, the deterministic head computation stops in finite time by head projection. A bound n on that time cannot increase under any reduction. In the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/negative/ranks.pdf}{alignment lemma} each head time j after one disjoint move matches a time p(j) ≥ j before it. At that time an available head step after the move requires one before it. Stopped states repeat. Hence n still bounds the new time. Iterate along the path. At each nonhalting instruction the first head step now strictly decreases this bound. Infinite runs therefore have no idle reduct.
-
-\textbf{Apply the lemma.} Taking M = T gives direct generation on halting by the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Gate.lean\#L80-L141}{finite menu} and the unary version. Divergence excludes even a context by the mixed obstruction. More sharply take M = E (E I I) (T (K Ω)). Its head is idle. The first alternative reaches I. The second reaches T (K Ω). On halting it reaches K Ω. Otherwise it is dark, since darkness of T persists under application and pulls back along the path. Section 3 excludes direct generation throughout, while Sections 2 and 3 make context generation equivalent to halting.
-
-The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{two-stack simulation} uses fixed-width tape blocks and finite control. Tape coding and the hierarchy bounds here use ordinary mathematics. Thus ordinary halting hardness applies. Direct generation is enumerable by checking paths to the four atoms and to X X, sufficient by tree induction. For context generation we still have ∃ X,C ∀ t ∃ finite path. We have no converse to Section 2 and no matching third-jump lower bound on these SKI rows.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/Lift.lean\#L97-L103}{Ordinary marker bound} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/UnaryChoice.lean\#L40-L65}{Unary inclusion} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L74-L121}{Simulation} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L244-L263}{Both theorems}}
-
-\section*{5. Two ways to return an argument}
-
-\textbf{Theorem.} Neither switch works at M = S K. More generally, for any closed ordinary SKI tree g, the following two alternatives cannot generate in any fixed context, even from an open source.
-
-\formula{Z → S K K \quad | \quad S K g}
-
-Both alternatives return x when applied to x. For g = K I they are distinct normal forms. Neither darkness nor a common ordinary ancestor explains failure. We must also cover paths that stop partway through a call.
-
-\textbf{Correspondence.} Let ↦ be the least relation to ordinary trees that fixes S, K, I and variables, maps Z to S K g, respects application and includes the following pairs whenever a ↦ a′ and b ↦ b′.
-
-\formula{S K K ↦ S K g \qquad K a (K b) ↦ K a′ (g b′)}
-
-Replacing every Z in X by S K g gives one fixed ordinary image X′.
-
-\textbf{Lifting lemma.} If x ↦ x′ and x → y then x′ →* y′ for some y ↦ y′. Induct on the correspondence. A Z choice takes zero steps, using either the first exceptional pair or the ordinary image of S K g. Under an application lift a child step by induction. For a root step, corresponding ordinary prefixes perform the same contraction, including the two copies of the last argument at S. The only exceptional prefix that can complete a rule is S K K. It has no internal step. Supplying x and x′ gives exactly the second exceptional pair with a = b = x.
-
-In that pair only a or b can move internally. Apply induction there, leaving the head of g b′ alone. These arguments may evolve independently. At the outer K step both right arguments disappear. The term K a (K b) is already saturated and cannot be a proper prefix of a crossing redex. Iterating the lemma lifts any finite path from X.
-
-\textbf{Protect the target.} A plain K K (K u) could be changed by the second pair. Use
-
-\formula{tⱼ = K K (I (Kʲ S)).}
-
-Choose one hole once. Ask for tⱼ everywhere. Contract the outer K of each other copy. The holes are disjoint leaves of the pattern, so these steps retain the chosen tⱼ in one fixed context. Neither exceptional left side occurs inside it. On descending through an exceptional pair, the only extra subtree pairs are K ↦ g and K b ↦ g b′. The root of tⱼ matches neither. Thus its ordinary image is literally tⱼ.
-
-\textbf{Finite images.} Allow those extra pairs when following the address of the chosen hole. An ordinary leaf has at most its own image and g, and Z has just S K g. Every application image combines images of its two children, even in the extra cases. Induction thus gives finitely many images of each fixed sibling. This counts the correspondence before any further reduction of g.
-
-In the image contract the displayed I. Section 4 bounds the resulting marker indices for X′, which may be open, in each of the finitely many ordinary contexts. Their maximum contradicts arbitrary j. The same proof covers the unary row Z x → S K K x | S K g x since each step is nullary choice under application. Lean checks the general nullary result and both switches at g = K I.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L60-L116}{Two different answers} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L156-L225}{Closed generator} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L228-L307}{Erasure and controls}}
-
-\section*{6. Two finite tests on open terms}
-
-A response of T is a pair (v,n) witnessed by T →* v a₁ … aₙ for a variable v. Only the existence of a finite path matters. The arguments can contain anything, even v itself. We may take n = 0. These tests work in any four-letter system supporting the ordinary SKI paths on open arguments.
-
-\textbf{Direct generation holds exactly when some term has two different responses.} For necessity, let G generate all closed terms directly. From G x y, use K or K I to return x or y. Conversely, we first construct an open W that can return either of two distinct variables x and y.
-
-Write Kⁿ t for n wrappers K around t. They discard n arguments. If the responses use distinct variables, replace the first by Kᵐ x and the second by Kⁿ y, where m,n are the respective counts. Substitution preserves paths, even when it replaces occurrences in the arguments as well.
-
-For a common variable with counts m < n, let d = n−m. Replace every variable by Kⁿ I. Append d arguments, first Kᵈ y and then d−1 copies of I. Lastly append x. The shorter response consumes the whole block of d and leaves I x. The longer consumes none of the block. It leaves I applied to Kᵈ y, then d−1 copies of I and x. This returns y. For counts zero and one, the appended arguments are just K y and x.
-
-Replace all remaining variables other than x and y by y. Abstract x and y in that order as λx y. W. This gives a closed D with D a b able to return either a or b. Set
-
-\formula{F = λf. D K (D S (D I (D Z (f f (f f)))))\qquad G = F F.}
-
-Now G can be any leaf or G G. Tree induction gives direct generation.
-
-\textbf{The test in Section 2 holds exactly when some T can expose v and can also lose every occurrence of v.} Indeed b v is such a T. Conversely replace v by Kⁿ x for its response count n and every other variable by K, with x fresh. One path now returns x. The other result is closed. Abstract x to obtain b. No restriction on the head of the closed result is needed.
-
-Direct generation implies this second test by using G x with I and K K. Section 3 separates them. Thus if the second test fails, any variable ever exposed by T must occur somewhere in every reduct of T.
-
-For the two switch families both tests are Σ⁰₁-complete. Enumerate all open terms and all pairs of finite paths. Each endpoint check, including absence of a variable, is decidable on finite trees. For hardness use the machine lemma, marker bound and ordinary tape coding in Section 4. Halting gives both tests and divergence excludes even a generator in context.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L23-L151}{Delayed steps} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L154-L229}{Responses} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L12-L98}{Tagged targets} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L100-L161}{Finite cover} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L163-L286}{Comparison}}
-
-\section*{7. What changes if Z must wait?}
-
-\textbf{Theorem.} The two rules for Z give exactly the same responses from each source and agree on both tests in Section 6. For targets, keep Z and remove each ordinary letter that M K or M (K I) can reach by itself. For each X the following are equivalent, allowing different fixed contexts.
-
-\begin{itemize}
-\item With nullary Z, X generates every closed target in a fixed context.
-\item With unary Z, X generates every closed target over the retained letters in a fixed context.
-\end{itemize}
-
-Only targets are restricted. X and all fixed parts can still contain every letter, including Z, and variables. By Section 1 take one hole in the first condition. We prove the second with one hole too. For the reverse implication simulate each unary step by a nullary step under application. Request the desired tree with every removed letter replaced by Z and expand just those Z leaves.
-
-\textbf{Delay.} In a nullary path put a box around each newly chosen alternative. Its image is Z. A box stays ordinary and closed, so internal steps can be ignored. An external step copies or drops whole boxes in its arguments. When a box supplies a proper head prefix of a redex, use the first outside argument to open Z by the unary rule. Replay its internal steps there, then contract the redex. Indeed the only possible proper prefixes are K, K a, S, S a, S a b and I. They are nested, so at most one is boxed. Other boxes in the supplied arguments remain disjoint after copying. Starting with no boxes gives the simulation by induction on the path. A variable head and every prefix containing it survive. An absent variable stays absent. Section 6 gives both test equivalences. Literal paths can differ. At M = I, nullary Z reaches K while unary Z alone cannot move.
-
-\textbf{Protect every leaf.} Request a tree over retained letters with each leaf a replaced by K a Z. No box can cover an entire tag or any larger part containing it. The leaf a stays literal. If K or K a is boxed, open it using its next argument. Reduce each tag to a. Each fixed sibling has only finitely many images, obtained by replacing disjoint subtrees by Z. A tag contains Z, so no box straddles the chosen address. Thus there is a finite list of one-hole contexts such that for every retained tree t, some listed P satisfies X →* P[t].
-
-\textbf{One context.} Put e = K Z if K is retained and e = Z Z otherwise. In either case e t →* Z by the unary rules. For the first context P, if X can always reach P[(e t) Z], we are done. Otherwise fix a missed t. For each u request (e t) (e u). It cannot come in P, since erasing e u would give the missed result. In every remaining context erase e t. Replacing each remaining Q by Q[Z (e □)] gives a smaller cover. Induct. The empty cover misses Z.
-
-\textbf{Limit.} Removing two letters gives direct generation. From Z K v u I the choices K, S, I would give u, u I, v I respectively, three distinct responses. Thus differing context answers require exactly one removed letter and failure of both finite tests. Whether context generation forces the second test remains open.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{Proof record} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L100-L161}{Finite cover lemma} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{Unary rules}}
-
-\section*{8. A reduction between the full questions}
-
-\textbf{Theorem on paper.} Write U(M) and N(M) for generation in context with unary and nullary Z respectively, with all four letters allowed as targets. There is a computable transformation with U(M) if and only if N(M′). Moreover, a source works on one side exactly when that same source works on the other, possibly with a different fixed pattern.
-
-\formula{M′ = S (S (K S) (S (K K) M)) (K I)}
-
-Use b = K or K I. On the nullary side, M′ b reduces to S (K (M b)) I. Applying this term to x gives K (M b) x (I x) →* M b x. Thus every unary path is a nullary path with the same endpoints. For the converse a path can stop after copying x but before choosing the surviving copy.
-
-\textbf{Administrative terms.} For each b, let R,L,H range respectively over ordinary reducts of M′ b, S (K K) M b and K I b. Their reductions are ordinary SKI. None contains Z or a variable. The only idle forms in these three classes are respectively
-
-\formula{S L H,\qquad K d\  with \ M b →* d,\qquad I.}
-
-Indeed the outer S on M′ b must fire before reaching an idle head. It gives (S (K S) (S (K K) m) b) (K I b) with m a reduct of M. The left S must fire and K S b must contract, leaving S L H. For L the corresponding steps give K K b (m b), then K (m b), allowing further steps inside m b. H has only one step available. All these statements allow reductions inside the subterms before any displayed step. The two possible b are normal. In particular, in L x the first two steps just described for L, if still needed, are steps strictly inside L. Only K d x → d can consume x.
-
-\textbf{Simulation.} Write n ∼ u with the nullary term first. Take the least relation containing identical leaves, closed under application and the rule
-
-\formula{n ∼ u′,\ \ u →* u′ by unary steps\quad ⇒\quad n ∼ u.}
-
-Add these pairs, using the same b within a rule.
-
-\formula{R ∼ Z\qquad H x ∼ a if x ∼ a\qquad (L x) y ∼ Z a if x ∼ a,\ y ∼ a.}
-
-These are inductive rules. In the last rule the same a is a premise for each copy. For instance if x takes a step to x′ and a can follow it to a′ with x′ ∼ a′, the preceding-path rule gives x′ ∼ a again. Thus the last pair keeps a common argument available. The two histories from it may differ. In particular, if S duplicates this pending expression, the two duplicates can later use different histories. We never require the two current arguments x and y to have a common reduct.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{Arity reduction} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{One pattern from a cover} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{Open degree question}}
-
-\section*{9. Keeping either copy available}
-
-\textbf{Step lemma.} If n ∼ u and n takes one nullary step to n′, some unary reduct u′ satisfies n′ ∼ u′. Induct on the relation. In a preceding-path case concatenate the paths. A Z step gives R ∼ Z. Steps inside R,L,H keep their classes. In H x, the only boundary step is I x → x, which needs no unary step. In (L x) y the boundary step K d x → d leaves d y. Use Z a → (M b) a →* d a. For a step inside x or y use induction and the preceding-path rule to keep a unchanged. No step can consume the final y before L x supplies a function.
-
-In an ordinary application use induction in either child. For a root redex inspect its proper head prefixes after removing preceding-path rules. All such prefixes are idle. Neither H x nor (L x) y is idle. A prefix R must be S L H, hence it occurs exactly at the crossing S L H x → L x (H x). Given x ∼ a, this gives the last pair on page 8 with y = H x. Otherwise the prefix consists of ordinary applications and the same head letter. Perform that rule on the unary side, with corresponding arguments, copying both images at S. This proves the lemma. Start with X ∼ X and iterate.
-
-\textbf{Read an endpoint.} Given n ∼ u, we may now reduce u further. Follow the relation proof, taking preceding paths and descending both children of an ordinary application. Use Z for R. In H x keep the image of x. In (L x) y keep either copy and apply Z to its image. Reduce under Z without firing it. By induction every such final image has at most as many nodes as n and uses only variables from n. Intermediate unary terms need obey no such bound. Thus a fixed subtree has finitely many possible images, even if its unary source varies.
-
-\textbf{Protect a target.} Encode each leaf c as I (K c Z) and keep applications. Inside the encoding no R can occur. Its pure subtrees are letters or K c, all idle and none of form S L H. No pending (L x) y can occur either. It would have a left child L x whose function L is pure. The only applied left children of this shape could have function I or K, impossible for L. An H x can only be I (K c Z). Dropping its I still allows decoding. Thus every image of the encoding reduces to the original tree.
-
-\textbf{Mark one encoding at the endpoint.} We can select an image with a decodable mark, no more nodes outside it and no new variables. Induct on the relation proof. At the mark use the previous paragraph. A preceding unary path keeps the same mark on the nullary side. In an application use induction in the marked child and any extracted image of the other. The mark contains Z, excluding R,L,H. At H x follow x. At (L x) y the mark cannot equal L x, since an encoding starts with I applied to a tag or has a left child containing Z. Hence it lies in x or y. Follow that copy. The added Z and application cost at most the nodes discarded outside the mark.
-
-The fixed outside bound gives a finite cover. Apply Section 7 with e = K Z and all letters retained. Thus U reduces many-one to N. By page 8 neither new alternative reaches a letter, so U(M), N(M′) and U(M′) all agree.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{Proof record} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{One live alternative} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{Halting instances}}
-
-\section*{10. Three single-letter questions}
-
-\textbf{Degree comparison on paper.} For a fixed letter a among K,S,I let Dₐ(B) ask for generation with the two nullary alternatives a and B, where B is any closed ordinary SKI term. Let J be the disjoint union of U and the three Dₐ, so a tag specifies the question. Then J reduces many-one to N. Conversely N reduces to J by a fixed number of queries chosen in advance. Only AND and OR are needed to combine the answers.
-
-\textbf{Replacement lemma.} In a nullary pair we may replace an ordinary closed alternative P by an ordinary reduct Q if every idle reduct of P is reachable from Q. This preserves generation from each source. One direction follows by taking P to Q immediately. For the other, start a box when P is chosen and use Q as its image. Wait until the box first becomes idle, including at its creation. Then reduce Q to this same term and remove the box. Inside a waiting box ignore ordinary steps. Outside it copy and erase whole boxes. A waiting box cannot supply a proper prefix of a crossing redex, since every such prefix is idle. This inductively simulates each step.
-
-Request a tree with every leaf c encoded as K c Z. Each Z-free subtree is a letter or K c and is idle. The redex K c Z and all its ancestors contain Z, so no waiting box can cover them. Thus the whole tree survives. Fixed siblings have finitely many images by replacing disjoint subtrees by Q. Decode and use the finite cover argument with e = K Z. As elsewhere, first reduce to one hole.
-
-\textbf{Two applications.} If P reaches a letter a, every idle reduct of P must reach a by confluence. An idle ordinary head and its argument count persist, so this reduct already is a. We can take Q = a.
-
-Also, any pair A,B can be given by one parameter M = E (E I A) B from Section 3. Indeed M b →* b A B. Every idle reduct for b = K is reachable from A, and for b = K I from B. The two S steps on the head must occur, followed by I b → b and the Boolean selection. Internal work can reduce A,B and the wrappers K A b, K B b. The retained wrapper must shed its outer K step to be idle. The result is a reduct of the selected argument. Apply the lemma twice. This gives each Dₐ ≤ₘ N. Section 8 gives U ≤ₘ N.
-
-\textbf{The reverse queries.} Put A = M K and B = M (K I). Take the disjunction of U(M) and the following six tests, one pair for each a.
-
-\formula{(A →* a\quad and\quad Dₐ(B))\qquad (B →* a\quad and\quad Dₐ(A))}
-
-Each positive answer suffices by inclusion or replacement. If no letter is reachable, Section 7 gives N(M) exactly when U(M) holds. Otherwise replace a successful branch by its letter. Letter reachability reduces to U by running the path search as the halting instance in Section 4. This gives one U query on M, six for reachability, and six Dₐ queries. The exact jump remains open.
-
-Each Dₐ is at least as hard as halting. Choose another letter c and take B = T c from Section 4. On halting use the two letters as in Section 7. Otherwise B is dark and the mixed case of Section 3 excludes generation.
-
-\newpage
-
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{Proof record} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/extensions/factors.pdf}{Finite factors} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{Lean statement of the bound}}
-
-\section*{11. A competing implementation cannot help}
-
-\textbf{Theorem on paper.} In Dₐ suppose B implements the rule of a on distinct free variables, by an ordinary forward path. The applicable test is
-
-\formula{B x y →* x\quad(a = K),\qquad B x y z →* x z (y z)\quad(a = S),\qquad B x →* x\quad(a = I).}
-
-Then generation fails for every fixed positive pattern. For instance, K and B = S (K K) I are different normal forms, yet
-
-\formula{B x y → K K x (I x) y → K (I x) y → I x → x.}
-
-By Section 10 the input M = E (E I K) B fails for nullary Z. It fails for unary Z by inclusion.
-
-\textbf{Projection.} Send Z to B. An occurrence of a may have image a or B. Keep all other leaves and preserve application. The replacement B is literal, even if it contains a. Each fixed term has finitely many images. Start from one such image of the source. A choice of B needs no projected step, since B represents itself. A choice of a needs none either, since B can represent a. Every ordinary contraction projects to the same rule on the images of its arguments or to the given path for B by substitution. At S copy the image of the third argument. Future copies may evolve separately. This lifts any path by induction to ordinary SKI.
-
-\textbf{The difficulty with K.} Projecting a marker can change any of its K leaves. Use instead the following \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/extensions/factors.pdf}{finite-factor theorem}. For fixed ordinary X, one-hole C and term W, the right factors Q of applications P Q satisfying
-
-\formula{X →* C[P Q]\quad and\quad P Q →* W}
-
-belong to finitely many ordinary conversion classes. The context and source may be open. Request K K (Kⁱ I) in one hole as in Section 1. Every projected copy still reduces to the image of its second K, with only finitely many possibilities. Each projected context also comes from a finite list. Thus the projected right factors must meet only finitely many conversion classes.
-
-But images at heights i < j cannot be convertible. Apply each to i copies of K, one fresh variable v, then j−i−1 copies of K. Each wrapper drops one argument. The shorter tower reaches v with trailing arguments, the longer reaches a closed image of I. The first keeps a variable head, and the second stays closed. Ordinary confluence separates them. This proves the theorem.
-
-\textbf{Exact case.} For K or I, suppose B on those arguments can reach any variable head. If the response agrees with the primitive it has zero arguments and the theorem applies. If it differs, Section 6 gives direct generation. Search for the promised response to decide this case. Without the promise the search may never stop. For S, agreement of the head and count alone leaves the two arguments to check.
-
+\maketitle
+
+\begin{abstract}
+We study two extensions of weak SKI with one switch, chosen either
+before or after it receives an argument. With either convention, all
+positive hole counts agree. Direct generation and a weaker finite
+test for erasure are both $\Sigma^0_1$-complete. We give a common
+example that generates in context while failing both tests.
+The nullary problem has the combined Turing degree of the unary one
+and three fixed-letter problems. This working paper leaves both
+exact degrees between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
+\end{abstract}
+
+\section{The two switches}\label{sec:switch}\label{orig:1}
+
+Statman's question~\cite{statman} concerns the standard calculi.
+\href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng's Theorem~1.3}~\cite{peng} answers it.
+We retain all three ordinary rules and add a single competing row.
+The input is a closed ordinary SKI term $M$. Compare
+\begin{align}
+ N(M):\quad Z&\to M\,K\mid M\,(K\,I),\label{eq:null}\\
+ U(M):\quad Z\,x&\to M\,K\,x\mid M\,(K\,I)\,x.\label{eq:unary}
+\end{align}
+Each use makes a fresh choice. This differs from freely choosing
+all the rules of a four-letter system. The first row can commit
+before use. To simulate it with the second, we wait for the first
+external argument. Conversely a carefully delayed implementation of
+the second row has to cope with partially evaluated copies. These two
+ideas give the degree comparison in \cref{thm:queries}.
+
+\begin{definition}
+Terms are finite application trees with variables and $S,K,I,Z$.
+Applications associate left. Write $\steps$ for zero or more steps
+at arbitrary positions with the chosen row and
+\[
+ S\,a\,b\,c\to a\,c\,(b\,c),\qquad K\,a\,b\to a,\qquad I\,a\to a.
+\]
+An ordinary or pure term contains no $Z$. A closed term has no free
+variables. We also write $N(M)$ and $U(M)$ for the respective
+assertions that there exist $X$ and a fixed proper applicative
+pattern $C$ with $X\steps C[t]$ for every closed $t$. Every
+distinguished hole receives that same $t$. The source and fixed parts
+may be open. Endpoints must be literal, including any redex and a
+bare unary $Z$. \emph{Direct generation} asks instead for a closed
+$X$ reaching every closed $t$ itself.
+\end{definition}
+
+\begin{proposition}\label{prop:counts}
+For each input and either arity, one hole, repeated holes and each
+prescribed positive count agree, with the same source. The source
+can even supply any fixed positive number of independent entries.
+\end{proposition}
+\begin{proof}
+Pick one occurrence once. Request $K\,K\,t$ everywhere, then erase
+all other copies to $K$. This leaves one distinguished hole inside
+$K\,K\,\hole$ and ensures a proper root. For instance $C[u]=u\,u$
+gives $(K\,K\,t)\,K$. In general the device works with any fixed
+one-hole wrapper taking closed inputs to closed terms with one common
+reduct, adding a fixed sibling if needed for properness.
+For independent entries insert their right-associated application, a
+single closed term by induction. Leave all its applications untouched.
+Equal entries give each count.
+\end{proof}
+
+\section{A finite sufficient condition}\label{sec:cert}\label{orig:2}
+
+\begin{definition}
+An \emph{erasure certificate} consists of closed $b,r$ and two finite
+paths on a free variable $v$,
+\begin{equation}\label{eq:cert}
+ b\,v\steps v,\qquad b\,v\steps r.
+\end{equation}
+\end{definition}
+
+\begin{proposition}\label{prop:sufficient}
+A certificate suffices for generation in context.
+\end{proposition}
+\begin{proof}
+At output $t$ with continuation $k$, use $b\,(K\,k)\,t$. Substitution
+in the first path allows continuation at $k$. The second leaves $r\,t$
+even if $r$ never returns a value.
+
+Throughout the constructions $\lambda$ denotes SKI bracket abstraction,
+unless expressly interpreted in lambda calculus. For an atom $a\ne x$
+use
+\[
+ [x]x=I,\qquad [x]a=K\,a,\qquad [x](u\,w)=S\,([x]u)\,([x]w).
+\]
+Here $Z$ counts as a constant. Abstract from right to left. Induction
+gives $([x]u)\,z\steps u[z/x]$ by literal substitution. No reduction
+under a binder is needed.
+
+A fold $L$ on a callback $c$ and tail $k$ produces
+$c\,t_1\,(\cdots(c\,t_m\,k)\cdots)$. Define the closed terms
+\begin{align*}
+ L_0&=\lambda c k.c\,K\,(c\,S\,(c\,I\,(c\,Z\,k))),&
+ H&=\lambda c a d k.c\,(a\,d)\,k,\\
+ G&=\lambda l c a k.l\,(H\,c\,a)\,k,&
+ \grow&=\lambda l c k.l\,c\,(l\,(G\,l\,c)\,k),\\
+ L_{n+1}&=\grow\,L_n,& C&=\lambda t k.b\,(K\,k)\,t,\\
+ D&=\lambda d l.l\,C\,(d\,d\,(\grow\,l)),& X&=D\,D\,L_0 .
+\end{align*}
+Each level retains the old list and adds applications of all ordered
+pairs in it. The callback $G$ runs an inner loop for a fixed left
+child $a$ and $H$ combines it with the right child $d$. Induction on
+levels gives the fold by skipping preceding entries and inner loops.
+Induction on trees puts every tree in the level of its height and all
+later levels. From $D\,D\,L_n$ unfold once. Skip the level to get
+$D\,D\,L_{n+1}$ or stop at $r\,t$. At level one the pair $Z,I$ gives
+$r\,(Z\,I)$ without using either rule of $Z$. This is one closed
+source and one fixed context.
+\end{proof}
+
+\section{Generation without a direct generator}\label{sec:dark}\label{orig:3}
+
+Use the abbreviations
+\[
+ \delta=S\,I\,I,\qquad \Omega=\delta\,\delta,\qquad E\,f\,a=S\,f\,(K\,a).
+\]
+Thus $M=E\,(E\,I\,A)\,B$ satisfies $M\,b\steps b\,A\,B$.
+
+\begin{example}\label{ex:dark}
+Take $A=I$ and $B=K\,\Omega$. The two alternatives reach $I$ and
+$K\,\Omega$. In \cref{eq:cert} use $b=Z$ and $r=\Omega$. In particular
+the unary prefix consumes only $K\,k$, leaving $t$ outside,
+\[
+ Z\,(K\,k)\,t\to M\,(K\,I)\,(K\,k)\,t
+ \steps K\,\Omega\,(K\,k)\,t\to\Omega\,t .
+\]
+The other choice gives $I\,(K\,k)\,t\steps k$. The same paths work
+by nullary choice under application. Yet no term reaches both $K$ and $S$.
+\end{example}
+
+Call an ordinary term \emph{idle} if it has no redex on the left spine
+and \emph{dark} if it has no idle reduct. Darkness persists under
+reduction and further application since a dark function cannot supply
+a proper prefix of a root redex. It also pulls back by confluence since
+idle heads stay idle. In every reduct of $\Omega$ each side is $\delta$
+with zero or more $I$ wrappers. Removing a wrapper preserves this shape
+and contracting $S$ with left side $\delta$ makes two wrapped copies
+of the right side. Thus $\Omega$ is dark.
+
+\begin{lemma}\label{lem:hide}
+If the first alternative is ordinary and closed and the second is
+dark or reduces to $K\,d$ for dark $d$, no term reaches both $K$ and $S$.
+\end{lemma}
+\begin{proof}
+First work with nullary $Z$. Replace it by the first alternative.
+When the second is chosen, hide the inserted closed subtree and keep
+its old image. Allow any image for a hidden block. The block itself
+must be ordinary and closed, either dark or reducible to $K\,d$ for
+dark $d$. This condition persists by confluence since $K\,d$ can only
+reduce inside $d$.
+
+Internal steps disappear. External ordinary steps copy or discard
+images as needed. A hidden block cannot supply $K,S,I$ or a partial
+$S$ prefix of a crossing redex. These are idle and cannot join $K\,d$.
+The remaining possibility is $K\,u$ applied to an outside argument.
+Then $u$ is dark by confluence. Hide the surviving $u$ with the image
+of the whole application. Neither $K$ nor $S$ can be hidden at the
+endpoint. Reaching both would contradict ordinary confluence. Each
+unary step is available in the nullary reading.
+\end{proof}
+
+\begin{lemma}[Mixed alternatives]\label{lem:mixed}
+Suppose the alternatives form a finite list of closed ordinary terms,
+each dark or reachable from one ordinary term $a$. Then generation in context fails.
+\end{lemma}
+\begin{proof}
+Replace $Z$ by $a$. Retain only dark blocks with image $a$ and record
+their origins. No crossing is possible. A live choice projects by
+reducing $a$.
+
+For every fixed ordinary source and one-hole context, the indices $j$
+of reachable markers $K\,K\,(K^j S)$ are bounded by the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/negative/ranks.pdf}{rank proof} following Peng~\cite[Section~8]{peng}.
+Here $K^j$ denotes nesting. Use \cref{prop:counts}. If a hidden block
+covers the chosen position, apply the bound to its recorded source and
+the remaining address. There are only finitely many alternatives and
+prefixes of that address. Otherwise the marker survives unchanged
+since all its subtrees have idle reducts. Each fixed sibling has finitely
+many images obtained by replacing hidden parts by $a$. Take the
+maximum over these finitely many bounds.
+\end{proof}
+
+\section{Halting and the degree bounds}\label{sec:halt}\label{orig:4}
+
+\begin{lemma}\label{lem:machine}
+From a two-stack program and configuration one can effectively form a
+closed ordinary $T$ reaching $I$ on halting and dark otherwise.
+\end{lemma}
+\begin{proof}
+Use the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{dispatcher} with either resulting Boolean applied to
+$I$ and $I$. A dispatched transition begins with an $S$ head step and
+continues by an ordinary path to the next configuration. This includes
+swap, push and both pop cases.
+
+If some reduct is idle, head projection makes deterministic head
+computation stop in finite time. A bound $n$ on this time cannot
+increase under reduction. In the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/negative/ranks.pdf}{alignment lemma} each head
+time $j$ after one disjoint move matches a time $p(j)\ge j$ before
+it. A head step after the move requires one at that matched time.
+Stopped states repeat. Hence $n$ still bounds the new time. Iterate
+along the path. At each nonhalting instruction the first head step
+strictly decreases this bound. An infinite run has no idle reduct.
+\end{proof}
+
+\begin{theorem}\label{thm:bounds}
+For both switches, direct generation is $\Sigma^0_1$-complete.
+Generation in context is $\Sigma^0_1$-hard and in $\Sigma^0_3$.
+Even on an idle family with no direct generator the context question
+is equivalent to halting.
+\end{theorem}
+\begin{proof}
+Take $M=T$. Halting gives direct generation by the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Gate.lean\#L80-L141}{finite menu} and its unary version. Indeed $Z$ can then
+choose the projections $K,K\,I$ on arguments. Divergence excludes
+even a context by \cref{lem:mixed}. For the sharper result take
+\[
+ M=E\,(E\,I\,I)\,(T\,(K\,\Omega)).
+\]
+Its head is idle. The first alternative reaches $I$ and the second
+reaches $T\,(K\,\Omega)$. On halting the latter reaches $K\,\Omega$.
+Otherwise it is dark by persistence under application and pullback.
+Use \cref{lem:hide,lem:mixed,ex:dark}.
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{two-stack simulation} uses fixed-width tape blocks and
+finite control. This tape coding and the hierarchy deductions are
+ordinary arguments. Direct generation is enumerable by searching for
+one closed $X$ reaching each atom and $X\,X$, sufficient by induction.
+The context question has form $\exists X,C\ \forall t\ \exists$ a
+finite path, with decidable syntax and path checks. No matching
+third-jump lower bound is established for these restricted rows.
+\end{proof}
+
+\section{Two ways to return an argument}\label{sec:identity}\label{orig:5}
+
+\begin{theorem}\label{thm:identity}
+Neither switch generates in context for $M=S\,K$. More generally, for
+any closed ordinary $g$, the row $Z\to S\,K\,K\mid S\,K\,g$ fails
+for every fixed context, even from an open source.
+\end{theorem}
+
+Both alternatives return $x$ when applied to $x$. At $g=K\,I$ they
+are distinct normal forms. Neither darkness nor a common ordinary
+ancestor explains the failure.
+
+\begin{proof}
+Let $\mapsto$ be the least correspondence to ordinary trees fixing
+$S,K,I$ and variables, sending $Z$ to $S\,K\,g$, respecting
+application and admitting the following pairs when $a\mapsto a'$
+and $b\mapsto b'$,
+\[
+ S\,K\,K\mapsto S\,K\,g,\qquad
+ K\,a\,(K\,b)\mapsto K\,a'\,(g\,b').
+\]
+Replacing every $Z$ in $X$ gives a fixed image $X'$.
+
+If $x\mapsto x'$ and $x\to y$, then $x'\steps y'$ for some
+$y\mapsto y'$. Induct on the correspondence. A choice takes zero
+steps by the first exceptional pair or the ordinary image of $S\,K\,g$.
+Lift a child step by induction. At a root step ordinary prefixes
+perform the same contraction, copying the last argument at $S$.
+The only exceptional prefix completing a rule is $S\,K\,K$. It has
+no internal step. Supplying $x$ and $x'$ gives the second exceptional
+pair with $a=b=x$. In that pair only $a,b$ can move internally.
+Apply induction there, leaving the head of $g\,b'$ alone. The copies
+may evolve independently. At the outer $K$ both right arguments
+disappear. The saturated $K\,a\,(K\,b)$ cannot be a proper prefix of
+a crossing redex. Iterate to lift any finite path.
+
+The second pair could change $K\,K\,(K\,u)$. Instead request
+\[
+ t_j=K\,K\,(I\,(K^j S))
+\]
+in every hole. Erase the outer $K$ redex of each other copy, retaining
+one fixed position. Neither exceptional left side occurs inside $t_j$.
+When descending through an exceptional pair, the only extra subtree
+pairs are $K\mapsto g$ and $K\,b\mapsto g\,b'$. The marker root
+matches neither, so its image is literally $t_j$.
+
+Allow these extra pairs along the chosen address. Every ordinary leaf
+has at most its own image and $g$, and $Z$ only $S\,K\,g$.
+Every application image combines child images even in the extra cases.
+This gives finitely many images of each fixed sibling before any
+further reduction of $g$. In the image contract the displayed $I$.
+The marker bound used in \cref{lem:mixed} applies to $X'$ in each
+ordinary context. Their maximum contradicts arbitrary $j$.
+The unary version follows by inclusion under application.
+\end{proof}
+
+\section{Two tests on open terms}\label{sec:tests}\label{orig:6}
+
+\begin{definition}
+A \emph{response} of $T$ is a pair $(v,n)$ with a finite path
+$T\steps v\,a_1\cdots a_n$ for a variable $v$. Allow $n=0$. The
+arguments may contain anything, including $v$.
+\end{definition}
+
+\begin{theorem}\label{thm:tests}
+In any four-letter system of combinatory rules supporting the ordinary
+SKI paths on open arguments, the following equivalences hold.
+\begin{enumerate}
+\item Direct generation holds exactly when some term has two distinct
+responses.
+\item An erasure certificate exists exactly when some term exposes a
+variable $v$ in a response and can also lose every occurrence of $v$.
+\end{enumerate}
+Direct generation implies the second condition. For either switch
+both tests are $\Sigma^0_1$-complete.
+\end{theorem}
+\begin{proof}
+If $G$ generates directly, $G\,x\,y$ can use $K$ or $K\,I$ to return
+$x$ or $y$. Conversely construct $W$ able to return two distinct
+variables. For responses on different variables with counts $m,n$,
+substitute $K^m x$ and $K^n y$ respectively. Each tower discards the
+corresponding number of arguments. Substitution preserves paths,
+including occurrences in those arguments.
+
+For a common variable with counts $m<n$, put $d=n-m$ and replace
+every variable by $K^n I$. Append a block consisting of $K^d y$
+followed by $d-1$ copies of $I$, then append $x$. The shorter
+response consumes the block, leaving $I\,x$. The longer consumes none
+of it. It leaves $I$ applied to $K^d y$, then $d-1$ copies of $I$
+and $x$. This returns $y$. With counts zero and one the appended
+arguments are just $K\,y$ and $x$.
+
+Replace remaining variables other than $x,y$ by $y$. Take
+$D=\lambda x y.W$, now closed and able to choose either argument.
+Set
+\[
+ F=\lambda f.D\,K\,(D\,S\,(D\,I\,(D\,Z\,(f\,f\,(f\,f))))),
+ \qquad G=F\,F .
+\]
+Then $G$ reaches any leaf or $G\,G$. Tree induction suffices.
+
+For the second equivalence, $b\,v$ in \cref{eq:cert} witnesses both
+observations. Conversely substitute $K^n x$ for $v$ with $x$ fresh
+and $n$ its response count. Substitute $K$ for every other variable.
+One path returns $x$ and the other gives a closed term. Abstract $x$.
+No head condition is needed on the closed result.
+
+Direct generation gives the second test using $G\,x$ with $I$ and
+$K\,K$. The converse fails by \cref{ex:dark}. Both tests are enumerable
+by checking open terms and pairs of finite paths, including absence of
+a variable. For hardness use $M=T$ from \cref{lem:machine}.
+Halting gives both and divergence excludes even context generation.
+\end{proof}
+
+Thus if the second test fails, any exposable variable survives
+somewhere in every reduct. In \cref{sec:copies} we show that this
+survival is compatible with generation in context.
+
+\section{Delaying a choice}\label{sec:delay}\label{orig:7}
+
+\begin{theorem}\label{thm:delay}
+For fixed $M$ the two rows give exactly the same responses from each
+source and agree on both tests in \cref{thm:tests}. Retain $Z$ and
+remove each ordinary letter reachable as a term from $M\,K$ or
+$M\,(K\,I)$. For each $X$ the following are equivalent, possibly
+with different fixed contexts.
+\begin{enumerate}
+\item In the nullary system $X$ generates every closed target in context.
+\item In the unary system $X$ generates in context every closed target
+over the retained letters.
+\end{enumerate}
+\end{theorem}
+
+Only targets are restricted. The source and fixed parts may contain
+every letter and variables. We first explain how to combine contexts.
+
+\begin{lemma}[Finite cover]\label{lem:cover}
+Suppose a finite list of one-hole contexts covers all closed trees
+on the retained alphabet from $X$. That is, for each $t$ some listed
+$P$ satisfies $X\steps P[t]$ in the unary system. Then a single
+proper context suffices.
+\end{lemma}
+\begin{proof}
+Put $e=K\,Z$ if $K$ is retained and $e=Z\,Z$ otherwise.
+Either way $e\,t\steps Z$. In the second case use the alternative
+reaching $K$ on the first $Z$. If $X$ always reaches $P[(e\,t)\,Z]$
+for the first context $P$, we are done. Otherwise fix a missed $t$.
+For each $u$ request $(e\,t)\,(e\,u)$. It cannot occur in $P$ since
+erasing $e\,u$ would give the missed result. In each other context
+erase $e\,t$. Replacing each remaining $Q$ by $Q[Z\,(e\,\hole)]$
+gives a smaller cover. Induct. The empty cover misses $Z$.
+With all letters allowed the argument works also in the nullary
+system using $e=K\,Z$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:delay}]
+In a nullary path box each newly chosen alternative. Its unary image
+is $Z$. The box stays ordinary and closed, so ignore internal steps.
+An external step copies or drops whole boxes in its arguments.
+When a box supplies a proper prefix of a redex, use the first outside
+argument to open $Z$ by the unary rule. Replay the internal steps
+there and contract the redex. The possible prefixes are $K,K\,a,S,
+S\,a,S\,a\,b,I$. They are nested, so at most one is boxed. Boxes in
+supplied arguments remain disjoint after copying. Starting with no
+boxes gives the simulation by induction.
+
+A variable head and each prefix containing it survive. An absent
+variable stays absent. The converse follows by unary inclusion under
+application. This proves the response and test claims. Literal paths
+can differ. At $M=I$, nullary $Z$ reaches $K$ while unary $Z$ alone
+cannot move.
+
+Take one hole by \cref{prop:counts}. Request a tree over retained
+letters with every leaf $a$ replaced by $K\,a\,Z$. No box covers a
+whole tag or anything containing it. The leaf $a$ stays literal. If
+$K$ or $K\,a$ is boxed, open it using its next argument. Reduce each
+tag to $a$. Since the encoding contains $Z$, no box straddles the
+chosen address. Each fixed sibling has finitely many images from
+replacing disjoint subtrees by $Z$. Apply \cref{lem:cover}.
+
+Conversely simulate unary steps under nullary choice. Request the
+desired tree with each removed letter replaced by $Z$, then expand
+only those $Z$ leaves.
+\end{proof}
+
+\begin{corollary}\label{cor:one}
+Differing context answers for the same input require exactly one
+removed letter and failure of both finite tests.
+\end{corollary}
+\begin{proof}
+If two letters are removed, the corresponding choices in
+$Z\,K\,v\,u\,I$ give two of $u,u\,I,v\,I$ for $K,S,I$ respectively.
+These responses are distinct, giving direct generation. With no
+removal use \cref{thm:delay}. Either test implies both context answers.
+\end{proof}
+
+\section{Reducing the unary problem to the nullary one}\label{sec:map}\label{orig:8}
+
+\begin{theorem}\label{thm:map}
+The computable transformation
+\[
+ M'=S\,(S\,(K\,S)\,(S\,(K\,K)\,M))\,(K\,I)
+\]
+satisfies $U(M)\iff N(M')$. The same source works on either side,
+possibly with different fixed patterns.
+\end{theorem}
+
+Take $b=K$ or $K\,I$. On the nullary side
+$M'\,b\steps S\,(K\,(M\,b))\,I$. Applying this to $x$ gives
+$K\,(M\,b)\,x\,(I\,x)\steps M\,b\,x$. Every unary path is therefore
+available with unchanged endpoints. Conversely a path may stop after
+copying $x$ but before choosing the surviving copy.
+
+\subsection{Intermediate terms}
+
+For each $b$ let $R,L,H$ range over ordinary reducts of
+$M'\,b$, $S\,(K\,K)\,M\,b$ and $K\,I\,b$ respectively.
+These terms are closed and pure. Their only possible idle forms are
+\begin{equation}\label{eq:idle}
+ S\,L\,H,\qquad K\,d\quad(M\,b\steps d),\qquad I
+\end{equation}
+respectively. Indeed the outer $S$ on $M'\,b$ must fire before an
+idle head is possible. It gives
+$(S\,(K\,S)\,(S\,(K\,K)\,m)\,b)\,(K\,I\,b)$ with $M\steps m$.
+The left $S$ must fire and $K\,S\,b$ must contract, leaving $S\,L\,H$.
+For $L$ the steps give $K\,K\,b\,(m\,b)$ and then $K\,(m\,b)$,
+allowing reductions in $m\,b$. The term $K\,I\,b$ has only one step.
+These descriptions permit earlier internal work since either $b$ is
+normal. In $L\,x$ only $K\,d\,x\to d$ can consume $x$.
+
+Write $n\sim u$ with the nullary term first. Take the least relation
+containing identical leaves, closed under application and the rules
+\[
+ \frac{n\sim u'\quad u\steps_U u'}{n\sim u}
+ \qquad R\sim Z\qquad
+ \frac{x\sim a}{H\,x\sim a}\qquad
+ \frac{x\sim a\quad y\sim a}{(L\,x)\,y\sim Z\,a}.
+\]
+Use the same $b$ within a rule. The last rule retains a common
+argument $a$. If $x$ steps to $x'$ and $a\steps_U a'$ with
+$x'\sim a'$, the first rule gives $x'\sim a$ again. The two histories
+from $a$ may differ. If $S$ duplicates a pending expression the copies
+can later use different histories. No common reduct of $x,y$ is
+required.
+
+\subsection{Keeping either copy available}\label{orig:9}
+
+\begin{lemma}\label{lem:step}
+If $n\sim u$ and $n\to_N n'$, some $u\steps_U u'$ satisfies $n'\sim u'$.
+\end{lemma}
+\begin{proof}
+Induct on the relation. Concatenate in the preceding-path case.
+A $Z$ step gives $R\sim Z$. Internal steps in $R,L,H$ preserve their
+classes. In $H\,x$ the sole boundary step is $I\,x\to x$ and needs
+no unary step. In $(L\,x)\,y$ the boundary step $K\,d\,x\to d$
+leaves $d\,y$. Use $Z\,a\to_U (M\,b)\,a\steps_U d\,a$.
+Steps inside $x$ or $y$ use induction and the first rule to keep
+$a$ unchanged. No step consumes the final $y$ before $L\,x$ supplies
+a function.
+
+In an ordinary application lift child steps by induction. For a root
+redex inspect its proper head prefixes after removing preceding-path
+rules. Such prefixes are idle. Neither $H\,x$ nor $(L\,x)\,y$ is idle.
+A prefix $R$ must be $S\,L\,H$, so it occurs precisely at the crossing
+$S\,L\,H\,x\to L\,x\,(H\,x)$. Given $x\sim a$, apply the last rule
+with $y=H\,x$. Otherwise the prefix consists of ordinary applications
+and the same head letter. Perform that rule on the unary side after
+the preceding paths, copying both images at $S$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:map}]
+Start with $X\sim X$ and iterate \cref{lem:step}. Given $n\sim u$,
+reduce $u$ further by following the relation proof, taking preceding
+paths and descending both children of ordinary applications. Use $Z$
+for $R$. In $H\,x$ keep the image of $x$. In $(L\,x)\,y$ keep either
+copy and apply $Z$ to its image. Reduce under $Z$ without firing it.
+By induction the extracted image has at most as many nodes as $n$
+and uses only variables from $n$. Intermediate unary terms need obey
+no such bound. A fixed subtree has finitely many possible images even
+if its unary source varies.
+
+Encode each leaf $c$ as $I\,(K\,c\,Z)$ and preserve applications.
+No $R$ occurs inside this encoding since its pure subtrees are letters
+or $K\,c$, idle and never $S\,L\,H$. No pending $(L\,x)\,y$ can
+occur. Its left child would have a pure function $L$, but the only
+possible such functions in an applied left child are $I,K$, impossible
+for $L$. An $H\,x$ can only be $I\,(K\,c\,Z)$. Dropping this $I$
+still allows decoding. Every image decodes to the original tree.
+
+Mark one encoding at the endpoint. We can select an image with a
+decodable mark, no more nodes outside it and no new variables.
+Induct on the relation proof. At the mark use the preceding argument.
+A preceding path keeps the same mark on the nullary side. At an
+application use induction in the marked child and any extracted image
+of the other child. The mark contains $Z$, excluding $R,L,H$.
+At $H\,x$ follow $x$. At $(L\,x)\,y$ it cannot equal $L\,x$,
+since an encoding starts with $I$ applied to a tag or has a left
+child containing $Z$. Follow the copy containing the mark. The added
+$Z$ and application cost no more than the discarded outside nodes.
+
+The fixed outside bound yields a finite cover. Apply \cref{lem:cover}
+with $e=K\,Z$ and all letters retained. This gives $U\le_m N$.
+By \cref{eq:idle} neither new alternative reaches a letter, so
+$U(M),N(M')$ and $U(M')$ all agree.
+\end{proof}
+
+\section{Three single-letter problems}\label{sec:letters}\label{orig:10}
+
+For $a\in\{K,S,I\}$ let $D_a(B)$ ask for generation with
+$Z\to a\mid B$, where $B$ is any closed ordinary term.
+Write $J$ for the disjoint union of $U$ and these three problems,
+with a tag specifying the question.
+
+\begin{theorem}\label{thm:queries}
+We have $J\le_m N$. Conversely $N$ reduces to $J$ by thirteen queries
+chosen in advance, combined using only conjunction and disjunction.
+Thus their Turing degrees agree. Each $D_a$ is at least as hard as
+halting.
+\end{theorem}
+
+\begin{lemma}[Replacement]\label{lem:replace}
+In a nullary pair replace an ordinary closed alternative $P$ by an
+ordinary reduct $Q$ if every idle reduct of $P$ is reachable from
+$Q$. This preserves generation from each source.
+\end{lemma}
+\begin{proof}
+One direction takes $P$ to $Q$ immediately. For the other, start
+a box when $P$ is chosen and use $Q$ as its image. Wait until the
+box first becomes idle, including at creation. Then reduce $Q$ to
+that very term and remove the box. Inside a waiting box ignore
+ordinary steps. Outside copy and erase whole boxes. A waiting box
+cannot supply a proper prefix of a crossing redex since every such
+prefix is idle. This inductively simulates every step.
+
+Reduce to one hole. Encode each leaf $c$ as $K\,c\,Z$. Every pure
+subtree is a letter or $K\,c$, hence idle. The redex $K\,c\,Z$ and
+all its ancestors contain $Z$, so no waiting box covers them. The
+tree survives. Fixed siblings have finitely many images by replacing
+disjoint subtrees by $Q$. Decode and apply \cref{lem:cover} with
+$e=K\,Z$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:queries}]
+If $P$ reaches a letter $a$, every idle reduct must reach $a$ by
+confluence. An idle head and its argument count persist, so this
+reduct is already $a$. Take $Q=a$.
+
+Any pair $A,B$ can be specified by $M=E\,(E\,I\,A)\,B$.
+Indeed $M\,b\steps b\,A\,B$. For $b=K$ every idle reduct is reachable
+from $A$, and for $b=K\,I$ from $B$. The two head $S$ steps must
+occur, followed by $I\,b\to b$ and Boolean selection. Internal work
+can reduce $A,B$ and the wrappers $K\,A\,b,K\,B\,b$. The retained
+wrapper must shed its outer $K$ step to be idle. Apply
+\cref{lem:replace} twice to get each $D_a\le_m N$. Use
+\cref{thm:map} for $U$.
+
+For the reverse queries put $A=M\,K$ and $B=M\,(K\,I)$. Then
+\begin{align*}
+ N(M)\ \iff\ U(M)\ \lor
+ \bigvee_{a\in\{K,S,I\}}\bigl(&((A\steps a)\land D_a(B))\\
+                     &{}\lor((B\steps a)\land D_a(A))\bigr).
+\end{align*}
+Sufficiency follows by inclusion or replacement. If no letter is
+reachable, use \cref{thm:delay}. Otherwise replace a successful branch
+by its letter. Letter reachability reduces to $U$ by running the path
+search as the halting instance in \cref{sec:halt}. This gives one
+$U$ query on $M$, six for reachability and six $D_a$ queries.
+
+Finally choose a letter $c\ne a$ and set $B=T\,c$ from
+\cref{lem:machine}. On halting use both letters as in \cref{cor:one}.
+Otherwise $B$ is dark and \cref{lem:mixed} excludes generation.
+\end{proof}
+
+\section{A competing implementation}\label{sec:implement}\label{orig:11}
+
+\begin{theorem}\label{thm:implement}
+Suppose $B$ implements the rule of $a$ on distinct free variables
+by an ordinary forward path, as applicable below.
+\[
+ \begin{array}{ll}
+ a=K & B\,x\,y\steps x,\\
+ a=S & B\,x\,y\,z\steps x\,z\,(y\,z),\\
+ a=I & B\,x\steps x .
+ \end{array}
+\]
+Then $D_a(B)$ fails for every fixed positive pattern.
+\end{theorem}
+
+\begin{example}
+The terms $K$ and $B=S\,(K\,K)\,I$ are distinct normal forms, yet
+\[
+ B\,x\,y\to K\,K\,x\,(I\,x)\,y\to K\,(I\,x)\,y\to I\,x\to x.
+\]
+By \cref{sec:letters} the input $M=E\,(E\,I\,K)\,B$ fails for
+nullary $Z$. It fails for unary $Z$ by inclusion.
+\end{example}
+
+\begin{proof}
+Send $Z$ to $B$. Each occurrence of $a$ may have image $a$ or $B$.
+Keep all other leaves and preserve application. A replacement $B$
+is literal even if it contains $a$. Each fixed term has finitely
+many images. Start with one image of the source. Neither choice
+needs a projected step since $B$ represents itself and can also
+represent $a$. Each ordinary contraction projects to the same rule
+on the images or to the promised path for $B$ by substitution.
+At $S$ copy the image of the third argument. Future copies may
+evolve separately. This lifts any path to ordinary SKI.
+
+Projecting a marker may change any $K$ leaf. Use the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/extensions/factors.pdf}{finite-factor theorem} instead. For fixed ordinary $X$,
+one-hole $C$ and $W$, the right factors $Q$ with
+$X\steps C[P\,Q]$ and $P\,Q\steps W$ belong to finitely many
+conversion classes. Context and source may be open.
+Request $K\,K\,(K^i I)$ in one hole by \cref{prop:counts}. Each
+projected copy reduces to the image of its second $K$, with only
+finitely many possibilities. Each projected context is from a
+finite list. Hence the projected right factors must meet only
+finitely many conversion classes.
+
+Images of towers at heights $i<j$ cannot be convertible. Apply each
+to $i$ copies of $K$, one fresh variable $v$, then $j-i-1$ copies
+of $K$. Each wrapper drops one argument. The shorter tower reaches
+$v$ with trailing arguments, the longer a closed image of $I$.
+The first retains a variable head and the second stays closed.
+Confluence separates them.
+\end{proof}
+
+\begin{corollary}
+For $K$ or $I$ the problem $D_a(B)$ is decidable under the promise
+that $B$ on the indicated arguments can reach a variable head.
+\end{corollary}
+\begin{proof}
+Search for the promised response. Agreement with the primitive means
+zero arguments and gives the theorem. Disagreement gives direct
+generation by \cref{thm:tests}.
+\end{proof}
+
+Without that promise the search may never stop. For $S$, agreement
+of head and count leaves two arguments to check.
+
+\section{Generation without a finite erasure certificate}\label{sec:copies}
+
+\begin{theorem}\label{thm:copies}
+One closed pure input $M$ and one closed source $X$ work for both
+switches in one fixed proper context, although neither system has an
+erasure certificate. In particular neither has a direct generator.
+\end{theorem}
+
+The stopping branch uses the state twice. One copy follows the
+calculation that would have continued the search, but receives a
+dummy argument. The other displays a chosen tree. A simulation into
+ordinary lambda calculus shows why no open term can both expose and
+lose a variable, even in an unrelated computation.
+
+\subsection{States and two copies}
+
+Use the folds of \cref{sec:cert}. Store $p=\pair\,l\,r$, where $l$
+is a level and $r$ a nonempty suffix as a Scott list. Define
+\begin{align*}
+ \pair&=\lambda l r c.c\,l\,r,&
+ \Nil&=\lambda n c.n,&
+ \Cons&=\lambda t u n c.c\,t\,u .
+\end{align*}
+With $\Start(l)=\pair\,l\,(l\,\Cons\,\Nil)$ as an abbreviation,
+put $p_0=\Start(L_0)$ and
+\begin{align*}
+ G&=\lambda p.p\,(\lambda l r.r\,I\,K),\\
+ P&=\lambda p.p\,\bigl(\lambda l r.r\,I\,
+  (\lambda t u.u\,(\Start(\grow\,l))\,(\lambda f v.\pair\,l\,u))\bigr).
+\end{align*}
+Here $G$ is a new reader. The fold defining $\grow$ still uses its
+original callback. Reduce the suffix to literal list form whenever
+needed, leaving the entries untouched. On $r=\Cons\,t\,u$ the reader
+returns $t$. If $u$ is nonempty the transition returns $\pair\,l\,u$.
+If $u=\Nil$ it starts the next level. The state programs $P,G$ are
+closed and pure. Only the initial list needs $Z$. Every tree occurs
+again after the first entry since each level retains the old one.
+
+Write $\eta(y)=S\,(K\,y)\,I$, a syntactic abbreviation satisfying
+$\eta(y)\,s\steps y\,s$. Use the following closed pure input
+and the following source terms.
+\begin{align*}
+ A&=\lambda x y.x\,(\eta(y)),&
+ B&=\lambda x y.\Omega\,x\,(y\,\Omega)\,(y\,G),\\
+ M&=E\,(E\,I\,A)\,B,&
+ Y_0&=\lambda g.K\,K\,(g\,p_0),\\
+ F&=\lambda y g.y\,(\lambda p.g\,(P\,p)),&
+ H&=\lambda h y.Z\,(h\,h)\,(F\,y),\qquad X=H\,H\,Y_0 .
+\end{align*}
+The selector satisfies $M\,K\steps A$ and $M\,(K\,I)\steps B$.
+Say $Y$ carries $p$ if $Y\,g\steps K\,K\,(g\,p)$ for every $g$.
+This holds initially. If $Y$ carries $p$, then
+\[
+ F\,Y\,g\steps Y\,(\lambda u.g\,(P\,u))
+ \steps K\,K\,((\lambda u.g\,(P\,u))\,p)
+ \steps K\,K\,(g\,(P\,p)).
+\]
+Here the inner brackets are formed before substituting for $g$,
+with $u$ fresh. Both $F\,Y$ and $\eta(F\,Y)$ carry
+the next state.
+
+In either system $H\,H\,Y\steps Z\,(H\,H)\,(F\,Y)$. The $A$ branch
+continues at $H\,H\,(\eta(F\,Y))$. If the next item is $t$, the $B$
+branch stops by
+\begin{align*}
+ B\,(H\,H)\,(F\,Y)
+ &\steps \Omega\,(H\,H)\,((F\,Y)\,\Omega)\,((F\,Y)\,G)\\
+ &\steps \Omega\,(H\,H)\,K\,(K\,K\,t).
+\end{align*}
+For the next state $p'$, reduce the dummy copy through
+$K\,K\,(\Omega\,p')$ to $K$ and
+leave the other copy's outer redex intact. The skipped initial item
+recurs. This proves generation with literal endpoints, including
+bare $Z$ and unreduced applications.
+
+\subsection{Two observations in lambda calculus}
+
+For the obstruction only, interpret ordinary SKI by their lambda
+terms, applications homomorphically and every $Z$ by
+$a=\lambda x y.x\,(\lambda s.y\,s)$. From here through the end of
+the proof the lambda notation denotes genuine abstraction.
+Write $t^*$ for the interpretation. By structural induction
+$([x]t)^*$ is beta-convertible to $\lambda x.t^*$. At an application
+the interpretation of $S$ passes the bound variable to both children.
+The interpretations of $I,K$ give the two atomic cases. In particular
+$\eta(y)^*$ converts by beta alone to $\lambda s.y^*\,s$.
+Put
+\[
+ w=(\lambda z.z\,z)(\lambda z.z\,z),\qquad
+ b=\lambda x y.w\,x\,(y\,w)\,(y\,G^*).
+\]
+Then $\Omega^*$ converts to $w$ and $A^*,B^*$ convert to $a,b$.
+
+For fixed $v$, observe separately whether a term has a beta reduct
+headed by free $v$ and whether it has one omitting free $v$.
+Each endpoint property persists under further beta steps. By
+Church--Rosser~\cite[Theorem 3.1]{kozen}, existence of each reduct
+is invariant under beta conversion, and both are impossible together.
+
+\begin{lemma}\label{lem:read}
+Either observation of a term containing a distinguished occurrence
+of $b$ holds after replacing that occurrence by $a$.
+\end{lemma}
+\begin{proof}
+Extend lambda syntax with a node $[p,q,r]_s$ binding $s$ only in
+$q$. Use two readings, homomorphic elsewhere, given recursively by
+\begin{align*}
+ \mathcal F([p,q,r]_s)&=w\,\mathcal F(p)\,
+             (\mathcal F(q)[w/s])\,\mathcal F(r),\\
+ \mathcal S([p,q,r]_s)&=\mathcal S(p)\,(\lambda s.\mathcal S(q)).
+\end{align*}
+Rename binders fresh throughout. Marked beta steps contract ordinary
+redexes anywhere, also in the three children. Substitution acts in
+all children, avoiding the local binder. Both readings commute with
+substitution for free variables by induction, using freshness and
+closedness of $w$. Each marked step gives one beta step or equality
+in $\mathcal S$, with equality allowed in discarded $r$.
+
+Conversely every beta step in $\mathcal F$ lifts to a marked step
+or leaves that reading unchanged. Prove this by structural induction
+also after replacing a finite set of free names by $w$ in $\mathcal F$.
+A replaced variable can only loop. An abstraction descends under a
+fresh binder. At an application, a root redex requires an abstraction
+in function position in the marked syntax since nodes and replaced
+variables read as applications. Contract by substitution, copying
+or dropping marks as necessary. Other steps descend into a child.
+At a node no prefix headed by $w$ contracts across a child. The head
+$w$ can only loop. Descend into $p,r$ as usual and into $q$ with
+$s$ added to the replacement set. This proves lifting in arbitrary
+contexts and iterates along a finite path.
+
+By induction $\fv(\mathcal S(t))\subseteq\fv(\mathcal F(t))$.
+A first reading headed by $v$ follows ordinary applications all the
+way to $v$ since a node has head $w$. Its second reading has the
+same head. Thus either observation passes from the first reading to
+the second. In the given context mark the occurrence as
+$\lambda x y.[x,y\,s,y\,G^*]_s$. Its readings are $b$ and $a$.
+\end{proof}
+
+\begin{remark}
+The direction matters. With $p=v$ and closed $q,r$, the second
+reading exposes $v$ but the first cannot. With closed $p$,
+$q=(\lambda z.K^*)\,v$ and $r=v\,G^*$ the second can lose $v$ but
+the first retains it in $r$.
+\end{remark}
+
+\begin{proof}[Completion of the proof of \cref{thm:copies}]
+Ordinary steps and the choice of $A$ translate to beta conversions.
+For the second choice the translated successor is convertible to
+the surrounding term containing $b$, even before the selector
+finishes computing. Pull either observation back by conversion and
+then by \cref{lem:read} to the term containing $a$. The same argument
+covers a bare nullary choice and an applied unary choice since the
+argument can be part of the surrounding context.
+
+Iterate backwards separately from a supposed variable response and
+a reduct omitting that variable. Their translations would give both
+observations of the same ordinary lambda term. This contradicts
+confluence. Now apply \cref{thm:tests}.
+\end{proof}
+
+\section{Verification and the remaining degree question}
+
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\subsection{Formal coverage}
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
+cover \cref{prop:counts} for the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{original two rows}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Splice.lean\#L12-L42}{substitution test}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Splice.lean\#L85-L153}{fold lemma} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Splice.lean\#L161-L192}{generator} verify \cref{prop:sufficient}. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Gate.lean\#L20-L68}{loop invariant}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SpliceStrict.lean}{separation} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Mixed.lean}{mixed projection} give the obstructions in \cref{sec:dark}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SharpStop.lean}{head-time bound}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/SharpMachine.lean}{machine lemma},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Sharp.lean}{switch reductions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Mixed.lean}{idle family} cover
+program configurations. The external tape coding and hierarchy
+conclusions remain ordinary mathematics.
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/Lift.lean\#L97-L103}{ordinary marker bound}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/UnaryChoice.lean\#L40-L65}{unary inclusion},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L74-L121}{simulation} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/643dedc9b1ddb4e11d72fe3a9a3742489a68c699/weak/Shadow.lean\#L244-L263}{identity results} check the
+general nullary result of \cref{thm:identity} and both switches at
+$g=K\,I$. The proofs of \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L60-L116}{response separation},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L156-L225}{direct generation} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L228-L307}{erasure} include
+\texttt{iff\_bare} and \texttt{iff\_exit}. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L23-L151}{delayed steps}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L154-L229}{responses},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L12-L98}{tagged targets}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L100-L161}{finite cover} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L163-L286}{alphabet comparison} give \cref{thm:delay,cor:one}.
+
+\subsection{Ordinary arguments}
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{one-pattern lemma}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{thirteen-query argument}
+uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{one-live-alternative obstruction} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
+uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
+These deductions and \cref{thm:copies} are paper proofs.
+The counterexample rules out necessity of \cref{eq:cert}. It does
+not rule out some other enumerable characterization.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{open question} is to close the gap between
+$\Sigma^0_1$-hardness and the $\Sigma^0_3$ upper bound for each
+restricted switch.
+
+Codex assisted with research, writing and review.
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

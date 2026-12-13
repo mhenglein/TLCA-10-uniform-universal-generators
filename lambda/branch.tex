@@ -1,61 +1,163 @@
-% Build with papers/build.sh lambda/branch
+% Build with papers/build.sh
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+\title{Three choices suffice for the lambda cases of TLCA 10}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
 \begin{document}
-\paperinfo{LAMBDA CALCULUS}{2}{11.5}{15.4}
+\maketitle
 
-\papertitle{Three choices suffice for the lambda cases of TLCA 10}
+\begin{abstract}
+We construct a closed term with a single initial redex. Its reducts
+include an application of the same constant function to every closed
+lambda term. Each such application contracts back to the source in
+one step. The construction selects three stack instructions directly
+by reduction. It gives an alternative witness for two results of Peng.
+\end{abstract}
 
-An alternative to Section 7 of \href{https://hexagonmath.org/pdf/2612.01327v1\#page=15}{Xuyang Peng's paper, version 1}. Peng proved \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{TLCA 10}. This note changes the construction of the lambda witness. It makes no priority claim and does not change the separate impossibility proof for weak SK and SKI.
+\section{A fixed output context}\label{orig:1}
 
-\textbf{Result.} One closed term M with a single initial β-redex satisfies, for every closed lambda term N,
+Statman~\cite{statman} asks for one source and one proper context into
+which every closed term can be inserted by forward reduction. We use full
+reduction, including under abstractions, up to renaming bound variables.
+Write $\steps_\beta$ for zero or more capture-avoiding beta contractions.
+A target need not be in normal form.
 
-\formula{M ↠β (λz.M) N →β M.}
+\begin{theorem}\label{thm:cycle}
+There is a closed $M$ with exactly one initial beta redex such that,
+for every closed $N$,
+\[
+  M\steps_\beta(\lambda z.M)\,N\longrightarrow_\beta M.
+\]
+The same paths work for beta-eta reduction. Moreover, every beta
+reduct of $M$ reduces back to $M$ by beta steps.
+\end{theorem}
 
-The same paths work for βη. Every β-reduct of M returns to M. The target may contain redexes. We use full reduction, including under binders, and identify bound-variable renamings.
+Thus the context is $(\lambda z.M)\,\hole$, with just one hole outside
+the binder. Peng proved the existence theorem for both reductions
+and the separate impossibility result for weak SK and SKI
+\cite[Theorem 1.3]{peng}. We retain the erasing cycle and stack of
+\href{https://hexagonmath.org/pdf/2612.01327v1\#page=15}{Peng's Section~7}. The change is to select instructions by
+skipping unwanted calls. The term contains no numeral encoding,
+increment program or interpreter.
 
-\section*{Example}
+\begin{example}
+Push $S$, push $K$, join, push $K$, join. These five instructions build
+$(S\,K)\,K$, whose lambda interpretation reduces to $\lambda x.x$.
+Level six below works for every SK tree with at most five nodes.
+For $(\lambda x.x)(\lambda x.x)$, repeat the five instructions twice,
+join, and reduce the two children without contracting their application.
+\end{example}
 
-Start with an empty stack. Push S, push K, join, push K, join. The stack now holds (S K) K. This term reduces to the identity λx.x. The five instructions fit at level six. The same level also handles every other SK tree with at most five nodes. For the target (λx.x)(λx.x), run those five instructions twice, join, and reduce each copy separately. Leave the outer application alone.
+\section{Three operations on a stack}
 
-\section*{The construction}
+Applications associate to the left. Define
+\begin{align*}
+ S&=\lambda a b x.a\,x\,(b\,x), & K&=\lambda a b.a, & Z&=\lambda s r.r,\\
+ P&=\lambda v t c.c\,v\,t, &
+ B&=\lambda p v b.b\,(\lambda u t.p\,(u\,v)\,t).
+\end{align*}
+Here $P$ pushes a value. Direct contraction gives
+\[
+ (P\,a\,s)\,K\steps_\beta a,\qquad
+ (P\,b\,(P\,a\,s))\,(B\,P)\steps_\beta P\,(a\,b)\,s .
+\]
+The second path joins the top two values without reducing $a\,b$.
 
-Applications associate to the left. S and K denote their usual lambda terms. Z ignores its first argument. P pushes a value. The operation s (B P) takes the top two values b, a in that order and replaces them with a b.
+Use the following template with fresh $s,r$. Insert its parameters
+literally into the body, so $\Phi$ itself contributes no redex.
+\begin{align*}
+ \Phi(k,p,b,h)&=\lambda s r.\,
+ h\,(p\,S\,s)\,\bigl(h\,(p\,K\,s)\,
+        (h\,(s\,(b\,p))\,(k\,r\,(s\,K)))\bigr),\\
+ D&=\lambda d k p b h.\,h\,K\,(d\,d\,k\,p\,b\,\Phi(k,p,b,h)),\\
+ F&=D\,D\,K\,P\,B,\qquad M=F\,Z,\\
+ H_0&=Z,\qquad H_{n+1}=\Phi(K,P,B,H_n).
+\end{align*}
 
-\formula{S = λa b x. a x (b x)\quad K = λa b. a\quad Z = λs r. r}
-\formula{P = λv t c. c v t\quad B = λp v b. b (λu t. p (u v) t)}
+\begin{lemma}\label{lem:level}\label{orig:2}
+For each $n$, $H_n\steps_\beta Z$ and $M\steps_\beta F\,H_n\steps_\beta M$.
+\end{lemma}
+\begin{proof}
+Induct on $n$. In the successor, reduce all three copies of $H_n$ to
+$Z$ under the binders. The calls return their second arguments and
+$K\,r\,(s\,K)$ gives $r$. Five head contractions give
+\[
+ F\,H_n\steps_\beta H_n\,K\,(F\,H_{n+1})\steps_\beta F\,H_{n+1}.
+\]
+This advances one level from $M=F\,H_0$. Reducing $H_n$ to $Z$
+inside $F\,H_n$ returns to $M$.
+\end{proof}
 
-In particular (P a s) K ↠ a, and (P b (P a s)) (B P) ↠ P (a b) s. No reduction inside a b is needed.
+\begin{definition}
+Level $n$ emits $t$ on stack $s$ if
+$H_n\,s\,r\steps_\beta K\,r\,t$ for every return argument $r$.
+\end{definition}
 
-Define Φ as a template, with fresh s and r. Substitute the displayed arguments directly into its body.
+\begin{lemma}\label{lem:emit}
+Any positive level can emit any reduct of $s\,K$ on $s$.
+If level $n$ emits $t$ on $P\,S\,s$, $P\,K\,s$ or $s\,(B\,P)$,
+then level $n+1$ emits $t$ on $s$.
+\end{lemma}
+\begin{proof}
+In the first case skip all three calls using \cref{lem:level}.
+This exposes $K\,r\,(s\,K)$. Reduce just its last argument.
+In the second case skip the calls before the chosen one. Use its
+emission property with the whole remaining expression $R$ as return
+argument. In $K\,R\,t$ skip the calls in $R$ and contract
+$K\,r\,(s\,K)$ there to $r$. This leaves $K\,r\,t$.
+\end{proof}
 
-\formula{Φ(k,p,b,h) = λs r. h (p S s) (h (p K s) (h (s (b p)) (k r (s K))))}
-\formula{D = λd k p b h. h K (d d k p b Φ(k,p,b,h))}
-\formula{F = D D K P B\quad M = F Z}
-\formula{H₀ = Z\quad Hₙ₊₁ = Φ(K,P,B,Hₙ)}
+\section{Coverage and return}
 
-\newpage
+\begin{proposition}\label{prop:stage}
+If $w$ is an SK tree with $m$ nodes and $t$ is any reduct of its
+lambda interpretation, then for every $n>m$,
+$F\,H_n\steps_\beta(\lambda z.M)\,t$.
+\end{proposition}
+\begin{proof}
+Induct on $w$. Each leaf costs one push. For an application build
+the left subtree, build the right on top, then join. This builds
+$w$ over any stack in $m$ choices. One further level reads the
+result. By \cref{lem:emit}, starting on $K$ we may emit $t$ in
+$H_n\,K\,(F\,H_{n+1})$. Reduce the return argument of
+$K\,(F\,H_{n+1})\,t$ to $M$ by \cref{lem:level}. Contract $K\,M$
+once. The variable $z$ is fresh since $M$ is closed.
+\end{proof}
 
-\textbf{Reach a level.} Inductively Hₙ ↠ Z. In the successor case reduce the three copies of Hₙ to Z under the binders. Each call then returns its second argument. This leaves K r (s K), which reduces to r. Five head steps give F Hₙ ↠ Hₙ K (F Hₙ₊₁). Thus M reaches F Hₙ for any n, and F Hₙ reduces back to M.
+\begin{proof}[Proof of \cref{thm:cycle}]
+Peng's directed bracket abstraction~\cite{upstream} gives a tree $w$
+reducing to the given closed $N$. Take $n=|w|+1$ and apply
+\cref{lem:level,prop:stage}. The root contraction returns to $M$.
+Every step is also a beta-eta step.
 
-\textbf{Select a branch.} Say that level n can emit t on stack s if Hₙ s r ↠ K r t for every r. At any positive level reduce each of the three function copies to Z. The calls then expose K r (s K), so we can emit any reduct of s K. If level n can emit t on one of the three successor stacks, level n+1 can emit t on s. Skip the calls outside the chosen one. Inside that call, use its emission property with the entire remaining expression as its return argument. This gives K (remaining expression) t. Skip the remaining calls and reduce K r (s K) to r. The result is exactly K r t. This step uses only ordinary β-reduction.
+The sole initial redex is $D\,D$. Its contraction is already the
+complete parallel development of $M$. The rest of the first
+unfolding reaches $Z\,K\,(F\,H_1)$ and hence $M$. Peng's general
+recurrence lemma for a development returning to its source now
+gives recurrence for beta reduction.
+\end{proof}
 
-\textbf{Build a tree.} Each S or K leaf costs one push. An application costs its two subtrees followed by one join. By induction on the tree, an SK tree w with m nodes can be built on top of any stack in m choices. One further level reads the result. Thus for every n > m, F Hₙ can reach (λz.M) t for every reduct t of w. Indeed in Hₙ K (F Hₙ₊₁) use the initial stack K and emit t. Reduce the return argument of K (F Hₙ₊₁) t to M and contract K M once. The parameter z is fresh because M is closed.
+The level counts choices only. The template triples the previous level,
+so the estimate gives no linear bound on term size or time. We make no
+recurrence assertion for beta-eta reduction.
 
-\textbf{Cover all targets.} Peng's directed bracket abstraction gives a tree w reducing to each closed N. Choose n = size(w)+1. This proves the forward path. The root contraction returns to M. This size counts branch levels only. The template triples its previous level, so it gives no linear bound on term size or running time.
+\section{Formal verification}
 
-\textbf{Recurrence.} The only initial redex is D D. After its contraction the rest of the first unfolding reaches Z K (F H₁), which returns to M. Hence the complete parallel development of M returns to M. Peng's general recurrence lemma now applies. We claim recurrence for β only.
+With Git and Lean 4.36.0 on the path, run \texttt{./lambda/verify.sh}
+from the repository root~\cite{project}. The script fetches
+\href{https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators/tree/075d307f1acc50eb6585c66221867a56ddab7cd6}{Peng's pinned source}, checks the exact axiom reports and replays the exported
+dependencies in Lean and Nanoda.
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/lambda/Branch.lean}{Branch.lean} proves \texttt{Branch.sharedStage} and \texttt{Branch.cycle}
+using Peng's syntax, reduction library and directed bracket abstraction.
+It imports neither his generator nor his enumeration module.
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/lambda/Check.lean}{Check.lean} imports the comparison library and proves
+\texttt{Branch.both} with Peng's contexts, beta-eta definition and
+\texttt{Uniform.recurrent\_of\_dev}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/results/branch.log}{verification log}
+records only \texttt{propext} and \texttt{Quot.sound} for the three roots.
 
-\section*{Verification}
+Codex assisted with research, writing and review.
 
-With Git and the Lean 4.36.0 distribution on PATH, run \textsf{./verify.sh}. The script fetches \href{https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators/tree/075d307f1acc50eb6585c66221867a56ddab7cd6}{Peng's pinned source}, builds the required modules and checks the exported proof dependencies with Lean and Nanoda.
-
-\begin{itemize}
-\item \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/lambda/Branch.lean}{Branch.lean} proves \textsf{Branch.sharedStage} and \textsf{Branch.cycle}. It uses Peng's lambda syntax, reduction library and directed bracket abstraction. It imports neither his generator nor his enumeration module.
-\item \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/lambda/Check.lean}{Check.lean} gives \textsf{Branch.both} in Peng's context and βη definitions. It imports the comparison library and uses the general lemma \textsf{Uniform.recurrent\_of\_dev}.
-\item \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/results/branch.log}{Verification log} records the axiom audit and replay results.
-\end{itemize}
-
-The proof reuses Peng's erasing cycle idea and stack representation. The change is to allow β-reduction to select the stack instructions directly. No natural-number code, increment routine or program interpreter appears in M.
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}
