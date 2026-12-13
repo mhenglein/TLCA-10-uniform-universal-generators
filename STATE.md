@@ -1,14 +1,15 @@
 # Research state
 
-**Four symbols suffice when their rules can be chosen.** [C034](research/claims/C034.md) proves Σ⁰₃-completeness for one hole and for repeated holes. [Proof](packing/packing.pdf) · [Independent readings](reviews/four.md) · [269-root replay](results/four.log). [C036](research/claims/C036.md) formalizes the four-symbol compiler operations. The history and cost proof for this alphabet is on paper.
+**Four symbols suffice when their rules can be chosen.** [C034](research/claims/C034.md) proves Σ⁰₃-completeness for one hole and for repeated holes. [Proof](packing/packing.pdf) · [Independent readings](reviews/four.md) · [279-root replay](results/shadow.log). [C036](research/claims/C036.md) formalizes the four-symbol compiler operations. The history and cost proof for this alphabet is on paper.
 
 **The restricted SKI switches are still open.** [C028](research/claims/C028.md) gives the precise scope. Both have a Σ⁰₁ lower bound and a Σ⁰₃ upper bound for existence. [Working paper](four/four.pdf) · [Degree question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28) · [Finite certificate question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/29).
 
 - [C033](research/claims/C033.md) shows all positive hole counts agree on every input of each family, with the source unchanged.
 - [C030](research/claims/C030.md) gives the exact first-jump degree for direct generation. [C032](research/claims/C032.md) separates that problem from context generation.
 - [C029](research/claims/C029.md) gives a sufficient pair of finite paths. [C035](research/claims/C035.md) proves a projection bound and a family equivalent to halting even though the parameter has an idle head and direct generation never works.
+- [C038](research/claims/C038.md) excludes both switches at M = S K. The projection also works when the second nullary alternative is S K g for any closed ordinary g.
 
-Each [paper](README.md#papers) has one editable LaTeX source and a matching PDF. [Build](papers/README.md) · [Publication checks](reviews/publication.md) · [Public revisions and cleanup](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/37). No path is reserved for a future attempt. Claim a fresh worktree before making changes.
+Each [paper](README.md#papers) has one editable LaTeX source and a matching PDF. [Build](papers/README.md) · [Publication checks](reviews/publication.md) · [Archive cleanup](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/37) · [Identity proof publication](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/38). No path is reserved for a future attempt. Claim a fresh worktree before making changes.
 
 [Peng settled TLCA 10](sources/README.md). This repository studies shorter proofs and stronger results in weak combinatory logic. The [classification paper](classification/classification.pdf) gives an exact test for finite deterministic presentations. [Clean replay of 79 roots](results/classification.log) · [Reviews](reviews/classification.md).
 

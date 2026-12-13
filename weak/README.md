@@ -95,7 +95,7 @@ Run `./weak/verify.sh`. The [paper](../degree/degree.pdf) classifies the two exi
 
 ## Four symbols
 
-[FourAudit](FourAudit.lean) adds [80 exact axiom reports](four-axioms.txt). The [clean run](../results/four.log) checked 269 roots, 191 WeakCL names and exactly propext, Classical.choice and Quot.sound. Lean and Nanoda accepted 4,693 declarations.
+[The first four-symbol audit](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/FourAudit.lean) added [80 exact axiom reports](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/beb6f588a9477c19d0cd72e2cb72b01066fb1c9a/weak/four-axioms.txt). The [clean run](../results/four.log) checked 269 roots, 191 WeakCL names and exactly propext, Classical.choice and Quot.sound. Lean and Nanoda accepted 4,693 declarations.
 
 | Module | What to read |
 | --- | --- |
@@ -106,3 +106,7 @@ Run `./weak/verify.sh`. The [paper](../degree/degree.pdf) classifies the two exi
 | [Pack](Pack.lean) | Literal affine substitution, two-library lookup and token reductions. |
 
 For the [SKI switches](../four/four.pdf), necessity of the finite test and the exact context degree are unresolved. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.
+
+### Distinct identity implementations
+
+[Shadow](Shadow.lean) excludes the parameter S K, even with the second nullary alternative generalized to S K g for any ordinary closed g. See [Section 5](../four/four.pdf#page=5). Its ten additional declarations bring [FourAudit](FourAudit.lean) to 90 roots and the combined check to 279. The [fresh log](../results/shadow.log) reports the same 191 WeakCL names and the same three axioms. Both kernels accepted 4,742 declarations. The earlier 269-root log is historical.

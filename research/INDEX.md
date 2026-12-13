@@ -154,6 +154,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Check future paper changes from clean sources and verify public links.
 
+- [A038: Project two identity implementations](../research/approaches/A038.md) (completed)
+  - Owner: mhenglein
+  - Next: Test where different calling conventions prevent the projection.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -267,6 +271,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C036: Literal affine substitution and table lookup on four symbols](../research/claims/C036.md) (established)
   - Owner: mhenglein
   - Next: Extend the formal proof to the finite record comparison.
+
+- [C038: Neither implementation of the identity switch can generate uniformly](../research/claims/C038.md) (established)
+  - Owner: mhenglein
+  - Next: Distinguish this syntactic family from arbitrary pairs that agree when applied.
 
 ## Experiments
 

@@ -1345,6 +1345,56 @@
       "reviews": [
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A038",
+      "title": "Project two identity implementations",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "mhenglein",
+      "next_step": "Test where different calling conventions prevent the projection.",
+      "depends_on": [
+        "C004",
+        "C017",
+        "C020",
+        "C028",
+        "C029"
+      ],
+      "evidence": [
+        "weak/Shadow.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/shadow.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "Neither implementation of the identity switch can generate uniformly",
+      "status": "established",
+      "path": "research/claims/C038.md",
+      "owner": "mhenglein",
+      "next_step": "Distinguish this syntactic family from arbitrary pairs that agree when applied.",
+      "depends_on": [
+        "A038",
+        "C004",
+        "C020"
+      ],
+      "evidence": [
+        "weak/Shadow.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/shadow.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

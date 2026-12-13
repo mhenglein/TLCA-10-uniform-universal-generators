@@ -37,3 +37,4 @@
 35. A035 tests the common-ancestor obstruction and an idle subfamily with no direct generator.
 36. A036 checks literal affine substitution and lookup in Lean. Replay the printed endpoints from raw four-symbol rows.
 37. A037 makes LaTeX the sole paper source. Preserve the public PDFs, review all topic branches and issues, verify the public files and retain genuine open questions.
+38. A038 tests the parameter S K using a marker whose payload is protected by I. Check each crossing, every hole count, an arbitrary closed g in the second choice, and the unary specialization.
