@@ -91,7 +91,8 @@ theorem track (a : T) (C : Ctx) (i : Nat) :
     erase a (C.plug (marker i)) = (route a C).plug (marker i) := by
   induction C with
   | hole => exact fixed _ (marker_closed true i)
-  | left _ _ h | right _ _ h => simp only [route,Ctx.plug,erase,h]
+  | left _ b h => exact congrArg (· ⬝ erase a b) h
+  | right b _ h => exact congrArg (erase a b ⬝ ·) h
 
 theorem bounded (h : Covers ds blocks a) (x : T) : Bounded (Path ds x) := by
   have b : Bounded (fun y => Red (erase a x) (erase a y)) := by
