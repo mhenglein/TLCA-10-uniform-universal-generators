@@ -21,3 +21,5 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 [Theorem 16.4](four.pdf#page=25) gives a fixed reset with infinitely many returning prefixes on both outcomes of a halting reduction. The [proof](../research/claims/C059.md) is on paper. [Bracket and reset checks](../experiments/records/E059.md)
 
 [Proposition 16.6](four.pdf#page=27) extracts a [finite necessary test](../research/claims/C060.md). It forces eventual periodicity of the idle head shapes of one choice when neither exposes a variable. Theorem 16.4 refutes sufficiency.
+
+[Theorem 17.2](four.pdf#page=28) removes the restriction on the filter in Theorem 16.4. The [proof](../research/claims/C061.md) uses a comparison that preserves arbitrarily long K chains even at level zero. [Replay of the three fixed head paths](../experiments/records/E061.md). [Lean decoder](../weak/Filtered.lean#L65-L76) · [Generation](../weak/Filtered.lean#L208-L233) · [Verification scope](four.pdf#page=32).

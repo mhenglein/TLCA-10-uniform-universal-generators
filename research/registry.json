@@ -2269,7 +2269,7 @@
       "status": "completed",
       "path": "research/approaches/A059.md",
       "owner": "mhenglein",
-      "next_step": "Test other filters that admit neither promised outcome.",
+      "next_step": "Use C061 for arbitrary closed filters.",
       "depends_on": [
         "C051",
         "C056",
@@ -2289,7 +2289,7 @@
       "status": "established",
       "path": "research/claims/C059.md",
       "owner": "mhenglein",
-      "next_step": "Classify filters outside the two-outcome promise.",
+      "next_step": "Apply the criterion of C061 to filters with other intermediate reducts.",
       "depends_on": [
         "A059",
         "C030",
@@ -2356,7 +2356,7 @@
       "status": "established",
       "path": "research/claims/C060.md",
       "owner": "mhenglein",
-      "next_step": "Test whether paths returning after different numbers of inputs can carry arbitrary data.",
+      "next_step": "Check whether a collision can support a readable update outside C061.",
       "depends_on": [
         "A060",
         "C030",
@@ -2369,6 +2369,134 @@
         "four/four.tex",
         "four/four.pdf",
         "weak/Silent.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A061",
+      "title": "Compare stored inputs at a fixed observation depth",
+      "status": "completed",
+      "path": "research/approaches/A061.md",
+      "owner": "mhenglein",
+      "next_step": "Test the same depth argument with several stored values.",
+      "depends_on": [
+        "C056",
+        "C057",
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_depth.py",
+        "experiments/check_filter.py",
+        "experiments/check_spines.py",
+        "results/depth.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Exact generation criterion for an arbitrary filter and one reset",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "mhenglein",
+      "next_step": "Determine which other programs admit the same comparison at all depths.",
+      "depends_on": [
+        "A061",
+        "C006",
+        "C030",
+        "C033",
+        "C042",
+        "C056",
+        "C057",
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_depth.py",
+        "experiments/check_filter.py",
+        "experiments/check_spines.py",
+        "results/depth.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "E061",
+      "title": "Replay the delayed head paths and finite decoders",
+      "status": "completed",
+      "path": "experiments/records/E061.md",
+      "owner": "mhenglein",
+      "next_step": "Replay if the bracket, program or abstraction rule changes.",
+      "depends_on": [
+        "A061"
+      ],
+      "evidence": [
+        "experiments/check_depth.py",
+        "experiments/check_filter.py",
+        "experiments/check_spines.py",
+        "results/depth.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A062",
+      "title": "Check the decoder and symbolic delayed terms",
+      "status": "completed",
+      "path": "research/approaches/A062.md",
+      "owner": "mhenglein",
+      "next_step": "Recheck the observer representation if the syntax or scope changes.",
+      "depends_on": [
+        "C058",
+        "C061"
+      ],
+      "evidence": [
+        "weak/Filtered.lean",
+        "weak/HeadBound.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/verify.sh",
+        "weak/dependencies.py",
+        "results/filtered.log",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "Readability suffices on both encoded switches and head projection gives the delayed slots",
+      "status": "established",
+      "path": "research/claims/C062.md",
+      "owner": "mhenglein",
+      "next_step": "Formalize the observational preorder before claiming a checked converse.",
+      "depends_on": [
+        "A062",
+        "C033",
+        "C053",
+        "C058",
+        "C061"
+      ],
+      "evidence": [
+        "weak/Filtered.lean",
+        "weak/HeadBound.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/verify.sh",
+        "weak/dependencies.py",
+        "results/filtered.log",
+        "four/four.tex"
       ],
       "reviews": [
         "reviews/four.md"

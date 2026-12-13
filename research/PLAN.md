@@ -60,3 +60,5 @@
 58. A058 formalizes both sides of the counterexample and the machine equivalences. Check distinct fresh lists, open reductions with independent copies, actual output paths and divergent programs.
 59. A059 tests infinite conversion classes on prefixes with a uniform return instruction. Verify both outcomes of a filtered state against a fixed reset, with an idle partial head on every input list.
 60. A060 extracts a finite necessary test from returning prefixes. Check preservation of darkness under substitution, varying word lengths, eventual periodicity and failure of the converse.
+61. A061 removes the promise on the filter in A059. Test variable recovery and try to prove a uniform budget at every fixed observation depth. Retain delayed arguments. Replay the fixed head paths separately.
+62. A062 checks the decoder and both encoded switches in Lean. Use head projection on the symbolic update and its first two arguments. Audit the unbounded witness arity, an unreadable example and literal Z. Keep the preorder and the converse separate.

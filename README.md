@@ -12,6 +12,8 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Exact subfamilies.** The [two-path test](four/four.pdf#page=15) lets a variable survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test across the two switches. The new [paper proof](four/four.pdf#page=17) shows necessity when one choice is a fixed letter and the other cannot reach an idle head after one fresh argument. [With that guarantee](four/four.pdf#page=21) the problem has the degree of halting. A [second promise](four/four.pdf#page=25) gives the same degree when one program resets and the other either exposes a variable, goes dark after finitely many inputs, or satisfies a finiteness condition on its prefixes.
 
+**A complete test for stored data.** Suppose one program resets and the other updates its state by `s ↦ x (F s)` on each input `x`. For [the programs in Theorem 17.2](four/four.pdf#page=28), any closed SKI filter `F` is allowed. Generation works exactly when an ordinary expression can bring a fresh variable `v` in `F v` to the head. This family has the degree of halting. [Proof](research/claims/C061.md) · [Lean sufficiency](weak/Filtered.lean#L221-L227)
+
 [The unary problem reduces to the immediate one](four/four.pdf#page=7). The [remaining comparison](four/four.pdf#page=8) uses rules `Z → a | B` with a fixed to K, S or I. [Requiring complete erasure fails](four/four.pdf#page=10).
 
 **Why the test misses generators.** One program can store a target as its argument without ever returning it. The other discards every input. This [single example](four/four.pdf#page=22) works for both switches and fails the two-path test. [Lean proof](weak/Register.lean#L202-L223) · [Replay](results/register.log)
@@ -49,7 +51,8 @@ python3 -B experiments/check_letters.py
 python3 -B experiments/check_spines.py
 python3 -B experiments/check_register.py
 python3 -B experiments/check_filter.py
+python3 -B experiments/check_depth.py
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/register.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/filtered.log) · [Contributing](CONTRIBUTING.md)

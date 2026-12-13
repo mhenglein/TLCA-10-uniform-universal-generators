@@ -240,11 +240,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A059: Insert an ordinary term before each state update](../research/approaches/A059.md) (completed)
   - Owner: mhenglein
-  - Next: Test other filters that admit neither promised outcome.
+  - Next: Use C061 for arbitrary closed filters.
 
 - [A060: Extract a finite necessary test from returning prefixes](../research/approaches/A060.md) (completed)
   - Owner: mhenglein
   - Next: Seek a test that also controls what can be read from a saved state.
+
+- [A061: Compare stored inputs at a fixed observation depth](../research/approaches/A061.md) (completed)
+  - Owner: mhenglein
+  - Next: Test the same depth argument with several stored values.
+
+- [A062: Check the decoder and symbolic delayed terms](../research/approaches/A062.md) (completed)
+  - Owner: mhenglein
+  - Next: Recheck the observer representation if the syntax or scope changes.
 
 ## Claims
 
@@ -426,11 +434,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C059: Halting hardness despite infinitely many returning prefixes on both outcomes](../research/claims/C059.md) (established)
   - Owner: mhenglein
-  - Next: Classify filters outside the two-outcome promise.
+  - Next: Apply the criterion of C061 to filters with other intermediate reducts.
 
 - [C060: A finite necessary condition and periodicity without responses](../research/claims/C060.md) (established)
   - Owner: mhenglein
-  - Next: Test whether paths returning after different numbers of inputs can carry arbitrary data.
+  - Next: Check whether a collision can support a readable update outside C061.
+
+- [C061: Exact generation criterion for an arbitrary filter and one reset](../research/claims/C061.md) (established)
+  - Owner: mhenglein
+  - Next: Determine which other programs admit the same comparison at all depths.
+
+- [C062: Readability suffices on both encoded switches and head projection gives the delayed slots](../research/claims/C062.md) (established)
+  - Owner: mhenglein
+  - Next: Formalize the observational preorder before claiming a checked converse.
 
 ## Experiments
 
@@ -449,6 +465,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E059: Check the partial bracket, reset instruction and filter controls](../experiments/records/E059.md) (completed)
   - Owner: mhenglein
   - Next: Repeat if the bracket or filter changes.
+
+- [E061: Replay the delayed head paths and finite decoders](../experiments/records/E061.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay if the bracket, program or abstraction rule changes.
 
 ## Questions
 
