@@ -220,3 +220,25 @@
 'Presentation.Choice.Register.separation' depends on axioms: [propext, Quot.sound]
 'Presentation.Choice.Register.machineOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Presentation.Choice.Register.freshExcludes' depends on axioms: [propext, Quot.sound]
+'Presentation.Choice.Filtered.ofExpression' depends on axioms: [propext]
+'Presentation.Choice.Filtered.fillClosed' depends on axioms: [propext]
+'Presentation.Choice.Filtered.fillRed' does not depend on any axioms
+'Presentation.Choice.Filtered.wrapRed' does not depend on any axioms
+'Presentation.Choice.Filtered.strip' does not depend on any axioms
+'Presentation.Choice.Filtered.decode' depends on axioms: [propext]
+'Presentation.Choice.Filtered.update' depends on axioms: [propext]
+'Presentation.Choice.Filtered.closed' depends on axioms: [propext]
+'Presentation.Choice.Filtered.headVar' depends on axioms: [propext, Quot.sound]
+'Presentation.Choice.Filtered.delayed' depends on axioms: [propext, Quot.sound]
+'Presentation.Choice.Filtered.probeSelf' does not depend on any axioms
+'Presentation.Choice.Filtered.readableSelf' does not depend on any axioms
+'Presentation.Choice.Filtered.unreadableErase' depends on axioms: [propext]
+'Presentation.Choice.Filtered.layersEval' depends on axioms: [propext]
+'Presentation.Choice.Filtered.advanceEq' depends on axioms: [propext]
+'Presentation.Choice.Filtered.readEq' depends on axioms: [propext]
+'Presentation.Choice.Filtered.unfoldRun' depends on axioms: [propext]
+'Presentation.Choice.Filtered.initial' depends on axioms: [propext]
+'Presentation.Choice.Filtered.follow' depends on axioms: [propext]
+'Presentation.Choice.Filtered.output' depends on axioms: [propext]
+'Presentation.Choice.Filtered.generates' depends on axioms: [propext, Quot.sound]
+'Presentation.Choice.Filtered.bare' depends on axioms: [propext]

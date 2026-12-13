@@ -6,6 +6,7 @@ import Shadow
 import Alphabet
 import Carrier
 import Register
+import Filtered
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -234,3 +235,26 @@ import Register
 #print axioms Presentation.Choice.Register.separation
 #print axioms Presentation.Choice.Register.machineOutside
 #print axioms Presentation.Choice.Register.freshExcludes
+
+#print axioms Presentation.Choice.Filtered.ofExpression
+#print axioms Presentation.Choice.Filtered.fillClosed
+#print axioms Presentation.Choice.Filtered.fillRed
+#print axioms Presentation.Choice.Filtered.wrapRed
+#print axioms Presentation.Choice.Filtered.strip
+#print axioms Presentation.Choice.Filtered.decode
+#print axioms Presentation.Choice.Filtered.update
+#print axioms Presentation.Choice.Filtered.closed
+#print axioms Presentation.Choice.Filtered.headVar
+#print axioms Presentation.Choice.Filtered.delayed
+#print axioms Presentation.Choice.Filtered.probeSelf
+#print axioms Presentation.Choice.Filtered.readableSelf
+#print axioms Presentation.Choice.Filtered.unreadableErase
+#print axioms Presentation.Choice.Filtered.layersEval
+#print axioms Presentation.Choice.Filtered.advanceEq
+#print axioms Presentation.Choice.Filtered.readEq
+#print axioms Presentation.Choice.Filtered.unfoldRun
+#print axioms Presentation.Choice.Filtered.initial
+#print axioms Presentation.Choice.Filtered.follow
+#print axioms Presentation.Choice.Filtered.output
+#print axioms Presentation.Choice.Filtered.generates
+#print axioms Presentation.Choice.Filtered.bare
