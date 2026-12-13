@@ -1264,7 +1264,8 @@ In a reduct of this expression an occurrence of $x_j$ is
 including those with $i\ne j$.
 
 \begin{theorem}\label{thm:frames}
-No source generates in a fixed positive pattern in either case below.
+Neither case below permits generation in a fixed positive pattern,
+even for an open source and open fixed siblings.
 \begin{enumerate}
 \item A single alternative $A$ is undesignated. For each designated
 $B$, every reduct of $B\,x_1\cdots x_m$ contains an untouched
@@ -1272,7 +1273,6 @@ occurrence of each $x_j$.
 \item All alternatives are designated. There is no condition on the
 survival of the arguments.
 \end{enumerate}
-The source and fixed siblings may be open.
 \end{theorem}
 
 For $m=1$ the first hypothesis on occurrences is exactly failure
@@ -1281,6 +1281,12 @@ The two uses of \cref{lem:replace} for the selector in
 \cref{sec:letters} and unary inclusion then exclude the other two
 generation assertions. This completes the converse once we prove
 \cref{thm:frames}.
+
+The same test works directly for any $M$ for which one of $M\,K$
+and $M\,(K\,I)$ reaches a letter $a$ and the other is $B$ with
+$B\,x$ dark. The positive paths first reduce the live alternative
+to $a$. In the negative case take the live alternative itself
+as $A$ in case 1, then apply unary inclusion.
 
 \subsection{A projection retaining the input slots}
 
@@ -1312,10 +1318,13 @@ with a subderivation $s[\vec V/\vec x]\mathrel{\mathcal R}t_s$.
 
 At $k=0$ this permits any reduct of the chosen $B$.
 We may always prepend an ordinary reduction on the left.
-The head of $Q$ is an ordinary primitive. If idle, it needs at most
+All marks lie within arguments of $Q$. Indeed, a marked
+function prefix would make the whole head a variable, contradicting
+darkness after the remaining inputs. Thus $t$ has exactly the head
+and spine length of $Q$. The head of $Q$ is an ordinary
+primitive. If idle, it needs at most
 $m_B-k$ further arguments for a head step. Otherwise appending the
 remaining variables would give an idle reduct, contrary to darkness.
-A variable head would persist, with the same contradiction.
 In fact $Q$ cannot be a leaf, since every primitive alone responds
 to a sufficiently long list of fresh variables. Thus every frame
 can be \emph{opened} to a derivation
@@ -1327,12 +1336,15 @@ to $Q$ and assemble the unmarked syntax above the subderivations.
 
 \begin{lemma}\label{lem:keep}
 If $P\mathrel{\mathcal R}t$ and $t\to t'$, then
-$P\mathrel{\mathcal R}t'$.
+$P\mathrel{\mathcal R}t'$. If the given derivation ends in a frame,
+one can retain that frame with the same $B,k$ and saved sources.
 \end{lemma}
 \begin{proof}
-Induct lexicographically on maximum nesting of frames and then
-derivation size. At a choice use a new frame with $k=0$, or the
-structural image of the undesignated $A$.
+Give leaves height zero, structural applications the maximum of
+the child heights, and a frame one plus the maximum of its mark
+heights, taking the empty maximum as zero. Induct lexicographically
+on this height and then derivation size. At a choice use a new
+frame with $k=0$, or the structural image of the undesignated $A$.
 At a structural application descend for an inner step.
 For a root redex trace its proper function prefixes. If the spine
 is structural down to the primitive, expose that same primitive
@@ -1352,13 +1364,18 @@ This builds the new frame directly, without an induction call.
 It remains to handle a step inside a frame. Inside a single
 mark use its subderivation. If the head and all proper prefixes
 of the redex are unmarked, contract in $Q$ and transport the marks
-in its arguments. In the remaining case a marked subtree supplies
+in its arguments. This includes a whole mark used as an argument.
+A discarded mark needs no witness. A duplicated mark gets two
+copies of its current witness, with no subsequent equality requirement.
+In the remaining case a marked subtree supplies
 a proper function prefix of the redex. Enlarge this mark to the
 entire redex, subsuming any marks in the additional arguments.
 The enlarged symbolic subtree is still headed by $x_i$.
 Assemble its concrete derivation from the old marks below it
-using only structural applications. Its maximum nesting is strictly
-smaller than in the original frame. Apply induction to the concrete
+using only structural applications. The resulting height is at
+most the maximum of the old mark heights, strictly below the
+original frame height. This bound concerns the input to induction,
+not the result after copying. Apply induction to the concrete
 contraction there, leaving $Q$ unchanged. These cases also show that
 an internal step preserves the outer frame.
 \end{proof}
@@ -1369,22 +1386,23 @@ projects every concrete reduct of $X$.
 
 \subsection{A family of test terms}
 
-Say an ordinary tree responds if some extension by fresh variables
-reaches a variable head. A pure tree in a frame cannot respond.
-Indeed, after adjoining $m_B-k$ fresh arguments, the symbolic
-tree is dark. Replace the marks by distinct fresh variables.
-It remains dark. An idle primitive head would survive restoration
-of the marks, and a head at a new variable would restore a head
-at $x_i$, still idle.
+Say that a term responds if some extension by distinct fresh
+variables reaches a variable head. A frame cannot respond.
+To see this, extend the given frame to $m=m_B$ inputs \emph{before}
+following any path. Append $x_{k+1},\ldots,x_m$ to $Q$ with new
+singleton marks, assigning fresh variables as their concrete values
+and the same variables as their projected sources. Thus we have a
+frame for the enlarged concrete term at $k=m$. All marks still
+lie inside arguments. Its head is saturated since the new symbolic
+term is a reduct of $B\,x_1\cdots x_m$.
 
-Darkness persists under arbitrary ordinary substitution.
-A dark term has an infinite deterministic head computation.
-Each of those head steps persists under substitution, since its
-redex begins at an ordinary primitive. By head projection as in
-\cref{lem:machine} the instance therefore has no idle reduct.
-This proves the assertion
-for the actual fillings. A shorter response would persist on
-extension and a longer one contradicts darkness under application.
+By the last assertion of \cref{lem:keep}, every concrete reduct
+still has a frame at $m$ for the same $B$. Its head therefore
+remains saturated, even if copies inside marks have taken different
+paths. A variable response on fewer arguments would persist on
+extension. With more arguments, a first step crossing the enlarged
+term's boundary would require an idle reduct of it. Without such a
+step its saturated head persists. This rules out every response.
 
 \begin{lemma}\label{lem:leftmark}
 There are closed ordinary terms $L_i$ and a fixed $J$ such that
@@ -1461,13 +1479,18 @@ is untouched. Otherwise appending the remaining fresh variables
 would violate the hypothesis at $m_B$. It must be a singleton
 mark at a proper right child, so its concrete replacement $u$
 satisfies $V_j\mathrel{\mathcal R}u$. For a fixed tree $u$ is
-a proper subtree. In a filled context it is fixed, lies strictly
-inside the marker as one of its finitely many right children,
-or contains the marker in a shallower context. The induction
+a proper subtree. In a filled context compare the two addresses
+in the final tree. If incomparable, $u$ lies in a fixed sibling.
+If strictly below the marker root, it is one of the finitely many
+right children in \cref{lem:leftmark}. If at or above the marker
+root it contains the marker in a shallower context, since $u$ is
+strictly below the frame root. No ancestry of the marker is assumed. The induction
 therefore supplies finitely many reducts to choose from for each
 $V_j$. Combine them under $W$. Only finitely many values of $k$
 are allowed. In both cases we get the claimed bound for the
-recorded application itself, before opening the frame.
+recorded application itself, before opening the frame. This
+supplies an exit, with zero steps on the pool side. It does not
+give a source budget for $V_j$ directly.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:frames}]
@@ -1519,9 +1542,13 @@ $T_P,T_Q$ from \cref{lem:machine}. Set
 \]
 If $P$ halts we get $T_Q\,(x\,\Omega)$, a covered term. It is
 dark if $Q$ diverges and reaches a variable head otherwise.
-If $P$ diverges, $T_P\,F$ is dark. For divergent $Q$ both
-dark prefixes leave $x$ untouched. For halting $Q$ reduce first
-to $T_P\,F\,x$, where again every reduct leaves $x$ untouched.
+If $P$ diverges, $T_P\,F$ is dark. For any dark $U$, each
+reduct of $U\,D$ has form $U'\,D'$ with the two parts reduced
+independently. A first crossing would require an idle reduct of
+$U$ as a proper prefix of a redex. Apply this twice if $Q$ diverges,
+to $T_Q$ and to $T_P\,F$. If $Q$ halts reduce first to $T_P\,F\,x$
+and apply it once. Either way, $x$ stays untouched on all further
+paths.
 Coverage persists under ordinary reduction, so confluence excludes
 any covered reduct in these cases. Darkness pulls back by confluence.
 
