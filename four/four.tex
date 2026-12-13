@@ -20,6 +20,7 @@ before or after it receives an argument. With either convention, all
 positive hole counts agree. Direct generation and a weaker finite
 test for erasure are both $\Sigma^0_1$-complete. We give a common
 example that generates in context while failing both tests.
+Even there generation is at least as hard as halting.
 The nullary problem has the combined Turing degree of the unary one
 and three fixed-letter problems. This working paper leaves both
 exact degrees between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
@@ -851,7 +852,8 @@ the first retains it in $r$.
 
 \begin{proof}[Completion of the proof of \cref{thm:copies}]
 Ordinary steps and the choice of $A$ translate to beta conversions.
-For the second choice the translated successor is convertible to
+Treat one occurrence at a time. For the second choice the
+translated successor is convertible to
 the surrounding term containing $b$, even before the selector
 finishes computing. Pull either observation back by conversion and
 then by \cref{lem:read} to the term containing $a$. The same argument
@@ -864,6 +866,45 @@ observations of the same ordinary lambda term. This contradicts
 confluence. Now apply \cref{thm:tests}.
 \end{proof}
 
+\subsection{Halting outside the finite test}
+
+\begin{corollary}\label{cor:hidden}
+For both switches and every positive hole count, generation in
+context is $\Sigma^0_1$-hard even with all three promises below.
+The parameter is idle, neither alternative reaches a bare ordinary
+letter, and there is no erasure certificate.
+\end{corollary}
+\begin{proof}
+Keep $A,B$ from \cref{thm:copies}. Given a program and configuration,
+take $T$ from \cref{lem:machine} and use the idle parameter
+\[
+ M_T=E\,(E\,I\,A)\,(T\,B).
+\]
+On halting the alternatives still reach $A,B$, so the same source
+and pattern work. Their lambda interpretations still convert to $a,b$.
+This suffices for the backward argument of \cref{lem:read} at each
+individual choice, even on paths that never finish computing $T$.
+Thus no certificate exists.
+
+On divergence $T\,B$ is dark. The second alternative reduces to it
+and hence is dark. By \cref{lem:mixed} no nullary witness exists.
+Any unary path is simulated by nullary steps under application.
+Sufficiency rules out a certificate in either system.
+
+To test for bare letters, apply each ordinary alternative to fresh,
+distinct $x,y$. The first reaches the normal form $x\,(S\,(K\,y)\,I)$.
+The second is dark after application or reaches a term headed by
+$\Omega$, also dark. In contrast $K,I,S$ on these arguments give
+the idle normal forms $x,x\,y,S\,x\,y$, respectively. Confluence
+excludes all three letters. The comparison uses literal weak reduction.
+In particular $S\,(K\,y)\,I$ cannot be identified with $y$.
+
+By \cref{prop:counts} the reduction covers each count. With a program
+and configuration as input, the resulting index set is precisely the
+halting set. No upper bound at the first jump for all parameters
+satisfying the promises follows.
+\end{proof}
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
@@ -873,8 +914,6 @@ replays the exports with Lean and Nanoda. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
 lists the exact assumptions by root. The combined inventory is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-
-\subsection{Formal coverage}
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
 cover \cref{prop:counts} for the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{original two rows}.
@@ -897,16 +936,13 @@ $g=K\,I$. The proofs of \href{https://github.com/mhenglein/TLCA-10-uniform-unive
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L12-L98}{tagged targets}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L100-L161}{finite cover} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L163-L286}{alphabet comparison} give \cref{thm:delay,cor:one}.
 
-\subsection{Ordinary arguments}
-
-The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
+\paragraph{Paper proofs.} The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{one-pattern lemma}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{thirteen-query argument}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{one-live-alternative obstruction} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
-These deductions and \cref{thm:copies} are paper proofs.
-The counterexample rules out necessity of \cref{eq:cert}. It does
-not rule out some other enumerable characterization.
+These deductions, \cref{thm:copies} and \cref{cor:hidden} remain
+unformalized. A different enumerable test could still work.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{open question} is to close the gap between
 $\Sigma^0_1$-hardness and the $\Sigma^0_3$ upper bound for each
 restricted switch.
