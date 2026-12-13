@@ -2821,7 +2821,8 @@ so $R\,x\steps R$. For an arbitrary closed ordinary $a$, put
 
 \begin{theorem}\label{thm:saved}
 Suppose $a$ reaches $R$ on some nonempty word of closed
-ordinary arguments. This holds in particular if $a$ responds.
+ordinary arguments. This holds if $a$ responds, since closure
+forces any response to use at least one input.
 The literal choice $Z\to a\mid B_a$ and both switches at $M_a$
 generate for every positive hole count, yet fail
 \cref{eq:applied}. One closed source and one proper pattern
@@ -2910,7 +2911,7 @@ An $S$ step copies its last argument derivation twice.
 Otherwise take the first saved prefix going down the spine.
 Append the remaining arguments to its inner derivation
 by structural application. This is a derivation of the
-whole redex with one fewer rule occurrence. Its ordinary
+whole redex with one fewer use of the saved rule. Its ordinary
 term is a reduct of $H$ on the extended list. Use induction
 there and reapply the saved rule on this list. Thus projection
 starts at the fixed replacement of $Z$ by $W$ and handles
@@ -3059,9 +3060,13 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 track protection of $v$ from the fresh $g$. Lean states the
 implication for all lists using this stronger protection.
 Only lists omitting $g$ enter the recovery argument.
+The generic Lean theorem assumes safety on all ordinary lists.
+For a closed term \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/Silent.lean\#L163-L178}{the fresh-list lemma}
+suffices to obtain safety. The paper version with the weaker
+coverage hypothesis is an ordinary proof.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedImage.lean\#L202-L218}{exclusion} uses ordinary confluence.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedStore.lean\#L56-L93}{last bracket and slot proof}
-verify the implication on the actual program.
+verify safety and the stronger implication for $B_a$.
 For \cref{thm:saved} see the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedStore.lean\#L109-L117}{selector obstruction},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedWalk.lean\#L37-L89}{initialization and output},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedWalk.lean\#L91-L111}{separation and bare $Z$ control} and
