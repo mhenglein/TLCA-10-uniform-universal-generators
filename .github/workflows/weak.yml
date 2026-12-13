@@ -1,0 +1,28 @@
+name: Weak SK and SKI
+on:
+  push:
+    branches: [main]
+    paths: ["weak/*.lean", "weak/lean-toolchain", "weak/verify.sh", "weak/dependencies.py", "weak/weakcl.txt", "trace/*.lean", "trace/nanoda.json", ".github/workflows/weak.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          url=https://github.com/leanprover/elan/releases/download/v4.0.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          curl --proto '=https' --tlsv1.2 -sSfL "$url" -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "e308267c2317ccf8f16e1675b57d5b4b8adae89ea166fc5b3d3ecd29a5c77fc2  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check --status
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          export ELAN_HOME="$RUNNER_TEMP/elan"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain "$(cat weak/lean-toolchain)" --no-modify-path
+          echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+      - run: ./weak/verify.sh

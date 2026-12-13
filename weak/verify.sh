@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+rev=075d307f1acc50eb6585c66221867a56ddab7cd6
+if [ ! -d source ]; then
+  git clone --quiet --no-checkout https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators.git source
+  git -C source checkout --quiet --detach "$rev"
+fi
+test "$(git -C source rev-parse HEAD)" = "$rev"
+test -z "$(git -C source status --porcelain)"
+export LEAN_NUM_THREADS=2
+(cd source && lake build --wfail WeakCL.Occurrences)
+lean --version | grep 'version 4.36.0,'
+prefix=$(lean --print-prefix)
+export PATH="$prefix/bin:$PATH"
+mkdir -p build
+export LEAN_PATH="$PWD/build:$PWD/source/.lake/build/lib/lean"
+lean -DwarningAsError=true --root=../trace -o build/Rigidity.olean ../trace/Rigidity.lean > build/Rigidity.log
+for m in Budget Events Project Detour Lift Controls; do
+  lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
+done
+cat build/Rigidity.log build/Lift.log
+roots="RankProof.contextRank RankProof.markerBound RankProof.noSK RankProof.noSKI Trace.firstBound Trace.detour"
+for root in $roots; do
+  grep -Fqx "'$root' depends on axioms: [propext, Classical.choice, Quot.sound]" build/Rigidity.log build/Lift.log
+done
+leanexport Lift -- $roots > build/weak.ndjson
+python3 dependencies.py build/weak.ndjson
+leanchecker --from-export build/weak.ndjson
+nanoda_bin ../trace/nanoda.json < build/weak.ndjson > build/nanoda.log
+cat build/nanoda.log
+grep -Eq '^Checked [0-9]+ declarations with no errors$' build/nanoda.log
