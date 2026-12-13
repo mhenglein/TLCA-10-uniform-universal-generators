@@ -286,6 +286,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Determine the degree of repeated literal reachability under ordinary iteration.
 
+- [A071: Check an ordinary iterate at a protected address](../research/approaches/A071.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the frame proof and the sparse reader separate from this formal equivalence.
+
+- [A072: Fix the iterator and test return conditions on one branch](../research/approaches/A072.md) (completed)
+  - Owner: mhenglein
+  - Next: Classify recurrence when every open iterate is readable, including the fixed operator.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -511,6 +519,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C070: Literal recurrence of ordinary iterates reduces to each switch](../research/claims/C070.md) (established)
   - Owner: mhenglein
   - Next: Determine the degree of repeated literal reachability under ordinary iteration.
+
+- [C071: A finite list of reset outputs is equivalent to literal recurrence](../research/claims/C071.md) (established)
+  - Owner: mhenglein
+  - Next: Keep the frame proof and the sparse reader separate from this formal equivalence.
+
+- [C072: Fixed-operator recurrence and the halting degree under an unreadability promise](../research/claims/C072.md) (established)
+  - Owner: mhenglein
+  - Next: Classify recurrence when every open iterate is readable, including the fixed operator.
 
 ## Experiments
 

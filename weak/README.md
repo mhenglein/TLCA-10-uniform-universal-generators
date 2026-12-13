@@ -20,9 +20,13 @@ Run `./weak/verify.sh` from the repository root with Git, Python 3.9+ and Lean 4
 
 The [inventory](weakcl.txt) names all WeakCL names in the six-root export, including generated names. It includes Peng's syntax and markers, disjoint developments, confluence, finite bounds, head steps, spine transport and the permanently pending argument lemma. The build imports WeakCL.Occurrences, which **builds** WeakCL.Replacement transitively. The exported proof **uses** no conversion-class control, finite replacement theorem, event counting comparison or upstream impossibility theorem. See the [audit and review](../reviews/lift.md). The proof shares ideas and infrastructure with Peng.
 
+## Literal recurrence on reset inputs
+
+[ClockColors](ClockColors.lean#L146-L199) commutes colored reductions. [ClockBox](ClockBox.lean#L65-L106) proves that a fixed protected position yields a unique output. [ClockResult](ClockResult.lean#L108-L157) relates repeated literal reducts to a finite list of outputs at unboundedly many input lengths. The parameters can be open. [Controls](ClockResult.lean#L159-L207) include a closed expanding chain. The [paper](../four/four.pdf#page=44) gives the rest of the switch reduction. [Proof scope](../research/claims/C071.md) · [Latest clean replay](../results/clock.log). Lean and Nanoda checked 5,427 declarations. The audit covers 551 roots, 191 upstream names and three axioms. Earlier counts are historical.
+
 ## Simultaneous bounds on all prefixes and arguments
 
-[SpineTrace](SpineTrace.lean) gives an entry-time bound using all consumed arguments. [SpineSource](SpineSource.lean#L225-L288) supplies one budget for every prefix and every argument, with a converse under a uniform exit. [Examples](SpineSource.lean#L312-L336) include a fixed source with unbounded lengths. [Proof scope](../research/claims/C068.md) · [Latest clean verification](../results/spine.log). The cumulative run has 513 roots, 191 upstream names, three axioms and 5,292 checked declarations. The counts below describe the individual releases.
+[SpineTrace](SpineTrace.lean) gives an entry-time bound using all consumed arguments. [SpineSource](SpineSource.lean#L225-L288) supplies one budget for every prefix and every argument, with a converse under a uniform exit. [Examples](SpineSource.lean#L312-L336) include a fixed source with unbounded lengths. [Proof scope](../research/claims/C068.md) · [Clean verification](../results/spine.log). This run had 513 roots, 191 upstream names, three axioms and 5,292 checked declarations. The counts below describe the individual releases.
 
 ## Finite factors and recursive rules
 

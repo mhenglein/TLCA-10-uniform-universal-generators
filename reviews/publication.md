@@ -177,3 +177,15 @@ Compared [a48021f](https://github.com/mhenglein/TLCA-10-uniform-universal-genera
 | [LaTeX](../four/four.tex) | `4a0419a1292e740953e99d87941cc2f25857b2df9177edd765f094752b43850f` |
 | [PDF](../four/four.pdf) | `e95815be59ae8dff330564bf919619a8926d847c838e48c86e41b0afe20a85a2` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `684bcee2efba1a712af5454f78d8e9f2f04e60e74235b996914a070b9c83a822` |
+
+## Fixed iteration and the checked equivalence, 13 December 2026
+
+The [source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/38cde5d0b13ee74179b43c0bbfe06d58a5e43767) adds §21 and updates the verification section. Compared with [the prior release](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/1ca29730ea6033cb4e29190102916892bc5381e8), all 44 initial pages render identically at a 560-pixel long side. The diff preserves the entire proof of §20. Inspected all 49 pages. The new statements and proofs occupy pp. 45–47. Section 22 starts on p. 47. [Mathematical review](four.md).
+
+A clean public checkout and the separate extracted ZIP both rebuilt the PDF byte for byte with `papers/build.sh four/four`. No warnings. The source package reproduced with `python3 -B papers/package.py`. Its only member with new content is four/four.tex. The other nine papers retain their earlier clean builds. All ten PDFs have 104 pages in total. The check found 273 distinct external destinations when counted per paper, no lost source links, valid metadata and page numbers, 126 pinned file paths and 113 line checks. No unresolved references or missing glyphs.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `d04e77be6374f424624a146bada099f52c87b707a3a53c958d865a065e398a91` |
+| [PDF](../four/four.pdf) | `6b7507336cd47616b68db42ea6122cbcd2c148a0c084cc0e6f50fe44379dc9b4` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `a5802276fac15c279e9f94238fa732c8bab6209b9a7c6691b4abedb17b424057` |
