@@ -1391,10 +1391,16 @@ variables reaches a variable head. A frame cannot respond.
 To see this, extend the given frame to $m=m_B$ inputs \emph{before}
 following any path. Append $x_{k+1},\ldots,x_m$ to $Q$ with new
 singleton marks, assigning fresh variables as their concrete values
-and the same variables as their projected sources. Thus we have a
-frame for the enlarged concrete term at $k=m$. All marks still
-lie inside arguments. Its head is saturated since the new symbolic
-term is a reduct of $B\,x_1\cdots x_m$.
+and the same variables as their projected sources. Calling the
+new values $y_{k+1},\ldots,y_m$, this gives the separate test
+\[
+ W\,V_1\cdots V_k\,y_{k+1}\cdots y_m
+ \mathrel{\mathcal R}t\,y_{k+1}\cdots y_m
+\]
+by a frame at $m$. It need not extend the original source path.
+All marks lie in arguments. The head is saturated, meaning that
+it has enough arguments to contract, since the symbolic term is a
+reduct of $B\,x_1\cdots x_m$.
 
 By the last assertion of \cref{lem:keep}, every concrete reduct
 still has a frame at $m$ for the same $B$. Its head therefore
@@ -1567,9 +1573,9 @@ particular a covered reduct already suffices without the promise.
 
 \section{Verification and the remaining degree question}
 
-Run \texttt{./weak/verify.sh} at the root~\cite{project} with Git, Python 3.9+ and
+Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
 Lean 4.36.0. It fetches Peng's library~\cite{upstream}, audits dependencies
-and axioms and replays exports with Lean and Nanoda. The
+and replays the export in Lean and Nanoda. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
 covers the earlier roots. The current
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/four-axioms.txt}{four-letter audit}
@@ -1602,29 +1608,26 @@ uses the earlier level definitions. In
 variables 0 and 1 stand for $v,g$. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L41-L104}{carrier invariant},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L108-L151}{\texttt{follow}, \texttt{output} and \texttt{generates}}
-give the literal path and both pattern conventions.
+check the path for both conventions.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L155-L216}{transfer and controls},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L217-L253}{small example} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/Carrier.lean\#L254-L260}{\texttt{machine}}
-check the two arities, \cref{ex:small} and the equivalence with
-halting on compiled configurations. The strict separation still
-uses the paper obstruction in \cref{thm:copies}.
+check both arities, \cref{ex:small} and the compiled halting equivalences.
+Strictness uses the paper proof of \cref{thm:copies}.
 
 \paragraph{Paper proofs.} The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{one-pattern lemma}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{thirteen-query argument}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{one-live-alternative obstruction} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
-These deductions, \cref{thm:copies,cor:hidden} and
-\cref{sec:common,sec:frames} are paper arguments. The latter uses
-the checked \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/BoundsExt.lean\#L168-L186}{slot bound}
+These proofs and \cref{thm:copies,cor:hidden,sec:common,sec:frames}
+are on paper. We use the checked \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/BoundsExt.lean\#L168-L186}{slot bound}
 and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Factors.lean\#L143-L152}{uniform factor bound}.
 
-Run \texttt{python3 experiments/check\_letters.py} for a finite
-check of 207 paths across the nine systems of \cref{thm:common}
-with $T=I$. This does not check unbounded coverage or the negative
-claims. Run \texttt{python3 experiments/check\_spines.py} for
-thirteen instances of \cref{lem:leftmark} and finite controls.
+For finite controls only, run \texttt{python3 experiments/check\_letters.py}
+(207 paths, nine systems, $T=I$) and
+\texttt{python3 experiments/check\_spines.py}
+(thirteen markers).
 
 Necessity of \cref{eq:applied} for the nullary system would settle
 both problems at $\Sigma^0_1$ by unary inclusion and \cref{thm:applied}.

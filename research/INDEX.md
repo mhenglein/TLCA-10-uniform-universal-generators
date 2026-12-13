@@ -212,11 +212,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A052: Supply a surviving variable with an argument](../research/approaches/A052.md) (active)
   - Owner: mhenglein
-  - Next: Is this test necessary for every successful nullary input?
+  - Next: Seek a proof or counterexample for inputs outside C054 and C055.
 
 - [A053: Formalize the stream and the test in Lean](../research/approaches/A053.md) (completed)
   - Owner: mhenglein
   - Next: Retain both switches and a literal target in future controls.
+
+- [A054: One fresh input before a branch goes dark](../research/approaches/A054.md) (completed)
+  - Owner: mhenglein
+  - Next: Study competitors that only become dark on a longer list.
+
+- [A055: Several arguments before a choice goes dark](../research/approaches/A055.md) (completed)
+  - Owner: mhenglein
+  - Next: Test whether unbounded arity is a real obstruction to the proof.
 
 ## Claims
 
@@ -376,11 +384,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use the same specification when testing necessity.
 
+- [C054: An exact test for a fixed letter and a branch dark on one argument](../research/claims/C054.md) (established)
+  - Owner: mhenglein
+  - Next: Separate cases where B x instead reaches a partial primitive.
+
+- [C055: A bounded number of saved inputs excludes generation in two cases](../research/claims/C055.md) (established)
+  - Owner: mhenglein
+  - Next: Investigate a branch with no response and no finite darkness threshold.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
   - Owner: mhenglein
   - Next: Repeat for changes to the stopping program.
+
+- [E054: Check the growing left spine and fixed return](../experiments/records/E054.md) (completed)
+  - Owner: mhenglein
+  - Next: Rerun on any change of D, J, W or the live witnesses.
 
 ## Questions
 

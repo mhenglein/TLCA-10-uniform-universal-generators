@@ -1909,7 +1909,7 @@
       "status": "active",
       "path": "research/approaches/A052.md",
       "owner": "mhenglein",
-      "next_step": "Is this test necessary for every successful nullary input?",
+      "next_step": "Seek a proof or counterexample for inputs outside C054 and C055.",
       "depends_on": [
         "C029",
         "C040",
@@ -1993,6 +1993,114 @@
         "weak/four-axioms.txt",
         "results/carrier.log",
         "weak/FourAudit.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A054",
+      "title": "One fresh input before a branch goes dark",
+      "status": "completed",
+      "path": "research/approaches/A054.md",
+      "owner": "mhenglein",
+      "next_step": "Study competitors that only become dark on a longer list.",
+      "depends_on": [
+        "C043",
+        "C052",
+        "C006"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "An exact test for a fixed letter and a branch dark on one argument",
+      "status": "established",
+      "path": "research/claims/C054.md",
+      "owner": "mhenglein",
+      "next_step": "Separate cases where B x instead reaches a partial primitive.",
+      "depends_on": [
+        "A054",
+        "C006",
+        "C030",
+        "C033",
+        "C042",
+        "C052",
+        "C055"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/BoundsExt.lean",
+        "weak/Factors.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "E054",
+      "title": "Check the growing left spine and fixed return",
+      "status": "completed",
+      "path": "experiments/records/E054.md",
+      "owner": "mhenglein",
+      "next_step": "Rerun on any change of D, J, W or the live witnesses.",
+      "depends_on": [
+        "A054"
+      ],
+      "evidence": [
+        "experiments/check_spines.py",
+        "results/spines.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A055",
+      "title": "Several arguments before a choice goes dark",
+      "status": "completed",
+      "path": "research/approaches/A055.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether unbounded arity is a real obstruction to the proof.",
+      "depends_on": [
+        "A054",
+        "C006",
+        "C033"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "A bounded number of saved inputs excludes generation in two cases",
+      "status": "established",
+      "path": "research/claims/C055.md",
+      "owner": "mhenglein",
+      "next_step": "Investigate a branch with no response and no finite darkness threshold.",
+      "depends_on": [
+        "A055",
+        "C006",
+        "C033"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/BoundsExt.lean",
+        "weak/Factors.lean",
+        "experiments/check_spines.py",
+        "results/spines.json"
       ],
       "reviews": [
         "reviews/four.md"

@@ -53,3 +53,5 @@
 51. A051 tests one idle competitor against all three letters, even when variable responses and erasure both fail. Check the dark-subtree projection and 207 visits to concrete targets in E051.
 52. A052 keeps the output in the caller and supplies an argument to each remaining state variable. Sufficiency is proved. To decide necessity, test whether every successful nullary input allows two such paths.
 53. A053 implements the lazy stream, the fixed output and the two open paths in Lean. Check the transfer separately on each path, then the halting equivalences, negative controls and fresh replay.
+54. A054 tests the exact first-argument darkness promise. Protect the right-child positions in the markers. Separate the answer with a promise from the index set also requiring the promise.
+55. A055 allows a finite number of saved inputs before each designated branch goes dark. Check partial calls, marked crossings, fresh-variable responses and the fixed-return program for a list of entirely blocked alternatives.

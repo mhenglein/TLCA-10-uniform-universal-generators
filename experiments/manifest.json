@@ -3,7 +3,19 @@
   "experiments": [
     {
       "id": "E051",
-      "command": ["{python}", "experiments/check_letters.py"],
+      "command": [
+        "{python}",
+        "experiments/check_letters.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "acceptance"
+    },
+    {
+      "id": "E054",
+      "command": [
+        "{python}",
+        "experiments/check_spines.py"
+      ],
       "timeout_seconds": 30,
       "mode": "acceptance"
     }

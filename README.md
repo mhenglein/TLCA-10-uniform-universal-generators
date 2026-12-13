@@ -10,9 +10,9 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). The [exact degrees](research/claims/C028.md) remain open.
 
-**A weaker test now works.** [One example](four/four.pdf#page=10) rules out the earlier requirement to erase a variable. The new [two-path test](four/four.pdf#page=15) allows the variable to survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test for both switches. If every successful immediate switch passes this test, both problems are Σ⁰₁-complete. [Necessity is open](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/52).
+**An exact answer for one subfamily.** The [two-path test](four/four.pdf#page=15) lets a variable survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test across the two switches. The new [paper proof](four/four.pdf#page=17) shows necessity when one choice is a fixed letter and the other cannot reach an idle head after one fresh argument. [With that guarantee](four/four.pdf#page=21) the problem has the degree of halting.
 
-[The unary problem reduces to the immediate one](four/four.pdf#page=7). The [extra cases](four/four.pdf#page=8) have rules `Z → a | B` with a fixed to K, S or I. [An implementation of a by B](four/four.pdf#page=9) rules out generation. [One common family of competitors](four/four.pdf#page=13) encodes halting against all three letters, even though complete erasure fails. This result is a paper proof.
+[The unary problem reduces to the immediate one](four/four.pdf#page=7). The [remaining comparison](four/four.pdf#page=8) uses rules `Z → a | B` with a fixed to K, S or I. [Requiring complete erasure fails](four/four.pdf#page=10). [Necessity of the weaker test for arbitrary inputs](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/52) would settle both problems at Σ⁰₁.
 
 With **one rule per symbol**, a nonempty finite system works exactly when its rules can be ordered as `A₁ → A₂ → … → Aₙ → A₁ A₁`. [Lean decision test](weak/Classification.lean) · [Ground systems with competing rules](choice/ground.md)
 
@@ -42,6 +42,7 @@ Use Git, Lean 4.36.0 and Python 3.10+. The first two commands fetch [Peng’s pi
 ./lambda/verify.sh
 python3 -B packing/check.py
 python3 -B experiments/check_letters.py
+python3 -B experiments/check_spines.py
 papers/build.sh
 ```
 
