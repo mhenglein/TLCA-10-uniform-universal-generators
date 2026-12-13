@@ -10,8 +10,8 @@
 
 \begin{abstract}
 We classify finite deterministic combinator systems in which each symbol has
-one fixed rewrite rule.  A finite source and a fixed pattern generate every
-closed application tree exactly when the symbols form a directed chain whose
+one fixed rewrite rule.  For a nonempty alphabet, a finite source and a fixed pattern generate
+every closed application tree exactly when the symbols form a directed chain whose
 last rule duplicates the first symbol.  The result covers arbitrary arities,
 open sources and fixed patterns with one or more repeated holes.  The proof
 combines a slot simulation with a finite projection argument for weak SKI and
@@ -65,10 +65,17 @@ finite deterministic presentations.  The main idea is to allow additional
 deletions only in the impossibility proof, then use finite observations to
 show that a fixed context cannot hide arbitrarily large markers.
 
+\begin{example}
+With $A\to B$ and $B\to A\,A$ one has
+$A\to B\to A\,A\to B\,A\to B\,B$. Generate $T\,A$ by growing
+just the left child after the first split. Changing the second rule
+to $B\to A\,B$ prevents the right child from returning to $A$.
+\end{example}
+
 \section{The nullary case}\label{orig:1-nullary}
 
 \begin{proposition}[Necessary and sufficient chain]\label{prop:nullary}
-If all arities are zero, a source and a fixed pattern generate every closed
+For a nonempty alphabet with all arities zero, a source and a fixed pattern generate every closed
 tree exactly when the rules have the form \eqref{eq:chain}.
 \end{proposition}
 
@@ -81,7 +88,7 @@ child or the other.  Keep only the steps on the side of a chosen hole.  The
 starting child is independent of the target, and repeating this argument
 along the fixed hole gives one term that reaches every closed tree.
 
-That term must be a symbol in order to reach even one symbol.  Its path to
+That term must be a symbol $A$ in order to reach even one symbol.  Its path to
 the first split must visit every symbol and cannot repeat a symbol, since a
 repeat would prevent the split.  To reach $A A$, both children must reach
 $A$.  Only the first symbol on the path can do this, because every other
@@ -108,10 +115,10 @@ idle.
 
 \begin{lemma}[Slot simulation]\label{lem:simulation}
 Every finite deterministic presentation can be translated into SKI so that
-each forward path translates to a forward SKI path.  Every positive-arity
-symbol has an idle translated instance after its arguments are supplied.
-For arity at least two, the translation can instead expose a function that
-remains dark while simulating the original rule.
+each forward path translates to a forward SKI path.  For each symbol of positive arity,
+its translation as a closed atom has an idle reduct before the rule
+arguments are supplied. This remains true for the tagged version used
+in the formal proof at arity at least two.
 \end{lemma}
 
 \begin{proof}
@@ -143,14 +150,14 @@ to $H(fa,Ka)$.  The term $H(g,S)$ is idle and
 \end{proof}
 
 \begin{lemma}[Head projection]\label{lem:projection}
-If a translated term $X$ reduces to $Y$, then every state on the deterministic
-head run of $X$ has the same head atom and argument count as a corresponding
-state of $Y$.  Corresponding arguments reduce to one another.
+For ordinary SKI $X\steps Y$, there is a state on the deterministic
+head run of $X$ with the head atom and argument count of $Y$.
+Each argument of this state reduces to its counterpart in $Y$.
 \end{lemma}
 
 \begin{proof}
 For a contraction on the head spine, perform that contraction first.  For a
-contraction inside an argument, mark the changed argument.  Match every later
+contraction inside an argument, mark the contraction in that argument.  Match every later
 head step on the source side.  Carry the marked change through surviving
 arguments, losing it when $K$ erases the argument and copying it when $S$
 duplicates it.  After each step, perform any transported change that has
@@ -160,8 +167,8 @@ backwards over the original path gives the assertion.
 \end{proof}
 
 \begin{proposition}[A dark closed translation is forced]\label{prop:dark}
-If a fixed context generates every closed target under a universal SKI
-translation, then some closed translation of an original term is dark.
+If a fixed source and pattern generate all closed terms of the
+nonempty presentation, some closed original term has dark SKI translation.
 \end{proposition}
 
 \begin{proof}
@@ -177,8 +184,8 @@ that remains reaches idle because one such instance translates a closed tree.
 Project this path to idle by Lemma~\ref{lem:projection}.  Equal head and
 argument counts give a finite head run.
 
-At an application choose the child selected by every application state on
-these runs.  Projection preserves coverage because both children reduce to
+At an application take the child on the chosen side from every
+application state on these runs.  Projection preserves coverage because both children reduce to
 the required children.  Repeat the construction.  For $K T$, termination of
 the next head run comes from the hypothesis on $T$ itself.  At the hole the
 finite runs bound all argument counts.  Yet the left comb of $i+1$ copies of a
@@ -194,13 +201,14 @@ anything.  We add a deletion rule only in the proof.  An impossibility for
 this larger relation also holds for the original relation.
 
 \begin{lemma}[Guarded deletion]\label{lem:guard}
-Ordinary SKI is confluent.  There are predicates $Q_0,Q_1,Q_2,Q_3$ such that
-all are invariant under ordinary reduction and the additional rule
+Put $Q_0(t)$ for darkness. Let $Q_{r+1}(t)$ mean that some
+ordinary reduct is $x\,a$ with $Q_r(x)$ and dark $a$. All these
+predicates are invariant under ordinary reduction. The additional rule
 \begin{equation}\label{eq:guarded-delete}
  x a\longrightarrow x
  \qquad\text{when }Q_2(x)\text{ and }a\text{ is dark}
 \end{equation}
-preserves the relevant comparisons and tests.
+preserves $Q_0,Q_1,Q_2$ in both directions at every position.
 \end{lemma}
 
 Close this rule and the ordinary rules under both application children.  The
@@ -213,13 +221,16 @@ choices agree.  Tiling paths gives a common reduct, so ordinary SKI is
 confluent.  An idle term stays idle because only its arguments can change.
 Darkness persists under reduction by definition.
 
-Let $Q_0$ mean dark.  Say that $Q_{r+1}(t)$ holds when some ordinary reduct is
-$x a$ with $Q_r(x)$ and dark $a$.  Each such property implies darkness by
+Conversely a dark reduct and an idle reduct would have a common
+descendant both idle and dark. For dark $x$, the split of $x\,a$
+persists. A root step would require an idle partial head from $x$.
+Thus $x\,a$ remains dark with separately reducing children.
+Each $Q_r$ implies darkness by
 induction, using persistence of the split and backward invariance of
 darkness.  Dropping one test level on the left gives all lower tests.  All
 tests are invariant under ordinary reduction.  Forward invariance joins the
-witness to the new reduct, while reverse invariance prepends the contracted
-step.
+witness to the new reduct. Its split persists and induction preserves
+both child tests. Reverse invariance prepends the contracted step.
 
 Define comparison inductively.  A term compares to itself.  Any two $Q_2$
 terms compare.  Applications compare when their respective children compare.
@@ -265,9 +276,16 @@ ordinary system.  At a deletion, changes $x\steps y$ and $a\steps c$ preserve
 eligibility by Lemma~\ref{lem:guard}.  Delete after those changes, or keep just
 the changes to $x$ after deleting.  Smallness persists.  The two rules cannot
 compete at one position because an ordinary redex has an idle function while
-deletion needs a dark one.  Recursive squares on disjoint regions prove the
-claim.
+deletion needs a dark one. Recursive squares on disjoint regions prove
+the claim. Iterate along the path for the last assertion. Tiling two
+paths also proves confluence of the extended relation.
 \end{proof}
+
+\begin{example}
+For $Q_2(p)$ and dark $U$, put $x=K\,p\,U$. Then $Q_2(x)$.
+From $x\,U$ delete to $x$ and contract to $p$, or contract inside
+to $p\,U$ and delete to $p$.
+\end{example}
 
 A \emph{rank} $F$ assigns each term $T$ a finite set $F(T)$ of natural
 numbers.  It has two properties.  If $X\steps Y$, then $F(Y)\subseteq F(X)$.
@@ -309,8 +327,9 @@ hit at the first positive label when one exists.
 \begin{lemma}[Alignment]\label{lem:alignment}
 For a move $X$ to $Y$ at budget $b$, the observation words align by a strictly
 increasing map.  Above the threshold $L(b)$ the map is a bijection and
-preserves labels.  Initial foci at sufficiently large indices pull back and
-survive the move.
+preserves labels. A focus on the target pulls back at the matched
+source time. An initial source focus at $i\geq L(b)$ survives as an
+initial target focus.
 \end{lemma}
 
 \begin{proof}
@@ -351,7 +370,8 @@ where only the last path is restricted to moves at $b$, is finite.
 
 \begin{proof}
 First show that the first positive label in $W(V)$ is bounded independently
-of the diagram.  Choose an endpoint $R_0$, and choose $H$ at least the
+of the diagram. Fix $U$ admitting such a diagram. Choose one endpoint
+$R_0$ for that $U$, and choose $H$ at least the
 threshold for $b$ and one for $X\steps R_0$.  Delete labels at most $H$.
 The remaining words of $X$ and $U$ equal the word of $R_0$ by alignment.
 Every possible $R$ shares $U$'s remaining word because its path uses budget
@@ -393,10 +413,9 @@ independent of the diagram, contradicting infinitude of $J(b,X)$.
 \section{Lifting the test through arguments}\label{orig:6}
 
 \begin{lemma}[Lift lemma]\label{lem:lift}
-For each rank $F$ and slot $k$, there is a rank $G$ that records all
-sufficiently large visit indices from bounded pools.  If a fixed exit is
-reachable from a term with an initial focus, then arbitrarily large indices
-belong to $G$ at that term.
+For each rank $F$ and slot $k$ there are a rank $G$ and cutoffs
+$t(b)$ with the following property. For every $E\in D(b)$ and every
+$T\steps E$, an initial focus at $i\ge t(b)$ in $T$ implies $i\in G(T)$.
 \end{lemma}
 
 \begin{proof}
@@ -420,9 +439,10 @@ If $b<c$, the new threshold gives it.  No monotonicity of $t$ is needed.
 There is no protection requirement below this threshold.  Thus $G$ is a rank.
 
 Finally suppose $T\steps E$ for one fixed $E$.  Choose $b$ once with
-$E\in D(b)$.  For every $i\geq t(b)$, the diagram starts at $T$, visits $T$
-and ends at $E$.  The path from the pool member $E$ is empty, so $G(T)$
-contains every such $i$.  This works for arbitrarily many different $T$ with
+$E\in D(b)$. If $i\geq t(b)$ is initially focused in $T$, use
+the diagram starting at $T$, visiting $T$ and ending at $E$.
+The path from the pool member $E$ is empty. The focus gives
+$i\in J(b,T)$, hence $i\in G(T)$.  This works for arbitrarily many different $T$ with
 the same exit, even when one pool does not contain all of them.
 \end{proof}
 
@@ -484,6 +504,9 @@ zero in $aY_i$ with exit $aE$.  For example, $KM_i$ is idle.  The lifted test
 sees $M_i$ in its last slot without taking a head step.  Here $E=Z$ is
 independent of $i$, and the new exit is $KZ$.
 
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:classification}]
 One final lift with the fixed exit puts every sufficiently large $i$ into a
 rank at $Y_i$.  Every source reaching $C[M_i]$ must carry $i$ by pullback,
 even across the added deletions.  Its rank is finite.  Each marker is the
@@ -504,8 +527,7 @@ These are ordinary corollaries outside the formal grammar.
 
 The Lean development supplies the compiler, closing and finite-projection
 interfaces, the ordinary invariants, deletion stability, head observations,
-alignment, visit bounds and lifted ranks.  A clean check should use the
-repository's pinned Lean toolchain and the following declarations.
+alignment, visit bounds and lifted ranks.  The following declarations give the formal correspondence.
 
 \begin{itemize}
 \item The rules and the compiler are in \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/4166a90e942b43065b4cbcd2086602be95d31676/weak/Compiler.lean\#L6-L42}{Compiler.lean} and
@@ -535,13 +557,14 @@ Alignment and the order and visit arguments are in
 
 The marker obstruction used for comparison is \href{https://hexagonmath.org/pdf/2612.01327v1\#page=18}{Peng, Section 8}.
 
-The manuscript is built with the shared style and bibliography using
-\texttt{tectonic classification.tex} from this directory after copying the
-style and bibliography into the working directory.  No bounded search is used
-as a completeness argument.  The source paper and comparison are
-\cite{statman,peng,project}.
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\paragraph{Disclosure.}
 Codex assisted with research, writing and review.
 
 \bibliographystyle{plain}

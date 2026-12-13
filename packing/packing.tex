@@ -41,7 +41,7 @@ twice, and an empty rule list is allowed. The four rows are chosen freely.
 This leaves open the degree when three specific rows are $S$, $K$, and $I$.
 Statman's question concerns the standard calculi
 \cite{statman}. Peng's Theorem~1.3 settles those standard cases
-\cite{peng}. The present construction starts from the printer proof with a
+\cite{peng}. See also \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{the original statement of that theorem}. The present construction starts from the printer proof with a
 larger alphabet in the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{earlier degree paper}.
 
@@ -106,12 +106,12 @@ last parameter first. Set $[x]x=I$ and set $[x]a=Ka$ when $x$ is absent. If
 $x$ occurs in $a$ and is absent from $f$, use
 
 \begin{align}
- [x](fa)&=U(K(J(Jf)))[x]aKK,\label{eq:compiler-left}\\
- [x](af)&=U(KJ)[x]a(Kf)K.\label{eq:compiler-right}
+ [x](fa)&=U\,(K\,(J\,(J\,f)))\,([x]a)\,K\,K,\label{eq:compiler-left}\\
+ [x](af)&=U\,(K\,J)\,([x]a)\,(K\,f)\,K.\label{eq:compiler-right}
 \end{align}
 
-Applied to $z$, the first term reduces to $f([x]a)z$, and the second reduces
-to $([x]a)zf$. Induction gives literal substitution, including after the
+Applied to $z$, the first term reduces to $f\,(([x]a)\,z)$, and the second reduces
+to $(([x]a)\,z)\,f$. Induction gives literal substitution, including after the
 other parameters are instantiated. These terms do no work in $f$ or $z$.
 Every administrative use of $U$ drops its library. A closed subterm $F$
 remains intact. Each used argument occurs once throughout the substitution
@@ -174,8 +174,12 @@ $\mathsf{Top}=\lambda a y.a$. These are finite closed terms by
 Section~\ref{subsec:packing-compiler}.
 
 \begin{proposition}[Printing]\label{prop:packing-print}
-Starting with $X=EVI$, the printer can put any tree $t$ on any stack by
-induction. It pushes an atom. For an application, it prints the left child,
+If $i$ is productive, $X=E\,V\,I$ reaches $F\,(F^i I)\,t$ for
+every closed $t$.
+\end{proposition}
+\begin{proof}
+By induction the printer can put any closed tree on any stack.
+It pushes an atom. For an application, it prints the left child,
 then the right child, and then joins them. For example,
 
 \begin{align}
@@ -192,7 +196,7 @@ applies the current counter to the next state with both stacks supplied. $P$
 passes its tail and $V$ returns $I$. For a productive input $i$, the result is
 $F(F^iI)t$. Copies yield every prescribed multiplicity. No reduction inside
 $t$ is needed.
-\end{proposition}
+\end{proof}
 
 \begin{lemma}[Guard bound]\label{lem:packing-guard}
 Let $L$ count all leaves except $B$, including variables. Fix $k$ and suppose
@@ -262,7 +266,7 @@ underapplied and their fixed code is normal. At least $d-b$ original tags
 survive. This proves Lemma~\ref{lem:packing-guard} without any assumption on
 the schedule of the given path.
 
-\section{Excluding every forged source}\label{orig:4}
+\section{A bound for arbitrary sources}\label{orig:4}
 
 Fix $k,b$ as in Lemma~\ref{lem:packing-guard} and set $D=1+b+k$. Write $M(t)$
 for the number of $B$ leaves. Allow cost $n$ for $t$ by the following
@@ -276,6 +280,8 @@ $A(P^d v)N\to^*w$ for some $v$. There is no eligibility test on $y$ or $v$.
 
 \begin{lemma}[Cost preservation]\label{lem:packing-cost}
 After any step, some possible cost no larger than the previous one remains.
+\end{lemma}
+\begin{proof}
 Induct on the cost derivation. An ordinary application clause handles an
 internal step by induction. Under either discount, the fixed prefix has no
 steps and the side condition persists. Every reduction within $P^dv$ stays
@@ -288,7 +294,7 @@ At an $E$ contraction with ordinary application cost, the proper prefix $Ew$
 has only ordinary application cost. Use the discount with $d=0$. Under that
 discount or any other, a push adds at most one to the stack cost. A join adds
 zero. Each puts one more layer on $w$ at no cost and increases $d$ by one.
-Finish gives $D(AwN)(y\mathsf{Top})$, where $AwN$ is a guard of the same
+Finish gives $F\,(A\,w\,N)\,(y\,\mathsf{Top})$, where $AwN$ is a guard of the same
 depth. The second argument keeps cost $j$, so the discount transfers to the
 result.
 
@@ -298,7 +304,7 @@ the body. Fresh syntax costs zero by the $F$ clause at each literal $BK$.
 This includes both libraries. Rebuild by plain addition, retaining cheaper
 costs already inside surviving arguments. No condition on the source or on
 forged control states was used.
-\end{lemma}
+\end{proof}
 
 For $L(t)\leq k$ and any cost $n$, induction gives
 
@@ -306,7 +312,9 @@ For $L(t)\leq k$ and any cost $n$, induction gives
   M(t)\leq n+D L(t).
 \end{equation}
 
-Basic addition is immediate. In a discounted clause, both arguments meet the
+Basic addition is immediate. Even if $F$ is assembled from unrelated parts,
+its $K$ contributes one to $L$, paying for its $B$ at cost zero.
+In a discounted clause, both arguments meet the
 induction bound. At $E$, $d\leq L(w)\leq k$. At $F$,
 $d\leq b+k$ by Lemma~\ref{lem:packing-guard}. The head contributes one
 nonmarker leaf in either case. This covers the discount and at most one extra
@@ -318,8 +326,8 @@ Suppose that no input is productive. For an alleged witness $X,C$, take $k$
 to be the number of nonmarkers in the fixed parts of $C$. The finitely many
 inputs up to $k$ have a common finite signal bound $b$. Use targets made of
 arbitrarily many $B$ leaves and no other symbol. At $C[t]$, $L=k$ and there
-are at least as many $B$ leaves as in $t$. Yet $M(C[t])\leq M(X)+Dk$ by
-Lemma~\ref{lem:packing-cost}, a contradiction. This argument works for any
+are at least as many $B$ leaves as in $t$. Yet $X$ starts with cost $M(X)$, so $M(C[t])\leq M(X)+Dk$ by
+\cref{lem:packing-cost,eq:packing-cost-bound}, a contradiction. This argument works for any
 positive hole count and for open witnesses.
 
 For completeness, start with a $\Sigma^0_3$ predicate
@@ -331,7 +339,7 @@ binary blocks as in the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{finite compiler lemma}.
 Replace a pad by successive pushes and use no pad when the input is already on
 the stack. The resulting finite control, selectors, handlers, and four rows
-are computable from $e$. For the supplied-pair test, use $X=EVU$ and
+are computable from $e$. For the supplied-pair test, use $X=E\,V\,I$ and
 $C=FI\holeterm$, with zero increments. Failure in the $\Pi^0_2$ reduction
 leaves no productive input.
 
@@ -339,7 +347,7 @@ Conversely, guess a finite source and pattern, then require a checkable finite
 path for each closed target. For a supplied pair, omit the guess. These
 quantifiers give the claimed upper bounds by
 \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Post's theorem} and the
-\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=69}{arithmetical hierarchy}.
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=69}{arithmetical hierarchy}~\cite[Section~16]{marks}.
 
 If at least one rule per symbol is required, add $Bx\to Bx$. Delete these
 identity steps from any path before applying the proof. All reachability
@@ -367,7 +375,7 @@ about to be discarded. Reproduce them with
 \texttt{python3 -B packing/check.py} from the repository root.
 
 The proof gives an upper bound of four on the alphabet size needed for
-hardness, not the minimum. The $K$ and $U$ rows compute without copying. The
+hardness. The minimum remains open. The $K$ and $U$ rows compute without copying. The
 ordinary $S$ rule copies one argument, so these finite histories would need a
 different argument for the SKI switch. The larger-alphabet guard and cost
 records are linked at
@@ -384,17 +392,16 @@ The earlier stack convention is in
 and the earlier degree paper is at
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{degree/degree.pdf}.
 
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
 Codex assisted with research, writing and review.
 
-\begin{thebibliography}{9}
-\bibitem{statman}
-R. Statman. \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{TLCA open problem 10}. 1993, updated 4 February 2014.
-
-\bibitem{peng}
-X. Peng. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Double Fixed Points and Uniform Universal Generators}. Hexagon preprint 2612.01327v1, 2026.
-
-\bibitem{project}
-TLCA 10 research notes. \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/9e96c259496b2cd1bf03220e927522a91d690e4e}{Uniform universal generators}, 2026.
-\end{thebibliography}
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

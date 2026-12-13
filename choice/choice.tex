@@ -228,6 +228,7 @@ Then
 \begin{equation}\label{eq:diagonal}
  FQ(F)\steps JQ(F)\Omega I.
 \end{equation}
+Apply the decider to the word for $t=F$, so $M=F\,Q(F)$.
 On a yes answer, $M\steps\Omega$, so $M$ is dark and the marker lemma rules
 out even Uniform.  On a no answer, $M\steps I$ and Proposition~\ref{prop:switch}
 gives Bare.  The construction works for either row and assumes no promise on
@@ -258,8 +259,8 @@ application $pq$ to $S([x]p)([x]q)$.  Induction proves
 Abstract from the last argument first.  This yields selectors returning the
 argument indexed by state or letter $j$, and stack constructors with
 \[
- nil\ n\ c\steps n,
- \qquad cons\ a\ r\ n\ c\steps c\ a\ r.
+ \mathsf{nil}\,n\,c\steps n,
+ \qquad \mathsf{cons}\,a\,r\,n\,c\steps c\ a\ r.
 \]
 The code $Q$ is the literal nested stack, with the first letter on top.
 
@@ -269,7 +270,7 @@ Match the order of arguments to the selectors.  A configuration is
 $HHqLR$.  Instruction $T(q)$ takes $h$, $L$ and $R$.  To jump to $j$ with
 stacks $U,V$, return $hhjUV$.  Swap and push supply the appropriate pair.  Pop
 applies $R$ to two handlers and then to $h,L$.  The empty handler takes $h,L$
-and returns $hhjLnil$.  Given $a,r,h,L$, the other handler returns
+and returns $h\,h\,j\,L\,\mathsf{nil}$.  Given $a,r,h,L$, the other handler returns
 $hh(\mathop{next}a)Lr$ using a letter lookup.  Halt returns $K$ or $KI$ and
 ignores all three inputs.  Only forward simulation of halting runs is needed.
 Induction on the finite run proves the reader assertion after supplying the
@@ -280,9 +281,9 @@ initial state and an empty first stack.
 Assume a nonempty alphabet and only nullary rules.
 
 \begin{lemma}[Descent to a symbol]\label{lem:ground-descent}
-If a source and a fixed pattern generate all closed targets, then some symbol
-source reaches all targets required by the same pattern.  Every subtree of a
-reduct of a symbol is reachable from some symbol.
+If a source and a fixed pattern generate all closed targets, then a
+symbol source does so for a subpattern retaining at least one hole.
+For a one-hole pattern the subpattern still has exactly one hole.
 \end{lemma}
 
 \begin{proof}
@@ -290,12 +291,11 @@ An application stays an application, with its children reducing independently.
 A variable cannot generate a varying target.  If a source is an application,
 its pattern cannot be the bare hole because an atom is a target.  Descend to
 any child of the pattern containing a hole and the corresponding source child.
-Iteration yields a symbol source.  Its outputs are closed, so all fixed parts
+Iteration yields a symbol source.  Its outputs are closed, so all fixed parts of the retained subpattern
 are closed.
 
-For the subtree claim, an application starts with a pair of symbols after
-zero or more atomic steps.  Its children then evolve independently.  Descend
-into that pair to prove the assertion by induction on the address.
+This descent can discard other holes. It does not preserve an arbitrary
+prescribed multiplicity.
 \end{proof}
 
 Let $U$ contain all symbols and all subtrees of all rule bodies.  For each
@@ -323,7 +323,9 @@ identity and all constants by pointwise product.  Give identity count $1$ and
 constants count $0$, adding counts up to a cap of $2$.  There are at most
 $3d^d$ pairs.  Only realized inputs are needed because the product preserves
 realizability.  Identity represents a hole, a constant represents a fixed
-tree and product represents application.
+tree and product represents application. Induction in both directions now
+gives a generated pair for every closed pattern and a witnessing pattern
+for every generated pair.
 
 Accept if some symbol belongs to every output of one action of count $1$ for
 Single or positive count for Uniform.  For Bare, check identity alone because
@@ -398,11 +400,14 @@ The degree follow-up is at
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{degree.pdf}.
 The exact source versions are tracked in \cite{rta,upstream,project}.
 
-The manuscript is built with the shared style and bibliography using
-\texttt{tectonic choice.tex} from this directory after copying those files
-into the working directory.
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\paragraph{Disclosure.}
 Codex assisted with research, writing and review.
 
 \bibliographystyle{plain}

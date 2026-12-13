@@ -10,7 +10,7 @@
 
 \begin{abstract}
 We enumerate the two-symbol nullary systems whose rule bodies have at most
-two leaves.  Up to the named symbols there are $1{,}024$ normalized tables.
+two leaves.  With the two symbols named there are $1{,}024$ normalized tables.
 Exactly $639$ admit direct generation, $79$ admit a one-hole generator but no
 direct generator, $2$ admit repeated holes but no one-hole generator, and
 $304$ fail even with repeated holes.  The two exceptional repeated-hole tables
@@ -67,7 +67,13 @@ of a symbol is reachable from some symbol.
 \end{lemma}
 
 \begin{proof}
-The ground source lemma gives the first claim.  An application starts with a
+An application in a ground system stays an application with independent
+children. If the source is an application, its pattern cannot be the bare
+hole since an atom is a target. Descend to a child containing a hole,
+retaining that subpattern and the corresponding source child. A variable
+cannot supply varying targets. Iteration therefore ends at a symbol.
+
+A reduct of a symbol that is an application starts with a
 pair of symbols after zero or more atomic steps.  Its children evolve
 independently, so descend into that pair to prove the second claim by
 induction on the address.  The two-leaf restriction is used here.
@@ -140,7 +146,7 @@ on all $1{,}024$ tables without a target cutoff.  The count above is an
 ordinary proof.  Lean examples cover the displayed square and a one-hole
 example.  The general test also allows deeper finite bodies.
 
-The relevant source links are retained below.
+The following records distinguish the structural proof from its controls.
 
 \begin{itemize}
 \item Ground source descent is in
@@ -153,16 +159,18 @@ The relevant source links are retained below.
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{choice.pdf}.
 \end{itemize}
 
-The executable check and the Lean examples are independent checks of the
-ordinary count.  They do not replace the structural proof.  The manuscript
-is built with the shared style and bibliography using
-\texttt{tectonic binary.tex} after copying those files into the working
-directory.
+The executable checks the full count. Lean verifies examples.
 
-\paragraph{Disclosure.}
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
 Codex assisted with research, writing and review.
 
-\nocite{project}
 \bibliographystyle{plain}
 \bibliography{references}
 

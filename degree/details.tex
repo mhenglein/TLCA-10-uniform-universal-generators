@@ -423,7 +423,7 @@ final tree with the filled pattern. Invalid steps fail. These finite tests
 also cover an empty path and an empty signature. The resulting quantifiers are
 an existential pair followed by a universal target and an existential
 certificate, or just the latter two for a supplied pair. Completeness and
-Post's theorem give degrees $\mathbf 0'''$ and $\mathbf 0''$.
+Post's theorem~\cite[Theorem~16.7]{marks} give degrees $\mathbf 0'''$ and $\mathbf 0''$.
 
 There is no total computable bound on minimum pattern size. If such a bound
 dominated the fixed non-$B$ count $K$, it would bound the least productive
@@ -437,10 +437,9 @@ the test. This would put $A_3$ in $\Pi^0_2$, contradicting strictness.
 \section{Attribution and verification}\label{orig:5}
 
 \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman's original question}
-concerns the standard calculi. Peng's Theorem~1.3, cited in the main paper,
-at \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{page 2},
+concerns the standard calculi~\cite{statman}. Peng's Theorem~1.3 on \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{page 2},
 proves the two lambda answers by a recurrent closed $\beta$ generator and the
-negative answer for weak SK with or without primitive I
+negative answer for weak SK with or without primitive $I$
 \cite{peng}. The present table classification is separate. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/sources/README.md}{source notes}
 record the precise version and reading limits.
@@ -450,20 +449,16 @@ effective coding, fixed controller, arithmetic hierarchy, and pattern-size
 noncomputability arguments in Section~\ref{subsec:details-reductions} are
 ordinary proofs.
 
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
 Codex assisted with research, writing and review.
 
-\begin{thebibliography}{9}
-\bibitem{statman}
-R. Statman. \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{TLCA open problem 10}. 1993, updated 4 February 2014.
-
-\bibitem{statman93}
-R. Statman. \href{https://doi.org/10.1016/0304-3975(93)90096-C}{Some examples of non-existent combinators}. Theoretical Computer Science, 121, 441--448, 1993.
-
-\bibitem{peng}
-X. Peng. \href{https://hexagonmath.org/pdf/2612.01327v1}{Double Fixed Points and Uniform Universal Generators}. Hexagon preprint 2612.01327v1, 2026.
-
-\bibitem{project}
-TLCA 10 research notes. \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/9e96c259496b2cd1bf03220e927522a91d690e4e}{Uniform universal generators}, 2026.
-\end{thebibliography}
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

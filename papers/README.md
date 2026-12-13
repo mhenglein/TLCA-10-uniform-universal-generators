@@ -1,26 +1,15 @@
 # Building the papers
 
-Each paper is editable LaTeX. The shared [style](tlca.sty) sets the fonts, colours, page numbers and link footers. The bibliography and links are inline. No separate bibliography, figures or network calls to a typesetting service are needed.
+Use [Tectonic 0.17.0](https://tectonic-typesetting.github.io/) and a POSIX shell. The first build can fetch and cache TeX packages. No separate system fonts, custom installation or hosted typesetting service are required.
 
-Use [Tectonic](https://tectonic-typesetting.github.io/) 0.17.0 and DejaVu 2.37 Sans and Serif, regular and bold. Run from the repository root. The first run may fetch TeX packages. The [build script](build.sh) processes the files in sequence and writes each PDF next to its source.
+[Download all editable sources](https://raw.githubusercontent.com/mhenglein/TLCA-10-uniform-universal-generators/main/papers/tlca-10-sources.zip) and extract the archive. From the extracted `tlca-10` directory or a repository checkout, run
 
 ```sh
-export DEJAVU_DIR=/absolute/path/to/dejavu
 papers/build.sh
-# Or rebuild just the short degree paper
-papers/build.sh degree/degree
 ```
 
-For the exact fonts used here, extract [Debian's font package](https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb) without installing it. With curl, shasum and dpkg-deb available, run the following in the repository root.
+To build just the short degree paper use `papers/build.sh degree/degree`. The script builds each article in a fresh temporary directory, with the shared [article style](tlca.sty) and [bibliography](references.bib). Tectonic runs the bibliography and cross-reference passes. The PDFs appear beside their sources at the same public paths. A fixed source date and sequential execution make repeated builds easy to compare. Use the same engine and TeX bundle when comparing bytes.
 
-```sh
-work=$(mktemp -d)
-curl -fsSL https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb -o "$work/fonts.deb"
-echo "8892669e51aab4dc56682c8e39d8ddb7d70fad83c369344e1e240bf3ca22bb76  $work/fonts.deb" | shasum -a 256 -c - &&
-dpkg-deb -x "$work/fonts.deb" "$work/fonts" &&
-DEJAVU_DIR="$work/fonts/usr/share/fonts/truetype/dejavu" papers/build.sh
-```
+Each `.tex` file is the authoritative text. The typesetting uses the standard A4 article class, 11pt Latin Modern, 30 mm margins and semantic LaTeX. Some articles also contain their own bibliographic entries. There are no external figures. The archive includes the local support files, software citation and licence. It omits PDFs and the separate [Lean developments and evidence](https://github.com/mhenglein/TLCA-10-uniform-universal-generators#reproduce).
 
-## Updating a paper
-
-Edit the `.tex` file directly. It is the sole paper source. Keep the PDF as the primary reading copy and the short directory guide for navigation. Give a working paper its actual scope and list any proof gaps. Check the displayed page count, references and symbols, inspect the new pages and commit both files. Add direct source and PDF links to the [paper list](../README.md#papers). The proof checks are separate. See [Lean verification](../weak/README.md) and [the lambda note](../lambda/branch.pdf).
+For a revision, follow the [publication standard](https://raw.githubusercontent.com/mhenglein/TLCA-10-uniform-universal-generators/main/AGENTS.md). Update the build list if adding a manuscript. Run `python3 papers/package.py` to refresh the archive, rebuild the extracted sources, compare PDFs and inspect every page. Keep the [reading copies and source links](https://github.com/mhenglein/TLCA-10-uniform-universal-generators#papers) current.

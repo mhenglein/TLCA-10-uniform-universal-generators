@@ -52,9 +52,6 @@ only from one special atom. An arbitrary source cannot evade that bound.
 
 The full proof and compiler are available in the pinned
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{proof appendix}.
-The earlier formal records include
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/Choice.lean\#L8-L50}{finite systems and holes} and the
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowResult.lean\#L41-L96}{main equivalences}.
 
 \section{Problem and upper bounds}\label{orig:2}
 
@@ -96,8 +93,7 @@ codes are ignored, invalid inputs are rejected, and paths of length zero are
 included. A supplied pair removes the first existential quantifier. This
 gives the two upper bounds in Theorem~\ref{thm:degree}.
 
-Statman's question inspired this variant
-\cite{statman}. Peng's Theorem~1.3 rules out generators for weak SK and SKI
+Statman's question inspired this variant~\cite{statman}. Peng's Theorem~1.3 rules out generators for weak SK and SKI
 and gives one for lambda $\beta$ and $\beta\eta$
 \cite{peng}. Lean checks the program-to-table equivalences and the varying
 row used here. The coding, controller construction, and hierarchy arguments
@@ -116,7 +112,7 @@ generator exactly when some input is productive.
 Use inert symbols $B,D,H,U$ with empty rule lists and arity one. All other
 arities are determined by the displayed left sides. The printer $E$ can push
 any symbol $a$ of the table, including itself and all helpers. Vertical bars
-separate alternatives, and dots separate rules. $Q_q$ denotes one symbol.
+separate alternatives. $Q_q$ denotes one symbol.
 
 \begin{align}
  Ewy&\longrightarrow E(Pw)(\mathsf{Cell}\,a\,y)
@@ -175,12 +171,16 @@ The input must remain visible. A program can repeatedly pop a zero and pulse,
 then keep popping on empty without a pulse. Its input $i$ therefore provides
 exactly $i$ pulses. If $A$ could increment without leaving $H$, that program
 could pay for any requested tree by choosing a new input each time. The
-resulting context would then depend on the tree.
+actual $H$ frames make this dependence on the tree visible.
 
-\section{Why arbitrary sources cannot cheat}\label{orig:4}
+\section{A bound for arbitrary sources}\label{orig:4}
 
 \begin{proposition}[Sufficiency]\label{prop:sufficiency}
-By induction on a closed term $t$, the printer can put $t$ on either stack.
+If $i$ is productive, the printer reaches $D(H^i U)t$ for every
+closed $t$, from the same source $E V U$.
+\end{proposition}
+\begin{proof}
+Induct on $t$ to put it on top of any printer stack.
 It pushes an atom directly. For an application $ab$, it builds $a$, then
 $b$, and then joins them. It leaves $t$ untouched, even when $t$ is a
 saturated printer. Each join uses Cell, Join, Cell, and Take in that order.
@@ -195,7 +195,7 @@ For exactly $h$ holes, take a left-associated application tree of $h$ copies
 of $EVU$ and the corresponding tree of $h$ copies of
 $D(H^iU)\holeterm$. Reduce each copy independently to the same target in its
 own pattern. The case $h=2$ also gives hardness when repetition is mandatory.
-\end{proposition}
+\end{proof}
 
 For necessity, suppose that no input is productive. Count $B$ leaves by $M$
 and all other leaves, including variables, by $L$. The binary tree $Hx$ adds
@@ -227,7 +227,7 @@ Allow a discount at $Ewy$ when $w$ is protected to depth $d$, or at $Dwy$
 when $w$ is a guard of depth $d$. If $w$ and $y$ have costs $a$ and $c$,
 allow any nonnegative cost $k$ satisfying $a+c\leq k+d$. This defines
 possible costs inductively. The cost $M$ is always possible by ignoring all
-discounts. A term can have several possible costs. We use only one cost
+discounts. A term can have several possible costs. We use one cost
 derivation at each stage, and make no assumption that the starting term came
 from the printer.
 
@@ -239,8 +239,10 @@ machine configurations would fail. The pulse estimate applies only to guards
 starting at $A w N$. Forged states elsewhere still obey the cost rules.
 
 \begin{lemma}[Cost preservation]\label{lem:cost-preservation}
-After any reduction step, some possible cost no larger than the old cost
-remains. Induct on the cost derivation. Child steps use the induction
+If $x$ has cost $k$ and $x\to y$, then $y$ has a cost at most $k$.
+\end{lemma}
+\begin{proof}
+Induct on the cost derivation. Child steps use the induction
 hypothesis. Protection and the guard property persist. At a root rule,
 proper function prefixes of its left side are too short for a discount. Each
 actual argument therefore has its own cost, with at most an outer $E$
@@ -251,17 +253,16 @@ adds at most one $B$ and increases the depth by one. Finishing converts
 protection to a guard of the same depth. An enclosing contraction can carry
 or discard a discounted subtree as an argument, but cannot split it as a
 proper function prefix.
-\end{lemma}
+\end{proof}
 
-For $L\leq K$, every possible cost $k$ gives
-
+If $L(y)\leq K$, every possible cost $k$ satisfies $M(y)\leq k+F L(y)$.
+Induct on costs. Ordinary sums add. At each discount the head
+contributes its own non-$B$ leaf, and $d\leq F$ by protection or the
+guard bound. This pays for the discount. Since $X$ has cost $M(X)$,
+\cref{lem:cost-preservation} gives, for each reduct $y$ with $L(y)\leq K$,
 \begin{equation}\label{eq:cost-bound}
-  M(y)\leq M(X)+FK
+  M(y)\leq M(X)+FK.
 \end{equation}
-
-for every reduct $y$ of $X$. This follows by induction on costs. Ordinary
-sums add. At a discount, the head contributes its own non-$B$ leaf and
-$d\leq F$ by protection or by the guard bound.
 
 Fill every hole with the same tree made only of $B$. If $K$ is the fixed
 non-$B$ count, then $L(C[t])=K$, while the number of $B$ leaves can be made
@@ -297,10 +298,10 @@ the pad instruction and use parity to select the search. In the odd case,
 supply $X=EVU$ and $C=DU\holeterm$, or their $h$ copies as above. Input zero
 works on success. On failure no input is productive, which excludes even an
 arbitrary supplied pair. Post's theorem gives the degrees
-\cite{statman93}.
+\cite[Theorem~16.7]{marks}.
 
-There is no computable bound on minimum pattern size. A total computable bound
-dominating $K$ would bound the least productive input on every positive
+There is no computable bound on minimum pattern size. A total computable upper bound
+on a size that dominates $K$ would bound the least productive input on every positive
 instance. For every $b$, ask whether some input in that range gives more than
 $b$ pulses in a finite run. The finite maximum argument makes this equivalent
 to success, which would make the $\Sigma^0_3$-complete set a $\Pi^0_2$ set,
@@ -308,6 +309,9 @@ contradicting strictness.
 
 \section{Verification, attribution, and scope}\label{orig:6}
 
+The earlier formal records include
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/Choice.lean\#L8-L50}{finite systems and holes} and the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowResult.lean\#L41-L96}{main equivalences}.
 The formal records for the printer include
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/Row.lean}{instructions and steps},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowTable.lean}{the finite table and correspondence},
@@ -319,12 +323,9 @@ The formal records for the printer include
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowFixed.lean}{fixed rows}, and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowChecks.lean}{controls}.
 
-The original question is
-\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman's open problem 10}.
-Peng's result is cited above and its relevant page is
-\href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{page 2 of the preprint}.
-The hierarchy background is given in
-\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{the computability notes}.
+For the original question see \cite{statman} and
+\href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng's Theorem~1.3}.
+For the hierarchy see \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Marks's notes}~\cite{marks}.
 The result here concerns freely chosen finite rows and does not determine the
 minimum alphabet size. It does not claim the degree for the restricted choice
 of three rows $S$, $K$, and $I$.
@@ -332,20 +333,18 @@ of three rows $S$, $K$, and $I$.
 \paragraph{Formal status.}
 Lean checks the program-to-table equivalences and the varying row. The coding,
 controller construction, hierarchy arguments, and pattern-size argument are
-ordinary proofs. The present paper is a mathematical account of those claims,
-not a claim that the entire degree theorem is machine checked.
+ordinary proofs.
+
+Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
+Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
+library~\cite{upstream}, checks the dependency and axiom inventories and
+replays the exports with Lean and Nanoda. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists the exact assumptions by root. The combined inventory is
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 Codex assisted with research, writing and review.
 
-\begin{thebibliography}{9}
-\bibitem{statman}
-R. Statman. \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{TLCA open problem 10}. 1993, updated 4 February 2014.
-
-\bibitem{statman93}
-R. Statman. \href{https://doi.org/10.1016/0304-3975(93)90096-C}{Some examples of non-existent combinators}. Theoretical Computer Science, 121, 441--448, 1993.
-
-\bibitem{peng}
-X. Peng. \href{https://hexagonmath.org/pdf/2612.01327v1}{Double Fixed Points and Uniform Universal Generators}. Hexagon preprint 2612.01327v1, 2026.
-\end{thebibliography}
-
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}
