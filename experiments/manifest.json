@@ -36,6 +36,15 @@
       ],
       "timeout_seconds": 30,
       "mode": "acceptance"
+    },
+    {
+      "id": "E061",
+      "command": [
+        "{python}",
+        "experiments/check_depth.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "acceptance"
     }
   ]
 }
