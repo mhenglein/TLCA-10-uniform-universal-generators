@@ -37,3 +37,17 @@ In each diagram u belongs to D(b). Only the double arrow is budget restricted.
     Exit       t ↠ v ⇐ u
 
 A pool member starts with all its subtrees in that pool by construction. During a cheap move, an unchanged subtree keeps its representative. A rebuilt node above a contraction stays convertible to the old node. K and I return an existing subtree. S a b c → a c (b c) retains the root class. Its two new children have representatives in D(b+1), since each of a, b and c is a reduct of an element of D(b). All their proper subtrees were present before the move. Disjoint moves preserve the same bound, so induction along the path never requires D(b+2). This is [moveGood and routeGood](../weak/Factors.lean#L50-L69).
+
+## Second reading
+
+A second paper-only reviewer found no counterexample to Theorem 1 but considered 0f69abe insufficiently explicit to reconstruct independently. [The revision at 98250e4](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/98250e4c99449d989007400102143d2eaeec2518) makes the following changes.
+
+- Identify both arrow directions explicitly and give the strict bound from the finite pool and the protection threshold. The recursive bound B now takes the maximum over depth zero and the two possible innermost layers. It is an existence proof. In particular the cutoffs from the rank note are not supplied by an algorithm.
+- Include the cheap-path subtree induction in the paper. The no-crossing case uses that induction and the remaining case uses the slot bound.
+- Specify the outermost code-vector abstraction. For an omitted parameter, fold the preceding fixed arguments into f and use the remaining ones as the closed suffix.
+
+One proposed correction to the projection calculation was mistaken. The reader expected T(tᵢ) after supplying both x and y. Left associativity gives (T(p) T(tᵢ) x) y. The simulated projection consumes T(tᵢ) and x. The result is T(tᵢ) y. This agrees with [towerSeparated](../weak/Signatures.lean#L203-L226). The revised paper displays both paths so the remaining argument is visible.
+
+All five revised pages passed the same image, text, target and line-range checks. An independent rendering from the updated Markdown produced identical PDF bytes.
+
+The second reader then reported all six objections resolved, including the projection calculation. The rank lift and commutation of cheap moves from the earlier paper remain dependencies. The two fresh readings and the code reviews are internal checks by separate Codex agents. They do not establish priority or external peer review.
