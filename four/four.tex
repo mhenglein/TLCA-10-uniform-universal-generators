@@ -27,6 +27,9 @@ halting reduction for all three. A new sufficient test lets a stopping
 branch keep the variable if it supplies an argument to it. This test
 is also $\Sigma^0_1$-complete. For a fixed letter against a branch
 with no idle reduct on one fresh argument, the test is exact.
+In general it fails. A program can store successive inputs without
+ever exposing a variable. We give a necessary condition on the
+prefixes of such computations.
 This working paper leaves both
 exact degrees between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
 \end{abstract}
@@ -1571,6 +1574,249 @@ The second conclusion tests darkness as part of membership.
 It gives no such lower bound for unrestricted generation. In
 particular a covered reduct already suffices without the promise.
 
+\section{Choices that never return an argument}\label{sec:unbounded}
+
+A program may accept arbitrarily many inputs without ever
+exposing a variable. Even if both programs behave this way,
+a choice between them can generate. The decisive point in the
+example below is that the desired tree can be left inside the
+program, as the argument of a fixed term.
+
+\begin{theorem}\label{thm:register}
+There are closed ordinary parameters for which neither alternative
+responds on any list of distinct fresh variables, yet both switches
+generate in a fixed proper context. No such pair of nonresponding
+alternatives admits \cref{eq:applied}. Even with these two failures
+promised, generation is halting-hard for both switches and every
+positive hole count.
+\end{theorem}
+
+\subsection{A state that need never be returned}
+
+\begin{proof}[Construction in \cref{thm:register}]
+With local names for the two programs put
+\begin{align*}
+ d&=[r,s,x]\,r\,r\,(x\,s),& D&=d\,d,& A&=D\,I,\\
+ h&=[r,x]\,r\,r,& B&=h\,h,& M&=E\,(E\,I\,A)\,B .
+\end{align*}
+Then $D\,s\,x\steps D\,(x\,s)$ and $B\,x\steps B$.
+On any list the first program can reach $D\,s$ for some state $s$
+and the second can return to $B$. In each case one may then
+reduce up to the last bracket, an $S$ with two arguments. Its
+head and arity persist. Confluence excludes every variable head
+on the same list, also for the selectors reaching $A,B$.
+
+Use $q_0,P,G$ of \cref{sec:carriers}. For every closed $t$ there
+is an $n$ with $G\,(P^n q_0)\steps t$. Indeed each skip is
+implemented by one $P$ and ordinary steps of the walk can be
+lifted under the remaining readers. Set
+\[
+ U=K\,q_0,\qquad T=[r,y]\,K\,(r\,r\,(y\,P))\,(y\,G),\qquad
+ y_0=Z\,U,\quad y_{n+1}=y_n\,P .
+\]
+Here $U$ contains $Z$ and belongs to the source, whereas $M$
+is pure. Start at $T\,T\,y_0$. At any stage we have
+\[
+ T\,T\,y_n\steps K\,(T\,T\,(y_n\,P))\,(y_n\,G)
+                        \longrightarrow T\,T\,y_{n+1}.
+\]
+To stop, keep the displayed $K$ redex. Only now choose $B$ on
+the left and $A$ on the right. In both occurrences the first
+argument $U$ is already present. The first call $y_n\,P$
+returns to $B$. In the second, $D\,I\,U$ initializes the state
+to $U\,I\steps q_0$. Each $P$ updates it, and the final $G$
+reads it. Thus
+\[
+ y_n\,G\steps D\,(G\,(P^n q_0))\steps D\,t,\qquad
+ T\,T\,y_0\steps K\,(T\,T\,B)\,(D\,t).
+\]
+For example, three updates display the literal leaf $Z$.
+The source and all fixed siblings are closed. This also works
+for the literal pair $Z\to A\mid B$. Apply \cref{prop:counts}.
+\end{proof}
+
+\subsection{Why the finite test fails}
+
+\begin{lemma}\label{lem:unbounded}
+In case 2 of \cref{thm:frames} one may also use alternatives
+that never respond, allowing all finite $k$ in their frames.
+With any fixed ordinary image $W$ the projection still satisfies
+\cref{lem:keep}. No frame responds. If $W\,u\steps W$ for
+every $u$, then \cref{lem:frameexit} also holds.
+\end{lemma}
+\begin{proof}
+Keep the previous bounds for alternatives designated with a
+finite threshold. For each new alternative, no symbolic reduct
+$Q$ on $k$ inputs has a variable head or is a bare primitive.
+A primitive would respond after sufficiently many more inputs.
+Thus all marks are inside arguments and opening still has a
+structural root. At an external crossing in \cref{lem:keep}
+there is no restriction on appending $r$ more arguments.
+The internal induction is unchanged and retains the outer frame.
+
+For the fresh test append any finite list of fresh variables as
+singleton marks before reducing. The resulting frame retains
+an ordinary primitive head through every step. This excludes
+a response. For the old alternatives use the test at their
+threshold. The proof of \cref{lem:frameexit} in case 2 only
+needs $W\,V_1\cdots V_k\steps W$ at a frame.
+\end{proof}
+
+\begin{proof}[Completion of \cref{thm:register}]
+For any nonresponding alternatives take $W=h\,h$ as above.
+Project an alleged witness $p(v)$ of \cref{eq:applied}, replacing
+$Z$ by $W$ to get $p'$. Use the nullary reading, which includes
+the unary paths. No frame fits in $v\,g$, so $p'\,g\steps v\,g$.
+
+At the other endpoint every projection of a covered tree reduces
+to an ordinary covered tree without new free variables. In fact
+every tree has such an image without new variables if we drop
+the coverage requirement. Induct on the concrete tree, taking
+the closed term $W$ at frames and at $Z$, and combining the
+child images at structural applications. For coverage, in the
+special clause $v\,u$ the function child projects to $v$ and
+the argument requires just the unrestricted assertion.
+
+Hence $p'\steps R'$ with $R'$ covered and $g$ absent.
+Confluence and normality give $R'\,g\steps v\,g$.
+Mark the disjoint outermost calls $v\,u$ in $R'$. They contain
+every $v$. Each argument omits $g$. An external step may drop
+or copy a whole call but cannot consume its function prefix,
+which has free head $v$. An internal step only reduces its
+argument. Thus every surviving $v$ still lies in a call with
+a $g$-free argument. The only possible call in $v\,g$ violates
+this invariant.
+
+Finally replace $A$ in $M$ by $T_e\,A$ from \cref{lem:machine}.
+On halting, the same construction applies. On divergence the
+first selector is dark by confluence and the other is fixed,
+so \cref{lem:mixed} excludes generation. A dark prefix cannot
+be crossed. Neither selector ever responds in either case.
+This proves the claimed hardness, with an exact halting degree
+when the program is the input.
+\end{proof}
+
+\section{Bounding the prefixes of a successful computation}\label{sec:prefix}
+
+The missing bound in \cref{lem:unbounded} is on the whole
+application of a program to its saved arguments. We first obtain
+a bound for each argument separately, even at unbounded distance
+from the last one. A condition on the program then suffices to
+combine these bounds.
+
+Write $B\cdot u$ for successive application to a word $u$ of
+ordinary terms and $[t]$ for the ordinary conversion class of $t$.
+For a finite alphabet $F$ of ordinary, possibly open terms, set
+\[
+ \mathcal P_B(F)=
+ \{[B\cdot u]\mid u,w\in F^*,\ r\in F,\ B\cdot(uw)\simeq r\}.
+\]
+Here $\simeq$ denotes ordinary conversion. We count only prefixes
+of words ending in a class represented in $F$.
+
+\begin{theorem}\label{thm:prefix}
+Suppose none of finitely many ordinary alternatives responds.
+For each $B$ assume either that $B$ goes dark on a finite list
+of distinct fresh variables, or that $\mathcal P_B(F)$ is finite
+for every finite $F$. Then generation fails for every fixed
+positive pattern, including open sources and fixed siblings.
+\end{theorem}
+\begin{proof}
+Use \cref{lem:unbounded}, keeping finite thresholds in the first
+case. A dark term stays dark on further application, so we may
+take all finite thresholds positive. This time choose
+\[
+ H=[h,s,x]\,h\,h\,(K\,s\,x),\qquad W=H\,H\,I .
+\]
+Then $W\,u\steps W$. As in the proof of \cref{thm:frames},
+follow the marker path up to the first frame. The ordinary
+source has bounded source budget. It reaches a bounded-depth
+context with fixed sibling exits around $W\,V_1\cdots V_k$.
+At that position reduce to $H\,H\,s_k$, where
+\[
+ s_0=I,\qquad s_i=K\,s_{i-1}\,V_i .
+\]
+For any $1\le j\le k$ contract the outer redexes down to $s_j$.
+Reduce $s_{j-1}$ inside it to $I$, obtaining
+$H\,H\,(K\,I\,V_j)$. The subterm $K\,I\,V_j$ has exit $I$,
+the new sibling $H\,H$ is fixed and the depth has increased by
+one. The slot bound with zero trailing arguments gives one source
+budget $b$ for every $V_j$, independent of $j,k$. We use a
+different path for each $j$.
+
+At a finite threshold combine these budgets as before. Otherwise
+open the frame at its current occurrence. This already gives
+$B\,V_1\cdots V_k\mathrel{\mathcal R}t$, where $t$ is the
+remaining context filled by the marker. By \cref{lem:frameexit},
+$B\,V_1\cdots V_k$ reduces to a member $r$ of a fixed finite
+set. This exit does not require a source bound on that application.
+
+For each $j$ choose $a_j$ from the pool at $b$ and a common
+reduct $V'_j$ of $V_j,a_j$, cheap on the $V_j$ side.
+Include the pool and all possible $r$ in $F$. Then
+\[
+                   B\,a_1\cdots a_k\simeq r .
+\]
+Every spine prefix has its class in $\mathcal P_B(F)$. Every
+other subtree comes from $B$ or $F$. The finite control
+lemma~\cite[Lemma 8.1]{peng}, in the source-budget form of the
+finite-factor proof, now bounds the source budget of the whole
+application $B\,a_1\cdots a_k$. Source bounds persist under
+ordinary reduction, so the same bound works after reducing each
+$a_j$ to $V'_j$. Enlarge it to include $b$ and prepend the
+cheap paths from all $V_j$ under application. Their number may
+grow, but their common budget does not. This includes the empty
+list.
+
+We have therefore recovered the required budget on
+$B\,V_1\cdots V_k$. The induction on the remaining frames and
+the final factor bound of \cref{thm:frames} apply unchanged.
+\end{proof}
+
+\begin{example}\label{ex:templates}
+Suppose a finite family of ordinary templates contains $B$.
+For each template $T$ and fresh $x$, suppose $T\,x$ is convertible
+to a template with its variables replaced by variables of $T$
+or $x$, allowing repetitions. By substitution every $B\cdot u$
+over $F$ is convertible to one of finitely many instances over
+$F$. Thus $\mathcal P_B(F)$ is finite.
+
+Such a $B$ cannot respond. On distinct fresh inputs its template
+instances replace variables by variables only. Any reduction
+to a variable head of a given arity lifts to the original template
+with the same arity, since no rule tests variable names. Confluence
+allows at most one response arity per template without further
+inputs. A response of $B$ would give unbounded arities on longer
+lists, transferred to their template instances by confluence.
+\end{example}
+
+\begin{corollary}\label{cor:reset}
+Fix a closed ordinary $R$ with $R\,x_1\cdots x_p\steps R$ for
+some $p>0$ on distinct fresh variables. Against $R$ promise
+that $B$ responds, goes dark on a finite list of fresh inputs,
+or has finite $\mathcal P_B(F)$ for every finite $F$.
+Generation holds exactly when $B$ responds. With this promise
+the problem has the degree of halting for the literal pair and
+its Boolean encoding with either switch.
+\end{corollary}
+\begin{proof}
+Take the first $p$ partial applications, starting with $R$ itself,
+as templates in \cref{ex:templates}. If $B$ fails to respond,
+apply \cref{thm:prefix}, then \cref{lem:replace} to the two
+selectors as in \cref{sec:letters}, and unary inclusion.
+Otherwise extend the response list to a positive multiple of $p$.
+The choice of $R$ can erase every input, giving \cref{thm:tests}
+for erasure. Both calls receive an argument. Enumerate responses
+for the upper bound and use $B=T_e$ from \cref{lem:machine} for
+hardness. Both outcomes meet the promise.
+\end{proof}
+
+In particular $B=h\,h$ of \cref{thm:register} resets after one
+input. Its competitor $D\,I$ must therefore have infinitely many
+prefix classes for some finite $F$, by \cref{thm:prefix}.
+This conclusion gives a necessary condition in the absence of
+responses. It gives no decision procedure for arbitrary parameters.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -1620,17 +1866,21 @@ Strictness uses the paper proof of \cref{thm:copies}.
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{one-live-alternative obstruction} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
-These proofs and \cref{thm:copies,cor:hidden,sec:common,sec:frames}
+These proofs and
+\cref{thm:copies,cor:hidden,sec:common,sec:frames,sec:unbounded,sec:prefix}
 are on paper. We use the checked \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/BoundsExt.lean\#L168-L186}{slot bound}
-and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Factors.lean\#L143-L152}{uniform factor bound}.
+and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Factors.lean\#L143-L152}{uniform factor bound},
+together with \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Controlled.lean\#L108-L115}{finite control}
+and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/BoundsExt.lean\#L58-L65}{preservation of source bounds}.
 
 For finite controls only, run \texttt{python3 experiments/check\_letters.py}
-(207 paths, nine systems, $T=I$) and
+(207 paths, nine systems, $T=I$),
 \texttt{python3 experiments/check\_spines.py}
-(thirteen markers).
+(thirteen markers) and \texttt{python3 experiments/check\_register.py}
+(72 visits and 528 slot selections).
 
-Necessity of \cref{eq:applied} for the nullary system would settle
-both problems at $\Sigma^0_1$ by unary inclusion and \cref{thm:applied}.
+The counterexample to necessity of \cref{eq:applied} rules out
+one route to an enumeration. Other finite tests may still exist.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
 $\Sigma^0_3$ remains open for each switch.
 

@@ -55,3 +55,5 @@
 53. A053 implements the lazy stream, the fixed output and the two open paths in Lean. Check the transfer separately on each path, then the halting equivalences, negative controls and fresh replay.
 54. A054 tests the exact first-argument darkness promise. Protect the right-child positions in the markers. Separate the answer with a promise from the index set also requiring the promise.
 55. A055 allows a finite number of saved inputs before each designated branch goes dark. Check partial calls, marked crossings, fresh-variable responses and the fixed-return program for a list of entirely blocked alternatives.
+56. A056 selects any saved argument at a fixed final slot. Bound whole applications by restricting to word prefixes that extend to a finite set up to conversion. Check against a reset and mixtures with finite thresholds.
+57. A057 tests a program storing successive inputs against a reset. Require literal targets and check whether a proof excluding every applied-variable witness survives unbounded arity. Verify the separate halting reduction.

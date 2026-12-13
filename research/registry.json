@@ -1011,7 +1011,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "mhenglein",
-      "next_step": "Determine whether context generation forces the applied-variable test, or find a generator outside it.",
+      "next_step": "Test whether unbounded productive prefixes admit finite witnesses or encode a harder problem.",
       "depends_on": [
         "A028",
         "C023",
@@ -1909,7 +1909,7 @@
       "status": "active",
       "path": "research/approaches/A052.md",
       "owner": "mhenglein",
-      "next_step": "Seek a proof or counterexample for inputs outside C054 and C055.",
+      "next_step": "See C057 for a proposed separation outside C054.",
       "depends_on": [
         "C029",
         "C040",
@@ -1933,7 +1933,7 @@
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "mhenglein",
-      "next_step": "Try to separate the test from generation in context.",
+      "next_step": "Retain the sufficient implication when testing stronger criteria.",
       "depends_on": [
         "A052",
         "C029",
@@ -1980,7 +1980,7 @@
       "status": "established",
       "path": "research/claims/C053.md",
       "owner": "mhenglein",
-      "next_step": "Use the same specification when testing necessity.",
+      "next_step": "Check future examples against the formal grammar of coverage.",
       "depends_on": [
         "A053",
         "C030",
@@ -2068,7 +2068,7 @@
       "status": "completed",
       "path": "research/approaches/A055.md",
       "owner": "mhenglein",
-      "next_step": "Test whether unbounded arity is a real obstruction to the proof.",
+      "next_step": "Compare the unbounded extension C056.",
       "depends_on": [
         "A054",
         "C006",
@@ -2088,7 +2088,7 @@
       "status": "established",
       "path": "research/claims/C055.md",
       "owner": "mhenglein",
-      "next_step": "Investigate a branch with no response and no finite darkness threshold.",
+      "next_step": "Use bounded frames alongside the unbounded frames of C056.",
       "depends_on": [
         "A055",
         "C006",
@@ -2105,6 +2105,106 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A056",
+      "title": "Select any argument on an unbounded spine",
+      "status": "active",
+      "path": "research/approaches/A056.md",
+      "owner": "mhenglein",
+      "next_step": "Review the successful-prefix hypothesis and its use of cheap paths.",
+      "depends_on": [
+        "C006",
+        "C055"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C056",
+      "title": "Finitely many returning prefix classes exclude generation without responses",
+      "status": "supported",
+      "path": "research/claims/C056.md",
+      "owner": "mhenglein",
+      "next_step": "Test a converse or find a system with many prefixes and no generator.",
+      "depends_on": [
+        "A056",
+        "C006",
+        "C030",
+        "C033",
+        "C039",
+        "C042",
+        "C055"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Controlled.lean",
+        "weak/BoundsExt.lean",
+        "weak/Factors.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A057",
+      "title": "An unreturned state updated by each new argument",
+      "status": "active",
+      "path": "research/approaches/A057.md",
+      "owner": "mhenglein",
+      "next_step": "Review the claimed separation from the two-path test.",
+      "depends_on": [
+        "C052",
+        "C055"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C057",
+      "title": "Generation and halting hardness without any fresh response",
+      "status": "supported",
+      "path": "research/claims/C057.md",
+      "owner": "mhenglein",
+      "next_step": "Classify other programs against the fixed reset.",
+      "depends_on": [
+        "A057",
+        "C030",
+        "C033",
+        "C035",
+        "C052",
+        "C055"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_register.py",
+        "results/register.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E057",
+      "title": "Keep each argument separately and display a literal stream entry",
+      "status": "completed",
+      "path": "experiments/records/E057.md",
+      "owner": "mhenglein",
+      "next_step": "Rerun after any change to the initializer, stream or proxy.",
+      "depends_on": [
+        "A056",
+        "A057"
+      ],
+      "evidence": [
+        "experiments/check_register.py",
+        "results/register.json",
+        "experiments/check_letters.py"
+      ],
+      "reviews": []
     }
   ]
 }

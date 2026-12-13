@@ -212,7 +212,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A052: Supply a surviving variable with an argument](../research/approaches/A052.md) (active)
   - Owner: mhenglein
-  - Next: Seek a proof or counterexample for inputs outside C054 and C055.
+  - Next: See C057 for a proposed separation outside C054.
 
 - [A053: Formalize the stream and the test in Lean](../research/approaches/A053.md) (completed)
   - Owner: mhenglein
@@ -224,7 +224,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A055: Several arguments before a choice goes dark](../research/approaches/A055.md) (completed)
   - Owner: mhenglein
-  - Next: Test whether unbounded arity is a real obstruction to the proof.
+  - Next: Compare the unbounded extension C056.
+
+- [A056: Select any argument on an unbounded spine](../research/approaches/A056.md) (active)
+  - Owner: mhenglein
+  - Next: Review the successful-prefix hypothesis and its use of cheap paths.
+
+- [A057: An unreturned state updated by each new argument](../research/approaches/A057.md) (active)
+  - Owner: mhenglein
+  - Next: Review the claimed separation from the two-path test.
 
 ## Claims
 
@@ -310,7 +318,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C028: Bounds for the two SKI switches](../research/claims/C028.md) (established)
   - Owner: mhenglein
-  - Next: Determine whether context generation forces the applied-variable test, or find a generator outside it.
+  - Next: Test whether unbounded productive prefixes admit finite witnesses or encode a harder problem.
 
 - [C029: A finite erasure test suffices](../research/claims/C029.md) (established)
   - Owner: mhenglein
@@ -378,11 +386,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C052: A weaker finite sufficient test, complete at the first jump](../research/claims/C052.md) (established)
   - Owner: mhenglein
-  - Next: Try to separate the test from generation in context.
+  - Next: Retain the sufficient implication when testing stronger criteria.
 
 - [C053: Checked generation, arity transfer and halting for the applied-variable test](../research/claims/C053.md) (established)
   - Owner: mhenglein
-  - Next: Use the same specification when testing necessity.
+  - Next: Check future examples against the formal grammar of coverage.
 
 - [C054: An exact test for a fixed letter and a branch dark on one argument](../research/claims/C054.md) (established)
   - Owner: mhenglein
@@ -390,7 +398,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C055: A bounded number of saved inputs excludes generation in two cases](../research/claims/C055.md) (established)
   - Owner: mhenglein
-  - Next: Investigate a branch with no response and no finite darkness threshold.
+  - Next: Use bounded frames alongside the unbounded frames of C056.
+
+- [C056: Finitely many returning prefix classes exclude generation without responses](../research/claims/C056.md) (supported)
+  - Owner: mhenglein
+  - Next: Test a converse or find a system with many prefixes and no generator.
+
+- [C057: Generation and halting hardness without any fresh response](../research/claims/C057.md) (supported)
+  - Owner: mhenglein
+  - Next: Classify other programs against the fixed reset.
 
 ## Experiments
 
@@ -401,6 +417,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E054: Check the growing left spine and fixed return](../experiments/records/E054.md) (completed)
   - Owner: mhenglein
   - Next: Rerun on any change of D, J, W or the live witnesses.
+
+- [E057: Keep each argument separately and display a literal stream entry](../experiments/records/E057.md) (completed)
+  - Owner: mhenglein
+  - Next: Rerun after any change to the initializer, stream or proxy.
 
 ## Questions
 
