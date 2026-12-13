@@ -1,0 +1,8 @@
+PASS  1 states, input 2, 3 tokens, 2276 steps, target ('B', 'E')
+PASS  1 states, input 0, 9 tokens, 5520 steps, target (('E', 'K'), (('K', 'U'), 'B'))
+PASS  5 states, input 1, 1 tokens, 4487 steps, target U
+PASS  3 states, input 0, 1 tokens, 1232 steps, target K
+PASS  2 states, input 1, 1 tokens, 1427 steps, target B
+PASS  early recursive lookup inside an erased library
+PASS  I, J, P, extra-K mutation and active counter tail
+PASS  empty, zero and one branches
