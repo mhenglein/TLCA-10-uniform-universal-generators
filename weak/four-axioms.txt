@@ -45,3 +45,20 @@
 'Presentation.Choice.Once.byK' depends on axioms: [propext]
 'Presentation.Choice.Once.gateCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Presentation.Choice.Once.unaryCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Splice.Strict.makeExit' depends on axioms: [propext]
+'Inert.Mixed.projection' depends on axioms: [propext]
+'Inert.Mixed.track' depends on axioms: [propext]
+'Inert.Mixed.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Mixed.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Mixed.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Mixed.closed' does not depend on any axioms
+'Presentation.Choice.Mixed.idle' does not depend on any axioms
+'Presentation.Choice.Mixed.select' does not depend on any axioms
+'Presentation.Choice.Mixed.left' does not depend on any axioms
+'Presentation.Choice.Mixed.right' does not depend on any axioms
+'Presentation.Choice.Mixed.opens' does not depend on any axioms
+'Presentation.Choice.Mixed.shuts' depends on axioms: [propext, Quot.sound]
+'Presentation.Choice.Mixed.data' depends on axioms: [propext]
+'Presentation.Choice.Mixed.hiddenRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Mixed.neverBare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Mixed.tests' depends on axioms: [propext, Classical.choice, Quot.sound]

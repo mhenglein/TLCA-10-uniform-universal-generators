@@ -1,6 +1,5 @@
 import DegreeAudit
-import Sharp
-import SpliceStrict
+import Mixed
 import PlugOnce
 
 #print axioms Sharp.stopMove
@@ -50,3 +49,20 @@ import PlugOnce
 #print axioms Presentation.Choice.Once.byK
 #print axioms Presentation.Choice.Once.gateCounts
 #print axioms Presentation.Choice.Once.unaryCounts
+#print axioms Presentation.Choice.Splice.Strict.makeExit
+#print axioms Inert.Mixed.projection
+#print axioms Inert.Mixed.track
+#print axioms Inert.Mixed.bounded
+#print axioms Presentation.Choice.Mixed.impossible
+#print axioms Presentation.Choice.Mixed.reject
+#print axioms Presentation.Choice.Mixed.closed
+#print axioms Presentation.Choice.Mixed.idle
+#print axioms Presentation.Choice.Mixed.select
+#print axioms Presentation.Choice.Mixed.left
+#print axioms Presentation.Choice.Mixed.right
+#print axioms Presentation.Choice.Mixed.opens
+#print axioms Presentation.Choice.Mixed.shuts
+#print axioms Presentation.Choice.Mixed.data
+#print axioms Presentation.Choice.Mixed.hiddenRight
+#print axioms Presentation.Choice.Mixed.neverBare
+#print axioms Presentation.Choice.Mixed.tests
