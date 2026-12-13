@@ -158,6 +158,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test where different calling conventions prevent the projection.
 
+- [A039: When two exposed heads force a direct generator](../research/approaches/A039.md) (completed)
+  - Owner: mhenglein
+  - Next: Test whether unbounded erasing markers force an exposed variable to disappear.
+
+- [A040: Delay a switch until it has an argument](../research/approaches/A040.md) (completed)
+  - Owner: mhenglein
+  - Next: Check what unary generation over a three-letter target alphabet forces.
+
+- [A041: Eta expansion as a reduction between the full decision problems](../research/approaches/A041.md) (completed)
+  - Owner: mhenglein
+  - Next: Try to simulate raw Z without changing the class of targets.
+
+- [A042: Split off one literal alternative](../research/approaches/A042.md) (completed)
+  - Owner: mhenglein
+  - Next: Find the sharp bound on a fixed literal alternative.
+
+- [A043: Preserve factors when a letter can be replaced by a program](../research/approaches/A043.md) (completed)
+  - Owner: mhenglein
+  - Next: Try the case without an exposed variable at the defining arity.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -275,6 +295,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C038: Neither implementation of the identity switch can generate uniformly](../research/claims/C038.md) (established)
   - Owner: mhenglein
   - Next: Distinguish this syntactic family from arbitrary pairs that agree when applied.
+
+- [C039: Direct generation and finite erasure by open responses](../research/claims/C039.md) (established)
+  - Owner: mhenglein
+  - Next: Use the finite tests to narrow any failure of necessity.
+
+- [C040: Delay and the exact change of target alphabet](../research/claims/C040.md) (established)
+  - Owner: mhenglein
+  - Next: Decide if omitting one printed letter can change generation in context.
+
+- [C041: The unary decision problem reduces many-one to the nullary one](../research/claims/C041.md) (established)
+  - Owner: mhenglein
+  - Next: Compare the unrestricted unary index set with the fixed-letter components.
+
+- [C042: A positive truth-table comparison with four components](../research/claims/C042.md) (established)
+  - Owner: mhenglein
+  - Next: Decide whether the fixed-letter components reduce to the unary set.
+
+- [C043: No generator from a competing implementation of a primitive](../research/claims/C043.md) (established)
+  - Owner: mhenglein
+  - Next: Analyze the arguments of a matching S response.
 
 ## Experiments
 

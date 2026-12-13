@@ -38,3 +38,8 @@
 36. A036 checks literal affine substitution and lookup in Lean. Replay the printed endpoints from raw four-symbol rows.
 37. A037 makes LaTeX the sole paper source. Preserve the public PDFs, review all topic branches and issues, verify the public files and retain genuine open questions.
 38. A038 tests the parameter S K using a marker whose payload is protected by I. Check each crossing, every hole count, an arbitrary closed g in the second choice, and the unary specialization.
+39. A039 tests distinct open responses and variable loss. Keep direct generation, the finite erasure test and generation behind a fixed context separate.
+40. A040 delays a pure choice and tests transfer to unary Z. Protect retained letters and combine a finite family of possible contexts into one.
+41. A041 compares the full unary and nullary decision predicates with a computable change of parameter. Keep both copies of a duplicated argument until the target address is known.
+42. A042 separates the literal alternatives by replacing an ordinary branch at its first idle reduct. Check all thirteen queries and each lower bound.
+43. A043 tests the single-letter problems against programs implementing that letter. Allow K to change in every marker and compare conversion classes by a fresh variable.

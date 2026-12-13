@@ -8,7 +8,7 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Four symbols suffice** when we can choose their rules. The [six-page proof](packing/packing.pdf) works with positive arities and without copying an argument. It covers any prescribed positive hole count. Lean checks the [compiler operations](weak/Pack.lean). The argument about every possible reduction order and the degree calculation are ordinary mathematics.
 
-**Still open here.** Keep S, K and I fixed. Given a closed SKI term M, let Z choose between `M K` and `M (K I)`, either immediately or when given an argument. For each version, [one hole and repeated holes agree on every input](weak/PlugOnce.lean). The problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). [The case M = S K fails](four/four.pdf#page=5) even though both choices return their argument. The [exact degree](research/claims/C028.md) and the smallest alphabet for general hardness remain open.
+**Still open here.** Keep S, K and I fixed. Given a closed SKI term M, let Z choose between `M K` and `M (K I)`, either immediately or when given an argument. For each version, [one hole and repeated holes agree on every input](weak/PlugOnce.lean). The problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). Both versions agree on [two finite tests](four/four.pdf#page=6). [The unary problem reduces to the immediate one](four/four.pdf#page=8). The [extra cases](four/four.pdf#page=10) have rules `Z → a | B`, with `a` fixed to `K`, `S` or `I`. The [case where B implements the rule of a](four/four.pdf#page=11) fails. These comparisons are on paper. The [exact degree](research/claims/C028.md) and the smallest alphabet for general hardness remain open.
 
 With **one rule per symbol**, a nonempty finite system works exactly when its rules can be ordered as `A₁ → A₂ → … → Aₙ → A₁ A₁`. [Lean decision test](weak/Classification.lean) · [Ground systems with competing rules](choice/ground.md)
 
@@ -40,4 +40,4 @@ python3 -B packing/check.py
 DEJAVU_DIR=/path/to/dejavu papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/shadow.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/response.log) · [Contributing](CONTRIBUTING.md)

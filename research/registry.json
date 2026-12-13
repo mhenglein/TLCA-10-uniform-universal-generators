@@ -1395,6 +1395,247 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A039",
+      "title": "When two exposed heads force a direct generator",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether unbounded erasing markers force an exposed variable to disappear.",
+      "depends_on": [
+        "C028",
+        "C029",
+        "C030",
+        "C032",
+        "C038"
+      ],
+      "evidence": [
+        "weak/HeadChoice.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/response.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "Direct generation and finite erasure by open responses",
+      "status": "established",
+      "path": "research/claims/C039.md",
+      "owner": "mhenglein",
+      "next_step": "Use the finite tests to narrow any failure of necessity.",
+      "depends_on": [
+        "A039",
+        "C029",
+        "C030",
+        "C032"
+      ],
+      "evidence": [
+        "weak/HeadChoice.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/response.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A040",
+      "title": "Delay a switch until it has an argument",
+      "status": "completed",
+      "path": "research/approaches/A040.md",
+      "owner": "mhenglein",
+      "next_step": "Check what unary generation over a three-letter target alphabet forces.",
+      "depends_on": [
+        "C017",
+        "C020",
+        "C033",
+        "C039"
+      ],
+      "evidence": [
+        "weak/Delay.lean",
+        "weak/Alphabet.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/response.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "Delay and the exact change of target alphabet",
+      "status": "established",
+      "path": "research/claims/C040.md",
+      "owner": "mhenglein",
+      "next_step": "Decide if omitting one printed letter can change generation in context.",
+      "depends_on": [
+        "A040",
+        "C033",
+        "C039"
+      ],
+      "evidence": [
+        "weak/Delay.lean",
+        "weak/Alphabet.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/response.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A041",
+      "title": "Eta expansion as a reduction between the full decision problems",
+      "status": "completed",
+      "path": "research/approaches/A041.md",
+      "owner": "mhenglein",
+      "next_step": "Try to simulate raw Z without changing the class of targets.",
+      "depends_on": [
+        "C033",
+        "C039",
+        "C040"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Alphabet.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "The unary decision problem reduces many-one to the nullary one",
+      "status": "established",
+      "path": "research/claims/C041.md",
+      "owner": "mhenglein",
+      "next_step": "Compare the unrestricted unary index set with the fixed-letter components.",
+      "depends_on": [
+        "A041",
+        "C033",
+        "C040"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Alphabet.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A042",
+      "title": "Split off one literal alternative",
+      "status": "completed",
+      "path": "research/approaches/A042.md",
+      "owner": "mhenglein",
+      "next_step": "Find the sharp bound on a fixed literal alternative.",
+      "depends_on": [
+        "C030",
+        "C035",
+        "C039",
+        "C040",
+        "C041"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Alphabet.lean",
+        "weak/Sharp.lean",
+        "weak/Mixed.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "A positive truth-table comparison with four components",
+      "status": "established",
+      "path": "research/claims/C042.md",
+      "owner": "mhenglein",
+      "next_step": "Decide whether the fixed-letter components reduce to the unary set.",
+      "depends_on": [
+        "A042",
+        "C004",
+        "C030",
+        "C035",
+        "C039",
+        "C040",
+        "C041"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Alphabet.lean",
+        "weak/Sharp.lean",
+        "weak/Mixed.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A043",
+      "title": "Preserve factors when a letter can be replaced by a program",
+      "status": "completed",
+      "path": "research/approaches/A043.md",
+      "owner": "mhenglein",
+      "next_step": "Try the case without an exposed variable at the defining arity.",
+      "depends_on": [
+        "C006",
+        "C039",
+        "C042"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Factors.lean",
+        "weak/HeadChoice.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "No generator from a competing implementation of a primitive",
+      "status": "established",
+      "path": "research/claims/C043.md",
+      "owner": "mhenglein",
+      "next_step": "Analyze the arguments of a matching S response.",
+      "depends_on": [
+        "A043",
+        "C006",
+        "C039",
+        "C042"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Factors.lean",
+        "weak/HeadChoice.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

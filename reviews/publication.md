@@ -31,3 +31,11 @@ The [five-page SKI edition](https://github.com/mhenglein/TLCA-10-uniform-univers
 | --- | --- |
 | [Source](../four/four.tex) | `a6fb6574895a27ba171719fe1b0da7a937280b43c2d47ffe9be9eb48a91b772c` |
 | [Reading copy](../four/four.pdf) | `422dbe41e7a9d4c3038ebe764ddfed70c285f3a175fc6ac43cd242ece20dbe35` |
+
+## Response tests and degree comparison
+
+13 December 2026. [Eleven-page edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/2d86c9d4de69bfcf7fd0be3149f69e9ca6c23dd5/four). [Issue 39](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/39) integrates [40](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/40), [41](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41), [42](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42) and [43](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43). The seven-page intermediate version covered the three new Lean modules. The final four pages give ordinary arguments. Previous PDFs, including degree/degree.pdf, are unchanged outside four/.
+
+From a clean public clone at 2d86c9d4de69bfcf7fd0be3149f69e9ca6c23dd5, `DEJAVU_DIR=/path/to/dejavu papers/build.sh four/four` returned success and left a clean checkout. Tectonic 0.17.0 used DejaVu 2.37 and the tracked style. The final PDF is 101,772 bytes. Its SHA-256 is `095792788d2a9dced0e7078bba6eb2d233e2f3cbfc6b1505fb390ce44dc1f366`. The source has SHA-256 `fceef956a7eefbca0c7b0e0b65ff387ad46313a908b3ae814742a2a43c288607`.
+
+Inspected the rendered pages as the edition grew, including the amended simulation and the new finite-factor proof. Checked all eleven page numbers, the main formulas, the 39 distinct destinations against the LaTeX, and every pinned path and line bound. The other nine pairs are unchanged from [c5f749f](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/c5f749fe6ad0bfc607623183fada9053691fdf11). The ten reading copies total 52 pages. The integration issue records the final public commit, checks and readback.

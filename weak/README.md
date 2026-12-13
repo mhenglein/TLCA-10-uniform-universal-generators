@@ -109,4 +109,8 @@ For the [SKI switches](../four/four.pdf), necessity of the finite test and the e
 
 ### Distinct identity implementations
 
-[Shadow](Shadow.lean) excludes the parameter S K, even with the second nullary alternative generalized to S K g for any ordinary closed g. See [Section 5](../four/four.pdf#page=5). Its ten additional declarations bring [FourAudit](FourAudit.lean) to 90 roots and the combined check to 279. The [fresh log](../results/shadow.log) reports the same 191 WeakCL names and the same three axioms. Both kernels accepted 4,742 declarations. The earlier 269-root log is historical.
+[Shadow](Shadow.lean) excludes the parameter S K, even with the second nullary alternative generalized to S K g for any ordinary closed g. See [Section 5](../four/four.pdf#page=5). Its ten additional declarations brought [FourAudit](FourAudit.lean) to 90 roots and the combined check to 279. The [earlier log](../results/shadow.log) reports the same 191 WeakCL names and the same three axioms. Both kernels accepted 4,742 declarations.
+
+### Response tests and switch arity
+
+[HeadChoice](HeadChoice.lean) proves the two finite tests in [Section 6](../four/four.pdf#page=6). [Delay](Delay.lean) transfers open responses. [Alphabet](Alphabet.lean) compares target alphabets for the same source, including a single pattern obtained from a finite cover. These 47 additional roots bring FourAudit to 137 and the combined count to 326. The [clean replay](../results/response.log) verifies the same three axioms and 191 upstream names. Both kernels accepted 4,893 declarations. The arithmetic hierarchy conclusions remain on paper.
