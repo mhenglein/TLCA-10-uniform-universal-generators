@@ -1,6 +1,6 @@
 # Why one weak combinator cannot generate every insertion
 
-**Theorem.** Let X be a finite SKI term and C any fixed one-hole context. Both may contain variables. Put
+**Theorem.** Let X be a finite SKI term and C any fixed one-hole context. We prove the stronger version allowing variables in both. Put
 
     P₀ = S,     Pᵢ₊₁ = K Pᵢ,     mᵢ = K K Pᵢ.
 
@@ -32,7 +32,7 @@ To see this, compare two sets of disjoint contractions from X. Process each oute
 
 Our first rank F₀(T) contains exactly the i with T ↠ Pᵢ. The Pᵢ are distinct normal forms. Two reachable normal forms must agree by confluence. If T ↠ Y and T ↠ Pᵢ, their common reduct must be Pᵢ. Thus F₀ is finite and invariant. It satisfies protection for every budget.
 
-**Observation.** Fix F and k ≥ 0. Read a term as an atom followed by its arguments. A head step contracts the shortest saturated prefix, consuming the first two arguments of K, three of S or one of I. Count the remaining arguments before flattening the result. If no step is possible, repeat that state forever. At each time record the largest i+1 among the hits defined below, or zero if there are none.
+**Observation.** Fix F and k ≥ 0. Read a term as an atom followed by its arguments. A head step contracts the shortest saturated prefix, consuming the first two arguments of K, three of S or one of I. With n arguments and arity r ≤ n, the remaining count is n−r in the input list, regardless of the output. If no step is possible, repeat that state forever. At each time record the largest i+1 among the hits defined below, or zero if there are none.
 
 An argument A carries i if i ∈ F(A). A **hit** at i means that the step leaves at most k arguments and consumes some argument carrying i. A **pending** i means that the argument with exactly k others to its right carries i. A **focus** is either. In S K mᵢ I with k = 1 the marker is pending for any rank carrying i on mᵢ. The first step consumes it and yields K I (mᵢ I). The next step erases the entire argument mᵢ I.
 
@@ -54,19 +54,19 @@ There is no uniform budget on either arrow through V. Write W(T) for the word of
 
 **Order lemma.** The first positive label of W(V), when present, is bounded uniformly over these diagrams.
 
-Fix U, since there are only finitely many. Choose one diagram ending at R₀ if any exists. Take H to be the larger of the threshold for X ↠ R₀ and the uniform one for b. Delete labels ≤ H. The words of X and U both equal the filtered word of R₀, by projection. Every allowed R also has U's filtered word, since U ↠ R uses budget b. Call this common subsequence A.
+Fix U. If there are no diagrams use bound zero. Otherwise choose one ending at R₀. Take H to be the larger of this path's threshold for X ↠ R₀ and the uniform one for b. Delete labels ≤ H. The words of X and U both equal the filtered word of R₀, by projection. Every allowed R also has U's filtered word, since U ↠ R uses budget b. Call this common subsequence A.
 
 If W(X) is bounded, projection suffices. Otherwise A has unbounded labels. Identify the positions of A in X and R by their order. Project **along the actual path** from R back through V to X. High labels can only grow going back. Thus we have a strictly increasing injection of the positions of A into themselves.
 
 This very injection is an order bijection on the subsequence above a possibly larger cutoff, by projection on the actual path. The j-th such position must map to the j-th, even for repeated labels. Those fixed positions occur arbitrarily late, since the labels are unbounded. An increasing injection fixing arbitrarily late positions fixes all positions. Indeed it maps each prefix ending at a fixed point bijectively onto itself.
 
-Fix a position n in W(X) whose value exceeds H. Its partner in R projects through a positive position in V back to n. Hence the first positive position in V projects to a position at most n. Its value is bounded by the maximum of the fixed prefix through n in X. This proves the lemma.
+Fix a position n in W(X) whose value exceeds H. Its partner in R projects through a positive position in V back to n. Hence the first positive position in V projects to a position at most n. Its value is bounded by the maximum of the fixed prefix through n in X. Take the maximum of these bounds over U ∈ D(b).
 
 **Visit bound.** Write J(b,X) for the indices i for which some such V has an initial focus at i. We claim that J(b,X) is finite.
 
 Suppose it is infinite. Each focus pulls back to a focus somewhere in the head run of X. For one move, use the matched state in Section 2. Each target argument corresponds to the source argument at that same position. Pull back its test. Both copies after S have their own positions. Erased arguments need no match. Iterate for a path. This works even for a slot that is never consumed.
 
-Until a pending argument is consumed, each head step leaves more than k arguments untouched. The argument remains literally the same, with k to its right. Its consumption gives a hit. Therefore all indices seen as foci in X but never hit there belong to the rank of one argument. Indeed any two such pending slots coincide at the later time. That rank is finite.
+Until a pending argument is consumed, each head step leaves more than k arguments untouched. The argument remains literally the same, with k to its right. Its consumption gives a hit. Therefore all indices seen as foci in X but never hit there belong to the rank of one argument. Compare two such observations at the later time on the same deterministic run. The earlier argument is still in the unique slot with k to its right. S can duplicate it only by consuming it, which would already give a hit. That argument carries finitely many indices.
 
 [Order lemma](../trace/Rigidity.lean) · [Pulling back a focus](../weak/Detour.lean)
 
@@ -82,12 +82,14 @@ Thus if J(b,X) were infinite, W(X) would have unbounded labels. Every W(V) has a
 
 Choose n with X ∈ D(n). For every b ≥ n, X ∈ D(b), so all its visit indices are below t(b). Only b < n can contribute, each with a finite set. Prepending a reduction gives pullback.
 
-Suppose a move at c sends X to Y. Take i ∈ G(X) at least both t(c) and the threshold L of Section 1 for F at c. Choose a witnessing budget b and diagram. Push the move along X ↠ V ↠ R to obtain Y ↠ V′ ↠ R′, with vertical moves at c. The initial focus survives at V′. A skipped head step cannot hit i by smallness, so a pending i persists across skips. At alignment, protection transfers the focus to the corresponding argument. The path from U to R′ now uses budget d = max(b,c). If b ≥ c then t(d) = t(b) ≤ i by the witness. Otherwise t(d) = t(c) ≤ i by hypothesis. This proves i ∈ G(Y), as required.
+Suppose a move at c sends X to Y. Take i ∈ G(X) at least both t(c) and the threshold L of Section 1 for F at c. Choose a witnessing budget b and diagram. Push the move along X ↠ V ↠ R to obtain Y ↠ V′ ↠ R′, with vertical moves at c. The initial focus survives at V′. A skipped head step cannot hit i by smallness, so a pending i persists across skips. At alignment, protection transfers the focus to the corresponding argument. The path from U to R′ now uses budget d = max(b,c). If b ≥ c then t(d) = t(b) ≤ i by the witness. Otherwise t(d) = t(c) ≤ i by hypothesis. Thus i ∈ G(Y).
 
-**Follow the hole.** Inductively choose F and k giving an initial focus at i on C[mᵢ] for every sufficiently large i. At the hole use F₀ and k = 0. The K step consumes Pᵢ. For C A append A and increase k by one. A hit now leaves at most k+1 arguments. A pending argument now has exactly k+1 to its right. For A C lift F as above. Use X = V = C[mᵢ] and R = U = C[K] at one fixed b with U ∈ D(b). The outside paths are empty and V → R erases the payload. For i ≥ t(b) this visit qualifies. Thus G(C[mᵢ]) contains i eventually. It gives a pending i at k = 0 in the new application.
+This proves protection for G with threshold max(t(c), L), independent of X and b. The only protection used was that of F. Starting at F₀, induction on the number of lifts now gives all three rank properties at every stage.
 
-Lift once more at the root by the same exit. Now every reachable C[mᵢ] with i sufficiently large forces i into a fixed finite set at X. This proves the theorem. All SK steps are SKI steps and every marker is closed SK. This also excludes Statman's nontrivial contexts. The proof covers these two signatures only.
+**Follow the hole.** By induction on C, choose a rank F and k giving an initial focus at i on C[mᵢ] for every sufficiently large i. At the hole use F₀ and k = 0. The K step consumes Pᵢ. For C A use the same F and k+1. A hit now leaves at most k+1 arguments. A pending argument now has exactly k+1 to its right. For A C use the lifted rank G and position 0. Use X = V = C[mᵢ] and R = U = C[K] at one fixed b with U ∈ D(b). The outside paths are empty and V → R erases the payload. For i ≥ t(b) this visit qualifies. Thus G(C[mᵢ]) contains i eventually. It gives a pending i at k = 0 in the new application.
+
+For the final pair F,k, lift once more using U = C[K]. This turns the initial focus into membership in the new rank at C[mᵢ]. Now every reachable C[mᵢ] with i sufficiently large forces i into a fixed finite set at X. This proves the theorem. All SK steps are SKI steps and every marker is closed SK. This also excludes Statman's nontrivial contexts. The proof covers these two signatures only.
 
 **Corollary on paper.** For a fixed positive number of identical holes, reduce all markers except one to K. This gives a fixed one-hole context, so the same conclusion follows.
 
-[Visit bound](../weak/Detour.lean) · [Rank lift and conclusion](../weak/Lift.lean)
+[manyHits](../weak/Detour.lean#L76-L91) · [liftedStable](../weak/Lift.lean#L34-L52) · [observe](../weak/Lift.lean#L76-L88) · [contextRank and conclusion](../weak/Lift.lean#L89-L116)
