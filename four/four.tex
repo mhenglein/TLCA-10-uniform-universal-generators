@@ -2636,7 +2636,9 @@ the second for \emph{any} responding program.
 \subsection{Projecting a late input}
 
 Let $A,B$ be the literal alternatives, or the two actual terms
-$M\,K,M\,(K\,I)$ in either order. Use distinct fresh inputs
+$M\,K,M\,(K\,I)$ in either order. Thus the applied choice
+has rules $Z\,x\to A\,x\mid B\,x$. The selectors are already
+included in $A,B$ in \cref{eq:unary}. Use distinct fresh inputs
 $x_1,\ldots,x_k$. A \emph{maximal call} in a symbolic reduct is
 a variable-headed subtree not properly contained in another
 variable-headed subtree. Its length is the number of arguments
@@ -2670,12 +2672,14 @@ Reduce independently in its disjoint maximal calls. Each
 $x_i$ call consumes at most $n$ inputs and discards them all.
 Every $x_j$ call is already covered since it has an argument.
 All remaining maximal calls erase all their inputs.
-This proves \cref{eq:applied}. Both choices received an argument.
+This proves \cref{eq:applied}. In either arity $Z\,z_1$ can
+choose $A\,z_1$ or $B\,z_1$ since $k\ge1$.
 \end{proof}
 
 \begin{lemma}\label{lem:countframe}
 Suppose $B$ never responds. If every symbolic reduct on
-every finite fresh list retains each input untouched somewhere,
+every finite fresh list retains at least one untouched
+occurrence of each input,
 then generation fails. When $A\steps K$ the hypothesis may
 exempt the second input on lists of length at least two.
 \end{lemma}
@@ -2692,12 +2696,13 @@ and sources. No frame responds.
 At a frame with fixed concrete tree $t$, every untouched
 occurrence is a singleton mark. Distinct inputs have disjoint
 nonempty fillings. Thus the arity $k$ is at most the leaf count
-of $t$, plus one in the exceptional case. For a frame around
-a varying marker $L_n\,J$ of \cref{lem:leftmark}, first reduce
-that marker to $I$ inside the frame. Its arity has not changed
-and the resulting subtree is fixed. Use this second path only
-to count the slots. Keep the original derivation for the proof
-of the exit bound.
+of $t$, plus one in the exceptional case. Consider frames in
+the final target $C[L_n\,J]$ of \cref{lem:leftmark}. No frame
+fits inside the marker. A frame above it has concrete tree
+$C'[L_n\,J]$ for a fixed subcontext $C'$. Reduce the marker
+to $I$ there. The retained frame has the same arity and a
+fixed concrete tree $C'[I]$. Use this second path only to count
+slots. Keep the original derivation for the exit bound.
 
 Now apply the proof of \cref{lem:frameexit}. Each required input
 has a singleton mark at a proper right child. Its ordinary source
@@ -2707,8 +2712,11 @@ remaining hole depth. The arity bound makes the resulting list
 of exits for $A\,V_1\cdots V_k$ finite. In the exceptional case
 with $k\ge2$, reduce that application to $V_1\,V_3\cdots V_k$
 before using the exits. The exit is for the whole application.
-Hence the slot bound on the original application bounds even
-$V_2$. The uniform source bound on opening a frame, induction
+The slot bound recalled before \cref{lem:frameexit} applies to
+$V_2$ with $k-2$ trailing arguments in the original application.
+Equivalently, after $A\steps K$, the head step consumes
+$V_2$ even though it erases it. The bound uses no exit for
+$V_2$ alone. The uniform source bound on opening a frame, induction
 on the remaining frame count and the factor bound now apply
 as in \cref{thm:frames}. This covers open sources and siblings.
 \end{proof}
@@ -2739,7 +2747,9 @@ since a reduction cannot take a variable out of a variable-headed
 application.
 
 Let $r$ be the defining arity of $a$. For $k\ge1$, put
-$m=\max(k,r)$ and extend the list to length $m$. If $x_1$ is
+$m=\max(k,r)$. In both padded tests below extend the path to
+$Q'$ by application to $m-k$ dummy inputs $K^h I$. Perform the
+erasures within the original $Q'$ after substitution. If $x_1$ is
 not untouched in $Q'$, no maximal call there has head $x_1$.
 Take $z_1=K^{m-r}v$ for $I,K$ and $z_1=K^{m-1}v$ for $S$.
 Use $K^h I$ elsewhere with $h$ large as in \cref{lem:late}.
@@ -2770,7 +2780,8 @@ For hardness use the literal letter against
 \]
 and their Boolean encoding. On any nonempty list, after
 bracket substitution the dark $\Omega$ cannot consume any
-argument. On halting the first input disappears by reducing
+argument. Thus neither $B$ nor the selector reducing to $B$
+responds, by confluence. On halting the first input disappears by reducing
 $T_e$ to $I$. On divergence the dark $T_e$ cannot consume
 either of its arguments, so the first input persists untouched.
 Later inputs remain untouched in either case. These facts
@@ -2786,8 +2797,10 @@ Take $d=[r,s,x]\,r\,r\,(S\,(K\,x)\,(K\,s))$ and $B=d\,d\,I$.
 Each update retains the entire history under partial primitives.
 The last bracket, a partial $S$, retains the state under a
 partial $K$. Every fresh list thus has an idle reduct with
-all inputs untouched and no applied variable, properties
-preserved by further reductions. Confluence gives the
+all inputs untouched and no applied variable. In the stored
+state each input lies under a partial $K$ and each earlier
+state is likewise protected. No reduction of the idle tree
+can disturb these paths. Confluence gives the
 hypotheses of \cref{lem:countframe,thm:late}. This negative
 instance has no finite darkness threshold. Replacing the
 update by $[r,s,x]\,r\,r\,s$ erases the first input and
