@@ -78,3 +78,13 @@
 'Presentation.Choice.Pack.closedLibrary' depends on axioms: [propext]
 'Presentation.Choice.Pack.both' depends on axioms: [propext, Quot.sound]
 'Presentation.Choice.Pack.examplePair' depends on axioms: [propext, Quot.sound]
+'Inert.Shadow.initial' depends on axioms: [propext]
+'Inert.Shadow.advance' depends on axioms: [propext]
+'Inert.Shadow.project' depends on axioms: [propext]
+'Inert.Shadow.Part.split' does not depend on any axioms
+'Inert.Shadow.protectedProbe' does not depend on any axioms
+'Inert.Shadow.preserve' depends on axioms: [propext, Quot.sound]
+'Inert.Shadow.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Shadow.oneProbe' depends on axioms: [propext]
+'Presentation.Choice.Shadow.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Choice.Shadow.switches' depends on axioms: [propext, Classical.choice, Quot.sound]

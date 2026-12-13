@@ -2,6 +2,7 @@ import DegreeAudit
 import Mixed
 import PlugOnce
 import Pack
+import Shadow
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -83,3 +84,14 @@ import Pack
 #print axioms Presentation.Choice.Pack.closedLibrary
 #print axioms Presentation.Choice.Pack.both
 #print axioms Presentation.Choice.Pack.examplePair
+
+#print axioms Inert.Shadow.initial
+#print axioms Inert.Shadow.advance
+#print axioms Inert.Shadow.project
+#print axioms Inert.Shadow.Part.split
+#print axioms Inert.Shadow.protectedProbe
+#print axioms Inert.Shadow.preserve
+#print axioms Inert.Shadow.bounded
+#print axioms Presentation.Choice.Shadow.oneProbe
+#print axioms Presentation.Choice.Shadow.impossible
+#print axioms Presentation.Choice.Shadow.switches
