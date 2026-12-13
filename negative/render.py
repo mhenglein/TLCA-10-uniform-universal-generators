@@ -84,7 +84,7 @@ source = Path("README.md").read_text(encoding="utf-8").strip()
 pages = [part.split("\n\n") for part in source.split("\n\n---\n\n")]
 if len(pages) != (5 if EXTENSIONS else 4):
     raise ValueError("Unexpected page count")
-SIZE = 12.0 if EXTENSIONS else 11.25
+SIZE = 11.25
 canvas = Canvas("factors.pdf" if EXTENSIONS else "ranks.pdf", pagesize=A4, invariant=True)
 canvas.setTitle(pages[0][0][2:])
 canvas.setAuthor("TLCA 10 research notes")

@@ -16,9 +16,11 @@ Here ↠ means zero or more forward contractions anywhere in a term. Application
 
 We use the [rank proof](../negative/README.md), especially its Sections 1–4. Start D(0) with S, K, I. To form D(b+1), retain D(b), add variable b and all applications of two members of D(b). A move at budget b contracts disjoint redexes whose arguments are each reducts of members of D(b). At fixed b write ⇒ for a finite path of such cheap moves, allowing zero. Every finite path has some budget. For some u in D(b) and some v, set
 
-    Source(b, t)     if     t ⇒ v ↞ u,          Exit(b, t)     if     t ↠ v ⇐ u.
+    Source(b, t)     iff     t ⇒ v ↞ u,          Exit(b, t)     iff     t ↠ v ⇐ u.
 
 The double arrows restrict opposite sides of the two joins. Both conditions imply that t is convertible to a member of D(b). Source is preserved by arbitrary reduction, by pushing the cheap path along that reduction. Exit is preserved by prepending reductions.
+
+A rank F gives a finite set F(t) of natural numbers at each term t. Pullback means F(v) ⊆ F(t) whenever t ↠ v. For every b, all sufficiently large indices survive forward under every b-move. Call this protection. The threshold depends only on F and b.
 
 [Join definitions](../weak/BoundsExt.lean#L10-L17) · [Theorem 1](../weak/Factors.lean#L168-L177) · [Previous paper](../negative/ranks.pdf)
 
@@ -26,19 +28,25 @@ The double arrows restrict opposite sides of the two joins. Both conditions impl
 
 ## 2. A uniform bound on observations
 
-A rank F gives a finite set F(t) of natural numbers at each term t. It shrinks under reduction, allowing equality. For every b, all sufficiently large indices survive forward under every b-move. Call this protection. The threshold depends only on F and b.
-
 **Criterion.** A family has a common source budget if and only if every rank has bounded indices on the family, with a bound allowed to depend on the rank.
 
 For the forward direction use Source(b, t). Large indices pass from t to v by protection, then back to u by pullback. The pool is finite. Conversely take F(t) to consist of i for which Source(i, t) fails. This is finite by exhaustion and pulls back by preservation of Source. At i ≥ b, a b-move can be prepended to an i-path. Thus a failure at the source remains a failure at the target. Bounding this rank gives the desired budget.
 
-Fix k ≥ 0. Read t as an atom followed by arguments. The head step contracts its shortest saturated prefix, if one exists. A **focus** at i means i belongs to F on the argument with k others to its right, or on any argument consumed by a head step leaving at most k arguments. Count the untouched suffix of the input list. For instance S a b c d has a focus at k = 1 if i occurs in F(a), F(b) or F(c). Here c is also the argument with one to its right.
+Read y as an atom followed by n arguments. A head step contracts the shortest saturated prefix, consuming r arguments. Its untouched suffix has length n−r. For k ≥ 0 let O(k,y) contain the argument with exactly k others to its right, if present. Also include all arguments consumed by the head step if it exists and n−r ≤ k. For instance O(1,S a b c d) contains a, b and c. A **focus** at i for F,k means i ∈ F(a) for some a in O(k,y).
 
-**Lift lemma from the rank proof.** For each F and k there is a rank G and a threshold t(b) such that Exit(b, y) and a focus at i ≥ t(b) in y imply i ∈ G(y). Indeed take y itself as the intermediate term in the definition of visits, with v and u from Exit as endpoint and small source. The visit bound and protection proof apply unchanged.
+**Lift lemma from the rank proof.** For each F and k there is a rank G and a threshold t(b) such that Exit(b, y) and a focus at i ≥ t(b) in y imply i ∈ G(y). Take y itself as the intermediate term in the definition of visits, with v and u from Exit as endpoint and small source. The visit bound and protection proof apply unchanged.
 
-**Slot bound.** Fix b, d and k. Suppose Source(b, X), X ↠ C[y], Exit(b, y), and C has depth at most d. Suppose also that each sibling along its hole path satisfies Exit at b. All arguments observed as above have one common source budget.
+**Slot bound.** Fix b, d and k. Suppose Source(b, X), X ↠ C[y], Exit(b, y), and C has depth at most d. Each sibling along its hole path must also satisfy Exit at b. There is one N depending only on b, d and k such that Source(N, a) holds for every a in O(k,y).
 
-Apply the failure rank from the criterion. An arbitrarily high test cannot survive the following procedure. Start at y. Appending a sibling preserves the focus with k increased by one. Prepending one uses the lift lemma, putting the old term in position zero with rank G. Either application raises the exit budget by at most one, by combining the two witnesses in the next pool. Lift again at the root. There are finitely many direction sequences of length at most d. Each fixes all thresholds and the final rank. The criterion bounds this rank at C[y], which still has Source at b. Choose N larger than all these bounds and thresholds. If any observed argument lacked Source at budget N, the failure rank would give a focus at N and hence the forbidden final test.
+We have Source(b, C[y]) by reduction. For arbitrary F we bound all focus indices at y under just this last source condition and the exit and depth conditions. Induct on d, allowing F, b and k to vary. At depth zero either i < t(b) or the lift gives i ∈ G(y), bounded by the criterion since y = C[y].
+
+Otherwise remove the innermost layer of C. Write w for that layer filled by y. Both y and its sibling s have Exit at b, so w has Exit at b+1 by applying the two joins componentwise. The other exits and the outer source condition persist at b+1.
+
+If w = y s, the same observed argument lies in O(k+1,w). The old suffix gains one argument. Apply induction with F,k+1. If w = s y, either i < t(b) or the lift gives i ∈ G(y). Now y is in O(0,w), so apply induction with G,0. The maximum of these bounds and the depth-zero bound works uniformly.
+
+Use the failure rank of the criterion. Take N strictly above all possible focus indices. If Source(N, a) failed at any a in O(k,y), then N would belong to its failure rank and give a focus at N. This proves the slot bound.
+
+**Fixed slot corollary.** Fix X, C, Z and k. In X ↠ C[f t q₁ … qₖ] with f t q₁ … qₖ ↠ Z, the t range over finitely many conversion classes. Take b containing X, Z and all siblings. The filling has Exit at b. Its observed arguments include t, so each t joins a member of D(N). Even f and the q's can vary.
 
 [Rank criterion](../weak/BoundsExt.lean#L92-L102) · [Layer induction](../weak/BoundsExt.lean#L125-L150) · [Slot bound](../weak/BoundsExt.lean#L168-L186)
 
@@ -48,11 +56,13 @@ Apply the failure rank from the criterion. An arbitrarily high test cannot survi
 
 Under the slot bound's hypotheses, fix k. When present, the prefix obtained by removing the last k arguments from y belongs to finitely many conversion classes. For y = A B this gives A at k = 1. The slot bound gives B at k = 0. For fixed X, C, Z take b large enough to contain X, every sibling and Z. This proves Theorem 1 once we establish the prefix assertion.
 
-Follow the path y ↠ v witnessing Exit. The slot bound holds at every intermediate term since the path may be taken inside C and the remaining exit still works. Draw a cut just before the last k arguments. Steps within the prefix reduce it. Steps within the removed arguments leave it unchanged. The remaining case is a contraction strictly above the prefix on the left branch, crossing the cut. A crossing must consume at least one removed argument. The old prefix is then a proper initial segment of the contracting rule. Its only possibilities are
+Follow y ↠ v from Exit. Each intermediate w is reachable inside C and still has the same exit witness. Thus the slot bound covers O(k,w) with one N along every such path. Raise N to at least b.
 
-    I,     K,     K a,     S,     S a,     S a b.
+**One step.** Cut w before its last k arguments. We show by induction on k that a step preserves the prefix up to reduction or the old prefix has a representative in D(N+2). For k = 0 the entire term reduces. Otherwise write w = u t. A step in t leaves the prefix unchanged. For a step in u apply induction at k−1. All observations there are covered, since O(k−1,u) lies in O(k,w).
 
-Every displayed argument is consumed in this step, which leaves fewer than k trailing arguments. The slot bound applies. Application respects conversion, so the list gives finitely many classes. If no step crosses, the prefix reaches a subtree of v. Every subtree on the cheap path u ⇒ v at budget b has a representative in D(b+1). This holds initially by subtree closure. Rebuilt ancestors keep their classes. Only S creates new inner applications, p r and q r from S p q r, and their constituents have representatives in D(b). This proves the assertion.
+Only a root contraction remains. It consumes all arguments, so all belong to O(k,w). Their classes meet D(N) by Source. For S a b′ c → a c (b′ c) the old prefix is S a b′, S a or S for k = 1, 2 or 3. If a and b′ join representatives p and q, then S a b′ joins S p q in D(N+2), and S a joins S p in D(N+1). A K step gives K a or K by the same argument. An I step gives I. No longer cut exists in these cases.
+
+**Along the path.** Apply the step result successively. If a representative is found it represents the initial prefix too, by conversion. Otherwise the prefix reaches a subtree of v. Every subtree on the cheap path u ⇒ v from u in D(b) at budget b has a representative in D(b+1). This holds initially by subtree closure. Rebuilt ancestors keep their classes. Only S creates new inner applications, p r and q r from S p q r, whose constituents have representatives in D(b). This completes the bound.
 
 **Comparison with Peng.** Call a term controlled by a finite list if every subtree is convertible to an entry. For fixed list, controlled terms satisfy both joins at one budget. Here we adapt Peng's finite replacement argument (Lemma 8.1).
 
@@ -80,11 +90,13 @@ Take finitely many symbols. Each has one rule f x₁ … xₘ → r at its speci
 
 **(a)** Some closed p satisfies p x y ↠ x for all arguments, including open ones.
 
-**(b)** Some head has arity at least two and some argument can be erased. That is, there are fixed closed f and trailing arguments q₁,…,qₖ and one Z such that f t q₁ … qₖ ↠ Z for every closed t. Any unused parameter in any rule suffices, by fixing all other parameters to a symbol.
+**(b)** Some head has arity at least two and some argument can be erased. That is, there exist a fixed closed f, fixed closed trailing arguments q₁,…,qₖ and one Z such that f t q₁ … qₖ ↠ Z for every closed t. Any unused parameter in any rule suffices, by fixing all other parameters to a symbol.
 
-A single rule P a b c → b satisfies (a) with p = P P. The rules F a b → G (a b), G x → F G G satisfy (b) with f = G and no trailing arguments. No application headed by a symbol can expose a variable as its head, so (a) fails.
+A single rule P a b c → b satisfies (a) with p = P P. The rules F a b → G (a b), G x → F G G satisfy (b) with f = G and no trailing arguments. In this F/G system, both right sides start with a symbol. Every step preserves a symbol at the head of a symbol-headed term. A closed p therefore cannot expose a variable x in p x y, so (a) fails here.
 
 With the single nullary rule D → D D, induction generates every closed tree from D. A leaf takes no steps. For an application, expand D once and generate each child independently. This includes every target in the nontrivial context [ ] D.
+
+**Abstraction in weak SKI.** To abstract a variable x from t, use I for x, K t for any other atom t, and S ([x]u) ([x]v) for t = u v. Thus ([x]t) a ↠ t[a/x]. The two atomic cases follow by I and K. The application case follows by S and induction in the two children. Abstract a list of variables from last to first to accept arguments in list order.
 
 [Counterexample](../weak/Boundary.lean) · [Rules](../weak/Compiler.lean#L6-L42) · [Erasure](../weak/Signatures.lean#L159-L193) · [Examples](../weak/Examples.lean)
 
@@ -92,18 +104,20 @@ With the single nullary rule D → D D, induction generates every closed tree fr
 
 ## 6. Simulating rules and separating targets
 
-Translate applications componentwise and variables to themselves. We need every rule to reduce to its translated right side. Weak SKI can abstract a parameter x. Use I for x, K t for any other atom t, and S ([x]u) ([x]v) for u v. Structural induction gives ([x]t) a ↠ t[a/x]. Repeat for several parameters.
+Let T preserve variables and applications. To define T(j) for symbol j, number the symbols 1 through n. In each rule body replace every symbol h by yₕ y₁ … yₙ using fresh variables. Abstract over the rule parameters to get a function f. Before abstracting over the y's, wrap f as follows.
 
-Number the symbols 1 through n. Form a code Bⱼ for symbol j by abstracting first over its parameters, then over n additional variables y₁,…,yₙ. In the body replace every reference to symbol h by yₕ y₁ … yₙ. Translate j as Bⱼ B₁ … Bₙ. Applying the abstracted code to this vector reinstates exactly the translations, without recursive definitions of finite trees. This works also for nullary rules. The following wrapper is inserted after parameter abstraction, before abstracting the vector.
+Write H(f,t) = S (S (K K) f) t. Its tag is the final argument t. We have H(f,t) a ↠ K (f a) (t a) → f a. For arity at least two use H(g,S) in place of f, where g abstracts a from H(f a,K a). Thus
 
-**Preserving partial applications.** Write H(f,t) = S (S (K K) f) t. Then H(f,t) a ↠ f a. For any arity at least two, replace its parameter function f by
+    H(g,S) a b ↠ g a b ↠ H(f a,K a) b ↠ f a b.
 
-    H(g,S),     where     g a ↠ H(f a,K a).
+Otherwise leave f unchanged. Abstracting over y₁,…,yₙ now gives the finite code Bⱼ. Define T(j) = Bⱼ B₁ … Bₙ.
 
-Such a g is obtained by abstraction. Thus H(g,S) a b ↠ g a b ↠ H(f a,K a) b ↠ f a b. Every source contraction is therefore simulated by forward steps, also under applications. With zero arguments the outer tag is S. With one argument a it is K a. A weak reduct of S u v retains both argument places, and a reduct of K a retains its one argument. Thus the translations of j, j j, j (j j), … are pairwise inconvertible for a head j of arity at least two. Indeed, if two translations join, so do their displayed forms by confluence. Compare their tags, strip matching K prefixes and repeat. S cannot join K a.
+**Simulation.** If u → v then T(u) ↠ T(v). At a rule, supplying the code vector substitutes Bₕ for yₕ, so each symbol reference becomes exactly T(h). Strip the wrapper on the first two arguments when present. Parameter abstraction gives the translated rule body with translated arguments substituted. This is T(v) by induction on that body. For arity one there is just one substitution, for zero the code vector already gives T(v). A step in either child follows by induction using compatibility.
 
-**Alternative (a).** Use p, p p, p (p p), … . The translated p obeys the projection law on translated arguments. Cancel matching p prefixes by applying to one more argument. If p and p a had convertible translations, applying each to x then y would make every variable x convertible to the translation of a y for fixed y. Two distinct variables cannot join.
+**Separation in (b).** For a head j of arity at least two put t₀ = j and tᵢ₊₁ = j tᵢ. By the code construction T(t₀) reaches an H with tag S. That of tᵢ₊₁ reaches an H with tag K T(tᵢ). If translations join, their displayed forms join by confluence. Every reduct of S u v has form S u′ v′ with v ↠ v′, since S lacks its third argument. Thus their tags join. Likewise every reduct of K a has form K a′ with a ↠ a′. The zero tag cannot join a successor tag. Two successor tags can join only if the preceding translations join. Induction gives equal indices.
 
-**Conclusion.** In (a) use p p as eraser. In either case ask the generator for the erasing application with each separated term in the erasable slot. Translate the paths. Reduce all copies except one to the translated Z, fixing a single surrounding context. The remaining copy reduces to that same translated Z. The inserted term has exactly k arguments to its right, irrespective of the form of f. Section 2 at the fixed trailing count bounds the classes of the separated terms, a contradiction.
+**Separation in (a).** Put t₀ = p and tᵢ₊₁ = p tᵢ. If two successor translations join, apply both to T(p). Projection by simulation gives a join of their predecessors. If T(p) joins T(p tᵢ), apply both to x then y. Projection makes x convertible to T(tᵢ) y. Fix y and vary x between two distinct variables, impossible by normality. Again the indices must agree.
+
+**Conclusion.** In (a) take f = p p with no trailing arguments and Z = p. In either case the generator must reach its pattern filled with each closed f tᵢ q₁ … qₖ. Translate these paths. Reduce all copies except one to T(Z), always retaining the same position. This gives one fixed context. The retained application also reduces to T(Z), so the fixed slot corollary bounds the classes of T(tᵢ), a contradiction.
 
 [Simulation](../weak/Compiler.lean#L192-L228) · [Tags](../weak/Signatures.lean#L56-L88) · [Repeated holes](../weak/Signatures.lean#L106-L193) · [K law](../weak/Signatures.lean#L196-L235)
