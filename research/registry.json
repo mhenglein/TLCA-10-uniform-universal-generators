@@ -2956,6 +2956,114 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A071",
+      "title": "Check an ordinary iterate at a protected address",
+      "status": "completed",
+      "path": "research/approaches/A071.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the frame proof and the sparse reader separate from this formal equivalence.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "weak/ClockColors.lean",
+        "weak/ClockBox.lean",
+        "weak/ClockResult.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/dependencies.py",
+        "weak/verify.sh",
+        "results/clock.log",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "A finite list of reset outputs is equivalent to literal recurrence",
+      "status": "established",
+      "path": "research/claims/C071.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the frame proof and the sparse reader separate from this formal equivalence.",
+      "depends_on": [
+        "A071",
+        "C057",
+        "C058",
+        "C070"
+      ],
+      "evidence": [
+        "weak/ClockColors.lean",
+        "weak/ClockBox.lean",
+        "weak/ClockResult.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/dependencies.py",
+        "weak/verify.sh",
+        "results/clock.log",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A072",
+      "title": "Fix the iterator and test return conditions on one branch",
+      "status": "completed",
+      "path": "research/approaches/A072.md",
+      "owner": "mhenglein",
+      "next_step": "Classify recurrence when every open iterate is readable, including the fixed operator.",
+      "depends_on": [
+        "C056",
+        "C061",
+        "C070"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/ClockResult.lean",
+        "weak/ClockColors.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "Fixed-operator recurrence and the halting degree under an unreadability promise",
+      "status": "established",
+      "path": "research/claims/C072.md",
+      "owner": "mhenglein",
+      "next_step": "Classify recurrence when every open iterate is readable, including the fixed operator.",
+      "depends_on": [
+        "A072",
+        "C055",
+        "C056",
+        "C059",
+        "C060",
+        "C061",
+        "C067",
+        "C069",
+        "C070",
+        "C071"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/ClockResult.lean",
+        "weak/ClockColors.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

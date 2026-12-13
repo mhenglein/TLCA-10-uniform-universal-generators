@@ -10,7 +10,7 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). The [exact degrees](research/claims/C028.md) remain open.
 
-**A route to the exact degree.** For ordinary closed SKI terms `D,t`, can infinitely many iterates `Dⁿ t` reach one fixed finite term? [Theorem 20.1](four/four.pdf#page=43) reduces this question to each switch, even without a variable response. Its [degree remains open](research/claims/C070.md). Pairwise conversion alone is insufficient.
+**A route to the exact degree.** For ordinary closed SKI terms `D,t`, can infinitely many iterates `Dⁿ t` reach one fixed finite term? [Theorem 20.1](four/four.pdf#page=43) reduces this question to each switch, even without a variable response. By [Proposition 21.1](four/four.pdf#page=45), we can fix `D` once and vary only `t`. [Lean](weak/ClockResult.lean#L122-L157) checks the key equivalence on reset inputs. The switch reduction is a paper proof. The [degree of this simpler problem](research/claims/C072.md) remains open.
 
 **Exact subfamilies.** The [two-path test](four/four.pdf#page=15) lets a variable survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test across the two switches. The new [paper proof](four/four.pdf#page=17) shows necessity when one choice is a fixed letter and the other cannot reach an idle head after one fresh argument. [With that guarantee](four/four.pdf#page=21) the problem has the degree of halting. A [second promise](four/four.pdf#page=25) gives the same degree when one program resets and the other either exposes a variable, goes dark after finitely many inputs, or satisfies a finiteness condition on its prefixes.
 
@@ -67,4 +67,4 @@ python3 -B experiments/check_live.py
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/spine.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/clock.log) · [Contributing](CONTRIBUTING.md)
