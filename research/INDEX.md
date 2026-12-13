@@ -278,6 +278,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test how the estimate transfers to prefixes saved by a competing program.
 
+- [A069: Preserve the live argument through every head step](../research/approaches/A069.md) (completed)
+  - Owner: mhenglein
+  - Next: Test competitors whose second channel is an arbitrary iterator.
+
+- [A070: Use one ordinary iterator as a clock and a separate slot for the stream](../research/approaches/A070.md) (completed)
+  - Owner: mhenglein
+  - Next: Determine the degree of repeated literal reachability under ordinary iteration.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -496,6 +504,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test how the estimate transfers to prefixes saved by a competing program.
 
+- [C069: A readability criterion for a filtered slot beside a whole live call](../research/claims/C069.md) (established)
+  - Owner: mhenglein
+  - Next: Test competitors whose second channel is an arbitrary iterator.
+
+- [C070: Literal recurrence of ordinary iterates reduces to each switch](../research/claims/C070.md) (established)
+  - Owner: mhenglein
+  - Next: Determine the degree of repeated literal reachability under ordinary iteration.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -521,6 +537,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E063: Replay a two-slot cycle with no self-loops](../experiments/records/E063.md) (completed)
   - Owner: mhenglein
   - Next: Replay after any change to the walk or substitution rule.
+
+- [E069: Replay live prefixes through intermediate head states](../experiments/records/E069.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay if the bracket or the state order changes.
 
 ## Questions
 
