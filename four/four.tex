@@ -3600,10 +3600,12 @@ $\operatorname{Rec}(L,Y)$ holds. Invalid certificates are rejected.
 \begin{theorem}\label{thm:certified}
 $\operatorname{Fix}$ and $\operatorname{Rec}$ have the same
 Turing degree. One is computably enumerable if and only if the
-other is. They are $\Sigma^0_3$-complete under computable many-one
-reductions simultaneously. In the lower bounds for
-$\operatorname{Fix}$ the certificate can always be valid and the
-seed $Y$ can be required never to respond.
+other is. Both lie in $\Sigma^0_3$. Under computable many-one
+reductions, $\operatorname{Fix}$ is $\Sigma^0_3$-hard if and
+only if $\operatorname{Rec}$ is. Whether either is hard at
+this level remains open. In the lower bounds for
+$\operatorname{Fix}$ the certificate can always be valid and
+the seed $Y$ can be required never to respond.
 \end{theorem}
 
 \begin{proof}
@@ -3615,9 +3617,9 @@ need not terminate. We first give a partial transformation.
 \paragraph{Taking a progression.}
 For every $a\ge0$ and $p>0$ recurrence is equivalent to
 recurrence along the progression $W_{a+pk}$. Indeed, among
-the hits of $e$ choose a residue class modulo $p$ with
-infinitely many hits. Shift them forward by the same $r<p$
-to reach the residue of $a$. The new hits reach $D^r e$.
+the hits of $e$ choose a residue $c$ modulo $p$ with
+infinitely many hits. Shift them forward by the same $r$,
+where $0\le r<p$ and $r\equiv a-c\pmod p$. The new hits reach $D^r e$.
 Discard times below $a$. The converse is immediate.
 
 Put $F_0=I$ and $F_{j+1}=S\,(K\,D)\,F_j$. Then
@@ -3628,12 +3630,15 @@ Put $F_0=I$ and $F_{j+1}=S\,(K\,D)\,F_j$. Then
 For the forward implication of the equivalence, color $W_a$
 and all copies of $D$ black, with the auxiliary syntax white.
 Expansion takes only white steps to an entirely black tree.
-The argument of \cref{prop:return} gives a single literal
-reduct of the progression at unbounded times. The reverse
-implication uses the displayed paths.
+As in the proof of \cref{prop:return}, select one colored
+lift of the repeated endpoint at unbounded times. By the square
+of \cref{lem:clock} it has white paths to black reducts of the
+corresponding $W_{a+pk}$. White confluence makes all these
+reducts equal. The reverse implication uses the displayed paths.
 
 \paragraph{The search.}
-Dovetail proofs of $W_a\simeq W_{a+p}$ for all $a\ge0$, $p>0$.
+Dovetail pairs of paths to a common reduct of $W_a$ and
+$W_{a+p}$ for all $a\ge0$, $p>0$.
 Every positive instance supplies such a pair. On finding any
 one, take $F=F_p$ and $u=W_a$. We now have a witness of
 $F\,u\simeq u$. For any such $F,u$ use \cref{eq:clock}
@@ -3642,23 +3647,26 @@ with $D=F$, $t=u$, and take $Y=B\,R$. Then
  Y\steps H\,(F\,u)\,R,\qquad
  L\,Y\steps H\,(F\,(F\,u))\,R.
 \]
-Applying $F$ to the given join inside $H\,\hole\,R$ gives
-the certificate. The partial $S$ after any further inputs
-excludes a response. The reset words for $Y$ are precisely
+Complete the two paths of $\pi$ by applying $F$ to the
+given join inside $H\,\hole\,R$. After any further list of
+fresh inputs, including the empty list, the partial $S$
+of \cref{eq:white} still excludes a response by confluence. The reset words for $Y$ are precisely
 the positive lengths for $B$. By \cref{lem:clock,prop:return},
 $\operatorname{Rec}(L,Y)$ is equivalent to
 $\operatorname{Rec}(F,u)$.
 
 \paragraph{Turing reductions.}
 The halting problem reduces to $\operatorname{Fix}$.
-Take $F=T_e$ from \cref{lem:machine}, $g=[r]\,F\,(r\,r)$
-and $u=g\,g$. Use the known path $u\steps F\,u$ in the
-construction of $Y$ without running the machine. On halting
-$F\steps I$, so all iterates of $F$ on $u$ reach $u$.
-Otherwise each dark copy of $F$ retains its application,
-excluding recurrence. Thus a $\operatorname{Fix}$ oracle
-first decides whether the search halts. If it does, run it
-and ask the resulting question. Otherwise reject. For the
+Use $T_e$ of \cref{lem:machine} and take $g=[r]\,T_e\,(r\,r)$,
+$u=g\,g$. Use $u\steps T_e\,u$ in the construction of $Y$
+with $F=T_e$ without running the machine. On halting
+$T_e\steps I$, so all iterates of $T_e$ on $u$ reach $u$.
+Otherwise each dark copy of $T_e$ retains its application,
+excluding recurrence. Apply this reduction to the program
+performing the search on the given input. Ask a
+$\operatorname{Fix}$ oracle the resulting halting question.
+If the answer is positive, run the search and ask the oracle
+about the pair it produces. Otherwise reject. For the
 enumerability assertion, if $\operatorname{Fix}$ is computably
 enumerable, simply run the partial search followed by its
 semidecision procedure.
@@ -3748,6 +3756,11 @@ it along the path gives $D^n s'\steps q$ with the very same
 endpoint. This cannot happen for unbounded $n$, since $s'$
 is reachable and has only $b-1$ rounds left to $q$.
 \end{proof}
+
+The projection uses the disjoint square of \cref{lem:clock}.
+A contraction inside $z$ can leave two copies under
+$S\,x\,y\,z\to x\,z\,(y\,z)$ or none under $K\,x\,z\to x$.
+Survival alone gives no cycle.
 
 It remains open here whether recurrence always yields a literal
 cycle, or even a cycle with $W_i\simeq y$ in place of
