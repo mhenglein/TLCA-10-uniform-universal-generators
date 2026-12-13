@@ -45,6 +45,15 @@
       ],
       "timeout_seconds": 30,
       "mode": "acceptance"
+    },
+    {
+      "id": "E063",
+      "command": [
+        "{python}",
+        "experiments/check_graph.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "acceptance"
     }
   ]
 }

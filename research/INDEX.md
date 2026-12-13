@@ -254,6 +254,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Recheck the observer representation if the syntax or scope changes.
 
+- [A063: Track which states can reach other slots](../research/approaches/A063.md) (active)
+  - Owner: mhenglein
+  - Next: Check the vector comparison and full boundary at partial blocks.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -448,6 +452,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Formalize the observational preorder before claiming a checked converse.
 
+- [C063: A directed cycle characterizes generation for simultaneous filtered updates](../research/claims/C063.md) (supported)
+  - Owner: mhenglein
+  - Next: Test independent writes and the missing-edge argument under review.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -469,6 +477,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E061: Replay the delayed head paths and finite decoders](../experiments/records/E061.md) (completed)
   - Owner: mhenglein
   - Next: Replay if the bracket, program or abstraction rule changes.
+
+- [E063: Replay a two-slot cycle with no self-loops](../experiments/records/E063.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay after any change to the walk or substitution rule.
 
 ## Questions
 

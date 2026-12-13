@@ -62,3 +62,4 @@
 60. A060 extracts a finite necessary test from returning prefixes. Check preservation of darkness under substitution, varying word lengths, eventual periodicity and failure of the converse.
 61. A061 removes the promise on the filter in A059. Test variable recovery and try to prove a uniform budget at every fixed observation depth. Retain delayed arguments. Replay the fixed head paths separately.
 62. A062 checks the decoder and both encoded switches in Lean. Use head projection on the symbolic update and its first two arguments. Audit the unbounded witness arity, an unreadable example and literal Z. Keep the preorder and the converse separate.
+63. A063 traces a finite vector of simultaneous updates. Prove a cycle criterion with arbitrary closed filters, different side values at every stage, incomplete blocks and both switch arities. Test a two-slot cycle with neither slot readable from itself.

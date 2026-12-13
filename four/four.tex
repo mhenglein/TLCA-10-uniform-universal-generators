@@ -31,8 +31,8 @@ The converse fails in general. A program can store inputs without
 ever exposing a variable. We give a necessary condition on the
 prefixes of such computations, and show that halting hardness
 persists even when the condition holds.
-For a state passed through an arbitrary fixed filter we prove
-an exact test by recovering a variable. The full degrees remain
+With one reset and simultaneous filtered updates, generation
+is equivalent to a directed cycle. The full degrees remain
 between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
 \end{abstract}
 
@@ -2400,6 +2400,230 @@ The reduction $F=T_e$ from \cref{thm:filter} supplies the
 matching lower bound.
 \end{proof}
 
+\subsection{A finite vector of stored values}\label{sec:graph}
+
+When each input can write one slot, a value need not return
+directly to its own slot. It suffices that it can travel around
+a cycle. Fix $m\ge1$ and arbitrary closed ordinary filters
+$F_1,\ldots,F_m$. A vector after a term denotes successive
+applications in index order. With $B$ as above, put
+\begin{equation}\label{eq:vector}
+\begin{aligned}
+ d&=[r,\vec f,\vec s,\vec x]\,
+           r\,r\,\vec f\,(x_1\,(f_1\,\vec s))\cdots(x_m\,(f_m\,\vec s)),\\
+ D&=d\,d\,\vec F,\qquad A=D\,\underbrace{I\cdots I}_{m},
+ \qquad M=E\,(E\,I\,A)\,B .
+\end{aligned}
+\end{equation}
+The brackets are unoptimized. One block of $m$ instructions
+$\vec x$ replaces each state $s_i$ by $x_i\,(F_i\,\vec s)$.
+All instructions use the same old vector.
+
+\begin{definition}
+Draw $j\to i$ if, for some ordinary side arguments $s_a$
+with $a\ne j$, some ordinary expression $J$, and $v$ fresh
+for all of them, we have
+\[
+ J[F_i\,s_1\cdots s_{j-1}\,v\,s_{j+1}\cdots s_m]
+       \steps v\,t_1\cdots t_k,\qquad k\ge0 .
+\]
+Allow open arguments and arbitrary repetitions in $J$.
+\end{definition}
+
+\begin{theorem}\label{thm:graph}
+For \cref{eq:vector}, generation by the literal choice
+$Z\to A\mid B$ or by either switch at $M$ is equivalent to a
+directed cycle, including a loop. This holds for every positive
+hole count. On finite nonempty filter lists the three predicates
+are $\Sigma^0_1$-complete, even for each fixed $m\ge1$.
+\end{theorem}
+
+\begin{proof}[Carrying one value around a cycle]
+For each edge $e=(j,i)$ of a simple cycle, choose a witness.
+As in \cref{eq:readable}, specialize unrelated variables to $I$.
+Write $L_e(q)$ for the vector of its side arguments with
+$K^{k_e}q$ in slot $j$. Then $J_e[F_i\,L_e(q)]\steps q$.
+Let $e'$ be the next edge, starting at $i$. To write
+$L_{e'}(Q\,q)$ for any fixed closed operation $Q$, supply
+\[
+ x_i=[z]\,K^{k_{e'}}(Q\,J_e[z])
+\]
+and put $K$ applied to the next prescribed side value in each
+other slot. Thus consecutive edges may require different side
+values. No two witnesses need to work simultaneously.
+
+For a starting edge $e_0$, let $U$ be the block of constant
+instructions writing $L_{e_0}(q_0)$. Form a word $W$ by taking
+one circuit with $Q=P$ once and $Q=I$ elsewhere, using the
+stream of \cref{thm:register}. It sends $L_{e_0}(q)$ to
+$L_{e_0}(P\,q)$. A final block $V$ uses $[z]\,G\,J_{e_0}[z]$
+at the destination of $e_0$ and $K\,I$ elsewhere. Write
+$R(t)$ for the vector with $t$ there and $I$ elsewhere.
+Writing out the words as successive arguments, take
+\[
+ T=[r,y]\,K\,(r\,r\,(y\,W))\,(y\,V).
+\]
+At each fork one can continue by contracting $K$. To stop,
+choose $B$ in the recursive copy, erasing all its inputs,
+and $A$ in the displayed copy. As every call has an argument,
+all three systems give
+\[
+ T\,T\,(Z\,U)\steps K\,(T\,T\,B)\,(D\,R(t))
+\]
+for every closed $t$. Apply \cref{prop:counts}.
+\end{proof}
+
+\begin{example}
+Take $F_1=[s,t]\,t$ and $F_2=[s,t]\,s\,s$. Neither filter
+can return its own slot, by confluence. Yet the first edge
+$1\to2$ needs just one protecting $K$, and $2\to1$ needs none.
+The two blocks give
+\[
+ (K\,q,I)\ \xrightarrow{(K\,I,P)}\ (I,P\,q)\
+          \xrightarrow{(K,K\,I)}\ (K\,(P\,q),I).
+\]
+Here $(K\,q)\,(K\,q)\to q$. Replacing $F_2$ by $[s,t]\,I$
+leaves just $2\to1$ and rules out generation.
+\end{example}
+
+\begin{lemma}\label{lem:vectorbudget}
+If the graph is acyclic, the bound in \cref{lem:levelbudget}
+holds for the $A$ of \cref{eq:vector}.
+\end{lemma}
+
+\begin{proof}
+Keep the inputs $a_j\preceq_p b_j$, spine bound $c$ and
+common budget for the $b_j$ of that lemma.
+
+\paragraph{Block boundaries.}
+Factor the bracket path on distinct variables by the head
+projection proved before \cref{eq:delayed}. Its endpoint has
+head $r$ and $1+2m$ arguments. The head part must already
+have this spine, with a reduction inside each argument to
+the corresponding final argument. Hence there are fixed
+templates such that
+\[
+\begin{aligned}
+ d\,r\,\vec f\,\vec s\,\vec x&\to_h^* r\,U\,\vec V\,\vec T,\\
+ U&\to_h^* r,\qquad V_i\to_h^* f_i,\qquad
+ T_i\steps x_i\,(f_i\,\vec s).
+\end{aligned}
+\]
+For $U,V_i$ project again, since the variable endpoints have
+no arguments. Substitution preserves each displayed path.
+Every prescribed head contraction still has the same primitive
+with its required arguments until that path ends.
+
+Start the tuple at $(d,\vec F,\vec I)$ and apply
+$(U,\vec V,\vec T)$ simultaneously to the current tuple and
+each new block. Its first $1+m$ components always return
+by head steps to $d,\vec F$, by induction on blocks. A boundary
+is $d$ applied to the tuple and the unused external arguments.
+While more than $c+m$ inputs remain, take the head path for
+one block and restore the newly exposed head to $d$.
+More than $c$ inputs are untouched throughout. Each step can
+therefore be moved to the front of the path to the desired
+endpoint, as for \cref{eq:delayed}. Stop with at most $c+m$
+unused inputs. This is a full boundary even if the actual
+endpoint has used part of the next block.
+
+\paragraph{Comparisons.}
+At levels $l=0,\ldots,p$ use the same initial tuples. Update
+using the $b_j$ in the block and the old first $1+m$ components
+at level $l$. In $U,\vec V$ take all old states at level $l-1$.
+In $T_i$ take state $j$ at level
+\[
+ \lambda(l,i,j)=
+ \begin{cases}
+ l &\text{if } j\to i,\\
+ l-1 &\text{otherwise}.
+ \end{cases}
+\]
+Use $I$ at level $-1$. The first components still reduce to
+$d,\vec F$ at every level.
+
+Induct on the number of blocks at all levels together. For
+each component at level $l$ first replace the old states
+charged at $l-1$, one at a time. In $U,V_i$ the state
+disappears along the displayed path. In $T_i$, fixing every
+other input and using $v$ fresh for them, the result reduces
+to $a\,(F_i\,s_1\cdots v\cdots s_m)$ for the current instruction
+$a$. An observer exposing $v$ would, by confluence and
+composition with $a$ applied to the placeholder, witness the
+missing edge. This applies even if some other slots have
+already changed or share subterms. Thus \cref{lem:gain}
+permits each replacement at level $l$, with no comparison
+needed at $l=0$. Now change the remaining arguments by
+compatibility at $l$. All of them come from the preceding
+block or the given inputs. This proves componentwise
+comparison. If $Y$ is the boundary at level $p$ with the remaining
+$b_j$, the true boundary is $\preceq_p Y$. Its reduct $t$
+therefore satisfies $t\preceq_p Y$.
+
+\paragraph{Finite control.}
+Use the finite pool $P$ of representatives for the $b_j$.
+Put $E_{-1,i}=\{I\}$. In increasing order of $l$ and, within
+each level, in topological order of the vertices, form
+\[
+ E_{l,i}=\{I\}\cup
+ \{a\,(F_i\,u_1\cdots u_m)\mid
+       a\in P,\ u_j\in E_{\lambda(l,i,j),j}\ \text{for all }j\}.
+\]
+Every required set was formed earlier. In this same order
+prove that \emph{at every block index} the approximate state
+root for $(l,i)$ on pool inputs is convertible to a member of
+$E_{l,i}$. At index zero use $I$. At any later index the path
+for $T_i$ reduces the claim to the earlier sets at the previous
+index, with the filter reducing to $F_i$.
+
+Let $E$ be the union of these sets. Include all subtrees of
+$d,F_i,I$ and of the pool terms. Add all subtrees of the
+templates instantiated by $d,\vec F$, states in $E$ and
+instructions in $P$. Finally include all subtrees of
+\[
+ d\,d\,\vec F\,u_1\cdots u_m\,b'_1\cdots b'_r,\qquad
+ u_i\in E,\quad b'_j\in P,\quad 0\le r\le c+m.
+\]
+Induct on the block index for all levels. Subtrees inside old
+inputs, even in discarded copies, are already covered. All
+other subtrees are convertible by congruence to listed
+fragments using the root bounds. This controls the whole
+stopping boundary. Finite control and the passage from pool
+terms to actual $b_j$ in \cref{lem:levelbudget} give the
+required uniform source budget.
+\end{proof}
+
+\begin{proof}[Completion of \cref{thm:graph}]
+On any fresh list perform all full blocks, then substitute
+the remaining inputs into the brackets. At least one bracket
+remains. Each unoptimized abstraction of an application has
+head $S$ with two arguments, and is again an application.
+Thus the result has a persistent partial $S$. Confluence
+excludes a variable response. The reset behaves as before.
+The marker argument completing \cref{thm:readable} uses only
+nonresponse and the bound just proved for the two alternatives.
+It therefore excludes every positive pattern for the literal
+pair. Apply \cref{lem:replace}, unary inclusion and
+\cref{prop:counts} as there.
+
+Enumerate finite cycles and the finitely many response paths
+required for each. For hardness fix $m$ and take
+\[
+ F_1=([w,\vec s]\,w\,s_1)\,T_e,\qquad
+ F_i=[\vec s]\,I\quad (i>1)
+\]
+from \cref{lem:machine}. Halting gives a loop at $1$.
+On divergence, $T_e$ is dark. In any surrounding expression
+mark each $T_e\,v$. Internal reductions preserve the dark
+left child and leave $v$ inside, since a dark function cannot
+consume an argument. An outside redex can copy or erase a
+whole mark but cannot use it as a partial primitive on its
+spine. Induction leaves every occurrence of $v$ inside a
+mark, and no mark has a variable head. Confluence transfers
+the exclusion through the bracket path. Every other tested
+variable disappears on that path, so no edge remains.
+\end{proof}
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -2496,6 +2720,9 @@ For finite controls only, run \texttt{python3 experiments/check\_letters.py}
 \texttt{python3 experiments/check\_filter.py}. Replay the fixed
 head identities in \cref{eq:delayed} with
 \texttt{python3 experiments/check\_depth.py}.
+The vector theorem (\cref{thm:graph}) is on paper.
+Run \texttt{python3 experiments/check\_graph.py} for the
+two-slot example.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.

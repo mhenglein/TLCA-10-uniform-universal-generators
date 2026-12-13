@@ -1,0 +1,1 @@
+{"status": "PASS", "paths": 72, "systems": 3, "distinct_targets": 20, "cycle_length": 2, "summary": "Both transfers, one erasure, partial block and literal endpoints matched."}

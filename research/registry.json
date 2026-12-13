@@ -2501,6 +2501,73 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A063",
+      "title": "Track which states can reach other slots",
+      "status": "active",
+      "path": "research/approaches/A063.md",
+      "owner": "mhenglein",
+      "next_step": "Check the vector comparison and full boundary at partial blocks.",
+      "depends_on": [
+        "C056",
+        "C057",
+        "C061"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_graph.py",
+        "experiments/check_register.py",
+        "experiments/check_letters.py",
+        "results/graph.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C063",
+      "title": "A directed cycle characterizes generation for simultaneous filtered updates",
+      "status": "supported",
+      "path": "research/claims/C063.md",
+      "owner": "mhenglein",
+      "next_step": "Test independent writes and the missing-edge argument under review.",
+      "depends_on": [
+        "A063",
+        "C006",
+        "C030",
+        "C033",
+        "C042",
+        "C056",
+        "C057",
+        "C061"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_graph.py",
+        "experiments/check_register.py",
+        "experiments/check_letters.py",
+        "results/graph.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E063",
+      "title": "Replay a two-slot cycle with no self-loops",
+      "status": "completed",
+      "path": "experiments/records/E063.md",
+      "owner": "mhenglein",
+      "next_step": "Replay after any change to the walk or substitution rule.",
+      "depends_on": [
+        "A063"
+      ],
+      "evidence": [
+        "experiments/check_graph.py",
+        "experiments/check_register.py",
+        "experiments/check_letters.py",
+        "results/graph.json"
+      ],
+      "reviews": []
     }
   ]
 }
