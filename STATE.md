@@ -1,5 +1,7 @@
 # Research state
 
+Each [paper](README.md#papers) has editable LaTeX and a matching PDF. The [build](papers/README.md) also covers the full degree proof and the finite counting argument. [A031](research/approaches/A031.md) tracks the public check.
+
 [Peng settled TLCA 10](sources/README.md). This repository studies shorter proofs and stronger results in weak combinatory logic. The [classification paper](classification/classification.pdf) gives an exact test for finite deterministic presentations. [Clean replay of 79 roots](results/classification.log) · [Reviews](reviews/classification.md).
 
 The [degree paper](degree/degree.pdf) gives matching upper and lower bounds. [Replay of 189 roots](results/degree.log) · [Independent readings](reviews/degree.md).

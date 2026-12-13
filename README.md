@@ -84,4 +84,19 @@ The paper gives a self-contained argument. It keeps Peng's markers and head proj
 
 For both β and βη the answer is yes. For every closed N the [branching generator](lambda/README.md) reaches (λz.M) N and returns to M in one step. It can leave a redex inside N untouched. Reduction order selects the instructions. Run `./lambda/verify.sh` to check the [construction](lambda/Branch.lean) and [comparison theorem](lambda/Check.lean). The [review](reviews/branch.md) explains the dependencies.
 
+## Papers
+
+[Build the papers](papers/README.md) with `DEJAVU_DIR=/path/to/dejavu papers/build.sh`. Each source uses the [shared LaTeX style](papers/tlca.sty).
+
+| Paper | Editable source | Read |
+| --- | --- | --- |
+| The lambda cases | [LaTeX](lambda/branch.tex) | [PDF](lambda/branch.pdf) |
+| A rank proof for SK and SKI | [LaTeX](negative/ranks.tex) | [PDF](negative/ranks.pdf) |
+| Finite factors in weak reduction | [LaTeX](extensions/factors.tex) | [PDF](extensions/factors.pdf) |
+| Deterministic systems | [LaTeX](classification/classification.tex) | [PDF](classification/classification.pdf) |
+| Competing rules | [LaTeX](choice/choice.tex) | [PDF](choice/choice.pdf) |
+| Two-symbol counting proof | [LaTeX](choice/binary.tex) | [PDF](choice/binary.pdf) |
+| Degree of uniform generation | [LaTeX](degree/degree.tex) | [PDF](degree/degree.pdf) |
+| Full degree proof and compiler | [LaTeX](degree/details.tex) | [PDF](degree/details.pdf) |
+
 [Exact problem](research/problem.md) · [Research state](STATE.md) · [Index](research/INDEX.md) · [Sources](sources/README.md) · [Contributing](CONTRIBUTING.md)
