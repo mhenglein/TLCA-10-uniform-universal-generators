@@ -1,4 +1,4 @@
-"""Render the four Markdown sections. Pass a DejaVu 2.37 font directory."""
+"""Pass a DejaVu 2.37 font directory and optionally --extensions."""
 import re
 import sys
 from html import escape
@@ -14,6 +14,9 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 BASE = "https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/614e9ee04da0c1103e9f483a49389c2def6e6d31/negative/"
+EXTENSIONS = sys.argv[2:] == ["--extensions"]
+if EXTENSIONS:
+    BASE = "https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/extensions/"
 W, H = A4
 M = 52
 WIDTH = W - 2*M
@@ -73,16 +76,16 @@ def draw_page(number, blocks):
     note.drawOn(canvas, M, 29)
     canvas.setFillColor(HexColor(GREY))
     canvas.setFont("Sans-Bold", 9)
-    canvas.drawRightString(W-M, 31, f"{number}   /   4")
+    canvas.drawRightString(W-M, 31, f"{number}   /   {len(pages)}")
     canvas.showPage()
 
 
 source = Path("README.md").read_text(encoding="utf-8").strip()
 pages = [part.split("\n\n") for part in source.split("\n\n---\n\n")]
-if len(pages) != 4:
-    raise ValueError("Expected four pages")
-SIZE = 11.25
-canvas = Canvas("ranks.pdf", pagesize=A4, invariant=True)
+if len(pages) != (5 if EXTENSIONS else 4):
+    raise ValueError("Unexpected page count")
+SIZE = 12.0 if EXTENSIONS else 11.25
+canvas = Canvas("factors.pdf" if EXTENSIONS else "ranks.pdf", pagesize=A4, invariant=True)
 canvas.setTitle(pages[0][0][2:])
 canvas.setAuthor("TLCA 10 research notes")
 for index, blocks in enumerate(pages, 1):
