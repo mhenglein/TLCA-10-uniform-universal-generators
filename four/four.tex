@@ -2,7 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
 \begin{document}
-\paperinfo{SKI WITH CHOICE}{5}{11.25}{14.7}
+\paperinfo{SKI WITH CHOICE}{7}{11.25}{14.7}
 
 \footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{Pattern definitions} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{Same source and counts} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{Original two rows}}
 
@@ -12,7 +12,7 @@
 
 \formula{Z → M K | M (K I)\quad or\quad Z x → M K x | M (K I) x}
 
-\textbf{Results.} In either family one hole, repeated holes and every prescribed positive count agree on each input. They are Σ⁰₁-hard and in Σ⁰₃. The exact degree remains open here. Direct generation with no surrounding context is Σ⁰₁-complete. Even when direct generation always fails and M is already idle at the head, there is a subfamily on which both context questions are exactly as hard as halting. Section 5 excludes two distinct identity implementations.
+\textbf{Results.} In either family one hole, repeated holes and every prescribed positive count agree on each input. They are Σ⁰₁-hard and in Σ⁰₃. The exact degree remains open here. Direct generation with no surrounding context is Σ⁰₁-complete. Even when direct generation always fails and M is already idle at the head, there is a subfamily on which both context questions are exactly as hard as halting. Sections 6 and 7 characterize two finite tests and compare the switches on each input.
 
 \textbf{Convention.} Work with finite binary trees. Application associates left. Any redex can contract. The ordinary rules are S a b c → a c (b c), K a b → a and I a → a. A closed target t may contain redexes and Z, even an unapplied unary Z. We seek X and one fixed pattern C with X →* C[t] for every closed t. All distinguished holes receive t. We allow open X and fixed parts. The path is forward, possibly empty, with literal equality at the end. A fixed extra sibling enforces a nontrivial root. The direct test asks for a closed X reaching every t itself.
 
@@ -112,5 +112,52 @@ Choose one hole once. Ask for tⱼ everywhere. Contract the outer K of each othe
 \textbf{Finite images.} Allow those extra pairs when following the address of the chosen hole. An ordinary leaf has at most its own image and g, and Z has just S K g. Every application image combines images of its two children, even in the extra cases. Induction thus gives finitely many images of each fixed sibling. This counts the correspondence before any further reduction of g.
 
 In the image contract the displayed I. Section 4 bounds the resulting marker indices for X′, which may be open, in each of the finitely many ordinary contexts. Their maximum contradicts arbitrary j. The same proof covers the unary row Z x → S K K x | S K g x since each step is nullary choice under application. Lean checks the general nullary result and both switches at g = K I.
+
+\newpage
+
+\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L60-L116}{Two different answers} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L156-L225}{Closed generator} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/HeadChoice.lean\#L228-L307}{Erasure and controls}}
+
+\section*{6. Two finite tests on open terms}
+
+A response of T is a pair (v,n) witnessed by T →* v a₁ … aₙ for a variable v. The arguments can contain anything, even v itself. We may take n = 0. These tests work in any four-letter system supporting the ordinary SKI paths on open arguments.
+
+\textbf{Direct generation holds exactly when some term has two different responses.} For necessity, let G generate all closed terms directly. From G x y, use K or K I to return x or y. Conversely, we first construct an open W that can return either of two distinct variables x and y.
+
+Write Kⁿ t for n wrappers K around t. They discard n arguments. If the responses use distinct variables, replace the first by Kᵐ x and the second by Kⁿ y, where m,n are the respective counts. Substitution preserves paths, even when it replaces occurrences in the arguments as well.
+
+For a common variable with counts m < n, let d = n−m. Replace every variable by Kⁿ I. Append d arguments, first Kᵈ y and then d−1 copies of I. Lastly append x. The shorter response consumes the whole block of d and leaves I x. The longer consumes none of the block. It leaves I applied to Kᵈ y, then d−1 copies of I and x. This returns y. For counts zero and one, the appended arguments are just K y and x.
+
+Replace all remaining variables other than x and y by y. Abstract x and y in that order as λx y. W. This gives a closed D with D a b able to return either a or b. Set
+
+\formula{F = λf. D K (D S (D I (D Z (f f (f f)))))\qquad G = F F.}
+
+Now G can be any leaf or G G. Tree induction gives direct generation.
+
+\textbf{The test in Section 2 holds exactly when some T can expose v and can also lose every occurrence of v.} Indeed b v is such a T. Conversely replace v by Kⁿ x for its response count n and every other variable by K, with x fresh. One path now returns x. The other result is closed. Abstract x to obtain b. No restriction on the head of the closed result is needed.
+
+Direct generation implies this second test by using G x with I and K K. Section 3 separates them. Both tests are Σ⁰₁-complete. Enumerate the finite witnesses. Section 4 gives hardness since halting implies both and divergence excludes even a generator in context.
+
+\newpage
+
+\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L23-L151}{Delayed steps} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Delay.lean\#L154-L229}{Responses} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L12-L98}{Tagged targets} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L100-L161}{Finite cover} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L163-L286}{Comparison}}
+
+\section*{7. What changes if Z must wait?}
+
+\textbf{Theorem.} The two rules for Z give exactly the same responses from each source and agree on both tests in Section 6. For targets, keep Z and remove each ordinary letter that M K or M (K I) can reach by itself. For each X the following are equivalent, allowing different fixed contexts.
+
+\begin{itemize}
+\item With nullary Z, X generates every closed target in a fixed context.
+\item With unary Z, X generates every closed target over the retained letters in a fixed context.
+\end{itemize}
+
+Only targets are restricted. By Section 1 take one hole in the first condition. We prove the second with one hole too. For the reverse implication simulate each unary step by a nullary step under application. Request the desired tree with every removed letter replaced by Z and expand just those Z leaves.
+
+\textbf{Delay.} In a nullary path put a box around each newly chosen alternative. Its image is Z. A box stays ordinary and closed, so internal steps can be ignored. An external step copies or drops whole boxes in its arguments. When a box supplies a proper head prefix of a redex, use the first outside argument to open Z by the unary rule. Replay its internal steps there, then contract the redex. This covers even S, S a and S a b as crossing prefixes. Start with no boxes. A variable head and every prefix containing it survive. An absent variable stays absent. Section 6 gives both test equivalences. Literal paths can differ. At M = I, nullary Z reaches K while unary Z alone cannot move.
+
+\textbf{Protect every leaf.} Request a tree over retained letters with each leaf a replaced by K a Z. No box can cover an entire tag or any larger part containing it. The leaf a stays literal. If K or K a is boxed, open it using its next argument. Reduce each tag to a. Each fixed sibling has only finitely many images, obtained by replacing disjoint subtrees by Z. Thus finitely many one-hole contexts cover the retained trees.
+
+\textbf{One context.} Put e = K Z if K is retained and e = Z Z otherwise. In either case e t →* Z by the unary rules. For the first context P, if X can always reach P[(e t) Z], we are done. Otherwise fix a missed t. For each u request (e t) (e u). It cannot come in P, since erasing e u would give the missed result. In every remaining context erase e t. Replacing each remaining Q by Q[Z (e □)] gives a smaller cover. Induct. The empty cover misses Z.
+
+\textbf{Limit.} Removing two letters gives direct generation. From Z K v u I the choices K, S, I would give u, u I, v I respectively, three distinct responses. Thus differing context answers require exactly one removed letter and failure of both finite tests. Whether context generation forces the second test remains open.
 
 \end{document}
