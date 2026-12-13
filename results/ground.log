@@ -1,0 +1,22 @@
+Python 3.12.5
+test_boundaries (__main__.GroundTest.test_boundaries) ... ok
+test_deterministic (__main__.GroundTest.test_deterministic) ... ok
+test_exact_profiles (__main__.GroundTest.test_exact_profiles) ... ok
+test_returned_patterns (__main__.GroundTest.test_returned_patterns) ... ok
+test_separations (__main__.GroundTest.test_separations) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.736s
+
+OK
+{
+  "bare": null,
+  "single": null,
+  "uniform": {
+    "source": 0,
+    "pattern": [
+      null,
+      null
+    ]
+  }
+}
