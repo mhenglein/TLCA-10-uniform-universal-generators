@@ -2054,8 +2054,10 @@ and a finite reduction
 \begin{equation}\label{eq:readable}
              J[F\,v]\steps v\,t_1\cdots t_m,\qquad m\ge 0 .
 \end{equation}
-The $t_i$ are unrestricted. Other free variables in $J$ may be
-replaced by $I$ throughout.
+The $t_i$ are unrestricted. We quantify over open $J$. Given a
+witness we can close its other variables by substituting $I$
+throughout the path. Each weak step persists and the head $v$
+and its arity are unchanged.
 \end{definition}
 
 \begin{theorem}\label{thm:readable}
@@ -2106,7 +2108,8 @@ Write $X\preceq_0 Y$ if for all ordinary $J$ and $n\ge 0$,
 \]
 For $X\preceq_{p+1}Y$ require $X\preceq_p Y$ and the following
 two observations for every $J$ and every $J[X]\steps t$.
-The paths from $J[Y]$ may be different.
+Each observation requires one path from $J[Y]$ matching all
+its components together. The two paths may differ.
 \begin{enumerate}
 \item If $t$ is an atom, reach that atom. If $t=t_1\,t_2$,
 reach $u_1\,u_2$ with $t_i\preceq_p u_i$ for both children.
@@ -2116,9 +2119,12 @@ $a\,u_1\cdots u_k$ with $t_i\preceq_p u_i$ for all $i$.
 \end{definition}
 
 The relations are preorders by induction on $p$, composing
-matches separately for each observation. Composing expressions
-$J$ proves compatibility, so we may change several inputs one
-at a time. Reducing the left side preserves comparison since we can first
+matches separately for each observation. For transitivity,
+use the entire matching reduct from the first comparison as
+the query for the second. Compose the component comparisons
+one level lower. Composing expressions $J$ proves compatibility.
+Thus in a template change all copies of one input at once with
+the other inputs fixed, then use transitivity to change the next. Reducing the left side preserves comparison since we can first
 perform that reduction in every copy. At a sufficiently high
 fixed level every prescribed finite tree reached on the left
 can be reached exactly on the right, by induction on its height
@@ -2145,8 +2151,10 @@ at the start and survives copying, erasure and internal steps.
 When enlarging a mark, first replay the recorded paths at its
 disjoint inner sites and then perform the crossing contraction.
 
-No mark meets the outer spine of $a$, by hypothesis. If the
-concrete result is $K^n I$, there can be no mark anywhere.
+Only marks surviving at the final symbolic endpoint $a$ matter.
+An erasure leaves no mark. Each surviving copy is considered
+separately. No mark meets the outer spine of $a$, by hypothesis.
+If the concrete result is $K^n I$, no mark survives at all.
 Indeed follow the right children of the chain to the first
 affected suffix. A mark there, or at its function child,
 gives a $v$ head after supplying one $I$ for each preceding
@@ -2178,13 +2186,16 @@ or to an expression reducing to a term free of $v$.
 Use $\to_h$ for the step contracting the primitive on the outer
 spine with its required arguments. If a path contains such a
 step, its first one can be moved to the start. All earlier steps
-were inside arguments. Contract first, then replay the earlier
-steps in each surviving copy, including the trailing arguments.
+were inside arguments. For $I$ restore the path in its input. For $K$ restore only
+the first input path. For $S$ restore the first two paths and
+the third in each of the two copies. These paths can all be
+made under application without firing a newly exposed redex.
+In each case replay every trailing argument path as well.
 In particular, a path to an endpoint of smaller spine length
 must use this step and can start with it.
 
 On distinct variables take the following fixed computation,
-where a superscript counts head steps:
+with superscripts counting head steps.
 \begin{equation}\label{eq:delayed}
  \begin{aligned}
  d\,r\,f\,s\,x &\to_h^{160} r\,U\,V\,T,\\
@@ -2192,8 +2203,28 @@ where a superscript counts head steps:
  T\steps x\,(f\,s).
  \end{aligned}
 \end{equation}
-This defines three ordinary expressions $U,V,T$ of the four
-inputs. To reproduce the counts, expand the brackets as in
+Only existence of the three delayed arguments and the indicated
+paths is needed. Here is a proof independent of the counts.
+Every reduction factors into head steps followed by reductions
+inside the arguments of one fixed spine. To see this, allow a
+parallel step to contract a set of disjoint redexes, possibly
+empty. One parallel step factors into head steps followed by a
+parallel step inside the arguments. If the head redex is selected, contract it first and replay the
+selected steps in the trailing arguments. Otherwise the spine
+does not change. This proves the assertion for disjoint steps.
+
+To compose with a later head step, commute that head step left
+over the parallel argument step. Its residual argument steps
+may now include a head step. They are still disjoint, even when
+the third argument of $S$ is copied. Factor them as above and
+iterate along the later head path. Induction on the number of
+parallel steps, factoring the suffix first, gives the stated
+factorization for any reduction. Apply it to the bracket path
+ending at $r\,r\,f\,(x\,(f\,s))$. This supplies $U,V,T$ and
+their reductions. Factor the reductions of $U,V$ again. A
+variable alone has no argument positions, so head steps suffice.
+
+To reproduce the counts, expand the brackets as in
 Section~2 and write each tree as head and argument list.
 Repeatedly replace $S$ with first arguments $a,b,c$ by
 $a\,c\,(b\,c)$, $K$ with $a,b$ by $a$, or $I$ with $a$ by $a$,
@@ -2252,18 +2283,34 @@ Use the level $p$ approximation at the stopping boundary and the
 $b_j$ for the remaining inputs, calling the result $Y$. The true
 boundary compares to $Y$, hence so does its reduct $t$.
 
-For the budget, first form the same approximation with each $b_j$
-replaced by its representative from the common finite pool.
-Over this alphabet the state roots have only finitely many
-conversion classes at each fixed level. At level zero an update
-reduces to $b_j\,(F\,I)$ with the representative in place of
-$b_j$. At a higher level it uses a state one level lower instead
-of $I$. Include the initial state. In addition the first two
-roots always reduce to $d,F$. Every subtree is from the starting
-terms, the pool, or a subexpression of a fixed update with these
-finitely many classes substituted. This follows by induction on
-the number of updates, including subtrees inside earlier copies.
-Only a bounded suffix remains. Finite control in
+For the budget, replace $b_j$ by its representative in the
+common finite pool $P$. Define finite sets of terms by
+\[
+   E_{-1}=\{I\},\qquad
+   E_l=\{I\}\cup\{a\,(F\,u)\mid a\in P,\ u\in E_{l-1}\}
+                  \quad(0\le l\le p).
+\]
+Every state root at level $l$ is convertible to a member of
+$E_l$, by induction on $l$ using \cref{eq:delayed}. The first
+two roots always reduce to $d,F$.
+
+For the control list take all subtrees of $d,F,I$ and the pool
+terms. Add every subexpression of $U,V,T$ instantiated by
+$d,F,u,a$, where $u$ ranges over all the $E_l$ including
+$E_{-1}$ and $a$ ranges over $P$. Finally add all subtrees of
+\[
+ d\,d\,F\,u\,a_1'\cdots a_j',
+ \qquad u\in E_p,\quad a_i'\in P,\quad 0\le j\le c+1 .
+\]
+Induct on the update index at all levels simultaneously.
+Subtrees inside the substituted inputs were covered at the
+preceding index or come from the pool or $I$. This includes
+all copies retained in discarded positions. Every other subtree
+is an instance of a template subexpression and is convertible
+to a listed term by congruence and the root bounds. The last
+part of the list covers the boundary with its at most $c+1$
+unused external arguments. The internal histories can have
+unbounded size. Finite control in
 \cref{thm:prefix} now gives a uniform source budget. As in its
 proof, reduce each pool representative to its join with $b_j$
 in every copy, then prepend the cheap paths from $b_j$. This
@@ -2295,7 +2342,15 @@ satisfy
  P\mathrel{\mathcal R}C[N_n],\qquad P\preceq_p Y,\qquad
  Y\text{ has source budget } b
 \]
-for some $P,Y$. Follow the address to the marker. At a
+for some $P,Y$. Write $D$ for the hole depth. Reserve $e$
+levels sufficient for all fixed sibling images, $K\,K$ and the
+individual arguments on the spine of $W$. Put
+$p=e+2D+1$. When $D>0$ and the root clause of $\mathcal R$
+is required to be structural, we prove the same assertion with
+$p-1$ levels. Induct on $D$, proving this structural case first
+at each positive depth.
+
+Follow the address to the marker. At a
 structural application, perform the indicated reductions on
 the left and match both children on the right, losing one level.
 Each fixed sibling has an ordinary image in a finite list by
@@ -2306,32 +2361,35 @@ only level zero. The result has fixed sibling exits and exit $K$.
 The uniform factor bound permits only finitely many classes of
 $K^n I$, which are distinct normal forms.
 
-At the first frame use the whole-spine observation on
-$W\,a_1\cdots a_k$. Reach the fixed initial arguments of $W$
-exactly, retaining
-$W\,b_1\cdots b_k$ with $a_j\preceq_l b_j$ at the remaining
-level $l$. The selection $H\,H\,(K\,I\,b_j)$ of
+At the first frame, after $i$ structural edges, $i<D$.
+Write $W=w\,u_1\cdots u_m$ with $w$ an atom. Use the
+whole-spine observation on $W\,a_1\cdots a_k$ to reach
+$w\,u_1'\cdots u_m'\,b_1\cdots b_k$ in the matched subtree,
+with $u_j\preceq_l u_j'$ and $a_j\preceq_l b_j$ at the
+remaining level $l$. Since $l\ge e$, reduce each $u_j'$ to
+$u_j$ independently. This gives the literal prefix $W$. The selection $H\,H\,(K\,I\,b_j)$ of
 \cref{thm:prefix} gives a common source budget for every $b_j$,
 using the matched path and sibling exits.
 
-Open the original frame with symbolic reduct $Q$. Substitute
-the $a_j$ for its formal arguments, obtaining $t$. This is an
+Open the original frame with symbolic reduct $Q$. Form
+$t=Q[a_j/x_j]$ by simultaneous substitution. The $k$ inputs
+were supplied before reducing to $Q$, so no arguments are
+appended in this step. This $t$ is an
 ordinary reduct of the chosen program on the $a_j$. No mark
 meets the outer spine, so its length agrees with that of the
 concrete subtree and has a uniform bound $c$. The mark witnesses
 give $\mathcal R$ from $t$ to this subtree with a structural
 root. By \cref{lem:levelbudget}, $t\preceq_l Y'$ for a new
 source $Y'$ of uniformly bounded budget. Restart the argument
-at this structural root.
-
-Explicitly, let $D$ be the hole depth. Reserve $e$ levels
-sufficient for all fixed sibling images, $K\,K$ and the
-initial arguments of $W$. There are at most $D$ structural
-edges and $D$ frames, since each opening forces a structural
-root before any further frame and the marker is free of frames.
-The initial level $e+2D+1$ suffices, including the last split.
-There are only boundedly many budget increases. This proves the
-assertion. A generator would satisfy it for every $n$ with
+at this structural root, discarding the outer context already
+traversed. In the structural case $i\ge1$ and
+$l=e+2D-i-1\ge e+2(D-i)$, enough for the structural case
+at the smaller depth $D-i$. In the unrestricted case there
+is one more level, and $i=0$ is allowed since the structural
+case at depth $D$ is already proved. Each new budget is
+uniform, and only finitely many restart positions and levels
+are possible. At $D=0$ only the final marker split was needed.
+This proves the assertion. A generator would satisfy it for every $n$ with
 $Y=P$ the fixed ordinary image of its source, a contradiction.
 
 As in \cref{thm:filter}, \cref{lem:replace} transfers the
@@ -2350,8 +2408,9 @@ and replays the export in Lean and Nanoda. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
 covers the earlier roots. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/four-axioms.txt}{first stream audit}
-adds thirty roots. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/four-axioms.txt}{present audit}
-adds 55 more, bringing the combined count to 411. The union is
+adds thirty roots. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/four-axioms.txt}{register audit}
+adds 55 more and the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/four-axioms.txt}{filter audit}
+adds 22, bringing the combined count to 433. The union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -2403,13 +2462,27 @@ and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 The latter uses a list of distinct variables at every arity.
 This verification avoids the full frame relation.
 
+\paragraph{Arbitrary filters.}
+For \cref{thm:readable}, the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/Filtered.lean\#L12-L24}{probe}
+uses a closed ordinary function for $J$. Abstraction allows a
+repeated placeholder. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/Filtered.lean\#L49-L76}{decoder} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/Filtered.lean\#L138-L227}{stream construction}
+prove sufficiency for both encoded switches, including a
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/Filtered.lean\#L229-L233}{bare $Z$} control.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/Filtered.lean\#L89-L108}{delayed arguments} follow from
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/HeadBound.lean\#L30-L44}{head projection}
+without the step counts. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/Filtered.lean\#L110-L136}{negative control} excludes reading
+through $K\,I$. The general necessity argument, the literal
+pair and the degree calculation are on paper.
+
 \paragraph{Paper proofs.} The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{one-pattern lemma}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{thirteen-query argument}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{one-live-alternative obstruction} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
 These proofs and
-\cref{thm:copies,cor:hidden,sec:common,sec:frames,lem:unbounded,sec:prefix,sec:filterdepth}
+\cref{thm:copies,cor:hidden,sec:common,sec:frames,lem:unbounded,sec:prefix}
 are on paper. We use the checked \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/BoundsExt.lean\#L168-L186}{slot bound}
 and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Factors.lean\#L143-L152}{uniform factor bound},
 together with \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Controlled.lean\#L108-L115}{finite control}
