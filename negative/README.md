@@ -21,17 +21,19 @@ A step is **cheap at b** if its redex has the same rule as some redex of at most
 
 with both remaining vertical paths cheap at b. Mark the original redex. Commute its disjoint copies past the next horizontal step. Identical steps cancel. An inner step changes an argument of a marked redex and is copied or erased on the bottom. An outer step transports the marks in its arguments, possibly twice or zero times. A proper overlap outside an argument is impossible because every shorter prefix of a rule is unsaturated. This proves the claim by iteration. The same cases give a diamond for simultaneous disjoint contractions, by processing each outermost contraction and its disjoint inner ones. Tiling finite paths gives confluence.
 
+The argument never assigns the old budget to a new redex. For example, after S a b c contracts, a marked redex in c occurs in both a c and b c with unchanged arguments. A newly formed redex at a c receives no mark.
+
 A **rank** f assigns natural numbers to terms. It never increases along a step. For every budget b there is a threshold L such that a cheap step preserves f whenever the source value exceeds L. For the first rank give T value i+1 if T ↠ Pᵢ and 0 otherwise. The Pᵢ are distinct normal forms, so confluence makes this well defined and invariant.
 
 ## 2. Observe one argument position
 
-Fix a rank f and a natural number k. Run the deterministic head computation. Write the term as its head symbol followed by its list of arguments. If the head has enough arguments, consume the required initial block and continue. Otherwise stop. Record a number whenever a step leaves at most k arguments unconsumed. Record the largest f-value of the arguments consumed by that step.
+Fix a rank f and a natural number k. Run the deterministic head computation. Write the term as its head symbol followed by its list of arguments. If the head has enough arguments, consume the required initial block and continue. Otherwise stop. Record a number whenever the original list has at most k entries after the consumed block. Count that suffix before flattening the result of the contraction. Record the largest f-value of the arguments consumed by that step.
 
 If there are finitely many recorded steps, also record the f-value of the argument with exactly k arguments to its right if that slot is present after the last recorded step. With no recorded step use the initial state. This final argument stays there, since any further head step leaves more than k arguments unconsumed. If the slot is absent there can be no further step. Call the resulting finite or infinite word W(T). Use zero as the first value of the empty word.
 
 **Projection.** For any path X ↠ Y, the positions of W(Y) embed in order into those of W(X), with each target value at most its matched source value. For paths cheap at b, one threshold depending only on f and b suffices for this very embedding to match all entries above the threshold bijectively, with equal values.
 
-It suffices to consider a single step. Follow the head computation of X, marking copies of that step. The state on the Y side is obtained by contracting all current marks. If the head redex is marked, take the step on the X side alone. Otherwise all marks lie inside arguments, so the heads and list lengths agree. Take the step on both sides, transporting the marks. A run of skipped steps is finite because each removes one mark without copying another. This aligns the two computations even at termination. Each skipped step consumes arguments of a literal copy of the original redex, since a head step never enters a marked redex.
+It suffices to consider a single step. Follow the head computation of X, marking copies of that step. The state on the Y side is obtained by contracting all current marks. If the head redex is marked, take the step on the X side alone. Otherwise all marks lie inside arguments, so the heads and list lengths agree. Take the step on both sides, transporting the marks. A run of skipped steps is finite because each removes one mark without copying another. A matched S step may duplicate marks. The claim about decreasing their number applies only to consecutive skips. A newly created head redex has no mark, so it is matched unless a marked redex is exposed at the head instead. This aligns the two computations even at termination. Each skipped step consumes arguments of a literal copy of the original redex, since a head step never enters a marked redex.
 
 For the final slot, align the states just after the last recorded target step, skipping any marked head redexes first. In the absence of a recorded target step start at the beginning. If the target stops, the aligned source stops too. Otherwise the target always leaves the slot untouched. At alignment no mark spans that slot. While it waits, marks inside it stay inside, and marks in the prefix stay in the prefix. Thus a skipped redex cannot consume it either. This matches the final entries, including for infinite runs. Infinitely many recorded target steps already have infinitely many matches.
 
@@ -39,15 +41,17 @@ At a matched step, corresponding arguments differ by contractions of disjoint ma
 
 ## 3. The first value on a detour
 
+[Lean proof of the order argument](../trace/Rigidity.lean). It encodes labels by their successors, reserving zero for unused positions.
+
 Fix X and b. Consider all paths
 
     X ↠ V ↠ R     with     U ↠ R cheaply at b,   size(U) ≤ b.
 
 **Claim.** The first values of W(V) are bounded. There is no budget on the path through V.
 
-There are finitely many U. Fix one with a witness. Project along that one witness and the cheap path. Above a fixed threshold H, the words of X and U agree after deleting entries at most H. Thus the same holds for X and every allowed R for this U, since U ↠ R is cheap. Choose H large enough for both comparisons.
+There are finitely many U. Fix U with a witness X ↠ R₀ and a cheap path U ↠ R₀. Project along those two paths. Above a fixed threshold H, the words of X and U agree after deleting entries at most H. Thus the same holds for X and every allowed R for this U, since U ↠ R is cheap. Choose H large enough for both comparisons.
 
-If W(X) is bounded, projection suffices. Otherwise the common filtered word is unbounded. Project along the actual path through V. Above H this gives an increasing injection of the common word's positions into themselves, factoring through the filtered positions of V. This injection fixes an unbounded set of positions. Indeed the actual path has some finite budget, so above an even higher threshold it induces an order isomorphism of the same subsequence with itself. Each position of that subsequence is fixed, by its ordinal position there.
+If all entries of W(X) are bounded, projection suffices. Otherwise the common filtered word is unbounded. Project along the actual path through V. Above H this gives an increasing injection of the common word's positions into themselves, factoring through the filtered positions of V. This injection fixes an unbounded set of positions. Indeed the actual path has some finite budget, so above an even higher threshold it induces an order isomorphism of the same subsequence with itself. Each position of that subsequence is fixed, by its ordinal position there.
 
 An increasing injection of natural numbers fixing arbitrarily late positions is the identity. Every initial segment ending at a fixed point maps bijectively to itself. Thus both factors are bijections on the filtered positions. For the map into X this follows from surjectivity of the composite, and then injectivity gives it for the other factor. The intermediate labels lie between equal endpoint labels. So the first value of W(V) is at most H or is the first value of that common filtered word. This proves the claim.
 
@@ -70,7 +74,7 @@ Induct on the number of right turns from the root to the hole. We construct a ra
 
 If there is no right turn, C[mᵢ] is mᵢ followed by k arguments. Use the first rank and this k. The first head step consumes Pᵢ and leaves k arguments, so its label is at least i+1.
 
-Otherwise split at the first right turn. The term is A (D[mᵢ]) followed by k arguments. Apply induction to D and use the resulting rank with this k. Until the first recorded step, D[mᵢ] stays literally in the observed slot. That step must consume it. If there is no such step, the final entry records it. Either way the first value tends to infinity.
+Otherwise split at the first right turn. The term is A (D[mᵢ]) followed by k arguments. Apply induction to D and use the resulting rank with this k. An unrecorded step leaves a suffix of at least k+1 original arguments. This suffix includes D[mᵢ] unchanged, in the same position counted from the right. A recorded step leaves a suffix of at most k, so the first such step consumes D[mᵢ], even if it then erases or copies it. If there is no such step, the final entry records it. Either way the first value tends to infinity.
 
 In both cases Section 4 applies with R = C[K]. This completes the induction. Every reduct of X has rank at most the rank of X, proving the theorem.
 

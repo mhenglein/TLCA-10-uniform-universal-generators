@@ -9,8 +9,13 @@
       "owner": "mhenglein",
       "next_step": "Use C001 as the comparison point for the weak cases.",
       "depends_on": [],
-      "evidence": ["lambda/README.md", "lambda/Branch.lean"],
-      "reviews": ["reviews/branch.md"]
+      "evidence": [
+        "lambda/README.md",
+        "lambda/Branch.lean"
+      ],
+      "reviews": [
+        "reviews/branch.md"
+      ]
     },
     {
       "id": "C001",
@@ -19,9 +24,83 @@
       "path": "research/claims/C001.md",
       "owner": "mhenglein",
       "next_step": "Keep the proof pinned when comparing alternative constructions.",
-      "depends_on": ["A001"],
-      "evidence": ["lambda/Branch.lean", "lambda/Check.lean", "results/branch.log"],
-      "reviews": ["reviews/branch.md"]
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "lambda/Branch.lean",
+        "lambda/Check.lean",
+        "results/branch.log"
+      ],
+      "reviews": [
+        "reviews/branch.md"
+      ]
+    },
+    {
+      "id": "A002",
+      "title": "Transport ranks through cheap contractions",
+      "status": "active",
+      "path": "research/approaches/A002.md",
+      "owner": "mhenglein",
+      "next_step": "Check the rank lift and waiting arguments against weak SKI.",
+      "depends_on": [],
+      "evidence": [
+        "negative/README.md"
+      ],
+      "reviews": [
+        "reviews/weak-ranks.md"
+      ]
+    },
+    {
+      "id": "C002",
+      "title": "A rank tending to infinity in each fixed context",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "mhenglein",
+      "next_step": "Verify the projection and context proof in Lean.",
+      "depends_on": [
+        "A002",
+        "C003"
+      ],
+      "evidence": [
+        "negative/README.md"
+      ],
+      "reviews": [
+        "reviews/weak-ranks.md"
+      ]
+    },
+    {
+      "id": "A003",
+      "title": "Filtered trace rigidity",
+      "status": "completed",
+      "path": "research/approaches/A003.md",
+      "owner": "mhenglein",
+      "next_step": "Apply the word bound to weak reduction.",
+      "depends_on": [],
+      "evidence": [
+        "trace/Rigidity.lean"
+      ],
+      "reviews": [
+        "reviews/trace-order.md"
+      ]
+    },
+    {
+      "id": "C003",
+      "title": "Bounded first positive label on projected detours",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "mhenglein",
+      "next_step": "Check the mapping from terms to traces.",
+      "depends_on": [
+        "A003"
+      ],
+      "evidence": [
+        "trace/Rigidity.lean",
+        "trace/audit.log"
+      ],
+      "reviews": [
+        "reviews/trace-order.md"
+      ]
     }
   ]
 }

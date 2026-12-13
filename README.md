@@ -6,7 +6,7 @@ Can one term reduce to a fixed expression containing any closed term you choose?
 | --- | --- | --- |
 | Lambda β | Yes | [A generator with three stack operations](lambda/README.md) |
 | Lambda βη | Yes | The same generator and reduction paths |
-| Weak SK and SKI | No | [Research on a shorter obstruction](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/2) |
+| Weak SK and SKI | No | [A candidate rank proof](negative/README.md) and [a checked order lemma](trace/README.md) |
 
 For every closed N the generator reaches (λz.M) N and returns to M in one step. It can leave a redex inside N untouched. It chooses instructions by reduction order, without encoding or interpreting an instruction list.
 
