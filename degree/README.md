@@ -20,7 +20,7 @@ A certificate d lists addresses and rule numbers. Execute it and compare trees. 
 
 [Statman’s question](https://tlca.di.unito.it/opltlca/problem10.pdf) inspired this variant. [Peng, p. 2, Theorem 1.3](https://hexagonmath.org/pdf/2612.01327v1#page=2) ruled out generators for weak SK and SKI and gave one for lambda β and βη. Lean checks the program-to-table equivalences and the varying row. The coding, controller construction and hierarchy arguments are ordinary proofs.
 
-[Full proof and compiler](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/c9932f04a4ae92ea3840c1ebec95ba51c4ac7707/degree/details.md)  ·  [Finite systems and holes](../weak/Choice.lean#L8-L50)  ·  [Main equivalences](../weak/RowResult.lean#L41-L96)
+[Full proof and compiler](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/01ffc284ea31ea9f141210b7bfbfd236555f08eb/degree/details.md)  ·  [Finite systems and holes](../weak/Choice.lean#L8-L50)  ·  [Main equivalences](../weak/RowResult.lean#L41-L96)
 
 ---
 
