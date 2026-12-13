@@ -165,3 +165,15 @@ Rebuilt `papers/build.sh extensions/factors` from a clean clone and from the ext
 | [LaTeX](../extensions/factors.tex) | `5276acf4bbb4400fc967b09f4b585441f76548ccc4ba6964369574d3a52744e3` |
 | [PDF](../extensions/factors.pdf) | `f3f5dce1e1cbefee8e4c78c5c9db5018ce415ee99b875452ae1c4c45b77d3cfa` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `6e69171990fd21b0d1de2cdaddb1cb457b3c213501ee30dc010c57dc4c0c5ca8` |
+
+## Live calls and ordinary iteration, 13 December 2026
+
+Compared [a48021f](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/four/four.tex) and [3c981b8](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3c981b811b0d9d1384dd5e96a6aad90316126d2a/four/four.tex). The abstract adds the two new statements. The body of §§1–18 is unchanged. Sections 19–20 give the proofs, examples and limits. The verification section moves to §21 and records the 39 additional roots, paper-only arguments and finite tests. All former theorem destinations in the reading guide were checked, including the link to verification, now p. 45. Authorship, scope, references and existing proof links are retained. [Readings](four.md).
+
+`papers/build.sh four/four` reproduced the committed PDF byte for byte in a clean clone and an extracted standalone archive. Rebuilding the archive with `python3.12 -B papers/package.py` changed no bytes. Only the working paper source differs inside the package from a48021f. Inspected the 47 rendered pages, in particular the delayed applications, aligned bracket and page transitions. No significant warnings, missing glyphs, unresolved references, undefined citations or overflow. Across the ten papers the checks covered 102 A4 pages, 264 link destinations counted by paper, 90 here, 121 pinned paths and 105 line ranges. No old external target was lost.
+
+| File at 3c981b8 | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `4a0419a1292e740953e99d87941cc2f25857b2df9177edd765f094752b43850f` |
+| [PDF](../four/four.pdf) | `e95815be59ae8dff330564bf919619a8926d847c838e48c86e41b0afe20a85a2` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `684bcee2efba1a712af5454f78d8e9f2f04e60e74235b996914a070b9c83a822` |

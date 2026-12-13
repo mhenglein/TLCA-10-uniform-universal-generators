@@ -2824,6 +2824,138 @@
       "reviews": [
         "reviews/factors.md"
       ]
+    },
+    {
+      "id": "A069",
+      "title": "Preserve the live argument through every head step",
+      "status": "completed",
+      "path": "research/approaches/A069.md",
+      "owner": "mhenglein",
+      "next_step": "Test competitors whose second channel is an arbitrary iterator.",
+      "depends_on": [
+        "C055",
+        "C056",
+        "C061",
+        "C065",
+        "C067"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_live.py",
+        "experiments/check_spines.py",
+        "results/live.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "A readability criterion for a filtered slot beside a whole live call",
+      "status": "established",
+      "path": "research/claims/C069.md",
+      "owner": "mhenglein",
+      "next_step": "Test competitors whose second channel is an arbitrary iterator.",
+      "depends_on": [
+        "A069",
+        "C033",
+        "C042",
+        "C052",
+        "C055",
+        "C056",
+        "C057",
+        "C059",
+        "C061",
+        "C065",
+        "C067"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_live.py",
+        "experiments/check_spines.py",
+        "results/live.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "E069",
+      "title": "Replay live prefixes through intermediate head states",
+      "status": "completed",
+      "path": "experiments/records/E069.md",
+      "owner": "mhenglein",
+      "next_step": "Replay if the bracket or the state order changes.",
+      "depends_on": [
+        "A069"
+      ],
+      "evidence": [
+        "experiments/check_live.py",
+        "experiments/check_spines.py",
+        "results/live.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A070",
+      "title": "Use one ordinary iterator as a clock and a separate slot for the stream",
+      "status": "completed",
+      "path": "research/approaches/A070.md",
+      "owner": "mhenglein",
+      "next_step": "Determine the degree of repeated literal reachability under ordinary iteration.",
+      "depends_on": [
+        "C033",
+        "C042",
+        "C055",
+        "C056",
+        "C057",
+        "C067"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "choice/choice.tex",
+        "weak/SpineSource.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "Literal recurrence of ordinary iterates reduces to each switch",
+      "status": "established",
+      "path": "research/claims/C070.md",
+      "owner": "mhenglein",
+      "next_step": "Determine the degree of repeated literal reachability under ordinary iteration.",
+      "depends_on": [
+        "A070",
+        "C030",
+        "C033",
+        "C042",
+        "C055",
+        "C056",
+        "C057",
+        "C067",
+        "C069"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "choice/choice.tex",
+        "weak/SpineSource.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

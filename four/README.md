@@ -22,10 +22,14 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 
 [Proposition 16.6](four.pdf#page=27) extracts a [finite necessary test](../research/claims/C060.md). It forces eventual periodicity of the idle head shapes of one choice when neither exposes a variable. Theorem 16.4 refutes sufficiency.
 
-[Theorem 17.2](four.pdf#page=28) removes the restriction on the filter in Theorem 16.4. The [proof](../research/claims/C061.md) uses a comparison that preserves arbitrarily long K chains even at level zero. [Replay of the three fixed head paths](../experiments/records/E061.md). [Lean decoder](../weak/Filtered.lean#L65-L76) · [Generation](../weak/Filtered.lean#L208-L233) · [Verification scope](four.pdf#page=39).
+[Theorem 17.2](four.pdf#page=28) removes the restriction on the filter in Theorem 16.4. The [proof](../research/claims/C061.md) uses a comparison that preserves arbitrarily long K chains even at level zero. [Replay of the three fixed head paths](../experiments/records/E061.md). [Lean decoder](../weak/Filtered.lean#L65-L76) · [Generation](../weak/Filtered.lean#L208-L233) · [Verification scope](four.pdf#page=45).
 
 [Section 17.4](four.pdf#page=32) allows any finite positive number of stored values. Each slot has its own write instruction and sees a filter of the old vector. [Theorem 17.8](four.pdf#page=33) gives an exact cycle test and the halting degree. [Paper proof](../research/claims/C063.md) · [Two-slot example](../experiments/records/E063.md)
 
 [Section 18.1](four.pdf#page=35) compares how late inputs are used. [Theorem 18.3](four.pdf#page=36) gives the halting degree under a promise on the first one or two inputs of a nonresponding competitor. [Proof and examples](../research/claims/C064.md). The promise does not require darkness after any finite number of inputs.
 
 [Theorem 18.5](four.pdf#page=37) pairs any responding ordinary program with a second one that saves its entire call and independently stores the output. The two-path test always fails on this family. [Corollary 18.7](four.pdf#page=39) gives a halting lower bound even with this failure and just one removable letter. [Alternative projection proof](../research/claims/C065.md) · [Lean scope](../research/claims/C066.md) · [Response and machine theorems](../weak/SavedResult.lean#L18-L72) · [Replay](../results/saved.log)
+
+[Theorem 19.1](four.pdf#page=40) gives the exact halting degree for a live call saved beside a filtered slot, for each fixed ordinary program that reaches the reset on a nonempty word. [C069](../research/claims/C069.md) gives the proof. [E069](../experiments/records/E069.md) checks 36 head paths and the marker example.
+
+[Theorem 20.1](four.pdf#page=43) reduces the repeated reachability of one finite term from ordinary iterates to each switch. The proof handles arbitrarily sparse times. [C070](../research/claims/C070.md) explains why conversion does not suffice and what remains open. These two theorems are paper arguments.
