@@ -258,6 +258,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test for a finite state representation of nonresponding programs returning at two lengths.
 
+- [A064: Count surviving inputs after the marker exit](../research/approaches/A064.md) (active)
+  - Owner: mhenglein
+  - Next: Check whether a bounded nonzero length on the first input suffices.
+
+- [A065: Save the competing application under a partial primitive](../research/approaches/A065.md) (active)
+  - Owner: mhenglein
+  - Next: Decide which further slot updates can generate when the live call must survive.
+
+- [A066: Check a second projection for each blocked call](../research/approaches/A066.md) (active)
+  - Owner: mhenglein
+  - Next: Reuse the projection only after checking its local implication on the actual branches.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -455,6 +467,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C063: A directed cycle characterizes generation for simultaneous filtered updates](../research/claims/C063.md) (established)
   - Owner: mhenglein
   - Next: Characterize reachability of repeated writes when the caller does not have a separate instruction per slot.
+
+- [C064: A late argument test and a halting degree with a live letter](../research/claims/C064.md) (supported)
+  - Owner: mhenglein
+  - Next: Check whether a bounded nonzero length on the first input suffices.
+
+- [C065: Any responding term admits a competing generator outside the applied-variable test](../research/claims/C065.md) (supported)
+  - Owner: mhenglein
+  - Next: Decide which further slot updates can generate when the live call must survive.
+
+- [C066: Lean separation for any response and guarded halting equivalences for I K S](../research/claims/C066.md) (supported)
+  - Owner: mhenglein
+  - Next: Reuse the projection only after checking its local implication on the actual branches.
 
 ## Experiments
 

@@ -27,10 +27,10 @@ halting reduction for all three. A new sufficient test lets a stopping
 branch keep the variable if it supplies an argument to it. This test
 is also $\Sigma^0_1$-complete. For a fixed letter against a branch
 with no idle reduct on one fresh argument, the test is exact.
-The converse fails in general. A program can store inputs without
-ever exposing a variable. We give a necessary condition on the
-prefixes of such computations, and show that halting hardness
-persists even when the condition holds.
+The test can fail even against a responding program. We retain
+its entire call and use a second slot for the output. We give
+a necessary condition on prefixes without responses and prove
+halting hardness even when that condition holds.
 With one reset and simultaneous filtered updates, generation
 is equivalent to a directed cycle. The full degrees remain
 between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
@@ -2624,6 +2624,343 @@ the exclusion through the bracket path. Every other tested
 variable disappears on that path, so no edge remains.
 \end{proof}
 
+\section{A choice that can return an input}\label{sec:late}
+
+What can a program store while competing with a program that
+responds? There are two possibilities that simple tests must
+distinguish. A late input may be retained on its own or hidden
+inside a long call of an earlier input. We give a test for the
+first situation. We then construct a generator that exploits
+the second for \emph{any} responding program.
+
+\subsection{Projecting a late input}
+
+Let $A,B$ be the literal alternatives, or the two actual terms
+$M\,K,M\,(K\,I)$ in either order. Use distinct fresh inputs
+$x_1,\ldots,x_k$. A \emph{maximal call} in a symbolic reduct is
+a variable-headed subtree not properly contained in another
+variable-headed subtree. Its length is the number of arguments
+on its spine. A maximal call of length zero is an untouched
+occurrence in the sense of \cref{sec:frames}.
+
+\begin{lemma}\label{lem:late}
+Suppose
+\[
+ A\,x_1\cdots x_r\steps x_i\,t_1\cdots t_d,\qquad
+ B\,x_1\cdots x_k\steps Q,\qquad r<j\le k .
+\]
+If \cref{eq:applied} fails, then $x_j$ is untouched somewhere
+in $Q$ or a maximal call headed by $x_i$ has length at least
+$d+j-r$.
+\end{lemma}
+\begin{proof}
+Suppose neither holds. Let $h$ exceed every maximal call
+length in $Q$, and put $n=d+j-r-1$. Use fresh $v$ and set
+\[
+ z_i=K^n([w]\,K^{k-j}w),\qquad z_j=v,\qquad
+ z_a=K^h I\quad (a\ne i,j).
+\]
+The live computation of $p=Z\,z_1\cdots z_k$ discards
+$n$ arguments, including all the substituted $t$'s.
+It takes $v$ next, then discards the final $k-j$ arguments,
+giving $v$. Thus $p\,g\steps v\,g$.
+
+Choose $B$ instead and reduce to $Q$ with these substitutions.
+Reduce independently in its disjoint maximal calls. Each
+$x_i$ call consumes at most $n$ inputs and discards them all.
+Every $x_j$ call is already covered since it has an argument.
+All remaining maximal calls erase all their inputs.
+This proves \cref{eq:applied}. Both choices received an argument.
+\end{proof}
+
+\begin{lemma}\label{lem:countframe}
+Suppose $B$ never responds. If every symbolic reduct on
+every finite fresh list retains each input untouched somewhere,
+then generation fails. When $A\steps K$ the hypothesis may
+exempt the second input on lists of length at least two.
+\end{lemma}
+\begin{proof}
+Use ordinary image $W=A$, treating $A$ structurally and using
+frames only for $B$. The unbounded extension of \cref{lem:keep}
+in \cref{lem:unbounded} still applies. Indeed choosing $A$
+uses its ordinary tree. Choosing $B$ starts a frame. The proof
+on internal steps and at a crossing uses nonresponse only for
+the framed program. In particular, a reduction inside a framed
+tree preserves the frame with the original recorded arity
+and sources. No frame responds.
+
+At a frame with fixed concrete tree $t$, every untouched
+occurrence is a singleton mark. Distinct inputs have disjoint
+nonempty fillings. Thus the arity $k$ is at most the leaf count
+of $t$, plus one in the exceptional case. For a frame around
+a varying marker $L_n\,J$ of \cref{lem:leftmark}, first reduce
+that marker to $I$ inside the frame. Its arity has not changed
+and the resulting subtree is fixed. Use this second path only
+to count the slots. Keep the original derivation for the proof
+of the exit bound.
+
+Now apply the proof of \cref{lem:frameexit}. Each required input
+has a singleton mark at a proper right child. Its ordinary source
+has an exit in a finite set, by the fixed siblings, the finite
+list of right children inside the marker and induction on the
+remaining hole depth. The arity bound makes the resulting list
+of exits for $A\,V_1\cdots V_k$ finite. In the exceptional case
+with $k\ge2$, reduce that application to $V_1\,V_3\cdots V_k$
+before using the exits. The exit is for the whole application.
+Hence the slot bound on the original application bounds even
+$V_2$. The uniform source bound on opening a frame, induction
+on the remaining frame count and the factor bound now apply
+as in \cref{thm:frames}. This covers open sources and siblings.
+\end{proof}
+
+Even without untouched inputs, a frame after this marker exit
+with $c$ concrete leaves has at most $c$ maximal calls. Each
+contains at least one disjoint mark. Under the response hypothesis
+of \cref{lem:late}, if $k>r+c$ and the test fails, one of the
+last $c+1$ inputs lacks an untouched occurrence. Some maximal
+$x_i$ call must therefore have length at least $d+k-r-c$.
+
+\begin{theorem}\label{thm:late}
+Assume $A\steps a$ for $a\in\{I,K,S\}$ and $B$ never responds.
+For every $k$ require that each reduct of $B\,x_1\cdots x_k$
+can reduce further to a tree in which every maximal call
+headed by $x_1$ has length zero. For $S$ require this also for
+$x_2$ in that same tree. Absent inputs impose no condition.
+
+Under this promise generation is equivalent to
+\cref{eq:applied}, for both arities and every positive hole
+count. Its degree under the promise is that of halting, even
+for each fixed letter.
+\end{theorem}
+\begin{proof}
+Suppose the test fails. Fix a further reduct $Q'$ as in the
+promise. An untouched occurrence there implies one earlier,
+since a reduction cannot take a variable out of a variable-headed
+application.
+
+Let $r$ be the defining arity of $a$. For $k\ge1$, put
+$m=\max(k,r)$ and extend the list to length $m$. If $x_1$ is
+not untouched in $Q'$, no maximal call there has head $x_1$.
+Take $z_1=K^{m-r}v$ for $I,K$ and $z_1=K^{m-1}v$ for $S$.
+Use $K^h I$ elsewhere with $h$ large as in \cref{lem:late}.
+The live computation returns $v$. In particular $S$ gives
+$z_1$ two arguments before the $m-3$ further inputs. The other
+choice erases every maximal call's arguments, and the extra
+inputs do not contain $v$. This would give the test.
+
+All inputs beyond $r$ are untouched by \cref{lem:late},
+using $i=1$ and $d=0,0,2$ respectively. This suffices for
+$I,K$. For $S$ and $k\ge2$, if $x_2$ is not untouched, take
+$z_1=K\,I$ and $z_2=K^{m-2}v$. Use $K^h I$ elsewhere.
+The live result is $z_2\,z_3\cdots z_m\steps v$. On the
+other path $z_1$ occurs at maximal calls only as a singleton
+and no maximal call has head $x_2$. The remaining ones erase
+their arguments. Finally, for $S$ and $k\ge3$, if $x_3$ is
+not untouched, take $z_3=v$ and
+$z_1=[w,b]\,K^{k-3}w$, with $K^h I$ elsewhere.
+The live computation returns $v$. Every maximal $x_3$ call is
+covered and no other maximal call can retain $v$.
+Both contradictions use \cref{eq:applied}.
+Thus \cref{lem:countframe} excludes generation. Sufficiency and
+enumeration follow from \cref{thm:applied}.
+
+For hardness use the literal letter against
+\[
+         B=[x]\,\Omega\,(T_e\,(K\,I)\,x)
+\]
+and their Boolean encoding. On any nonempty list, after
+bracket substitution the dark $\Omega$ cannot consume any
+argument. On halting the first input disappears by reducing
+$T_e$ to $I$. On divergence the dark $T_e$ cannot consume
+either of its arguments, so the first input persists untouched.
+Later inputs remain untouched in either case. These facts
+persist in every reduct of the indicated form. Confluence
+with that form proves the promise, also for the selectors,
+and pulls untouched occurrences back on divergence. The
+first-input argument above gives the positive case. The
+negative case follows from \cref{lem:countframe}.
+\end{proof}
+
+\begin{example}
+Take $d=[r,s,x]\,r\,r\,(S\,(K\,x)\,(K\,s))$ and $B=d\,d\,I$.
+Each update retains the entire history under partial primitives.
+The last bracket, a partial $S$, retains the state under a
+partial $K$. Every fresh list thus has an idle reduct with
+all inputs untouched and no applied variable, properties
+preserved by further reductions. Confluence gives the
+hypotheses of \cref{lem:countframe,thm:late}. This negative
+instance has no finite darkness threshold. Replacing the
+update by $[r,s,x]\,r\,r\,s$ erases the first input and
+gives a positive instance, again without a threshold.
+\end{example}
+
+\subsection{Saving the entire competing call}
+
+Keeping a copy of the other computation lets us hide a second
+calculation from the test. Write $R=h\,h$ with $h=[r,x]\,r\,r$,
+so $R\,x\steps R$. For an arbitrary closed ordinary $a$, put
+\begin{equation}\label{eq:saved}
+\begin{aligned}
+ d&=[r,s,t,x]\,r\,r\,(s\,x)\,(x\,t),\qquad D=d\,d,\\
+ B_a&=D\,a\,I,\qquad M_a=E\,(E\,I\,a)\,B_a.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:saved}
+Suppose $a$ reaches $R$ on some nonempty word of closed
+ordinary arguments. This holds in particular if $a$ responds.
+The literal choice $Z\to a\mid B_a$ and both switches at $M_a$
+generate for every positive hole count, yet fail
+\cref{eq:applied}. One closed source and one proper pattern
+work for all three letters $a=I,K,S$ and both switch arities.
+Failure of the test requires no hypothesis on $a$ beyond closure
+and purity.
+\end{theorem}
+
+\begin{proof}[Generation]
+For a response substitute $R$ for every fresh input.
+The resulting $R$ erases all its arguments. In the three
+letter cases the single word $w=(R,I,I)$ works. For $S$ the
+reduction goes through $R\,I\,(I\,I)$.
+
+Fix a word $w$ as in the theorem. The update
+\[
+        D\,s\,t\,x\steps D\,(s\,x)\,(x\,t)
+\]
+records the first computation in full. Use $U=K\,q_0$ and the
+stream of \cref{thm:register}. Let $Y_n$ be $Z$ applied to $w$,
+then to $U$ and then to $n$ copies of $P$. Choose the first
+branch for $Y_n\,P$ and the second for $Y_n\,G$. This gives
+\[
+     Y_n\,P\steps R,\qquad
+     Y_n\,G\steps D\,R\,(G\,(P^n q_0)).
+\]
+Indeed the first slot reduces to $R$ after $w$ and resets at
+every further input. In the second slot $U$ overwrites the
+whole previous value. Copy before resolving either choice.
+With $T=[r,y]\,K\,(r\,r\,(y\,P))\,(y\,G)$, continuing $n$
+times by contracting $K$ and keeping the next fork gives
+\[
+       T\,T\,Y_0\steps K\,(T\,T\,R)\,(D\,R\,u)
+\]
+for every closed $u$, using its position in the stream.
+\end{proof}
+
+We prove the obstruction in a form that does not require
+classifying all the possible histories of the second slot.
+Say that an ordinary term has a \emph{covered reduct} if it
+reduces to a tree covered for $v$ as in \cref{eq:applied}.
+Write $W\cdot l$ for application to a list $l$.
+
+\begin{lemma}\label{lem:saved}
+Let $W,H$ be closed ordinary alternatives, with $H$ never
+responding. Suppose that on every ordinary argument list $l$
+avoiding the fresh test variable $g$,
+\[
+ H\cdot l\text{ has a covered reduct}
+ \quad\Longrightarrow\quad
+ W\cdot l\text{ has a covered reduct}.
+\]
+Then $Z\to W\mid H$ fails \cref{eq:applied}.
+\end{lemma}
+\begin{proof}
+Use a relation between concrete $t$ and ordinary $P$.
+Relate each ordinary atom to itself and $Z$ to $W$, and
+combine related pairs by application. Call a concrete term
+blocked if it is obtained from an ordinary nonresponding
+template, safe on all ordinary arguments, by replacing
+disjoint variable-headed subtrees independently by arbitrary
+terms. This condition is stable under application to a further
+input and under concrete reduction. For application, append a
+fresh variable and replace it by the input. For reduction,
+use the step argument of \cref{lem:keep}. A redex crossing
+a replacement enlarges it to a variable-headed site, and
+other outside steps carry replacements independently.
+Safety on all ordinary lists follows for $H$ from nonresponse
+on fresh lists by the same replacement argument. A blocked
+term cannot have a variable head.
+
+Add just one rule to the relation. If $t$ is blocked and
+already related to a reduct of $H\cdot l$, relate it also
+to $W\cdot l$. Keep the inner derivation as part of this rule.
+
+A concrete step can be followed by ordinary reductions to a
+related pair. Induct on the size of the derivation. At a choice
+of $W$ use its ordinary tree. At a choice of $H$ use the new
+rule with empty list. If this rule is last, follow the step
+in the inner derivation, then reapply the rule since the
+new term remains blocked. At structural applications an
+internal step uses the corresponding child. For a root
+redex, if its function prefixes are structural down to
+the primitive, contract the corresponding ordinary redex.
+An $S$ step copies its last argument derivation twice.
+Otherwise take the first saved prefix going down the spine.
+Append the remaining arguments to its inner derivation
+by structural application. This is a derivation of the
+whole redex with one fewer rule occurrence. Its ordinary
+term is a reduct of $H$ on the extended list. Use induction
+there and reapply the saved rule on this list. Thus projection
+starts at the fixed replacement of $Z$ by $W$ and handles
+arbitrary interleavings.
+
+If $t$ is covered and $P$ avoids $g$, then $P$ has a covered
+reduct. Induct on the same derivation. At $v\,z$ the left
+image is literally $v$ and the right child needs no condition.
+At other structural applications use both children. A saved
+rule has an inner source free of $g$ since its arguments
+occur in $W\cdot l$ and $H$ is closed. Apply induction to
+it and use the displayed implication. The atom cases are
+immediate.
+
+If $p\,g\steps v\,g$ and $p$ has a covered reduct in the
+choice system, put $P=p[W/Z]$. Projection gives
+$P\,g\steps v\,g$ since no blocked region can occur in that
+application. It also gives $P\steps L$ with $L$ covered
+and free of $g$. In $L\,g$ every $v$ lies under an application
+$v\,u$ with $u$ free of $g$. This invariant survives every
+ordinary step, since no such application can be split.
+Confluence with the normal form $v\,g$ is impossible.
+\end{proof}
+
+\begin{proof}[Completion of \cref{thm:saved}]
+It suffices that $W\steps a$ and $H\steps B_a$.
+On the entire supplied list $l$, reach $D\,s\,t$ with
+$s=a\cdot l$. Reduce through the last state input, leaving
+the final bracket unfilled. Its exact form is
+\[
+ S\,\bigl(S\,(S\,(K\,d)\,(K\,d))\,(S\,(K\,s)\,I)\bigr)
+     \,(S\,I\,(K\,t)).
+\]
+All the heads on the path to $s$ are partial primitives.
+The root therefore excludes a response by confluence.
+If $H\cdot l$ has a covered reduct, join that reduct with
+the displayed term. The join is covered since coverage is
+stable under reduction. It retains, at the same address,
+a reduct of $s$ whose ancestors all have primitive heads.
+That reduct must be covered in its own right. Thus $W\cdot l$
+has a covered reduct, as required by \cref{lem:saved}.
+Apply this to the literal pair and to the two actual selectors.
+Unary inclusion excludes the test there too.
+\end{proof}
+
+\begin{corollary}\label{cor:saved}
+Even with one removable letter, one responding program
+and failure of \cref{eq:applied}, generation is at least as
+hard as halting for both switches. This holds separately
+for each letter.
+\end{corollary}
+\begin{proof}
+Replace $B_a$ in \cref{eq:saved} by $T_e\,B_a$. On halting
+the previous proofs apply. Otherwise the competitor and its
+selector are dark. A dark function cannot contract with
+its first argument, so on a fresh input that input stays
+untouched as the right child. Apply \cref{thm:frames} and
+unary inclusion. Negative generation also excludes the test.
+The second alternative never responds in either case and
+hence cannot reach a bare letter. The first reaches precisely
+$a$ among the letters by confluence.
+\end{proof}
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -2634,7 +2971,8 @@ covers the earlier roots. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/four-axioms.txt}{first stream audit}
 adds thirty roots. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/four-axioms.txt}{register audit}
 adds 55 more and the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/four-axioms.txt}{filter audit}
-adds 22, bringing the combined count to 433. The union is
+adds 22. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/FourAudit.lean\#L263-L303}{saved-call audit}
+adds 41, bringing the combined count to 474. The union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -2699,6 +3037,26 @@ without the step counts. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fd653d7265541e3fcbcde6c1592d19fea2a43929/weak/Filtered.lean\#L110-L136}{negative control} excludes reading
 through $K\,I$. The general necessity argument, the literal
 pair and the degree calculation are on paper.
+
+\paragraph{The competing call.}
+The late-input test and \cref{thm:late} are on paper.
+For \cref{lem:saved} the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedImage.lean\#L13-L27}{second derivation}
+uses a \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedImage.lean\#L42-L112}{size induction} when crossing a saved prefix.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedImage.lean\#L136-L188}{local implication and recovery}
+track protection of $v$ from the fresh $g$. Lean states the
+implication for all lists using this stronger protection.
+Only lists omitting $g$ enter the recovery argument.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedImage.lean\#L202-L218}{exclusion} uses ordinary confluence.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedStore.lean\#L56-L93}{last bracket and slot proof}
+verify the implication on the actual program.
+For \cref{thm:saved} see the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedStore.lean\#L109-L117}{selector obstruction},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedWalk.lean\#L37-L89}{initialization and output},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedWalk.lean\#L91-L111}{separation and bare $Z$ control} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedResult.lean\#L13-L34}{response specialization}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3da7dd5611c3caa2377b3a8bd45dd756a7d35ef0/weak/SavedResult.lean\#L36-L72}{machine theorem} checks the two encoded switches
+in \cref{cor:saved} and excludes the test on both outcomes.
+The literal pair and the arithmetic hierarchy conclusions are
+on paper.
 
 \paragraph{Paper proofs.} The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{one-pattern lemma}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{thirteen-query argument}

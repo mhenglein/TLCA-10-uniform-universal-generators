@@ -2574,6 +2574,148 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A064",
+      "title": "Count surviving inputs after the marker exit",
+      "status": "active",
+      "path": "research/approaches/A064.md",
+      "owner": "mhenglein",
+      "next_step": "Check whether a bounded nonzero length on the first input suffices.",
+      "depends_on": [
+        "C052",
+        "C054",
+        "C055",
+        "C056"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C064",
+      "title": "A late argument test and a halting degree with a live letter",
+      "status": "supported",
+      "path": "research/claims/C064.md",
+      "owner": "mhenglein",
+      "next_step": "Check whether a bounded nonzero length on the first input suffices.",
+      "depends_on": [
+        "A064",
+        "C006",
+        "C033",
+        "C052",
+        "C055",
+        "C056"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A065",
+      "title": "Save the competing application under a partial primitive",
+      "status": "active",
+      "path": "research/approaches/A065.md",
+      "owner": "mhenglein",
+      "next_step": "Decide which further slot updates can generate when the live call must survive.",
+      "depends_on": [
+        "C052",
+        "C055",
+        "C057",
+        "C058"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/SavedImage.lean",
+        "weak/SavedStore.lean",
+        "weak/SavedWalk.lean",
+        "weak/SavedResult.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C065",
+      "title": "Any responding term admits a competing generator outside the applied-variable test",
+      "status": "supported",
+      "path": "research/claims/C065.md",
+      "owner": "mhenglein",
+      "next_step": "Decide which further slot updates can generate when the live call must survive.",
+      "depends_on": [
+        "A065",
+        "C030",
+        "C033",
+        "C052",
+        "C055",
+        "C057",
+        "C058"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/SavedImage.lean",
+        "weak/SavedStore.lean",
+        "weak/SavedWalk.lean",
+        "weak/SavedResult.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A066",
+      "title": "Check a second projection for each blocked call",
+      "status": "active",
+      "path": "research/approaches/A066.md",
+      "owner": "mhenglein",
+      "next_step": "Reuse the projection only after checking its local implication on the actual branches.",
+      "depends_on": [
+        "C053",
+        "C058",
+        "C062"
+      ],
+      "evidence": [
+        "weak/SavedImage.lean",
+        "weak/SavedStore.lean",
+        "weak/SavedWalk.lean",
+        "weak/SavedResult.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/verify.sh",
+        "weak/dependencies.py",
+        "results/saved.log"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C066",
+      "title": "Lean separation for any response and guarded halting equivalences for I K S",
+      "status": "supported",
+      "path": "research/claims/C066.md",
+      "owner": "mhenglein",
+      "next_step": "Reuse the projection only after checking its local implication on the actual branches.",
+      "depends_on": [
+        "A066",
+        "C030",
+        "C033",
+        "C053",
+        "C058",
+        "C062"
+      ],
+      "evidence": [
+        "weak/SavedImage.lean",
+        "weak/SavedStore.lean",
+        "weak/SavedWalk.lean",
+        "weak/SavedResult.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/verify.sh",
+        "weak/dependencies.py",
+        "results/saved.log"
+      ],
+      "reviews": []
     }
   ]
 }
