@@ -1,6 +1,7 @@
 import DegreeAudit
 import Mixed
 import PlugOnce
+import Pack
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -66,3 +67,19 @@ import PlugOnce
 #print axioms Presentation.Choice.Mixed.hiddenRight
 #print axioms Presentation.Choice.Mixed.neverBare
 #print axioms Presentation.Choice.Mixed.tests
+#print axioms Presentation.Choice.Pack.drop
+#print axioms Presentation.Choice.Pack.fetch
+#print axioms Presentation.Choice.Pack.admin
+#print axioms Presentation.Choice.Pack.identity
+#print axioms Presentation.Choice.Pack.discard
+#print axioms Presentation.Choice.Pack.token
+#print axioms Presentation.Choice.Pack.right
+#print axioms Presentation.Choice.Pack.left
+#print axioms Presentation.Choice.Pack.substitute
+#print axioms Presentation.Choice.Pack.select
+#print axioms Presentation.Choice.Pack.menuSpec
+#print axioms Presentation.Choice.Pack.readSlot
+#print axioms Presentation.Choice.Pack.closedBracket
+#print axioms Presentation.Choice.Pack.closedLibrary
+#print axioms Presentation.Choice.Pack.both
+#print axioms Presentation.Choice.Pack.examplePair
