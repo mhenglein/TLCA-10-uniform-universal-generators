@@ -26,3 +26,14 @@ The first independent Codex reader started with [Statman's original question](ht
 - The five rendered pages at 0f69abe were read as images. After removing markup and whitespace, every Markdown page matched the text extracted from the corresponding PDF page. There are 20 distinct link targets. Each GitHub file matched its pinned tree entry and each line interval was in range.
 - The two external links are the original TLCA statement and Peng's preprint. The preprint was fetched directly again and matched the [recorded SHA-256](../sources/README.md). The original rank paper reproduced byte for byte with the shared renderer.
 - The paper and proof use different conventions for the direction of enumeration of simultaneous arguments. Both supply each abstraction with its own argument in the same order as its definition. The comparison uses the code vector only as a fixed ordered finite list.
+
+## Re-reading
+
+The original reader reconstructed the revised proof at 0f69abe without opening Lean and reported all eight objections resolved. Two suggestions for further explanation concerned the join orientation and the subtrees of a cheap path.
+
+In each diagram u belongs to D(b). Only the double arrow is budget restricted.
+
+    Source     t ⇒ v ↞ u
+    Exit       t ↠ v ⇐ u
+
+A pool member starts with all its subtrees in that pool by construction. During a cheap move, an unchanged subtree keeps its representative. A rebuilt node above a contraction stays convertible to the old node. K and I return an existing subtree. S a b c → a c (b c) retains the root class. Its two new children have representatives in D(b+1), since each of a, b and c is a reduct of an element of D(b). All their proper subtrees were present before the move. Disjoint moves preserve the same bound, so induction along the path never requires D(b+2). This is [moveGood and routeGood](../weak/Factors.lean#L50-L69).
