@@ -13,6 +13,9 @@ export LEAN_NUM_THREADS=2
 (cd source && lake build --wfail Uniform)
 export LEAN_PATH="$PWD:$PWD/source/.lake/build/lib/lean"
 lean --version | grep 'version 4.36.0,'
+# Elan may provide only the lean and lake shims. Use the selected release for replay.
+prefix=$(lean --print-prefix)
+export PATH="$prefix/bin:$PATH"
 lean -DwarningAsError=true -o Branch.olean Branch.lean > Branch.audit
 lean -DwarningAsError=true -o Check.olean Check.lean > Check.audit
 cat Branch.audit Check.audit
