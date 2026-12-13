@@ -43,3 +43,7 @@
 41. A041 compares the full unary and nullary decision predicates with a computable change of parameter. Keep both copies of a duplicated argument until the target address is known.
 42. A042 separates the literal alternatives by replacing an ordinary branch at its first idle reduct. Check all thirteen queries and each lower bound.
 43. A043 tests the single-letter problems against programs implementing that letter. Allow K to change in every marker and compare conversion classes by a fresh variable.
+44. A044 tests whether a repeated state with a harmless erasing copy refutes necessity of the finite certificate. Check the obstruction on arbitrary open paths and require one literal fixed context.
+45. A045 maintains the journal standard in AGENTS.md for all papers and future revisions. Compare mathematics and links to the previous edition, require independent review, rebuild all PDFs and the standalone package from clean sources, inspect every page and check public main.
+46. A046 checks that the two degree papers and four-symbol construction retain the history and cost bounds, both hole conventions and all proof boundaries.
+47. A047 checks the deterministic, choice and two-table arguments, including the empty cases and the quantifier on repeated holes.

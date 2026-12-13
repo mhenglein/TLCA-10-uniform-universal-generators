@@ -95,3 +95,14 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publication standard for all manuscripts
+
+These rules apply to every paper, working paper, companion, appendix and revision.
+
+- Use editable LaTeX as the sole manuscript source. Keep the existing public PDF paths. Link each reading copy and source from the root README. Include the shared style, bibliography and any required local files in the downloadable standalone source archive.
+- Use the standard single-column 11pt A4 article class and `papers/tlca.sty`. Keep Latin Modern or Computer Modern text with matching mathematics, black on white, margins near 3 cm, justified indented paragraphs, standard title, author, date and abstract, simple page numbers and unobtrusive links. Let TeX paginate. Avoid decoration, forced pages and repeated notices.
+- Give the main theorem, assumptions and proof idea early. Use numbered sections and subsections, semantic theorem and proof environments, aligned mathematical displays, labels, automatic references and proper bibliographic citations. Keep examples and counterexamples. Move implementation detail, declaration links and lengthy supporting constructions into verification sections or appendices.
+- Preserve every quantifier, dependency, qualification, citation, attribution, author credit and required disclosure. Keep the original problem distinct from extensions. Distinguish prior results, paper proofs, machine checks, searches, conjectures and open questions. Never infer novelty from a search. Read back the formal statements and audit boundaries.
+- Compare against the previous edition, including links and page references. Obtain independent review for mathematical fidelity and readability. Resolve objections or state them. Document the exact toolchain, assumptions and reproduction steps. Retain proof audits.
+- Run `papers/build.sh` from clean source, rebuild the standalone archive, inspect every rendered page and fix missing glyphs, overflow, broken references, missing citations and significant warnings. Check all affected links and commands. Verify the public main files, archive and matching PDFs by readback. Preserve the existing review and integration rules. Publication in this repository gives no permission to submit elsewhere or change authorship.

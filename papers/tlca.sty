@@ -1,43 +1,25 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{tlca}[2026/12/13 TLCA 10 research papers]
-\RequirePackage{fontspec}
-\RequirePackage[paper=a4paper,left=52bp,right=52bp,top=64bp,bottom=68bp,
-  headheight=16bp,headsep=15bp,footskip=39bp]{geometry}
-\RequirePackage{xcolor,fancyhdr,graphicx}
-\RequirePackage[unicode,colorlinks]{hyperref}
-\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,Ligatures=NoCommon]
-\setsansfont{DejaVuSans.ttf}[BoldFont=DejaVuSans-Bold.ttf,Ligatures=NoCommon]
-\definecolor{ink}{HTML}{152737}
-\definecolor{teal}{HTML}{00685F}
-\definecolor{linegray}{HTML}{B7CCC9}
-\definecolor{slate}{HTML}{455C6D}
-\hypersetup{urlcolor=teal,linkcolor=teal,pdfauthor={TLCA 10 research notes}}
-\newcommand{\smallprint}{\sffamily\fontsize{9bp}{11bp}\selectfont}
-\newcommand{\footlinks}[1]{\fancyfoot[L]{\smallprint #1}}
-\newcommand{\paperinfo}[4]{%
-  \pagestyle{fancy}\fancyhf{}%
-  \fancyhead[L]{\color{teal}\smallprint\bfseries TLCA 10\quad / \quad #1}%
-  \fancyhead[R]{\color{teal}\smallprint 13 December 2026}%
-  \fancyfoot[R]{\color{slate}\smallprint\bfseries\thepage\enspace / \enspace #2}%
-  \renewcommand{\normalsize}{\fontsize{#3bp}{#4bp}\selectfont}%
-  \normalsize\color{ink}}
-\renewcommand{\headrule}{\color{linegray}\hrule height .7bp width\headwidth}
-\renewcommand{\footrule}{\vskip -11bp\color{linegray}\hrule height .7bp width\headwidth\vskip 10bp}
-\newcommand{\papertitle}[1]{%
-  \hypersetup{pdftitle={#1}}\pdfbookmark[0]{#1}{title}%
-  {\raggedright\sffamily\bfseries\fontsize{20bp}{24bp}\selectfont #1\par}\vspace{4bp}}
-\renewcommand\section{\@startsection{section}{1}{0pt}{.6ex}{.4ex}%
-  {\raggedright\color{teal}\sffamily\bfseries\fontsize{16bp}{20bp}\selectfont}}
-\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{.5ex}{.2ex}%
-  {\raggedright\color{teal}\sffamily\bfseries\fontsize{13bp}{16bp}\selectfont}}
-\newsavebox{\linebox}
-\newcommand{\formula}[1]{\par\begingroup\centering\sffamily\color{teal}%
-  \sbox{\linebox}{#1}%
-  \ifdim\wd\linebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\linebox}}%
-  \else\usebox{\linebox}\fi\par\endgroup}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{7bp}
-\setlength{\emergencystretch}{2em}
-\clubpenalty=10000
-\widowpenalty=10000
+\ProvidesPackage{tlca}[2026/12/13 Uniform universal generators]
+\RequirePackage[a4paper,margin=30mm]{geometry}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\RequirePackage[expansion=false]{microtype}
+\RequirePackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\RequirePackage[capitalize,nameinlink,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\steps}{\twoheadrightarrow}
+\newcommand{\hole}{\square}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=9000
+\widowpenalty=9000
 \raggedbottom
