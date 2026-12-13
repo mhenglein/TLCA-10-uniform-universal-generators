@@ -10,9 +10,13 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). The [exact degrees](research/claims/C028.md) remain open.
 
-**An exact answer for one subfamily.** The [two-path test](four/four.pdf#page=15) lets a variable survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test across the two switches. The new [paper proof](four/four.pdf#page=17) shows necessity when one choice is a fixed letter and the other cannot reach an idle head after one fresh argument. [With that guarantee](four/four.pdf#page=21) the problem has the degree of halting.
+**Exact subfamilies.** The [two-path test](four/four.pdf#page=15) lets a variable survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test across the two switches. The new [paper proof](four/four.pdf#page=17) shows necessity when one choice is a fixed letter and the other cannot reach an idle head after one fresh argument. [With that guarantee](four/four.pdf#page=21) the problem has the degree of halting. A [second promise](four/four.pdf#page=25) gives the same degree when one program resets and the other either exposes a variable, goes dark after finitely many inputs, or satisfies a finiteness condition on its prefixes.
 
-[The unary problem reduces to the immediate one](four/four.pdf#page=7). The [remaining comparison](four/four.pdf#page=8) uses rules `Z → a | B` with a fixed to K, S or I. [Requiring complete erasure fails](four/four.pdf#page=10). [Necessity of the weaker test for arbitrary inputs](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/52) would settle both problems at Σ⁰₁.
+[The unary problem reduces to the immediate one](four/four.pdf#page=7). The [remaining comparison](four/four.pdf#page=8) uses rules `Z → a | B` with a fixed to K, S or I. [Requiring complete erasure fails](four/four.pdf#page=10).
+
+**Why the test misses generators.** One program can store a target as its argument without ever returning it. The other discards every input. This [single example](four/four.pdf#page=22) works for both switches and fails the two-path test. [Lean proof](weak/Register.lean#L202-L223) · [Replay](results/register.log)
+
+[Even infinitely many distinct states can fail](four/four.pdf#page=25). Deciding which systems work remains at least as hard as halting when all these states return to the start on one more input.
 
 With **one rule per symbol**, a nonempty finite system works exactly when its rules can be ordered as `A₁ → A₂ → … → Aₙ → A₁ A₁`. [Lean decision test](weak/Classification.lean) · [Ground systems with competing rules](choice/ground.md)
 
@@ -43,7 +47,9 @@ Use Git, Lean 4.36.0 and Python 3.10+. The first two commands fetch [Peng’s pi
 python3 -B packing/check.py
 python3 -B experiments/check_letters.py
 python3 -B experiments/check_spines.py
+python3 -B experiments/check_register.py
+python3 -B experiments/check_filter.py
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/carrier.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/register.log) · [Contributing](CONTRIBUTING.md)

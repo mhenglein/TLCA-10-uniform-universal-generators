@@ -29,7 +29,8 @@ is also $\Sigma^0_1$-complete. For a fixed letter against a branch
 with no idle reduct on one fresh argument, the test is exact.
 The converse fails in general. A program can store inputs without
 ever exposing a variable. We give a necessary condition on the
-prefixes of such computations.
+prefixes of such computations, and show that halting hardness
+persists even when the condition holds.
 This working paper leaves both
 exact degrees between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
 \end{abstract}
@@ -1602,9 +1603,11 @@ With local names for the two programs put
 Then $D\,s\,x\steps D\,(x\,s)$ and $B\,x\steps B$.
 On any list the first program can reach $D\,s$ for some state $s$
 and the second can return to $B$. In each case one may then
-reduce up to the last bracket, an $S$ with two arguments. Its
-head and arity persist. Confluence excludes every variable head
-on the same list, also for the selectors reaching $A,B$.
+reduce up to the last bracket, an $S$ with two arguments. On this fixed list any further reduction of that partial
+application is inside its arguments, so its head stays $S$.
+A variable head would also persist, contradicting confluence.
+For a longer list repeat the update or reset calculation from
+the start. This also applies to the selectors reaching $A,B$.
 
 Use $q_0,P,G$ of \cref{sec:carriers}. For every closed $t$ there
 is an $n$ with $G\,(P^n q_0)\steps t$. Indeed each skip is
@@ -1659,9 +1662,9 @@ unchanged and retains the outer frame. After every step the new
 symbolic tree remains a reduct of the original closed program
 applied to the formal inputs. Its only possible variables are
 these inputs. None can head such a reduct, by nonresponse at
-that length. In particular no mark can ever occupy a function
-prefix. The concrete head is therefore the same primitive,
-even though its arity may have changed.
+that length. Thus no mark occupies a prefix of the outer spine
+of the frame. At each stage the concrete head agrees with the
+current symbolic primitive. Both can change in a head step.
 
 For the fresh test append any finite list of fresh variables as
 singleton marks before reducing. The resulting frame retains
@@ -1767,15 +1770,22 @@ Include the pool and all possible $r$ in $F$. Then
                    B\,a_1\cdots a_k\simeq r .
 \]
 Every spine prefix has its class in $\mathcal P_B(F)$. Every
-other subtree comes from $B$ or $F$. The finite control
-lemma~\cite[Lemma 8.1]{peng}, in the source-budget form of the
-finite-factor proof, now bounds the source budget of the whole
-application $B\,a_1\cdots a_k$. Source bounds persist under
-ordinary reduction, so the same bound works after reducing each
-$a_j$ to $V'_j$. Enlarge it to include $b$ and prepend the
-cheap paths from all $V_j$ under application. Their number may
-grow, but their common budget does not. This includes the empty
-list.
+other subtree comes from $B$ or $F$. Use the following form of
+finite control from the finite-factor proof, adapting
+Peng~\cite[Lemma 8.1]{peng}. For any fixed finite list, all terms
+whose every subtree is convertible to a member of the list have
+a common source budget. Here take all subtrees of $B$ and the
+letters of $F$, together with a representative of each prefix
+class. This bounds the budget of $B\,a_1\cdots a_k$.
+
+A source bound persists under ordinary reduction. Indeed the
+development square transports the cheap side of a join across
+an ordinary step at the same budget, extending the unrestricted
+side. Thus we may reduce each $a_j$ to $V'_j$. Enlarge the
+budget to include $b$ and prepend the cheap paths from all
+$V_j$ under application. They may be taken successively at
+disjoint positions. Each uses the same budget regardless of
+the number of paths. This includes the empty list.
 
 We have therefore recovered the required budget on
 $B\,V_1\cdots V_k$. The induction on the remaining frames and
@@ -1785,7 +1795,7 @@ the final factor bound of \cref{thm:frames} apply unchanged.
 \begin{example}\label{ex:templates}
 Suppose a finite family of ordinary templates contains $B$.
 For each template $T$ and fresh $x$, suppose $T\,x$ is convertible
-to a template with its variables replaced by variables of $T$
+to a member of that family with variables replaced by variables of $T$
 or $x$, allowing repetitions. By substitution every $B\cdot u$
 over $F$ is convertible to one of finitely many instances over
 $F$. Thus $\mathcal P_B(F)$ is finite.
@@ -1816,8 +1826,9 @@ its Boolean encoding with either switch.
 Take the first $p$ partial applications, starting with $R$ itself,
 as templates in \cref{ex:templates}. In particular $R$ cannot
 respond. Indeed a response would persist on extending the list
-to a multiple of $p$, when a competing path returns the closed
-$R$, contradicting confluence. If $B$ fails to respond,
+to a positive multiple of $p$. A competing path returns the
+closed $R$ by applying the reset identity to each successive
+block of $p$ inputs, contradicting confluence. If $B$ fails to respond,
 apply \cref{thm:prefix}, then \cref{lem:replace} to the two
 selectors as in \cref{sec:letters}, and unary inclusion.
 Otherwise extend the response list to a positive multiple of $p$.
@@ -1832,6 +1843,84 @@ input. Its competitor $D\,I$ must therefore have infinitely many
 prefix classes for some finite $F$, by \cref{thm:prefix}.
 This conclusion gives a necessary condition in the absence of
 responses. It gives no decision procedure for arbitrary parameters.
+
+\subsection{Infinitely many prefixes even on negative inputs}
+
+The necessary condition just obtained is not sufficient, even
+against a fixed reset. In fact halting hardness survives all the
+conditions in the next theorem.
+
+\begin{theorem}\label{thm:filter}
+For an input program one can effectively give two alternatives
+with the following properties for both outcomes of the program.
+\begin{enumerate}
+\item On every finite list of distinct fresh inputs each alternative
+has an idle reduct, and neither ever exposes a variable.
+\item The second alternative resets after one input. The first has
+infinitely many nonconvertible prefixes, all returning to its
+initial term on one further input, using a fixed pair of instructions.
+\end{enumerate}
+The literal pair and both switches at its Boolean encoding generate
+exactly on halting, for every positive hole count. The actual
+selectors also satisfy the first property and have the same
+prefix and return paths to the corresponding literal terms.
+\end{theorem}
+
+\begin{proof}
+More generally take any closed ordinary $F$ promised to reach
+$I$ or to be dark. Keep $B=h\,h$ of \cref{thm:register}. Set
+\[
+ d=[r,f,s,x]\,r\,r\,f\,(x\,(f\,s)),\qquad
+ D_F=d\,d\,F,\qquad A_F=D_F\,I .
+\]
+Supplying $F$ separately leaves it as a literal subtree. We have
+$D_F\,s\,x\steps D_F\,(x\,(F\,s))$. After any list of inputs
+we can therefore stop at the last bracket, again an idle $S$
+with two arguments. This proves the first property by confluence.
+
+If $F\steps I$, each update can reduce the inner copy
+$F\,s\steps s$ while keeping the other $F$ in $D_F$ intact.
+Use the same source and replace $D$ by $D_F$ in the final context
+of \cref{thm:register}. If $F$ is dark, generation for the literal
+pair would imply generation after replacing its occurrence in
+$A_F$ by $J=K\,I$, by \cref{lem:darkslot}. But $D_J\,s\,x\steps
+D_J\,(x\,I)$, so just two templates suffice, namely $D_J\,I$
+and $D_J\,(z\,I)$. Apply \cref{ex:templates,thm:prefix}.
+The negative conclusion for the encoded pair follows by
+\cref{lem:replace} and unary inclusion.
+
+For the second property use the instructions $K,J$. After $n$
+inputs $K$ the first program reaches $D_F\,s_n$, where
+\[
+ s_0=I,\qquad s_{n+1}=K\,(F\,s_n).
+\]
+One more input $J$ returns to $A_F$ for every $n$. When
+$F\steps I$ the states reduce to the distinct normal forms
+$K^n I$. When $F$ is dark, $I$ cannot join a partial $K$.
+Joining two successor states requires joining $F\,s_i$ and
+$F\,s_j$. Neither application can be crossed, so $s_i,s_j$
+must join too. Cancellation proves pairwise nonconvertibility.
+
+To see that $D_F$ preserves this distinction, reduce
+$D_F\,s$ up to the last bracket. Its right argument is exactly
+\[
+                       S\,I\,(S\,(K\,F)\,(K\,s)).
+\]
+Indeed $f$ and $s$ are still atoms when $x$ is abstracted.
+The surrounding partial applications of $S$ and $K$ permit
+only internal reductions. A common reduct for two such partial
+brackets would give a common reduct of their states. Confluence
+therefore separates the unreduced prefixes as well, including
+those of the first selector. Thus the alphabet
+$\{K,J,A_F\}$ already gives infinitely many classes in
+$\mathcal P_{A_F}$, even in the negative case.
+
+Finally take $F=T_e$ of \cref{lem:machine}. With the program
+as input this gives the exact degree of halting. With the
+two possible outcomes for $F$ promised, enumeration of paths
+to $I$ also gives a computably enumerable extension. With only
+the two numbered properties promised we obtain hardness alone.
+\end{proof}
 
 \section{Verification and the remaining degree question}
 
@@ -1910,7 +1999,8 @@ For finite controls only, run \texttt{python3 experiments/check\_letters.py}
 (207 paths, nine systems, $T=I$),
 \texttt{python3 experiments/check\_spines.py}
 (thirteen markers) and \texttt{python3 experiments/check\_register.py}
-(72 visits and 528 slot selections).
+(72 visits and 528 slot selections). For \cref{thm:filter} use
+\texttt{python3 experiments/check\_filter.py}.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.

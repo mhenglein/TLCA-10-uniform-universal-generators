@@ -10,6 +10,12 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 
 [One competitor for all letters](four.pdf#page=13) gives the halting lower bound with a single removable letter. Compare [the same bound without a removable letter](four.pdf#page=12). These are paper proofs.
 
-[The new sufficient test](four.pdf#page=15) passes even on the earlier counterexample. It requires two paths, one to preserve a call and one to supply arguments to surviving variables. Its [necessity](../research/claims/C052.md) remains open. [Lean stream](../weak/CarrierStream.lean) · [Lean proof](../weak/Carrier.lean) · [Updated audit](../results/carrier.log) · [Finite controls](../experiments/records/E051.md)
+[The new sufficient test](four.pdf#page=15) passes even on the earlier counterexample. It requires two paths, one to preserve a call and one to supply arguments to surviving variables. The [test](../research/claims/C052.md) is not necessary in general. [Lean stream](../weak/CarrierStream.lean) · [Lean proof](../weak/Carrier.lean) · [Updated audit](../results/carrier.log) · [Finite controls](../experiments/records/E051.md)
 
 [Section 14](four.pdf#page=17) proves the new criterion necessary for K, S or I against B when B x has no idle reduct. This condition is a promise. See [the two meanings of the degree question](four.pdf#page=21). The same proof gives [a wider obstruction](../research/claims/C055.md). The projection and both complexity arguments are on paper. The [slot](../weak/BoundsExt.lean#L168-L186) and [factor](../weak/Factors.lean#L143-L152) bounds they use are checked in Lean. [Marker examples](../experiments/records/E054.md)
+
+[Section 15](four.pdf#page=22) gives a generator despite failure of both tests. A branch updates a stored term and never has to return it. See the [Lean separation](../weak/Register.lean#L202-L223), [projection](../weak/Silent.lean#L182-L260), [kernel replay](../results/register.log) and [literal paths](../experiments/records/E057.md).
+
+[Section 16](four.pdf#page=23) bounds the prefixes of computations that can return to a finite set up to conversion. This gives [an exact promise against a reset](four.pdf#page=25). These are paper arguments using [ordinary finite control](../weak/Controlled.lean#L108-L115).
+
+[Theorem 16.4](four.pdf#page=25) gives a fixed reset with infinitely many returning prefixes on both outcomes of a halting reduction. The [proof](../research/claims/C059.md) is on paper. [Bracket and reset checks](../experiments/records/E059.md)

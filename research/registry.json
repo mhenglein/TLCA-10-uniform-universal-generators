@@ -1909,7 +1909,7 @@
       "status": "active",
       "path": "research/approaches/A052.md",
       "owner": "mhenglein",
-      "next_step": "See C057 for a proposed separation outside C054.",
+      "next_step": "The converse fails for both switches in C057 and C058.",
       "depends_on": [
         "C029",
         "C040",
@@ -2112,7 +2112,7 @@
       "status": "active",
       "path": "research/approaches/A056.md",
       "owner": "mhenglein",
-      "next_step": "Review the successful-prefix hypothesis and its use of cheap paths.",
+      "next_step": "Check the remaining case of infinitely many returning prefix classes.",
       "depends_on": [
         "C006",
         "C055"
@@ -2121,7 +2121,9 @@
         "four/four.tex",
         "four/four.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "C056",
@@ -2129,7 +2131,7 @@
       "status": "supported",
       "path": "research/claims/C056.md",
       "owner": "mhenglein",
-      "next_step": "Test a converse or find a system with many prefixes and no generator.",
+      "next_step": "Separate infinite returning prefixes from actual output generation.",
       "depends_on": [
         "A056",
         "C006",
@@ -2146,7 +2148,9 @@
         "weak/BoundsExt.lean",
         "weak/Factors.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "A057",
@@ -2154,7 +2158,7 @@
       "status": "active",
       "path": "research/approaches/A057.md",
       "owner": "mhenglein",
-      "next_step": "Review the claimed separation from the two-path test.",
+      "next_step": "Use C058 for the verified counterexample to necessity.",
       "depends_on": [
         "C052",
         "C055"
@@ -2163,7 +2167,9 @@
         "four/four.tex",
         "four/four.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "C057",
@@ -2171,7 +2177,7 @@
       "status": "supported",
       "path": "research/claims/C057.md",
       "owner": "mhenglein",
-      "next_step": "Classify other programs against the fixed reset.",
+      "next_step": "Study other programs without responses against a reset.",
       "depends_on": [
         "A057",
         "C030",
@@ -2186,7 +2192,9 @@
         "experiments/check_register.py",
         "results/register.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
     },
     {
       "id": "E057",
@@ -2204,7 +2212,122 @@
         "results/register.json",
         "experiments/check_letters.py"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A058",
+      "title": "Check the hidden state and the negative test implication",
+      "status": "active",
+      "path": "research/approaches/A058.md",
+      "owner": "mhenglein",
+      "next_step": "Retain a literal Z and a nonhalting control.",
+      "depends_on": [
+        "C053",
+        "C057"
+      ],
+      "evidence": [
+        "weak/Silent.lean",
+        "weak/Register.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/register.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "Checked separation and program equivalences outside the two-path test",
+      "status": "supported",
+      "path": "research/claims/C058.md",
+      "owner": "mhenglein",
+      "next_step": "Check any proposed exact criterion against both machine outcomes.",
+      "depends_on": [
+        "A058",
+        "C030",
+        "C033",
+        "C035",
+        "C053"
+      ],
+      "evidence": [
+        "weak/Silent.lean",
+        "weak/Register.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/register.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A059",
+      "title": "Insert an ordinary term before each state update",
+      "status": "active",
+      "path": "research/approaches/A059.md",
+      "owner": "mhenglein",
+      "next_step": "Test other filters that admit neither promised outcome.",
+      "depends_on": [
+        "C051",
+        "C056",
+        "C057"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "Halting hardness despite infinitely many returning prefixes on both outcomes",
+      "status": "supported",
+      "path": "research/claims/C059.md",
+      "owner": "mhenglein",
+      "next_step": "Classify filters outside the two-outcome promise.",
+      "depends_on": [
+        "A059",
+        "C030",
+        "C033",
+        "C042",
+        "C051",
+        "C056",
+        "C057",
+        "C058"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_filter.py",
+        "results/filter.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "E059",
+      "title": "Check the partial bracket, reset instruction and filter controls",
+      "status": "completed",
+      "path": "experiments/records/E059.md",
+      "owner": "mhenglein",
+      "next_step": "Repeat if the bracket or filter changes.",
+      "depends_on": [
+        "A059"
+      ],
+      "evidence": [
+        "experiments/check_filter.py",
+        "experiments/check_spines.py",
+        "results/filter.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

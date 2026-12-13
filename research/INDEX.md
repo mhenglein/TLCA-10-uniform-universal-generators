@@ -212,7 +212,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A052: Supply a surviving variable with an argument](../research/approaches/A052.md) (active)
   - Owner: mhenglein
-  - Next: See C057 for a proposed separation outside C054.
+  - Next: The converse fails for both switches in C057 and C058.
 
 - [A053: Formalize the stream and the test in Lean](../research/approaches/A053.md) (completed)
   - Owner: mhenglein
@@ -228,11 +228,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A056: Select any argument on an unbounded spine](../research/approaches/A056.md) (active)
   - Owner: mhenglein
-  - Next: Review the successful-prefix hypothesis and its use of cheap paths.
+  - Next: Check the remaining case of infinitely many returning prefix classes.
 
 - [A057: An unreturned state updated by each new argument](../research/approaches/A057.md) (active)
   - Owner: mhenglein
-  - Next: Review the claimed separation from the two-path test.
+  - Next: Use C058 for the verified counterexample to necessity.
+
+- [A058: Check the hidden state and the negative test implication](../research/approaches/A058.md) (active)
+  - Owner: mhenglein
+  - Next: Retain a literal Z and a nonhalting control.
+
+- [A059: Insert an ordinary term before each state update](../research/approaches/A059.md) (active)
+  - Owner: mhenglein
+  - Next: Test other filters that admit neither promised outcome.
 
 ## Claims
 
@@ -402,11 +410,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C056: Finitely many returning prefix classes exclude generation without responses](../research/claims/C056.md) (supported)
   - Owner: mhenglein
-  - Next: Test a converse or find a system with many prefixes and no generator.
+  - Next: Separate infinite returning prefixes from actual output generation.
 
 - [C057: Generation and halting hardness without any fresh response](../research/claims/C057.md) (supported)
   - Owner: mhenglein
-  - Next: Classify other programs against the fixed reset.
+  - Next: Study other programs without responses against a reset.
+
+- [C058: Checked separation and program equivalences outside the two-path test](../research/claims/C058.md) (supported)
+  - Owner: mhenglein
+  - Next: Check any proposed exact criterion against both machine outcomes.
+
+- [C059: Halting hardness despite infinitely many returning prefixes on both outcomes](../research/claims/C059.md) (supported)
+  - Owner: mhenglein
+  - Next: Classify filters outside the two-outcome promise.
 
 ## Experiments
 
@@ -421,6 +437,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E057: Keep each argument separately and display a literal stream entry](../experiments/records/E057.md) (completed)
   - Owner: mhenglein
   - Next: Rerun after any change to the initializer, stream or proxy.
+
+- [E059: Check the partial bracket, reset instruction and filter controls](../experiments/records/E059.md) (completed)
+  - Owner: mhenglein
+  - Next: Repeat if the bracket or filter changes.
 
 ## Questions
 

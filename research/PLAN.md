@@ -51,9 +51,11 @@
 49. A049 independently checks the formal definitions, exact scope of the choice and deterministic papers, and the two readings of marked terms.
 50. A050 checks whether halting hardness persists for idle inputs when neither choice exposes a bare letter and neither switch passes the erasure test. Separate the program-indexed family from all inputs satisfying the three promises.
 51. A051 tests one idle competitor against all three letters, even when variable responses and erasure both fail. Check the dark-subtree projection and 207 visits to concrete targets in E051.
-52. A052 keeps the output in the caller and supplies an argument to each remaining state variable. Sufficiency is proved. To decide necessity, test whether every successful nullary input allows two such paths.
+52. A052 keeps the output in the caller and supplies an argument to each remaining state variable. Sufficiency holds. A057 and A058 refute necessity for both switches.
 53. A053 implements the lazy stream, the fixed output and the two open paths in Lean. Check the transfer separately on each path, then the halting equivalences, negative controls and fresh replay.
 54. A054 tests the exact first-argument darkness promise. Protect the right-child positions in the markers. Separate the answer with a promise from the index set also requiring the promise.
 55. A055 allows a finite number of saved inputs before each designated branch goes dark. Check partial calls, marked crossings, fresh-variable responses and the fixed-return program for a list of entirely blocked alternatives.
 56. A056 selects any saved argument at a fixed final slot. Bound whole applications by restricting to word prefixes that extend to a finite set up to conversion. Check against a reset and mixtures with finite thresholds.
 57. A057 tests a program storing successive inputs against a reset. Require literal targets and check whether a proof excluding every applied-variable witness survives unbounded arity. Verify the separate halting reduction.
+58. A058 formalizes both sides of the counterexample and the machine equivalences. Check distinct fresh lists, open reductions with independent copies, actual output paths and divergent programs.
+59. A059 tests infinite conversion classes on prefixes with a uniform return instruction. Verify both outcomes of a filtered state against a fixed reset, with an idle partial head on every input list.
