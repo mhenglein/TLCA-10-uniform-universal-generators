@@ -85,7 +85,7 @@ def draw_page(number, blocks):
 
 source = Path("README.md").read_text(encoding="utf-8").strip()
 pages = [part.split("\n\n") for part in source.split("\n\n---\n\n")]
-if len(pages) != (6 if CLASSIFICATION else 5 if EXTENSIONS else 4):
+if len(pages) != (7 if CLASSIFICATION else 5 if EXTENSIONS else 4):
     raise ValueError("Unexpected page count")
 SIZE = 11.25
 output = "classification.pdf" if CLASSIFICATION else "factors.pdf" if EXTENSIONS else "ranks.pdf"
