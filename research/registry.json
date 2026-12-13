@@ -3064,6 +3064,54 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A073",
+      "title": "Test the fixed point search and the first disjoint round",
+      "status": "completed",
+      "path": "research/approaches/A073.md",
+      "owner": "mhenglein",
+      "next_step": "Decide if recurrence always admits a finite cycle after changing the seed by conversion.",
+      "depends_on": [
+        "C070",
+        "C071",
+        "C072"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/ClockColors.lean",
+        "weak/ClockResult.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "Certified fixed points preserve the degree of literal recurrence",
+      "status": "established",
+      "path": "research/claims/C073.md",
+      "owner": "mhenglein",
+      "next_step": "Decide if recurrence always admits a finite cycle after changing the seed by conversion.",
+      "depends_on": [
+        "A073",
+        "C030",
+        "C070",
+        "C071",
+        "C072"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/ClockColors.lean",
+        "weak/ClockResult.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

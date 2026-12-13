@@ -189,3 +189,15 @@ A clean public checkout and the separate extracted ZIP both rebuilt the PDF byte
 | [LaTeX](../four/four.tex) | `d04e77be6374f424624a146bada099f52c87b707a3a53c958d865a065e398a91` |
 | [PDF](../four/four.pdf) | `6b7507336cd47616b68db42ea6122cbcd2c148a0c084cc0e6f50fe44379dc9b4` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `a5802276fac15c279e9f94238fa732c8bab6209b9a7c6691b4abedb17b424057` |
+
+## A supplied fixed point, 13 December 2026
+
+[The manuscript](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/a1303d6b0990b727e0b0b80462ed941b92d738c0) adds §22 and updates the verification section, which starts on p. 49. The source comparison against [the previous edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/b9b24c1da38706365268e2badedfba62f8394425) leaves §§1–21, authorship, bibliography, disclosures and all declaration links unchanged. Inspected all 51 rendered pages. The first 46 were also compared at a long side of 560 pixels with no pixel differences. The proof continues from the progression on p. 47 to the search and its join on p. 48. Reinspected pp. 47–51 after the reader's clarifications. Checked displays, breaks, theorem references and the start of §23. See [the mathematical review](four.md).
+
+From a fresh public checkout, `python3 -B papers/package.py` and `papers/build.sh four/four` reproduced the archive and PDF. The same command on the separately extracted archive produced the identical PDF. No warnings. The only changed archive member is four/four.tex. The other nine papers retain their previous clean builds. Checks on the ten reading copies covered 106 numbered A4 pages, 273 destinations counted by paper, all previous source links, 126 pinned paths and 113 line ranges. No lost links, missing glyphs or unresolved references.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `a2467fabfeff2e2a6f900d08207b0388134e32d8bbd649092a8af56c392fc28a` |
+| [PDF](../four/four.pdf) | `fb463ab06986a966b36b80a1c2c7e2147e7c538d576e1596d7a2ef227c2050b8` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `8ecb8e1d824332126b41f0ee536076c5829d76a95941f899916d8d26cd6ae991` |

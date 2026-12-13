@@ -294,6 +294,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Classify recurrence when every open iterate is readable, including the fixed operator.
 
+- [A073: Test the fixed point search and the first disjoint round](../research/approaches/A073.md) (completed)
+  - Owner: mhenglein
+  - Next: Decide if recurrence always admits a finite cycle after changing the seed by conversion.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -527,6 +531,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C072: Fixed-operator recurrence and the halting degree under an unreadability promise](../research/claims/C072.md) (established)
   - Owner: mhenglein
   - Next: Classify recurrence when every open iterate is readable, including the fixed operator.
+
+- [C073: Certified fixed points preserve the degree of literal recurrence](../research/claims/C073.md) (established)
+  - Owner: mhenglein
+  - Next: Decide if recurrence always admits a finite cycle after changing the seed by conversion.
 
 ## Experiments
 
