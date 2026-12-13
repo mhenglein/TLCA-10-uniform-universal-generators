@@ -1941,6 +1941,40 @@ The prefix obstruction yields a test with the opposite implication
 to \cref{thm:applied}. It requires no prior decision about the
 existence of a response.
 
+We first establish the substitution fact needed at a possible
+first dark length.
+
+\begin{lemma}\label{lem:substdark}
+If an ordinary term $t$ is dark, every ordinary substitution
+instance $t\sigma$ is dark.
+\end{lemma}
+\begin{proof}
+For every path $t\sigma\steps b$ we construct a path
+$t\steps a$ such that $b$ is obtained from $a$ by replacing
+disjoint variable-headed subtrees by arbitrary terms.
+Initially mark the substituted variable occurrences. Induct on
+the concrete steps, maintaining these marks in $a$ and the
+corresponding replacement sites in $b$.
+
+For a step inside a replacement, including at its root, change
+only that replacement. If a replacement is a proper function
+prefix of the redex, the corresponding symbolic redex site has
+a variable head. Mark the entire site instead, discarding its
+inner marks, and use the concrete contractum as its replacement.
+Neither case needs a symbolic step. Otherwise the primitive and
+all application nodes of the redex spine are present in $a$.
+Contract the same rule there. Each replacement in an argument
+follows that argument. Here $I$ retains its input, $K$ discards its
+second input and $S$ gives separate copies of all marks in its
+third input. These cases exhaust the positions and preserve the
+stated relation.
+
+Since $t$ is dark, every such $a$ has a primitive head with at
+least its required number of arguments. No variable-headed
+subtree can lie on its function spine. Hence $b$ has the same
+head and argument count, so it too admits a head step.
+\end{proof}
+
 \begin{proposition}\label{prop:necessary}
 If a finite list of closed ordinary alternatives generates,
 at least one alternative $B$ has one of the following witnesses.
@@ -1970,15 +2004,8 @@ dark length $m$ would have to exceed $j$. On the shorter length
 $i+m-j$ we can reach an idle primitive head. This path and its
 head shape persist under arbitrary substitution.
 
-Darkness on the fresh list of length $m$ also persists under
-substitution. To check this, start with the symbolic variables
-marked and allow arbitrary replacements of marked subtrees.
-As in \cref{lem:keep}, ignore a step inside a mark and enlarge
-a marked function prefix through a crossing redex. A step with
-unmarked prefixes contracts symbolically and transports its
-argument marks. All marked subtrees still have symbolic variable
-heads. Every symbolic reduct has a saturated primitive head,
-so its outer spine has no mark. No concrete reduct can be idle.
+By \cref{lem:substdark}, darkness at length $m$ also persists
+under substitution.
 
 Append the same $m-j$ fresh arguments to the two joined terms.
 One extended term admits an idle primitive head and the other
