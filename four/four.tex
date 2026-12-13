@@ -3441,8 +3441,8 @@ to the left, whereas $D^{n+1}t=D\,(D^n t)$.
 Return on reset inputs has the same many-one degree as
 $\operatorname{Rec}(D,t)$ on arbitrary pairs and as
 $\operatorname{Rec}(L,B)$ with the fixed $L=S\,I\,(K\,R)$.
-The reductions from arbitrary pairs to the two restricted problems
-produce seeds $B$ that never respond.
+Both reductions from arbitrary pairs produce a seed $B$
+that never responds. The iterator $L$ itself responds.
 \end{proposition}
 \begin{proof}
 Use $B$ from \cref{eq:clock}. A return implies
@@ -3488,9 +3488,9 @@ by conversion, as \cref{ex:iter} illustrates.
 \begin{theorem}\label{thm:samebranch}
 Suppose none of a finite list of alternatives responds. If
 generation holds, some single alternative $B$ is returning
-and has infinite $\mathcal P_B(F)$ for some finite ordinary
-alphabet $F$ as in \cref{thm:prefix}. This applies to either
-switch by taking its actual alternatives.
+and has infinite $\mathcal P_B(F)$ for a finite alphabet $F$ of ordinary,
+possibly open terms as in \cref{thm:prefix}. For either switch
+use its actual alternatives.
 \end{theorem}
 \begin{proof}
 Use unbounded frames for every alternative with ordinary
@@ -3543,9 +3543,9 @@ necessary condition.
 \subsection{An iterate hidden from every observer}
 
 \begin{proposition}\label{prop:opaque}
-Suppose some $k>0$ makes $D^k v$ unreadable, meaning that
-no ordinary expression around it avoiding $v$ can expose
-the fresh head $v$. Then the three statements below are equivalent.
+Suppose some $k>0$ makes $D^k v$ unreadable in the sense
+of \cref{lem:gain}. No ordinary $J$ avoiding $v$ makes
+$J[D^k v]$ reach a $v$ head. Then the following are equivalent.
 \begin{enumerate}
 \item $\operatorname{Rec}(D,t)$ holds for some closed $t$.
 \item Some $D^j v$, $j>0$, reaches a term omitting $v$.
@@ -3726,8 +3726,8 @@ For \cref{lem:clock} see the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockBox.lean\#L65-L106}{unique extraction} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockResult.lean\#L13-L86}{bracket calculation}.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockResult.lean\#L88-L157}{equivalence}
-also proves the converse on the constructed seeds in
-\cref{prop:return}. Here $R$ is \texttt{Register.B}. The terms
+also covers the reset-input part of \cref{prop:return}
+for the constructed seeds. Here $R$ is \texttt{Register.B}. The terms
 $D,t$ may even be open. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/ClockResult.lean\#L159-L207}{controls}
 include \cref{ex:iter}. The sparse reader and frame argument
