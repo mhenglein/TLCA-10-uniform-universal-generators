@@ -1,0 +1,51 @@
+Proof and verifier revision dffc702b6dbd68fa4ae820ae22197bb5d098a82e
+Upstream 075d307f1acc50eb6585c66221867a56ddab7cd6
+Clean git clone --no-local, ./weak/verify.sh, exit 0
+Build completed successfully (19 jobs).
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Trace.firstBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.contextRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.markerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.noSK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankProof.noSKI' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 6 roots, 3 axioms and 158 WeakCL names.
+'Interval.rankCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.slotBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.spineBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.uniformFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.finiteFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.controlledFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.recoverFiniteControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.closed_M' depends on axioms: [propext]
+'Interval.shift' does not depend on any axioms
+'Interval.from_seed' does not depend on any axioms
+'Interval.global_family_exit' does not depend on any axioms
+'Interval.no_finite_payload_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.no_finite_right_factor_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.pairwise' does not depend on any axioms
+'Interval.noLocalExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.simulate' depends on axioms: [propext]
+'Presentation.chainSeparated' depends on axioms: [propext]
+'Presentation.towerSeparated' depends on axioms: [propext]
+'Presentation.noUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.withK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.withBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.erasesOfOmission' depends on axioms: [propext, Quot.sound]
+'Presentation.omittedArgument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Examples.middleK' depends on axioms: [propext]
+'Presentation.Examples.noMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Examples.noMutual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Examples.noMutualK' depends on axioms: [propext]
+'Presentation.Examples.allTrees' depends on axioms: [propext]
+'Presentation.Examples.sproutUniform' depends on axioms: [propext]
+Verified 36 roots, 3 axioms and 188 WeakCL names.
+Lean default kernel accepts the solution
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 2519 declarations with no errors

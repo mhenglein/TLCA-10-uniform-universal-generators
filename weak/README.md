@@ -19,3 +19,17 @@ Run `./weak/verify.sh` from the repository root with Git, Python 3.9+ and Lean 4
 ## Dependency boundary
 
 The [inventory](weakcl.txt) names all WeakCL names in the six-root export, including generated names. It includes Peng's syntax and markers, disjoint developments, confluence, finite bounds, head steps, spine transport and the permanently pending argument lemma. The build imports WeakCL.Occurrences, which **builds** WeakCL.Replacement transitively. The exported proof **uses** no conversion-class control, finite replacement theorem, event counting comparison or upstream impossibility theorem. See the [audit and review](../reviews/lift.md). The proof shares ideas and infrastructure with Peng.
+
+## Finite factors and recursive rules
+
+The same command checks the [companion paper](../extensions/README.md). The six original roots still have their own export and the same dependency check. A second export adds [30 named theorems](Audit.lean). Lean's kernel and Nanoda replay the union. See the [clean log](../results/extension.log), [expected axioms for each extra theorem](extension-axioms.txt) and [30 additional upstream names](extension-names.txt). In this larger proof we use conversion, subterm control, depth and uniqueness of normal payloads. We adapt Peng's finite replacement idea in Controlled.lean. Neither export uses his finite replacement theorem or impossibility result.
+
+| File | What to check |
+| --- | --- |
+| [BoundsExt](BoundsExt.lean) | The source and exit conditions restrict opposite sides of a join. A single rank detects failure of a source bound. |
+| [Factors](Factors.lean) | Theorem 1 bounds both sides of an application with a common local reduct. |
+| [Controlled](Controlled.lean) | The uniform statement implies Peng's Theorem 8.2 for bounded depth. |
+| [Boundary](Boundary.lean) | A closed SK family has pairwise joins and a global exit, yet no common local reduct. |
+| [Compiler](Compiler.lean) | Finite recursive rules simulate forward in weak SKI. |
+| [Signatures](Signatures.lean) | Theorem 2 covers any fixed positive number of identical holes. |
+| [Examples](Examples.lean) | A definable projection, erasure without a projection, and a system that generates every tree. |
