@@ -6,7 +6,7 @@ Can one term reduce to a fixed expression containing any closed term you choose?
 
 **Exactly the chains of constants that end by making two copies of the first symbol.** Start with A → B and B → A A. From A we can stop at either symbol or split and continue independently on both sides. We get every closed tree, including every t in the nontrivial context □ A.
 
-[Six-page paper](classification/classification.pdf) · [Read online](classification/README.md) · [Lean theorem and test](weak/Classification.lean) · [Proof review](reviews/classification.md) · [Fresh verification](results/classification.log)
+[Seven-page paper](classification/classification.pdf) · [Read online](classification/README.md) · [Lean theorem and test](weak/Classification.lean) · [Proof review](reviews/classification.md) · [Fresh verification](results/classification.log)
 
 Take a nonempty finite alphabet, one unconditional rule per symbol and ordinary forward reduction anywhere in a tree. Each rule takes a fixed number of arguments. Its right side can drop, copy, rearrange or apply them, and call any symbols recursively. **If any symbol takes even one argument, no uniform generator exists.** When all take zero arguments, the complete list of rules must have this form after renaming.
 
