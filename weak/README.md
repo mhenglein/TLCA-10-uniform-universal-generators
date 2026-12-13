@@ -105,12 +105,12 @@ Run `./weak/verify.sh`. The [paper](../degree/degree.pdf) classifies the two exi
 | [Mixed](Mixed.lean) | The common-ancestor obstruction and an idle family with no direct generator. |
 | [Pack](Pack.lean) | Literal affine substitution, two-library lookup and token reductions. |
 
-For the [SKI switches](../four/four.pdf), necessity of the finite test and the exact context degree are unresolved. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.
+For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../research/claims/C044.md) refutes necessity of the finite test on paper. The exact context degrees remain open. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.
 
 ### Distinct identity implementations
 
-[Shadow](Shadow.lean) excludes the parameter S K, even with the second nullary alternative generalized to S K g for any ordinary closed g. See [Section 5](../four/four.pdf#page=5). Its ten additional declarations brought [FourAudit](FourAudit.lean) to 90 roots and the combined check to 279. The [earlier log](../results/shadow.log) reports the same 191 WeakCL names and the same three axioms. Both kernels accepted 4,742 declarations.
+[Shadow](Shadow.lean) excludes the parameter S K, even with the second nullary alternative generalized to S K g for any ordinary closed g. See [Section 5](../four/four.pdf#page=4). Its ten additional declarations brought [FourAudit](FourAudit.lean) to 90 roots and the combined check to 279. The [earlier log](../results/shadow.log) reports the same 191 WeakCL names and the same three axioms. Both kernels accepted 4,742 declarations.
 
 ### Response tests and switch arity
 
-[HeadChoice](HeadChoice.lean) proves the two finite tests in [Section 6](../four/four.pdf#page=6). [Delay](Delay.lean) transfers open responses. [Alphabet](Alphabet.lean) compares target alphabets for the same source, including a single pattern obtained from a finite cover. These 47 additional roots bring FourAudit to 137 and the combined count to 326. The [clean replay](../results/response.log) verifies the same three axioms and 191 upstream names. Both kernels accepted 4,893 declarations. The arithmetic hierarchy conclusions remain on paper.
+[HeadChoice](HeadChoice.lean) proves the two finite tests in [Section 6](../four/four.pdf#page=5). [Delay](Delay.lean) transfers open responses. [Alphabet](Alphabet.lean) compares target alphabets for the same source, including a single pattern obtained from a finite cover. These 47 additional roots bring FourAudit to 137 and the combined count to 326. The [clean replay](../results/response.log) verifies the same three axioms and 191 upstream names. Both kernels accepted 4,893 declarations. The arithmetic hierarchy conclusions remain on paper.

@@ -118,9 +118,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Find a matching upper or lower bound for each fixed SKI switch.
 
-- [A029: Can a fourth symbol discard a continuation?](../research/approaches/A029.md) (active)
+- [A029: Can a fourth symbol discard a continuation?](../research/approaches/A029.md) (completed)
   - Owner: mhenglein
-  - Next: Decide whether a successful context must yield the two open paths.
+  - Next: The sufficient condition survives. Use C044 for failure of necessity.
 
 - [A030: Lower bounds with one closed SKI parameter](../research/approaches/A030.md) (completed)
   - Owner: mhenglein
@@ -160,7 +160,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A039: When two exposed heads force a direct generator](../research/approaches/A039.md) (completed)
   - Owner: mhenglein
-  - Next: Test whether unbounded erasing markers force an exposed variable to disappear.
+  - Next: Investigate the second output copy of C044 without assuming complete variable loss.
 
 - [A040: Delay a switch until it has an argument](../research/approaches/A040.md) (completed)
   - Owner: mhenglein
@@ -177,6 +177,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A043: Preserve factors when a letter can be replaced by a program](../research/approaches/A043.md) (completed)
   - Owner: mhenglein
   - Next: Try the case without an exposed variable at the defining arity.
+
+- [A044: Stop with a second copy of the state](../research/approaches/A044.md) (completed)
+  - Owner: mhenglein
+  - Next: Use the two-copy construction with a conditional stopping branch.
+
+- [A045: Publish the complete journal edition](../research/approaches/A045.md) (completed)
+  - Owner: mhenglein
+  - Next: Apply the permanent publication standard to later revisions.
+
+- [A046: Edit the two degree proofs and the four-symbol construction](../research/approaches/A046.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep explicit the difference between freely chosen and fixed rules.
+
+- [A047: Edit the deterministic and competing-rule classifications](../research/approaches/A047.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the subtree restriction explicit.
+
+- [A048: Reconstruct the journal arguments before opening proof code](../research/approaches/A048.md) (completed)
+  - Owner: mhenglein
+  - Next: Recheck if the simulation or gate changes.
+
+- [A049: Check the definitions and formal scope independently](../research/approaches/A049.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the paper arguments distinct from the Lean components.
+
+- [A050: Halting with no finite erasing exit on either side](../research/approaches/A050.md) (completed)
+  - Owner: mhenglein
+  - Next: Test whether a concealed output can be restricted independently of the caller.
 
 ## Claims
 
@@ -262,11 +290,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C028: Bounds for the two SKI switches](../research/claims/C028.md) (established)
   - Owner: mhenglein
-  - Next: Find a matching upper or lower bound for each fixed SKI switch.
+  - Next: Determine the degree outside the erasure test. The C050 reduction still gives a first-jump lower bound.
 
 - [C029: A finite erasure test suffices](../research/claims/C029.md) (established)
   - Owner: mhenglein
-  - Next: Decide whether a successful context must yield the two open paths.
+  - Next: Use C044 and C050 for generators outside the test.
 
 - [C030: Halting reduces to the switches and direct generation is complete at the first jump](../research/claims/C030.md) (established)
   - Owner: mhenglein
@@ -298,7 +326,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C039: Direct generation and finite erasure by open responses](../research/claims/C039.md) (established)
   - Owner: mhenglein
-  - Next: Use the finite tests to narrow any failure of necessity.
+  - Next: Test other necessary criteria on the C050 family.
 
 - [C040: Delay and the exact change of target alphabet](../research/claims/C040.md) (established)
   - Owner: mhenglein
@@ -315,6 +343,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C043: No generator from a competing implementation of a primitive](../research/claims/C043.md) (established)
   - Owner: mhenglein
   - Next: Analyze the arguments of a matching S response.
+
+- [C044: Generating with no finite erasing exit](../research/claims/C044.md) (established)
+  - Owner: mhenglein
+  - Next: Test the hidden copy on a family without a common erasing certificate.
+
+- [C050: Halting hardness outside the finite erasure test](../research/claims/C050.md) (established)
+  - Owner: mhenglein
+  - Next: Seek matching bounds for arbitrary inputs outside the erasure test.
 
 ## Experiments
 

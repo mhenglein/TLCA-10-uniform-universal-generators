@@ -47,3 +47,6 @@
 45. A045 maintains the journal standard in AGENTS.md for all papers and future revisions. Compare mathematics and links to the previous edition, require independent review, rebuild all PDFs and the standalone package from clean sources, inspect every page and check public main.
 46. A046 checks that the two degree papers and four-symbol construction retain the history and cost bounds, both hole conventions and all proof boundaries.
 47. A047 checks the deterministic, choice and two-table arguments, including the empty cases and the quantifier on repeated holes.
+48. A048 reconstructs the two-copy argument from the manuscript and compares the first seven papers in its review scope against their previous editions before reading proof code.
+49. A049 independently checks the formal definitions, exact scope of the choice and deterministic papers, and the two readings of marked terms.
+50. A050 checks whether halting hardness persists for idle inputs when neither choice exposes a bare letter and neither switch passes the erasure test. Separate the program-indexed family from all inputs satisfying the three promises.

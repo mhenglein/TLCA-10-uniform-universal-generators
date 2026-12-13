@@ -1011,7 +1011,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "mhenglein",
-      "next_step": "Find a matching upper or lower bound for each fixed SKI switch.",
+      "next_step": "Determine the degree outside the erasure test. The C050 reduction still gives a first-jump lower bound.",
       "depends_on": [
         "A028",
         "C023",
@@ -1034,10 +1034,10 @@
     {
       "id": "A029",
       "title": "Can a fourth symbol discard a continuation?",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A029.md",
       "owner": "mhenglein",
-      "next_step": "Decide whether a successful context must yield the two open paths.",
+      "next_step": "The sufficient condition survives. Use C044 for failure of necessity.",
       "depends_on": [
         "C017",
         "C020"
@@ -1057,7 +1057,7 @@
       "status": "established",
       "path": "research/claims/C029.md",
       "owner": "mhenglein",
-      "next_step": "Decide whether a successful context must yield the two open paths.",
+      "next_step": "Use C044 and C050 for generators outside the test.",
       "depends_on": [
         "A029"
       ],
@@ -1402,7 +1402,7 @@
       "status": "completed",
       "path": "research/approaches/A039.md",
       "owner": "mhenglein",
-      "next_step": "Test whether unbounded erasing markers force an exposed variable to disappear.",
+      "next_step": "Investigate the second output copy of C044 without assuming complete variable loss.",
       "depends_on": [
         "C028",
         "C029",
@@ -1428,7 +1428,7 @@
       "status": "established",
       "path": "research/claims/C039.md",
       "owner": "mhenglein",
-      "next_step": "Use the finite tests to narrow any failure of necessity.",
+      "next_step": "Test other necessary criteria on the C050 family.",
       "depends_on": [
         "A039",
         "C029",
@@ -1632,6 +1632,208 @@
         "four/four.pdf",
         "weak/Factors.lean",
         "weak/HeadChoice.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A044",
+      "title": "Stop with a second copy of the state",
+      "status": "completed",
+      "path": "research/approaches/A044.md",
+      "owner": "mhenglein",
+      "next_step": "Use the two-copy construction with a conditional stopping branch.",
+      "depends_on": [
+        "C029",
+        "C039"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "Generating with no finite erasing exit",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "mhenglein",
+      "next_step": "Test the hidden copy on a family without a common erasing certificate.",
+      "depends_on": [
+        "A044",
+        "C029",
+        "C039"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/HeadChoice.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A045",
+      "title": "Publish the complete journal edition",
+      "status": "completed",
+      "path": "research/approaches/A045.md",
+      "owner": "mhenglein",
+      "next_step": "Apply the permanent publication standard to later revisions.",
+      "depends_on": [
+        "A037",
+        "A044",
+        "A046",
+        "A047",
+        "A048",
+        "A049"
+      ],
+      "evidence": [
+        "AGENTS.md",
+        "papers/build.sh",
+        "papers/tlca.sty",
+        "papers/references.bib",
+        "papers/package.py",
+        "papers/tlca-10-sources.zip"
+      ],
+      "reviews": [
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A046",
+      "title": "Edit the two degree proofs and the four-symbol construction",
+      "status": "completed",
+      "path": "research/approaches/A046.md",
+      "owner": "mhenglein",
+      "next_step": "Keep explicit the difference between freely chosen and fixed rules.",
+      "depends_on": [
+        "C023",
+        "C025",
+        "C034"
+      ],
+      "evidence": [
+        "degree/degree.tex",
+        "degree/details.tex",
+        "packing/packing.tex"
+      ],
+      "reviews": [
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A047",
+      "title": "Edit the deterministic and competing-rule classifications",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the subtree restriction explicit.",
+      "depends_on": [
+        "C015",
+        "C018",
+        "C022"
+      ],
+      "evidence": [
+        "classification/classification.tex",
+        "choice/choice.tex",
+        "choice/binary.tex"
+      ],
+      "reviews": [
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A048",
+      "title": "Reconstruct the journal arguments before opening proof code",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "mhenglein",
+      "next_step": "Recheck if the simulation or gate changes.",
+      "depends_on": [
+        "A044",
+        "A046"
+      ],
+      "evidence": [
+        "lambda/branch.tex",
+        "negative/ranks.tex",
+        "extensions/factors.tex",
+        "degree/degree.tex",
+        "degree/details.tex",
+        "packing/packing.tex",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/publication.md",
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A049",
+      "title": "Check the definitions and formal scope independently",
+      "status": "completed",
+      "path": "research/approaches/A049.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the paper arguments distinct from the Lean components.",
+      "depends_on": [
+        "A044",
+        "A047"
+      ],
+      "evidence": [
+        "weak/Choice.lean",
+        "weak/Classification.lean",
+        "weak/HeadChoice.lean",
+        "four/four.tex",
+        "classification/classification.tex",
+        "choice/choice.tex"
+      ],
+      "reviews": [
+        "reviews/publication.md",
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A050",
+      "title": "Halting with no finite erasing exit on either side",
+      "status": "completed",
+      "path": "research/approaches/A050.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether a concealed output can be restricted independently of the caller.",
+      "depends_on": [
+        "C044",
+        "C030",
+        "C035"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "Halting hardness outside the finite erasure test",
+      "status": "established",
+      "path": "research/claims/C050.md",
+      "owner": "mhenglein",
+      "next_step": "Seek matching bounds for arbitrary inputs outside the erasure test.",
+      "depends_on": [
+        "A050",
+        "C044",
+        "C030",
+        "C033",
+        "C035"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Mixed.lean",
+        "weak/SharpMachine.lean"
       ],
       "reviews": [
         "reviews/four.md"
