@@ -12,8 +12,11 @@
 \begin{abstract}
 Consider an application reached at a fixed position from a fixed
 source. If the application itself reduces to a prescribed term, then
-each factor belongs to one of finitely many conversion classes. This
-holds for open terms without any normalization assumption. We recover
+one finite set of conversion classes covers every argument and every
+prefix of its spine, even at unbounded arity. We prove a stronger
+bound on the cost of a join and a converse for families with local
+exits. The proof uses the first aligned time in a head computation.
+It allows open terms without a normalization assumption. We recover
 Peng's marker bound and give two obstructions to uniform generation
 in finite systems of mutually recursive combinators.
 \end{abstract}
@@ -44,6 +47,14 @@ use SKI conversion, even if the first path uses SK alone. The list
 is existential. For instance, only finitely many of the distinct
 normal forms $S,K\,S,K\,(K\,S),\ldots$ can occur as $B$ for fixed
 $X,C,Z$, even with separate choices of $A$.
+
+In fact, write the application as $h\,a_1\cdots a_m$ with $h$
+an atom. A single finite list covers every $a_j$ and every
+$h\,a_1\cdots a_j$, including $h$ itself. The number $m$ can
+be arbitrarily large even in one fixed context. We first give
+the fixed-position argument. In \cref{sec:simultaneous} we prove
+the full result by separating bounded and unbounded costs
+along the head computation.
 
 Statman~\cite{statman} asked about one context receiving every closed
 term. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=18}{Peng's marker argument}~\cite[Section~8]{peng}
@@ -229,6 +240,200 @@ $Z=K$, with $P_0=S$ and $P_{i+1}=K\,P_i$. Enlarge the control list
 by $K$. The $P_i$ are distinct normal forms. This recovers
 Peng's Theorem~8.2.
 
+\subsection{A simultaneous bound}\label{sec:simultaneous}
+
+The preceding proofs fix the distance from the right end of the
+argument list. One cannot simply take a maximum of these bounds.
+We give a direct proof with no distance parameter, using only the
+head projection and an order argument. In particular, it gives
+another proof of \cref{thm:factors}.
+
+\begin{theorem}\label{thm:all}
+For each $b,d$ there is an $N$ with the following property. Suppose
+\[
+ \Src(b,X),\qquad X\steps C[y],\qquad
+ \operatorname{depth}(C)\le d,\qquad \Ext(b,y)
+\]
+and every sibling along the hole path satisfies $\Ext$ at $b$.
+Write $y=h\,a_1\cdots a_m$ with $h$ an atom. Then
+\[
+\begin{aligned}
+ &\Src(N,h\,a_1\cdots a_j) &&(0\le j\le m),\\
+ &\Src(N,a_j)             &&(1\le j\le m).
+\end{aligned}
+\]
+The same $N$ works for every $m$ and every $j$.
+\end{theorem}
+
+\begin{example}\label{ex:long}
+The lengths can be unbounded even for fixed $X,C$ and a fixed
+exit. Write $[r,p]$ for ordinary bracket abstraction, so that
+applying the abstraction to two terms reduces to substitution
+of those terms. Put
+\[
+ D=[r,p]\,K\,(r\,r\,(p\,I))\,p,\qquad W=D\,D,\qquad
+ y_0=I,\quad y_{n+1}=y_n\,I .
+\]
+Since $W\,p\steps K\,(W\,(p\,I))\,p$, contracting $K$ continues
+with $W\,(p\,I)$. Continue $n$ times and stop before the next
+$K$ contraction. Reducing inside the left factor alone gives
+\[
+ W\,I\steps K\,(W\,y_{n+1})\,y_n\steps K\,(W\,I)\,y_n .
+\]
+Every $y_n$ reduces to $I$. The argument in the last position of
+the outer application therefore has a common exit and contains
+$n$ arguments on its own spine.
+\end{example}
+
+\paragraph{Cost and projection.}
+Let $c(t)$ be the least $i$ such that $\Src(i,t)$. Existence
+follows by exhaustion. A reduction cannot increase $c$, and
+prepending a cheap path gives
+\[
+ t\steps_b u\quad\Longrightarrow\quad c(t)\le\max\{b,c(u)\}.
+\]
+If $c(f),c(a)\le b$, then $c(f\,a)\le b+1$ by combining the
+two joins under application.
+
+On the deterministic head computation of $X$ record the maximum
+cost of the arguments consumed at each step, regardless of the
+number left over. Write $w_X$ for this word, using zeros after
+termination. For a path $X\steps_b Y$ the head projection
+of Peng~\cite[Lemma~8.4]{peng} gives a strictly increasing map
+$p$ from times of $Y$ to times of $X$. At matched times the
+heads and spine lengths agree and every earlier argument reduces
+to its counterpart. In particular $w_Y(i)\le w_X(p(i))$.
+
+In this version $p$ matches the positions with label greater
+than $b$ bijectively, preserving their values. To see this for
+one move, mark its disjoint redexes. Skip any marked head step
+on the earlier side. Its arguments have cost at most $b$.
+The remaining marks lie in arguments. Match the two states and
+step together, carrying the marks, duplicating them on the third
+argument of $S$ and dropping those in the erased argument of $K$.
+Repeat, matching stopped states indefinitely. At matched steps
+the corresponding arguments differ by cheap moves, so the cost
+inequality in the other direction gives equality above $b$.
+Now compose the maps. An arbitrary finite path has this property
+above some cutoff of its own.
+
+\begin{lemma}\label{lem:through}
+Fix $X,u,b$. In all diagrams
+\[
+ X\steps y\steps z,\qquad u\steps_b z ,
+\]
+one budget covers every prefix and argument of $y$.
+\end{lemma}
+\begin{proof}
+We bound all subterms of the state of the head computation of
+$X$ aligned with the initial state of $y$. The desired prefixes
+and arguments are reducts of the corresponding parts of this
+state. This last transfer makes no claim about subterms inside
+the arguments.
+
+Suppose first that $w_X$ is bounded by $B$. In fact all subterms
+of every state in this head computation have cost at most
+\[
+ \max\bigl(\{B+1\}\cup\{c(t): t\text{ a subterm of }X\}\bigr).
+\]
+Induct on the number of steps. The $K$ and $I$ rules expose old
+subterms. In $S\,a\,f\,q\to a\,q\,(f\,q)$ the only new proper
+subterms of the contractum are possibly $a\,q$ and $f\,q$.
+Each costs at most $B+1$ since all three inputs were consumed.
+The whole redex and every ancestor with additional arguments
+reduce from their old versions. Thus the extra unit never
+accumulates.
+
+Now suppose $w_X$ is unbounded. Fix one diagram if any exist.
+As in the order lemma of the rank proof, take a cutoff $H\ge b$
+also covering the reference path from $X$ to its endpoint.
+Above $H$ the words of $X$ and $u$ agree in order with multiplicity.
+Hence so do the words of $X$ and every actual endpoint $z$.
+
+Match the positions above $H$ from $X$ to $z$ in order, then
+project back along the actual paths through $y$. This defines
+a strictly increasing self-map of the positions above $H$ in
+$X$, since labels cannot decrease on projection back. Above a
+larger cutoff covering the actual paths it is a bijection of that
+subset, hence the identity there. These fixed positions occur
+arbitrarily late. Each finite initial segment through one of
+them maps increasingly to itself, hence identically.
+
+In particular the first position above $H$ in $X$ occurs in
+the image of the time map from $y$. That map is increasing on
+\emph{all} times. Thus time zero of $y$, even if its label is
+zero, aligns at or before that fixed position. The finitely many
+states up to that time have only finitely many subterms.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:all}]
+First assume $\Src(b,y)$ and $\Ext(b,y)$. For $X,u\in D(b)$
+the two joins and commutation give
+\[
+ y\steps_b t,\quad X\steps t,\qquad
+ y\steps r,\quad u\steps_b r,\qquad
+ t\steps z,\quad r\steps_b z.
+\]
+Apply \cref{lem:through} at $t$, maximizing over the finite pool
+of pairs $X,u$. Raise the resulting bound once to at least $b+2$.
+
+Pull this bound back one move at a time along $y\steps_b t$.
+A surviving prefix or argument reduces cheaply to the corresponding
+part and the bound pulls back by the cost inequality. At a cheap
+head contraction, all consumed arguments have cost at most $b$.
+Any proper prefix lost in the step is a primitive applied to at
+most two of these arguments, with cost at most $b+2$. The entire
+contracted prefix reduces cheaply to its replacement. This proves
+the root case.
+
+In general $C[y]$ has source budget $b$ by reduction. Induct on
+the allowed depth. For positive depth and a nonempty context,
+remove the innermost layer. The two children there have exits at
+$b$, so the parent has an exit at $b+1$. Apply induction to the
+parent in the remaining context at $b+1$. If $y$ is its function
+child, all the requested parts are already included. If $y$ is
+its argument child, we have a bound for $c(y)$ and the original
+exit of $y$. Apply the root case to $y$ at the larger of these
+budgets. Take the maximum for the two orientations and the
+empty context.
+\end{proof}
+
+In particular a generator for all $K\,K\,P_i$ in a fixed context
+would give the distinct normal forms $P_i$ a common source budget
+by taking the local exit $K$. Each would be convertible to a
+member of one finite pool, a contradiction. For repeated holes
+first reduce all but one copy to $K$. This gives a direct proof
+of Peng's weak obstruction~\cite[Theorem~1.3]{peng}.
+
+\subsection{A converse for families}
+
+\begin{corollary}\label{cor:profile}
+Let $\mathcal F$ be a family of ordinary terms with a common
+exit budget. It has a common source budget if and only if
+its spine prefixes occupy finitely many conversion classes
+and its spine arguments have a common source budget.
+\end{corollary}
+\begin{proof}
+Use \cref{thm:all} in the empty context for necessity.
+For sufficiency no exit assumption is needed. Choose a pool
+containing representatives of the prefix classes, at a budget
+large enough for all arguments. In each $h\,a_1\cdots a_m$
+replace $a_j$ by the pool member $s_j$ in its source join.
+Each resulting prefix is convertible to the original one.
+All other subterms belong to the pool, which is closed under
+taking subterms. By finite control the new terms have a common
+source budget. Reduce the $s_j$ to their respective joins.
+The original term has a cheap path to this same tree, at the
+argument budget, independently of $m$. Prepend that path.
+\end{proof}
+
+For example, take all successful words over a finite alphabet of
+ordinary terms, applied to one fixed program, where success means
+reduction to some member of a fixed finite set. Their applications
+have a common source budget exactly when the prefixes along
+successful words have finitely many conversion classes. Replacing
+the program by another one requires checking this condition anew.
+
 \section{Why the exit must be local}\label{orig:4}
 
 \begin{example}
@@ -249,7 +454,8 @@ with the bare hole. In contrast every $K\,K\,(M\,P_i)$ is reachable
 from $K\,K\,(M\,S)$ and reduces to $K$. An exit outside the observed
 application cannot replace its own. At the outermost application this
 normalizing example has infinitely many syntactically distinct right
-arguments, all convertible.
+arguments, all convertible. The nested $P_i$ show why
+\cref{thm:all} cannot extend to all subterms inside arguments.
 \end{example}
 
 \section{Finite recursive systems}
@@ -368,6 +574,15 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Controlled.lean\#L108-L148}{finite control argument} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Boundary.lean}{local exit counterexample} check the comparison and its limit.
 
+For \cref{thm:all}, the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineTrace.lean\#L81-L155}{projection} gives
+the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineTrace.lean\#L157-L191}{entry-time bound}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L77-L108}{bounded case}
+uses all subterms of head states. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L153-L222}{root and context arguments}
+give \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L225-L245}{\texttt{Interval.simultaneous}}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L247-L288}{converse} uses finite control.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L312-L336}{examples} check unbounded lengths
+and the nested obstruction. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ccaa68f00dd6a1064d3d3ccaebac3f11d1af9c59/results/spine.log}{joint replay}
+includes these results.
+
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Compiler.lean\#L6-L42}{recursive rules} have a \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Compiler.lean\#L192-L228}{forward simulation}.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Signatures.lean\#L56-L88}{tags}, \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Signatures.lean\#L159-L193}{erasure argument},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Signatures.lean\#L106-L193}{repeated-hole proof} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b20368fc11dee9d08b47adc5a6117ca9997e5fd0/weak/Signatures.lean\#L196-L235}{projection law}
@@ -378,7 +593,7 @@ conversion or claim about overlapping rules is needed.
 Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
 Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
 library~\cite{upstream}, checks the dependency and axiom inventories and
-replays the exports with Lean and Nanoda. The
+replays the exports with Lean and Nanoda. The earlier
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
 lists the exact assumptions by root. The combined inventory is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
