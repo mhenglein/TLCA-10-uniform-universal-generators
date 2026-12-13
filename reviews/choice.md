@@ -33,6 +33,6 @@ Both readers distinguished the generalization from Peng's original TLCA result. 
 
 ## Binary count
 
-The first paper reader also reconstructed [the two-symbol case](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/0639d51bbf33f5be0ae771111a479e6de62483ea). The count is 639 direct, 79 Single without Bare, two requiring repetition and 304 failures. In the absence of atomic moves and with all four pairs covered, each tree has a source symbol that can depend on that tree. This does not give a single direct generator. The [note](../choice/binary.md) uses that order of quantifiers. The separate [comparison](../results/binary.log) checked all 1,024 normalized tables against saturation.
+The first paper reader also reconstructed [the two-symbol case](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/0639d51bbf33f5be0ae771111a479e6de62483ea). The count is 639 direct, 79 Single without Bare, two requiring repetition and 304 failures. In the absence of atomic moves and with all four pairs covered, each tree has a source symbol that can depend on that tree. This does not give a single direct generator. The [note](../choice/binary.pdf) uses that order of quantifiers. The separate [comparison](../results/binary.log) checked all 1,024 normalized tables against saturation.
 
 No mathematical objection remains unresolved within the stated scope. The tape bridge, finite size argument, binary count and the executable itself are outside the Lean kernel. The upper complexity bound for Single and Uniform is not claimed sharp.

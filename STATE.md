@@ -1,6 +1,14 @@
 # Research state
 
-Each [paper](README.md#papers) has editable LaTeX and a matching PDF. The [build](papers/README.md) also covers the full degree proof and the finite counting argument. [A031](research/approaches/A031.md) tracks the public check.
+**Four symbols suffice when their rules can be chosen.** [C034](research/claims/C034.md) proves Σ⁰₃-completeness for one hole and for repeated holes. [Proof](packing/packing.pdf) · [Independent readings](reviews/four.md) · [269-root replay](results/four.log). [C036](research/claims/C036.md) formalizes the four-symbol compiler operations. The history and cost proof for this alphabet is on paper.
+
+**The restricted SKI switches are still open.** [C028](research/claims/C028.md) gives the precise scope. Both have a Σ⁰₁ lower bound and a Σ⁰₃ upper bound for existence. [Working paper](four/four.pdf) · [Degree question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28) · [Finite certificate question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/29).
+
+- [C033](research/claims/C033.md) shows all positive hole counts agree on every input of each family, with the source unchanged.
+- [C030](research/claims/C030.md) gives the exact first-jump degree for direct generation. [C032](research/claims/C032.md) separates that problem from context generation.
+- [C029](research/claims/C029.md) gives a sufficient pair of finite paths. [C035](research/claims/C035.md) proves a projection bound and a family equivalent to halting even though the parameter has an idle head and direct generation never works.
+
+Each [paper](README.md#papers) has one editable LaTeX source and a matching PDF. [Build](papers/README.md) · [Publication checks](reviews/publication.md) · [Public revisions and cleanup](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/37). No path is reserved for a future attempt. Claim a fresh worktree before making changes.
 
 [Peng settled TLCA 10](sources/README.md). This repository studies shorter proofs and stronger results in weak combinatory logic. The [classification paper](classification/classification.pdf) gives an exact test for finite deterministic presentations. [Clean replay of 79 roots](results/classification.log) · [Reviews](reviews/classification.md).
 
@@ -16,7 +24,7 @@ The [competing-rule paper](choice/choice.pdf) separates a decidable ground fragm
 - [C016](research/claims/C016.md) extends the marker obstruction to a finite list of closed dark alternatives.
 - [C017](research/claims/C017.md) excludes a decision algorithm already for SKI with one extra nullary symbol and two rules. [C020](research/claims/C020.md) proves the same statement with all arities positive.
 - [C018](research/claims/C018.md) proves the exact profile criterion for nullary rules. The [standalone implementation](choice/ground.md) returns witnesses and includes the separation examples.
-- [C022](research/claims/C022.md) counts all 1,024 normalized two-symbol ground tables with right sides of at most two leaves. The [ordinary count](choice/binary.md) agrees with every [solver comparison](results/binary.log).
+- [C022](research/claims/C022.md) counts all 1,024 normalized two-symbol ground tables with right sides of at most two leaves. The [ordinary count](choice/binary.pdf) agrees with every [solver comparison](results/binary.log).
 - [C010](research/claims/C010.md) classifies precisely the systems of C008. A nonempty system works exactly when its nullary rules form a chain through all symbols ending in two copies of the first. [Decision theorem](weak/Classification.lean#L60-L68).
 - [C011](research/claims/C011.md) rules out two different head behaviours by permitting a guarded deletion in a proof relation.
 - [C012](research/claims/C012.md) classifies the nullary case and proves the bound on the test.
@@ -29,6 +37,6 @@ The [competing-rule paper](choice/choice.pdf) separates a decidable ground fragm
 
 ## Limits
 
-C010 resolves the classification for one unconditional rule of fixed arity per symbol. There is no remaining case in that grammar. The empty signature works vacuously for open sources. For competing rules C015 settles whether a general decision procedure exists. C023 proves the matching Σ⁰₃ lower bound. The minimum alphabet size for this hardness result is unresolved here. Pattern matching and strong reduction are separate questions. The finite list in C006 remains existential. The original problem statement is unchanged.
+C010 resolves the classification for one unconditional rule of fixed arity per symbol. There is no remaining case in that grammar. The empty signature works vacuously for open sources. For competing rules C015 settles whether a general decision procedure exists. C023 proves the matching Σ⁰₃ lower bound. C034 lowers the upper bound on alphabet size to four. Whether three or fewer suffice is open here. Pattern matching and strong reduction are separate questions. The finite list in C006 remains existential. The original problem statement is unchanged.
 
 [Issues](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues?q=is%3Aissue) record ownership and revisions. The [paper](negative/ranks.pdf) follows the finite tests. The [comparison](research/approaches/A005.md) explains the difference in scope. No priority claim is made.

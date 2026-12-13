@@ -23,4 +23,4 @@ DEJAVU_DIR="$work/fonts/usr/share/fonts/truetype/dejavu" papers/build.sh
 
 ## Updating a paper
 
-Edit the `.tex` file directly. It is the sole paper source. Keep the PDF as the primary reading copy and the short directory guide for navigation. Give a working paper its actual scope and list any proof gaps. Check the displayed page count, references and symbols, inspect the new pages and commit both files. Add direct source and PDF links to the [paper list](../README.md#papers). The proof checks are separate. See [Lean verification](../weak/README.md) and [the lambda note](../lambda/README.md).
+Edit the `.tex` file directly. It is the sole paper source. Keep the PDF as the primary reading copy and the short directory guide for navigation. Give a working paper its actual scope and list any proof gaps. Check the displayed page count, references and symbols, inspect the new pages and commit both files. Add direct source and PDF links to the [paper list](../README.md#papers). The proof checks are separate. See [Lean verification](../weak/README.md) and [the lambda note](../lambda/branch.pdf).

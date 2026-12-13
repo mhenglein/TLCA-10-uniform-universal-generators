@@ -1,6 +1,6 @@
 # Branching proof review
 
-13 December 2026. An independent AI reader reconstructed the [argument](../lambda/README.md) before checking the two Lean files against Peng's pinned definitions. This is an internal review.
+13 December 2026. An independent AI reader reconstructed the [argument](../lambda/branch.pdf) before checking the two Lean files against Peng's pinned definitions. This is an internal review.
 
 - The three choices use ordinary reduction. Earlier and later calls can be erased separately. The application case pushes the function before the argument. The join preserves the outer application even when it becomes a redex.
 - The reader requested the explicit reduction of all skipped function copies to Z. The text now includes it.

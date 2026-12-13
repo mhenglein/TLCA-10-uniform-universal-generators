@@ -1,6 +1,6 @@
 # Review of Finite factors in weak reduction
 
-13 December 2026. Internal review of the companion to [the rank note](../negative/README.md).
+13 December 2026. Internal review of the companion to [the rank note](../negative/ranks.pdf).
 
 ## Comparison with the formal statements
 

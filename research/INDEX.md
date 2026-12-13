@@ -114,9 +114,45 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Ask how small the fixed alphabet can be.
 
-- [A031: Publish editable LaTeX and matching PDFs](../research/approaches/A031.md) (active)
+- [A028: The degree of the SKI gate](../research/approaches/A028.md) (active)
   - Owner: mhenglein
-  - Next: Verify all eight pairs on public main and add the next paper with its source.
+  - Next: Find a matching upper or lower bound for each fixed SKI switch.
+
+- [A029: Can a fourth symbol discard a continuation?](../research/approaches/A029.md) (active)
+  - Owner: mhenglein
+  - Next: Decide whether a successful context must yield the two open paths.
+
+- [A030: Lower bounds with one closed SKI parameter](../research/approaches/A030.md) (completed)
+  - Owner: mhenglein
+  - Next: Use the halting reduction as a lower bound in A028.
+
+- [A031: Publish the editable papers](../research/approaches/A031.md) (completed)
+  - Owner: mhenglein
+  - Next: Maintain editable LaTeX sources and PDF readback for each update.
+
+- [A032: A fixed wrapper can help with just four letters](../research/approaches/A032.md) (completed)
+  - Owner: mhenglein
+  - Next: Require proposed necessary criteria to accept the strict example.
+
+- [A033: One erasing context removes the dependence on hole count](../research/approaches/A033.md) (completed)
+  - Owner: mhenglein
+  - Next: Use same-source preservation when comparing the index sets.
+
+- [A034: Can four freely chosen heads realize the third jump?](../research/approaches/A034.md) (completed)
+  - Owner: mhenglein
+  - Next: Find the minimum alphabet size for this degree.
+
+- [A035: Separate the two branches by a halting test](../research/approaches/A035.md) (completed)
+  - Owner: mhenglein
+  - Next: Distinguish the parameterized subclass from the whole idle promise.
+
+- [A036: Check actual four-letter bodies and paths](../research/approaches/A036.md) (completed)
+  - Owner: mhenglein
+  - Next: Extend the formal proof to the finite record comparison.
+
+- [A037: Make the editable editions the sources of record](../research/approaches/A037.md) (completed)
+  - Owner: mhenglein
+  - Next: Check future paper changes from clean sources and verify public links.
 
 ## Claims
 
@@ -190,7 +226,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C023: Exact degrees for one and repeated holes](../research/claims/C023.md) (established)
   - Owner: mhenglein
-  - Next: Determine whether the four-symbol undecidable fragment already has this degree.
+  - Next: See C034 for four freely chosen rows and C028 for the two narrower SKI families.
 
 - [C024: No computable bound on the smallest successful pattern](../research/claims/C024.md) (established)
   - Owner: mhenglein
@@ -199,6 +235,38 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C025: A productive input is equivalent to generation](../research/claims/C025.md) (established)
   - Owner: mhenglein
   - Next: Test whether the two symbols with competing rules can be combined.
+
+- [C028: Bounds for the two SKI switches](../research/claims/C028.md) (established)
+  - Owner: mhenglein
+  - Next: Find a matching upper or lower bound for each fixed SKI switch.
+
+- [C029: A finite erasure test suffices](../research/claims/C029.md) (established)
+  - Owner: mhenglein
+  - Next: Decide whether a successful context must yield the two open paths.
+
+- [C030: Halting reduces to the switches and direct generation is complete at the first jump](../research/claims/C030.md) (established)
+  - Owner: mhenglein
+  - Next: Use the halting reduction as a lower bound in A028.
+
+- [C032: The context matters already for the four-letter switch](../research/claims/C032.md) (established)
+  - Owner: mhenglein
+  - Next: Require proposed necessary criteria to accept the strict example.
+
+- [C033: On either switch family all positive counts are equivalent](../research/claims/C033.md) (established)
+  - Owner: mhenglein
+  - Next: Use same-source preservation when comparing the index sets.
+
+- [C034: Four freely chosen symbols suffice for third-jump completeness](../research/claims/C034.md) (established)
+  - Owner: mhenglein
+  - Next: Find the minimum alphabet size for this degree.
+
+- [C035: An idle family with no direct generator and an exact first-jump test](../research/claims/C035.md) (established)
+  - Owner: mhenglein
+  - Next: Distinguish the parameterized subclass from the whole idle promise.
+
+- [C036: Literal affine substitution and table lookup on four symbols](../research/claims/C036.md) (established)
+  - Owner: mhenglein
+  - Next: Extend the formal proof to the finite record comparison.
 
 ## Experiments
 

@@ -22,7 +22,7 @@ The [inventory](weakcl.txt) names all WeakCL names in the six-root export, inclu
 
 ## Finite factors and recursive rules
 
-The same command checks the [companion paper](../extensions/README.md). The six original roots still have their own export and the same dependency check. A second export adds [30 named theorems](Audit.lean). Lean's kernel and Nanoda replay the union. See the [clean log](../results/extension.log), [expected axioms for each extra theorem](extension-axioms.txt) and [30 additional upstream names](extension-names.txt). In this larger proof we use conversion, subterm control, depth and uniqueness of normal payloads. We adapt Peng's finite replacement idea in Controlled.lean. Neither export uses his finite replacement theorem or impossibility result.
+The same command checks the [companion paper](../extensions/factors.pdf). The six original roots still have their own export and the same dependency check. A second export adds [30 named theorems](Audit.lean). Lean's kernel and Nanoda replay the union. See the [clean log](../results/extension.log), [expected axioms for each extra theorem](extension-axioms.txt) and [30 additional upstream names](extension-names.txt). In this larger proof we use conversion, subterm control, depth and uniqueness of normal payloads. We adapt Peng's finite replacement idea in Controlled.lean. Neither export uses his finite replacement theorem or impossibility result.
 
 | File | What to check |
 | --- | --- |
@@ -36,7 +36,7 @@ The same command checks the [companion paper](../extensions/README.md). The six 
 
 ## Exact classification
 
-The [classification paper](../classification/README.md) treats exactly one unconditional saturated rule per symbol. Read [Rules and Step](Compiler.lean#L6-L42), [Uniform](Signatures.lean#L91-L107) and [classify](Classification.lean#L14-L28) together. The new [audit](ClassAudit.lean) adds 43 roots. The script verifies the previous two inventories separately, checks the exact [axioms per new root](class-axioms.txt) and replays the combined export once. That release has 79 roots, the same 188 upstream names as the preceding release and three standard axioms. [Fresh run](../results/classification.log) · [Independent reviews](../reviews/classification.md).
+The [classification paper](../classification/classification.pdf) treats exactly one unconditional saturated rule per symbol. Read [Rules and Step](Compiler.lean#L6-L42), [Uniform](Signatures.lean#L91-L107) and [classify](Classification.lean#L14-L28) together. The new [audit](ClassAudit.lean) adds 43 roots. The script verifies the previous two inventories separately, checks the exact [axioms per new root](class-axioms.txt) and replays the combined export once. That release has 79 roots, the same 188 upstream names as the preceding release and three standard axioms. [Fresh run](../results/classification.log) · [Independent reviews](../reviews/classification.md).
 
 | Files | Role |
 | --- | --- |
@@ -71,16 +71,16 @@ Run the same `./weak/verify.sh` from the root. [ChoiceAudit](ChoiceAudit.lean) a
 | [Choice](Choice.lean) | Fixed arity, local alternatives, both hole counts, empty case and the one-rule specialization. |
 | [Inert](Inert.lean) and [InertTable](InertTable.lean) | Closed choices, preserved paint, transfer of the earlier marker theorem and the literal four heads. |
 | [Gate](Gate.lean) | Loop, menu and reader diagonal. |
-| [Machine](Machine.lean), [MachineRun](MachineRun.lean), [MachineChecks](MachineChecks.lean) | Word encoding, forward simulation and no deciding two-stack program on the coded family. [Section 3](../choice/README.md) gives the ordinary reduction from arbitrary algorithms. |
+| [Machine](Machine.lean), [MachineRun](MachineRun.lean), [MachineChecks](MachineChecks.lean) | Word encoding, forward simulation and no deciding two-stack program on the coded family. [Section 3](../choice/choice.pdf) gives the ordinary reduction from arbitrary algorithms. |
 | [UnaryChoice](UnaryChoice.lean) | Each unary contraction is a legal nullary contraction in its left child. Both competing rules use their argument exactly once. |
-| [Source](ChoiceGround.lean), [profiles](ChoiceGroundProfile.lean), [actions](ChoiceGroundAction.lean) | Exact ground characterization. [The paper](../choice/README.md) proves the finite size bounds. [The Python solver](../choice/ground.md) runs independently. |
+| [Source](ChoiceGround.lean), [profiles](ChoiceGroundProfile.lean), [actions](ChoiceGroundAction.lean) | Exact ground characterization. [The paper](../choice/choice.pdf) proves the finite size bounds. [The Python solver](../choice/ground.md) runs independently. |
 | [Ground examples](ChoiceGroundChecks.lean) | Uniform without Single, and Single without Bare. |
 
 The release checks earlier proofs in the same export. For the 79-root classification release alone, see the [earlier record](../results/classification.log).
 
 ## Exact degrees
 
-Run `./weak/verify.sh`. The [paper](../degree/README.md) classifies the two existence problems and the supplied-pair test. [RowResult](RowResult.lean#L41-L96) states the formal equivalences. Read Signal.single_iff, uniform_iff, exact_iff and supplied_iff. The last one assumes that a productive input entails productivity at zero. The ordinary proof enforces that hypothesis only for the supplied-pair reduction.
+Run `./weak/verify.sh`. The [paper](../degree/degree.pdf) classifies the two existence problems and the supplied-pair test. [RowResult](RowResult.lean#L41-L96) states the formal equivalences. Read Signal.single_iff, uniform_iff, exact_iff and supplied_iff. The last one assumes that a productive input entails productivity at zero. The ordinary proof enforces that hypothesis only for the supplied-pair reduction.
 
 | Files | Scope |
 | --- | --- |
@@ -91,4 +91,18 @@ Run `./weak/verify.sh`. The [paper](../degree/README.md) classifies the two exis
 | [RowChecks](RowChecks.lean) | A perpetual signal, silence, and exactly i pulses on input i. |
 | [RowFixed](RowFixed.lean) and [DegreeBound](DegreeBound.lean) | One variable deterministic body. Every successful pattern bounds the least productive input. |
 
-[DegreeAudit](DegreeAudit.lean) compares the [47 axiom reports](degree-axioms.txt) exactly. An isolated export checks the seven upstream names, all from WeakCL.Star. A combined export checks all 189 roots and 191 upstream names before replay in both kernels. The [clean checkout](../results/degree.log) passed with 4,360 declarations. The construction of a fixed search program from a complete predicate, effective coding and arithmetic hierarchy results are ordinary proofs. See the [proof appendix](../degree/details.md), [C023](../research/claims/C023.md) and [review](../reviews/degree.md).
+[DegreeAudit](DegreeAudit.lean) compares the [47 axiom reports](degree-axioms.txt) exactly. An isolated export checks the seven upstream names, all from WeakCL.Star. A combined export checks all 189 roots and 191 upstream names before replay in both kernels. The [clean checkout](../results/degree.log) passed with 4,360 declarations. The construction of a fixed search program from a complete predicate, effective coding and arithmetic hierarchy results are ordinary proofs. See the [proof appendix](../degree/details.pdf), [C023](../research/claims/C023.md) and [review](../reviews/degree.md).
+
+## Four symbols
+
+[FourAudit](FourAudit.lean) adds [80 exact axiom reports](four-axioms.txt). The [clean run](../results/four.log) checked 269 roots, 191 WeakCL names and exactly propext, Classical.choice and Quot.sound. Lean and Nanoda accepted 4,693 declarations.
+
+| Module | What to read |
+| --- | --- |
+| [SharpStop](SharpStop.lean), [SharpMachine](SharpMachine.lean), [Sharp](Sharp.lean) | Head time, failure to halt and the four iff statements with halting. |
+| [Splice](Splice.lean), [SpliceStrict](SpliceStrict.lean) | Finite open paths, enumeration, the no-peak proof and the two strict examples. |
+| [PlugOnce](PlugOnce.lean) | Same source, independent targets, and the two hole-count equivalences. |
+| [Mixed](Mixed.lean) | The common-ancestor obstruction and an idle family with no direct generator. |
+| [Pack](Pack.lean) | Literal affine substitution, two-library lookup and token reductions. |
+
+For the [SKI switches](../four/four.pdf), necessity of the finite test and the exact context degree are unresolved. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.

@@ -27,5 +27,13 @@
 25. A025 compiles productive inputs into generation. Account for every printer action on all terms, then test silent, perpetual and finite countdown runs.
 26. A026 reconstructs the argument from the original problem, audits both proof boundaries and verifies the paper, links and rendered PDF.
 27. A027 fixes the alphabet, states and both branching rows. Check an arbitrary number of leading zeros in just one deterministic body.
-
+28. A028 isolates the switch with three fixed SKI rules. Keep nullary and unary Z separate. The open goal is a matching degree for context generation.
+29. A029 proves a sufficient pair of open reduction paths. Test whether a successful context forces an exit of this form.
+30. A030 reduces halting to direct and context generation. Verify that a nonhalting state cannot reach an idle term by a different strategy.
 31. A031 requires editable LaTeX and matching PDFs for all current papers and later updates, including incomplete working papers. Keep direct source and PDF links and a tested build command. Verify every published pair on the public default branch.
+32. A032 tests whether a fixed context can work without any direct generator. Compare paths to K and S.
+33. A033 removes extra holes using an erasing context and tests independent targets.
+34. A034 compresses the hard tables to four freely chosen rows. Test the finite history against premature choices and arbitrary sources.
+35. A035 tests the common-ancestor obstruction and an idle subfamily with no direct generator.
+36. A036 checks literal affine substitution and lookup in Lean. Replay the printed endpoints from raw four-symbol rows.
+37. A037 makes LaTeX the sole paper source. Preserve the public PDFs, review all topic branches and issues, verify the public files and retain genuine open questions.

@@ -4,7 +4,7 @@
 
 ## Evidence and scope
 
-The first two readers used [Statman, TLCA 10](https://tlca.di.unito.it/opltlca/problem10.pdf) and the [first paper reading](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae123716a0879059e8749413c0fe75642c95c16c/degree/README.md). The comparison with Lean used [dc9e658](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/dc9e658bc808f031684116cd32634df520e9e161/weak) and the added [short-input lemma](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/DegreeBound.lean). The original problem is unchanged. The [new paper](../degree/README.md) studies existential generation as a property of finite competing-rule tables.
+The first two readers used [Statman, TLCA 10](https://tlca.di.unito.it/opltlca/problem10.pdf) and the [first paper reading](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae123716a0879059e8749413c0fe75642c95c16c/degree/README.md). The comparison with Lean used [dc9e658](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/dc9e658bc808f031684116cd32634df520e9e161/weak) and the added [short-input lemma](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/DegreeBound.lean). The original problem is unchanged. The [new paper](../degree/degree.pdf) studies existential generation as a property of finite competing-rule tables.
 
 ## Early objections and tests
 
@@ -17,7 +17,7 @@ The first two readers used [Statman, TLCA 10](https://tlca.di.unito.it/opltlca/p
 
 The first reader opened Statman's statement first and reconstructed the upper bounds, postorder printer, extra final pulse, fixed input and all-B obstruction without Lean. The reader rated the first draft plausible and **insufficient as a self-contained proof**. They requested a full induction on costs, protection through interrupted instructions, a fixed-controller compilation, an explicit explanation of arity, and clearer hole counts and attribution.
 
-The [appendix](../degree/details.md) gives the three cases of the instruction induction, the cost derivation and preservation for every kind of step, and the fixed tape-to-stack compilation. Arity is a condition on redexes. Even D with declared arity one admits two arguments because application is unrestricted. The theorem separates a witness-chosen positive count from each prescribed h ≥ 1. Peng’s Theorem 1.3 was checked on page 2 of the hashed original.
+The [appendix](../degree/details.pdf) gives the three cases of the instruction induction, the cost derivation and preservation for every kind of step, and the fixed tape-to-stack compilation. Arity is a condition on redexes. Even D with declared arity one admits two arguments because application is unrestricted. The theorem separates a witness-chosen positive count from each prescribed h ≥ 1. Peng’s Theorem 1.3 was checked on page 2 of the hashed original.
 
 One proposed shortcut from the review is incorrect. We cannot turn a repeated-hole witness into a single-hole witness by freezing the other occurrences. Its promise concerns identical fillings only. [C018](../research/claims/C018.md) gives a counterexample. The proof uses an all-B target in all holes together. The same reader accepted the size corollary for total computable bounds on a measure dominating the fixed non-B count.
 
@@ -45,7 +45,7 @@ The final proof uses the same two searches with disjoint control states. On even
 
 For the pop example each contraction of Top x y returns x. Iterating this five times on the active stack absorbs the empty, zero, one, other-stack and counter arguments in order. This example is outside the protected execution lemma. In the positive example two symbols and one Join require three tokens, then one extra pulse returns U. Repeated copies contract independently because all positions are available.
 
-The older [choice paper](../choice/README.md) now points to the degree proof. Its first three pages render identically to [the previous PDF](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1c574ab7397f4799c405bc2d4fecb8b8e90e5d05/choice/choice.pdf) at the inspection resolution. Page 4 changed only at the former open-bound sentence. All four pages still match the Markdown, all 24 destinations were checked, and the new PDF reproduced at SHA-256 a810b769772493cfb1cdb1b6bb5e30b3e9eb3e7d631b22d4c1387935f63d9f4b. Older checksums in A019 refer to the earlier versions.
+The older [choice paper](../choice/choice.pdf) now points to the degree proof. Its first three pages render identically to [the previous PDF](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1c574ab7397f4799c405bc2d4fecb8b8e90e5d05/choice/choice.pdf) at the inspection resolution. Page 4 changed only at the former open-bound sentence. All four pages still match the Markdown, all 24 destinations were checked, and the new PDF reproduced at SHA-256 a810b769772493cfb1cdb1b6bb5e30b3e9eb3e7d631b22d4c1387935f63d9f4b. Older checksums in A019 refer to the earlier versions.
 
 ## Integration and checks
 

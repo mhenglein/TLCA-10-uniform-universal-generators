@@ -10,7 +10,7 @@
       "next_step": "Use C001 as the comparison point for the weak cases.",
       "depends_on": [],
       "evidence": [
-        "lambda/README.md",
+        "lambda/branch.pdf",
         "lambda/Branch.lean"
       ],
       "reviews": [
@@ -45,7 +45,7 @@
       "next_step": "See C004 for the application to weak reduction.",
       "depends_on": [],
       "evidence": [
-        "negative/README.md"
+        "negative/ranks.pdf"
       ],
       "reviews": [
         "reviews/weak-ranks.md"
@@ -145,7 +145,6 @@
         "weak/Events.lean",
         "weak/Budget.lean",
         "results/weak.log",
-        "negative/README.md",
         "negative/ranks.pdf"
       ],
       "reviews": [
@@ -164,7 +163,6 @@
         "C004"
       ],
       "evidence": [
-        "negative/README.md",
         "negative/ranks.pdf",
         "negative/ranks.tex"
       ],
@@ -304,7 +302,6 @@
         "C008"
       ],
       "evidence": [
-        "extensions/README.md",
         "extensions/factors.pdf",
         "extensions/factors.tex"
       ],
@@ -483,7 +480,6 @@
         "C010"
       ],
       "evidence": [
-        "classification/README.md",
         "classification/classification.pdf",
         "classification/classification.tex"
       ],
@@ -588,7 +584,7 @@
         "weak/Gate.lean",
         "weak/MachineRun.lean",
         "weak/MachineChecks.lean",
-        "choice/README.md",
+        "choice/choice.pdf",
         "results/choice.log"
       ],
       "reviews": [
@@ -629,7 +625,7 @@
       "evidence": [
         "weak/ChoiceGroundAction.lean",
         "weak/ChoiceGroundChecks.lean",
-        "choice/README.md",
+        "choice/choice.pdf",
         "results/choice.log"
       ],
       "reviews": [
@@ -667,7 +663,7 @@
       ],
       "evidence": [
         "weak/UnaryChoice.lean",
-        "choice/README.md",
+        "choice/choice.pdf",
         "results/choice.log"
       ],
       "reviews": [
@@ -714,7 +710,7 @@
         "weak/ChoiceAudit.lean",
         "weak/choice-axioms.txt",
         "weak/choice-names.txt",
-        "choice/README.md",
+        "choice/choice.pdf",
         "results/choice.log"
       ],
       "reviews": [
@@ -733,7 +729,6 @@
         "A021"
       ],
       "evidence": [
-        "choice/README.md",
         "choice/choice.pdf",
         "choice/choice.tex",
         "sources/README.md"
@@ -756,7 +751,7 @@
       "evidence": [
         "choice/check_binary.py",
         "results/binary.log",
-        "choice/binary.md"
+        "choice/binary.pdf"
       ],
       "reviews": [
         "reviews/choice.md"
@@ -774,7 +769,7 @@
         "C018"
       ],
       "evidence": [
-        "choice/binary.md",
+        "choice/binary.pdf",
         "choice/check_binary.py",
         "results/binary.log"
       ],
@@ -852,9 +847,8 @@
         "A027"
       ],
       "evidence": [
-        "degree/README.md",
-        "degree/details.md",
         "degree/degree.pdf",
+        "degree/details.pdf",
         "degree/degree.tex"
       ],
       "reviews": [
@@ -885,16 +879,15 @@
       "status": "established",
       "path": "research/claims/C023.md",
       "owner": "mhenglein",
-      "next_step": "Determine whether the four-symbol undecidable fragment already has this degree.",
+      "next_step": "See C034 for four freely chosen rows and C028 for the two narrower SKI families.",
       "depends_on": [
         "A023",
         "A026",
         "C025"
       ],
       "evidence": [
-        "degree/README.md",
-        "degree/details.md",
         "degree/degree.pdf",
+        "degree/details.pdf",
         "weak/RowResult.lean",
         "weak/RowFixed.lean",
         "results/degree.log",
@@ -918,7 +911,7 @@
       ],
       "evidence": [
         "weak/DegreeBound.lean",
-        "degree/README.md",
+        "degree/degree.pdf",
         "results/degree.log"
       ],
       "reviews": [
@@ -957,11 +950,11 @@
     },
     {
       "id": "A031",
-      "title": "Publish editable LaTeX and matching PDFs",
-      "status": "active",
+      "title": "Publish the editable papers",
+      "status": "completed",
       "path": "research/approaches/A031.md",
       "owner": "mhenglein",
-      "next_step": "Verify all eight pairs on public main and add the next paper with its source.",
+      "next_step": "Maintain editable LaTeX sources and PDF readback for each update.",
       "depends_on": [],
       "evidence": [
         "papers/build.sh",
@@ -983,7 +976,375 @@
         "degree/details.tex",
         "degree/details.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A028",
+      "title": "The degree of the SKI gate",
+      "status": "active",
+      "path": "research/approaches/A028.md",
+      "owner": "mhenglein",
+      "next_step": "Find a matching upper or lower bound for each fixed SKI switch.",
+      "depends_on": [
+        "C017",
+        "C020",
+        "C023"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/Sharp.lean",
+        "weak/PlugOnce.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "Bounds for the two SKI switches",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "mhenglein",
+      "next_step": "Find a matching upper or lower bound for each fixed SKI switch.",
+      "depends_on": [
+        "A028",
+        "C023",
+        "C030",
+        "C033"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/Sharp.lean",
+        "weak/PlugOnce.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "Can a fourth symbol discard a continuation?",
+      "status": "active",
+      "path": "research/approaches/A029.md",
+      "owner": "mhenglein",
+      "next_step": "Decide whether a successful context must yield the two open paths.",
+      "depends_on": [
+        "C017",
+        "C020"
+      ],
+      "evidence": [
+        "weak/Splice.lean",
+        "four/four.pdf",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "A finite erasure test suffices",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "mhenglein",
+      "next_step": "Decide whether a successful context must yield the two open paths.",
+      "depends_on": [
+        "A029"
+      ],
+      "evidence": [
+        "weak/Splice.lean",
+        "four/four.pdf",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A030",
+      "title": "Lower bounds with one closed SKI parameter",
+      "status": "completed",
+      "path": "research/approaches/A030.md",
+      "owner": "mhenglein",
+      "next_step": "Use the halting reduction as a lower bound in A028.",
+      "depends_on": [
+        "C017",
+        "C020"
+      ],
+      "evidence": [
+        "weak/SharpStop.lean",
+        "weak/SharpMachine.lean",
+        "weak/Sharp.lean",
+        "weak/MachineChecks.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "Halting reduces to the switches and direct generation is complete at the first jump",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "mhenglein",
+      "next_step": "Use the halting reduction as a lower bound in A028.",
+      "depends_on": [
+        "A030",
+        "C017",
+        "C020"
+      ],
+      "evidence": [
+        "weak/SharpStop.lean",
+        "weak/SharpMachine.lean",
+        "weak/Sharp.lean",
+        "weak/MachineChecks.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A032",
+      "title": "A fixed wrapper can help with just four letters",
+      "status": "completed",
+      "path": "research/approaches/A032.md",
+      "owner": "mhenglein",
+      "next_step": "Require proposed necessary criteria to accept the strict example.",
+      "depends_on": [
+        "C029"
+      ],
+      "evidence": [
+        "weak/SpliceStrict.lean",
+        "weak/Choice.lean",
+        "four/four.pdf",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "The context matters already for the four-letter switch",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "mhenglein",
+      "next_step": "Require proposed necessary criteria to accept the strict example.",
+      "depends_on": [
+        "A032",
+        "C029"
+      ],
+      "evidence": [
+        "weak/SpliceStrict.lean",
+        "weak/Choice.lean",
+        "four/four.pdf",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A033",
+      "title": "One erasing context removes the dependence on hole count",
+      "status": "completed",
+      "path": "research/approaches/A033.md",
+      "owner": "mhenglein",
+      "next_step": "Use same-source preservation when comparing the index sets.",
+      "depends_on": [
+        "C015"
+      ],
+      "evidence": [
+        "weak/PlugOnce.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "On either switch family all positive counts are equivalent",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "mhenglein",
+      "next_step": "Use same-source preservation when comparing the index sets.",
+      "depends_on": [
+        "A033",
+        "C017",
+        "C020"
+      ],
+      "evidence": [
+        "weak/PlugOnce.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A034",
+      "title": "Can four freely chosen heads realize the third jump?",
+      "status": "completed",
+      "path": "research/approaches/A034.md",
+      "owner": "mhenglein",
+      "next_step": "Find the minimum alphabet size for this degree.",
+      "depends_on": [
+        "C023"
+      ],
+      "evidence": [
+        "packing/packing.pdf",
+        "packing/packing.tex",
+        "degree/details.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Four freely chosen symbols suffice for third-jump completeness",
+      "status": "established",
+      "path": "research/claims/C034.md",
+      "owner": "mhenglein",
+      "next_step": "Find the minimum alphabet size for this degree.",
+      "depends_on": [
+        "A034",
+        "C023",
+        "C036"
+      ],
+      "evidence": [
+        "packing/packing.pdf",
+        "packing/packing.tex",
+        "degree/details.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A035",
+      "title": "Separate the two branches by a halting test",
+      "status": "completed",
+      "path": "research/approaches/A035.md",
+      "owner": "mhenglein",
+      "next_step": "Distinguish the parameterized subclass from the whole idle promise.",
+      "depends_on": [
+        "C030",
+        "C032",
+        "C033"
+      ],
+      "evidence": [
+        "weak/Mixed.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "An idle family with no direct generator and an exact first-jump test",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "mhenglein",
+      "next_step": "Distinguish the parameterized subclass from the whole idle promise.",
+      "depends_on": [
+        "A035",
+        "C030",
+        "C032",
+        "C033"
+      ],
+      "evidence": [
+        "weak/Mixed.lean",
+        "results/four.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A036",
+      "title": "Check actual four-letter bodies and paths",
+      "status": "completed",
+      "path": "research/approaches/A036.md",
+      "owner": "mhenglein",
+      "next_step": "Extend the formal proof to the finite record comparison.",
+      "depends_on": [
+        "A034"
+      ],
+      "evidence": [
+        "weak/Pack.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/four.log",
+        "packing/compiler.py",
+        "packing/check.py",
+        "results/packing.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "Literal affine substitution and table lookup on four symbols",
+      "status": "established",
+      "path": "research/claims/C036.md",
+      "owner": "mhenglein",
+      "next_step": "Extend the formal proof to the finite record comparison.",
+      "depends_on": [
+        "A036"
+      ],
+      "evidence": [
+        "weak/Pack.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/four.log",
+        "packing/compiler.py",
+        "packing/check.py",
+        "results/packing.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A037",
+      "title": "Make the editable editions the sources of record",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "mhenglein",
+      "next_step": "Check future paper changes from clean sources and verify public links.",
+      "depends_on": [
+        "A031",
+        "A028",
+        "A034"
+      ],
+      "evidence": [
+        "README.md",
+        "papers/build.sh",
+        "papers/README.md",
+        "packing/packing.tex",
+        "packing/packing.pdf",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/publication.md"
+      ]
     }
   ]
 }
