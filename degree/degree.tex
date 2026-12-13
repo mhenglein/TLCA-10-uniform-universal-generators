@@ -1,103 +1,351 @@
 % Build with papers/build.sh degree/degree
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+
+\newcommand{\comb}[1]{\mathsf{#1}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\holeterm}{\square}
+
+\title{The degree of uniform generation}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
+
 \begin{document}
-\paperinfo{COMBINATOR SYSTEMS}{4}{11.25}{14.6}
+\maketitle
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{Full proof and compiler}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/Choice.lean\#L8-L50}{Finite systems and holes}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowResult.lean\#L41-L96}{Main equivalences}}
+\begin{abstract}
+We study uniform generation for finite combinator systems with competing
+rules. Three existence questions are complete for the third Turing jump.
+They ask for one hole, for a positive hole count selected with the witness,
+or for any prescribed positive hole count. The corresponding problem for a
+supplied source and pattern is complete for the second jump. The lower bounds
+already hold over a fixed finite alphabet with arities from one through four,
+without duplication of an argument. The proof uses a printer that records its
+input visibly and a two-stack controller whose productive inputs provide the
+required signals. A cost induction rules out arbitrary forged sources when
+the controller has no productive input.
+\end{abstract}
 
-\papertitle{The degree of uniform generation}
+\section{Principal result and proof idea}\label{orig:1}
 
-\textbf{Theorem.} For finite combinator systems with competing rules, three existence tests are Σ⁰₃-complete under computable many-one reductions. Ask for \textbf{one hole}, for \textbf{some positive count} chosen with the witness, or for \textbf{exactly h holes} for any prescribed h ≥ 1. All have Turing degree 0‴. Checking a supplied source and pattern is Π⁰₂-complete, of degree 0″.
+\begin{theorem}[Degree of uniform generation]\label{thm:degree}
+For finite combinator systems with competing rules, the following existence
+questions are $\Sigma^0_3$-complete under computable many-one reductions.
+They ask for one hole, for some positive hole count chosen with the witness,
+or for exactly $h$ holes for any prescribed $h\geq 1$. Each has Turing
+degree $\mathbf 0'''$. Given a supplied source and pattern, the verification
+question is $\Pi^0_2$-complete and has degree $\mathbf 0''$.
+\end{theorem}
 
-A many-one reduction is a computable map preserving yes and no answers. Completeness means membership in the class and a reduction from every problem in it.
+Here a many-one reduction is a computable map that preserves yes and no
+answers. Completeness includes membership in the stated class and a
+reduction from every problem in that class. The hardness result uses a fixed
+finite alphabet with arities one through four. No rule duplicates an
+argument. Only a string of nested zero constructors in one deterministic
+rule body varies. The two rows that offer choices remain fixed.
 
-Hardness holds on a fixed finite alphabet with arities 1 to 4. No rule duplicates an argument. Only a string of nested zero constructors in one deterministic rule body varies. Both rows that offer choices are fixed.
+The central idea is that a printer can build any application tree, but every
+printing operation leaves a token beside the output. A controller must signal
+once for each token and once more to finish. Choosing input $i$ leaves $i$
+permanent symbols. A fixed pattern bounds this visible record on targets made
+only from one special atom. An arbitrary source cannot evade that bound.
 
-\textbf{Idea.} A printer can build any tree, but each operation leaves a token beside the output. A machine must signal once per token and once more to finish. Choosing its input i leaves i permanent symbols. A fixed pattern bounds this visible record on targets made of just one special atom. Even an arbitrary source cannot escape that bound.
+The full proof and compiler are available in the pinned
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{proof appendix}.
+The earlier formal records include
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/Choice.lean\#L8-L50}{finite systems and holes} and the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowResult.lean\#L41-L96}{main equivalences}.
 
-\textbf{Problem.} Trees consist of symbols, optional free variables and binary application, written left associatively. A closed tree has no variables. All applications are legal. Arity only controls rule matching. Each symbol F has one arity k and a finite list of bodies, possibly empty. At any position replace F x₁ … xₖ by any listed body with the actual trees substituted for its distinct formal parameters. Bodies use only parameters, symbols and application. Each choice is local. Write →* for a finite sequence, possibly empty.
+\section{Problem and upper bounds}\label{orig:2}
 
-Find a source X and a pattern C with the required number of holes such that X →* C[t] for \textbf{every closed tree} t. Every hole receives the same literal t, even if reducible. We allow variables in X and the fixed parts of C. Requiring closed witnesses and a proper application pattern preserves the degrees. Our positive witnesses satisfy both restrictions and our impossibility proof allows all witnesses.
+Terms are finite binary application trees with symbol or variable leaves.
+Application associates to the left. A closed term has no variables. All
+applications are legal, and arity controls only the length of a rule's left
+side. Each symbol $F$ has one arity $k$ and a finite, possibly empty, list of
+bodies. At any position, a term $F x_1\cdots x_k$ may be replaced by any
+listed body after substituting the actual trees for its distinct formal
+parameters. Bodies use only parameters, symbols, and application. Each choice
+is local. We write $\to^*$ for a finite sequence of zero or more steps.
 
-\textbf{Upper bound.} Code lists by length and trees in prefix order with distinct tags. Validate the table and the witness, then test
+A pattern is a tree with marked hole leaves. We seek a source $X$ and a fixed
+pattern $C$ with the required hole count such that
 
-\formula{∃ (X,C)\quad ∀ t\quad ∃ d\quad [d records X →* C[t]].}
+\begin{equation}\label{eq:uniform-target}
+  X\to^* C[t]
+  \qquad\text{for every closed term }t.
+\end{equation}
 
-A certificate d lists addresses and rule numbers. Execute it and compare trees. This test is decidable. Ignore invalid target codes and reject invalid inputs. A supplied pair removes the first quantifier. Code paths of length zero too. This gives both upper bounds.
+Every hole receives the same literal $t$, including any redexes inside $t$.
+Variables are allowed in $X$ and in the fixed parts of $C$. Closed witnesses
+and a proper application pattern can also be required without changing the
+degrees. The positive witnesses below satisfy both restrictions, while the
+impossibility proof allows all witnesses.
 
-\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman’s question} inspired this variant. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng, p. 2, Theorem 1.3} ruled out generators for weak SK and SKI and gave one for lambda β and βη. Lean checks the program-to-table equivalences and the varying row. The coding, controller construction and hierarchy arguments are ordinary proofs.
+For the upper bound, code finite lists by length and code trees in prefix
+order with distinct tags. After validating the table and a candidate witness,
+test
 
-\newpage
+\begin{equation}\label{eq:arithmetical-form}
+  \exists(X,C)\ \forall t\ \exists d\;
+  \bigl[d\text{ records a reduction }X\to^*C[t]\bigr].
+\end{equation}
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/Row.lean}{Instructions and steps}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowTable.lean}{Complete finite table and correspondence}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowPrint.lean}{Printer}}
+The certificate $d$ lists addresses and rule numbers. Its steps can be
+executed and its final tree compared with the filled pattern. Invalid target
+codes are ignored, invalid inputs are rejected, and paths of length zero are
+included. A supplied pair removes the first existential quantifier. This
+gives the two upper bounds in Theorem~\ref{thm:degree}.
 
-\section*{2. A printer with a visible input}
+Statman's question inspired this variant
+\cite{statman}. Peng's Theorem~1.3 rules out generators for weak SK and SKI
+and gives one for lambda $\beta$ and $\beta\eta$
+\cite{peng}. Lean checks the program-to-table equivalences and the varying
+row used here. The coding, controller construction, and hierarchy arguments
+are ordinary mathematical proofs.
 
-A deterministic program has finite control and two binary stacks. It starts in state s with i zeros on the active stack and the other empty. The program runs indefinitely. A silent loop can replace a halt. Each instruction specifies the next state, branching on empty, 0 or 1 for a pop. A pulse leaves both stacks unchanged. Call i productive if finite runs from i have unbounded pulse counts. We prove that the table below admits a generator exactly when some i is productive.
+\section{A printer with a visible input}\label{orig:3}
 
-Use inert symbols B, D, H, U with empty rule lists and arity one. All other arities are given by the left sides. The printer E can push \textbf{any} symbol a of the table, including itself and all helpers. Here are its rules and the stack operations. Vertical bars separate alternatives. Dots separate rules. Qq is one symbol.
+A deterministic program has finite control and two binary stacks. It starts
+in state $s$ with $i$ zeros on the active stack and the other stack empty.
+The program runs indefinitely, and a silent loop can replace a halt. Each
+instruction specifies the next state, with branches on empty, zero, or one
+for a pop. A pulse leaves both stacks unchanged. We call $i$ productive when
+finite runs from $i$ have unbounded pulse counts. The table below admits a
+generator exactly when some input is productive.
 
-\formula{E w y → E (P w) (Cell a y)\quad |\quad E (P w) (y Join)\quad |\quad D (A w N) (y Top)}
+Use inert symbols $B,D,H,U$ with empty rule lists and arity one. All other
+arities are determined by the displayed left sides. The printer $E$ can push
+any symbol $a$ of the table, including itself and all helpers. Vertical bars
+separate alternatives, and dots separate rules. $Q_q$ denotes one symbol.
 
-\formula{Cell x y f → f x y\quad ·\quad Join a y → y (Take a)\quad ·\quad Take a b y → Cell (b a) y}
+\begin{align}
+ Ewy&\longrightarrow E(Pw)(\mathsf{Cell}\,a\,y)
+       \mid E(Pw)(y\,\mathsf{Join})
+       \mid D(AwN)(y\,\mathsf{Top}),\label{eq:printer-rules}\\
+ \mathsf{Cell}\,xyf&\longrightarrow fxy,
+ &\mathsf{Join}\,ay&\longrightarrow y(\mathsf{Take}\,a),\label{eq:stack-build}\\
+ \mathsf{Take}\,aby&\longrightarrow \mathsf{Cell}(ba)y,
+ &\mathsf{Top}\,xy&\longrightarrow x,\label{eq:stack-finish}\\
+ Aw r&\longrightarrow H(Aw(Zr))\mid Q_s r N w.\label{eq:chooser}
+\end{align}
 
-\formula{Top x y → x\quad ·\quad A w r → H (A w (Z r))\quad |\quad Qₛ r N w}
+Here $r$ is the active stack, $l$ is the other stack, $w$ is the counter,
+and $y$ is the printer stack. The machine stack constructors are $N,Z,O$
+for empty, zero, and one. The token constructors are $P,V$. Write
+$L_0=Z$ and $L_1=O$. The remaining helper rules are
 
-Here r is the active stack, l the other, w the counter and y the printer stack. The machine stack constructors are N, Z and O for empty, zero and one. The token constructors are P and V. Write Lb = Z for bit 0 and O for bit 1. The remaining helper rules are
+\begin{align}
+ Ne f g&\longrightarrow e,&
+ Zr e f g&\longrightarrow fr,&
+ Or e f g&\longrightarrow gr,\label{eq:stack-select}\\
+ Pw f&\longrightarrow fw,&
+ Vf&\longrightarrow U.\label{eq:token-rules}
+\end{align}
 
-\formula{N e f g → e\quad ·\quad Z r e f g → f r\quad ·\quad O r e f g → g r\quad ·\quad P w f → f w\quad ·\quad V f → U.}
+For $Q_q r l w$, use the body associated with the instruction at state $q$.
+If $j$ is a destination and $e,f,g$ are the three pop destinations, the
+instruction bodies are
 
-For Qq r l w use the body for its instruction, with destination j or destinations e, f, g. Here Z\textasciicircum{}k r means k nested zero constructors, written out in full.
+\begin{align}
+ \mathsf{swap}\ j&\longmapsto Q_jlrw,&
+ \mathsf{push}\ b,j&\longmapsto Q_j(L_b r)lw,\label{eq:machine-swap-push}\\
+ \mathsf{pad}\ k,j&\longmapsto Q_j(Z^k r)lw,&
+ \mathsf{pop}\ e,f,g&\longmapsto r(Q_eN)Q_fQ_glw,\label{eq:machine-pad-pop}\\
+ \mathsf{pulse}\ j&\longmapsto w(Q_jrl).\label{eq:machine-pulse}
+\end{align}
 
-\formula{swap ↦ Qj l r w\quad ·\quad push b ↦ Qj (Lb r) l w\quad ·\quad pad k ↦ Qj (Z\textasciicircum{}k r) l w}
+The notation $Z^k r$ means $k$ nested zero constructors, written out in the
+finite body. These are finite lists for the fifteen displayed helper and
+inert symbols together with one symbol per state. Each parameter occurs at
+most once in every alternative. At fixed control, the list of printable
+symbols is fixed as well.
 
-\formula{pop ↦ r (Qe N) Qf Qg l w\quad ·\quad pulse ↦ w (Qj r l)}
+\begin{example}[A short print] \label{ex:degree-print}
+Start at $E V U$. Push $B$, push $E$, and join. Two cell pops give
+$\mathsf{Cell}(BE)U$, with counter $P(P(PV))$. Finish and choose $i=2$ by
+taking the first $A$ rule twice. After selecting the state and extracting the
+top, the term is
+\[
+D\bigl(H(H(Q_s(Z(ZN))N(P(P(PV)))))\bigr)(BE).
+\]
+Four pulses suffice to reach $D(H(HU))(BE)$. The last pulse applies $V$.
+\end{example}
 
-These are finite lists for the 15 displayed helper and inert symbols and one symbol per state. Each parameter occurs at most once per alternative. At fixed control, the list of printable symbols stays fixed too.
+The input must remain visible. A program can repeatedly pop a zero and pulse,
+then keep popping on empty without a pulse. Its input $i$ therefore provides
+exactly $i$ pulses. If $A$ could increment without leaving $H$, that program
+could pay for any requested tree by choosing a new input each time. The
+resulting context would then depend on the tree.
 
-\textbf{Example.} Start at E V U. Push B, push E, then join. Two cell pops give Cell (B E) U, with counter P (P (P V)). Finish and choose i = 2 by taking the first A rule twice. This gives D (H (H (Qₛ (Z (Z N)) N (P (P (P V)))))) (B E) after selecting the state and extracting the top. Four pulses suffice to reach D (H (H U)) (B E). The last pulse applies V.
+\section{Why arbitrary sources cannot cheat}\label{orig:4}
 
-\textbf{Why the input must remain visible.} A program can repeatedly pop a zero and pulse, then keep popping on empty without a pulse. Its input i provides exactly i pulses. If A could increment without leaving H, that program could pay for any requested tree by picking a new input each time. Here the resulting context would depend on the tree.
+\begin{proposition}[Sufficiency]\label{prop:sufficiency}
+By induction on a closed term $t$, the printer can put $t$ on either stack.
+It pushes an atom directly. For an application $ab$, it builds $a$, then
+$b$, and then joins them. It leaves $t$ untouched, even when $t$ is a
+saturated printer. Each join uses Cell, Join, Cell, and Take in that order.
+Finishing exposes the top through Cell and Top. After $m$ printing operations,
+choose a productive input $i$. Machine steps act on canonical stacks as in
+Equations~\eqref{eq:machine-swap-push}--\eqref{eq:machine-pulse}. The first
+$m$ pulses remove one $P$ each and the next pulse returns $U$. Consequently
+\[
+ EVU\to^*D(H^iU)t.
+\]
+For exactly $h$ holes, take a left-associated application tree of $h$ copies
+of $EVU$ and the corresponding tree of $h$ copies of
+$D(H^iU)\holeterm$. Reduce each copy independently to the same target in its
+own pattern. The case $h=2$ also gives hardness when repetition is mandatory.
+\end{proposition}
 
-\newpage
+For necessity, suppose that no input is productive. Count $B$ leaves by $M$
+and all other leaves, including variables, by $L$. The binary tree $Hx$ adds
+one leaf. Fix $K$, and let $b$ be the finite maximum of pulses on all inputs
+$i\leq K$. Put $F=b+K$.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowStage.lean}{Partial executions}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowGuard.lean}{Guards}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowCost.lean\#L18-L56}{Cost rules}}
+Call $w$ protected to depth $d$ when $w=P^d v$ for some $v$. Internal steps
+preserve this prefix because $P$ needs two arguments. A guard of depth $d$ is
+a reduct of $A w N$ for such a $w$. While choosing, each increment leaves one
+inert $H$ and adds a zero. Thus an observed guard with $L\leq K$ is still
+choosing or started with input $i\leq K$. In either case $d\leq F$. The guard
+is the first argument of inert $D$, never a function applied to the output.
 
-\section*{3. Why arbitrary sources cannot cheat}
+To prove the bound, observe that all $d$ tokens remain while choosing. After
+starting, it is enough to consider $d>b$. After $h$ completed pulses, the
+counter retains $d-h$ protected layers. Canonical stack data have no steps.
+A pop exposes the indicated stack selection before resuming, and all other
+non-pulse instructions jump directly. At a pulse, $h+1\leq b$ because this
+instruction has already occurred in the program run. The exposed term is
+$P u(Q_jrl)$. Its state continuation has no step, so it can only resume with
+$u$ or reduce inside $u$. One protected layer disappears exactly when the
+outer redex contracts. Induction proves the invariant, including a path that
+stops midway through an instruction. Thus $L\geq d-b$.
 
-\textbf{Sufficiency.} By induction on t, the printer can put t on any stack. Push an atom directly. For a b, build a, then b, then join. Leave t untouched throughout, even when it is a saturated printer. Each join uses Cell, Join, Cell, Take in order. Finishing exposes the top via Cell and Top. Finish after m operations and choose a productive i. Machine steps act on canonical stacks as displayed. Each of the first m pulses removes one P and the next returns U. Thus E V U reaches D (H\textasciicircum{}i U) t. For exactly h holes, take h copies of E V U in a left-associated application tree. Use the same tree of h copies of the pattern D (H\textasciicircum{}i U) □. Reduce each copy independently to the same target in its own pattern. The case h = 2 also gives hardness if repetition is mandatory.
+\subsection{Possible costs}\label{subsec:degree-cost}
 
-\textbf{Necessity.} Suppose no input is productive. Count B leaves by M and all other leaves, including variables, by L. In the binary tree H x adds one leaf. Fix K. Let b bound the pulses on all inputs i ≤ K, a finite maximum. Write F = b + K.
+Give $B$ cost one, every other leaf cost zero, and add costs at applications.
+Allow a discount at $Ewy$ when $w$ is protected to depth $d$, or at $Dwy$
+when $w$ is a guard of depth $d$. If $w$ and $y$ have costs $a$ and $c$,
+allow any nonnegative cost $k$ satisfying $a+c\leq k+d$. This defines
+possible costs inductively. The cost $M$ is always possible by ignoring all
+discounts. A term can have several possible costs. We use only one cost
+derivation at each stage, and make no assumption that the starting term came
+from the printer.
 
-Call w protected to depth d if w = P\textasciicircum{}d v for arbitrary v. Internal steps preserve this prefix because P needs two arguments. A guard of depth d is a reduct of A w N for such a w. While choosing, each increment leaves one inert H and adds a zero. Thus an observed guard with L ≤ K is still choosing or has started with input i ≤ K. In either case d ≤ F. The guard is the first argument of inert D, never a function applied to the output.
+At a pop state, a hostile forged configuration can have
+$r=\mathsf{Top}(\mathsf{Top}(\mathsf{Top}(\mathsf{Top}(\mathsf{Top}\,U))))$.
+The body applies $r$ to five arguments, with $w$ last, and five Top steps
+erase all five, including the whole counter. Therefore a bound for arbitrary
+machine configurations would fail. The pulse estimate applies only to guards
+starting at $A w N$. Forged states elsewhere still obey the cost rules.
 
-To prove d ≤ F, observe that all d tokens remain while choosing. After starting we only need to consider d > b. After h completed pulses the counter retains d − h protected layers. Indeed, canonical stack data have no steps. A pop exposes just the indicated stack selection before resuming. The other non-pulse instructions jump directly. At a pulse, h + 1 ≤ b because this instruction already occurs in the program run. The exposed term is P u (Qj r l). Its state continuation has no step, so it can only resume with u or reduce inside u. One protected layer disappears exactly when the outer redex contracts. This proves the invariant by induction, even when the path stops mid-instruction. Thus L ≥ d − b.
+\begin{lemma}[Cost preservation]\label{lem:cost-preservation}
+After any reduction step, some possible cost no larger than the old cost
+remains. Induct on the cost derivation. Child steps use the induction
+hypothesis. Protection and the guard property persist. At a root rule,
+proper function prefixes of its left side are too short for a discount. Each
+actual argument therefore has its own cost, with at most an outer $E$
+discount. Every rule except $E$ uses each argument at most once and adds no
+$B$. Only an $E$ push of $B$ creates one. This also covers forged machine
+states and erasure. On $E$, start at depth zero when needed. A push or join
+adds at most one $B$ and increases the depth by one. Finishing converts
+protection to a guard of the same depth. An enclosing contraction can carry
+or discard a discounted subtree as an argument, but cannot split it as a
+proper function prefix.
+\end{lemma}
 
-\textbf{Cost.} Give B cost one, other leaves zero, and add at applications. Allow a discount at E w y if w is protected to depth d, or at D w y if w is a guard of depth d. If w and y have costs a and c, allow any nonnegative cost k with a + c ≤ k + d there. This defines possible costs inductively. Initially M is always possible by ignoring all discounts. A term can have several possible costs. We need only one cost derivation at each stage, and we never assume the starting term came from the printer.
+For $L\leq K$, every possible cost $k$ gives
 
-\textbf{A hostile example.} At a pop state, forge the active stack r = Top (Top (Top (Top (Top U)))). The body applies r to five arguments, the last being w. Five Top steps erase all five, including the entire counter. So a bound for arbitrary machine configurations would fail. We apply the pulse estimate only to guards starting at A w N. Forged states elsewhere must still obey the cost rules.
+\begin{equation}\label{eq:cost-bound}
+  M(y)\leq M(X)+FK
+\end{equation}
 
-\newpage
+for every reduct $y$ of $X$. This follows by induction on costs. Ordinary
+sums add. At a discount, the head contributes its own non-$B$ leaf and
+$d\leq F$ by protection or by the guard bound.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowCost.lean\#L85-L227}{Cost proof}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowFixed.lean}{Fixed rows}  ·  \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowChecks.lean}{Controls}  ·  \href{https://courses.cs.cornell.edu/cs4820/2025fa/handouts/turingm.pdf\#page=12}{Two stacks}}
+Fill every hole with the same tree made only of $B$. If $K$ is the fixed
+non-$B$ count, then $L(C[t])=K$, while the number of $B$ leaves can be made
+arbitrarily large. Equation~\eqref{eq:cost-bound} gives a contradiction.
+In fact the proof uses only inputs up to $K$, so success implies a productive
+input $i\leq K$ as recorded in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/DegreeBound.lean}{DegreeBound.lean}.
 
-\section*{4. Preservation and completeness}
+\section{Completeness and fixed controller}\label{orig:5}
 
-\textbf{After any step some cost no larger is possible.} Induct on the cost derivation. Child steps use induction. Protection and the guard property persist. At a root rule, proper function prefixes of its left side are too short for any discount. So each actual argument has its own cost, with only a possible outer E discount. Every rule except E uses each argument at most once and adds no B. Only an E push of B creates one. This covers forged machine states and erasure. On E, start at depth zero if needed. A push or join adds at most one B and increases the depth by one. Finishing converts protection to a guard of the same depth. An enclosing contraction can carry or discard a discounted subtree as an argument. It cannot split it as a proper function prefix.
+Fix a $\Sigma^0_3$-complete predicate
+$\exists i\,\forall j\,\exists s\,R(e,i,j,s)$ with decidable $R$. A fixed
+controller on $i$ zeros pushes one, pads $e$ zeros, and reads $e$ and $i$
+separated by that one. The two header states are never revisited. For
+$j=0,1,\ldots$, it searches $s$ in order, pulses once on success, advances
+$j$, and repeats. Thus $i$ is productive exactly when its row holds.
 
-For L ≤ K any possible cost k gives M ≤ k + F L. Induct on costs. Ordinary sums add. At each discount the head E or D contributes its own non-B leaf and d ≤ F, by protection or the guard bound. Consequently any reduct y of X with L(y) ≤ K has
+Two stacks implement this algorithm. Move the input to the spare stack and
+then back in fixed-width tape-symbol blocks. Keep the current cell and right
+tail on the active stack, with the left tape reversed on the other stack.
+Pop to read, taking blank on underflow. Moving right pushes the written block
+left. Moving left pushes it right and transfers one left block above it.
+Swaps access either side. Finite control reads whole blocks and pushes bits in
+reverse order. Only successful searches insert a pulse. Only the pad length
+depends on $e$. Writing this finite rule set is computable. The two-stack
+convention is described in the
+\href{https://courses.cs.cornell.edu/cs4820/2025fa/handouts/turingm.pdf\#page=12}{two-stack reference}.
 
-\formula{M(y) ≤ M(X) + F K.}
+For a $\Pi^0_2$-complete predicate
+$\forall j\,\exists s\,S(e,j,s)$, ignore $i$. Either every row works or none
+does. To use one fixed control for both reductions, put $2e$ or $2e+1$ in
+the pad instruction and use parity to select the search. In the odd case,
+supply $X=EVU$ and $C=DU\holeterm$, or their $h$ copies as above. Input zero
+works on success. On failure no input is productive, which excludes even an
+arbitrary supplied pair. Post's theorem gives the degrees
+\cite{statman93}.
 
-Fill all holes with the same tree made solely of B. With K the fixed non-B count, this exceeds the bound for large trees. In fact the proof used only inputs up to K, so success implies \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/DegreeBound.lean}{a productive i ≤ K}.
+There is no computable bound on minimum pattern size. A total computable bound
+dominating $K$ would bound the least productive input on every positive
+instance. For every $b$, ask whether some input in that range gives more than
+$b$ pulses in a finite run. The finite maximum argument makes this equivalent
+to success, which would make the $\Sigma^0_3$-complete set a $\Pi^0_2$ set,
+contradicting strictness.
 
-\textbf{Hardness.} Fix a Σ⁰₃-complete predicate ∃i ∀j ∃s R(e,i,j,s) with decidable R. A fixed controller on i zeros pushes 1, then pads e zeros. It now reads e and i separated by a one. The two header states are never revisited. For j = 0,1,… search s in order, pulse once on success and then advance j. Thus i is productive exactly when its row holds.
+\section{Verification, attribution, and scope}\label{orig:6}
 
-Two stacks implement this algorithm. Move the input to the spare stack, then back in fixed-width tape-symbol blocks. Keep the current cell and right tail on the active stack, reversed left tape on the other. Pop to read, taking blank on underflow. Moving right pushes the written block left. Moving left pushes it right and transfers one left block above it. Swaps access either side. Finite control reads whole blocks and pushes bits in reverse order. Only successful searches insert a pulse. Only the pad length depends on e. Writing out this rule is computable.
+The formal records for the printer include
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/Row.lean}{instructions and steps},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowTable.lean}{the finite table and correspondence},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowPrint.lean}{the printer},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowStage.lean}{partial executions},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowGuard.lean}{guards},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowCost.lean\#L18-L56}{cost rules},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowCost.lean\#L85-L227}{the cost proof},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowFixed.lean}{fixed rows}, and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/add01be11bf9a16ac936bd10f48a8f42765f0485/weak/RowChecks.lean}{controls}.
 
-For a Π⁰₂-complete predicate ∀j ∃s S(e,j,s) with decidable S, ignore i. Either every row works or none does. To use a single fixed control for both reductions, put 2e or 2e + 1 in the pad instruction. Use parity to select which search to run. For the odd case supply X = E V U and C = D U □, or their h copies as on page 3. On success input zero works. On failure no input is productive, excluding even an arbitrary pair. \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Post’s theorem} gives the degrees.
+The original question is
+\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman's open problem 10}.
+Peng's result is cited above and its relevant page is
+\href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{page 2 of the preprint}.
+The hierarchy background is given in
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{the computability notes}.
+The result here concerns freely chosen finite rows and does not determine the
+minimum alphabet size. It does not claim the degree for the restricted choice
+of three rows $S$, $K$, and $I$.
 
-\textbf{No computable bound on minimum pattern size.} A total computable bound on a size dominating K would bound the least productive input on every positive instance. For every b ask whether some input in that range gives more than b pulses in a finite run. The finite maximum argument makes this equivalent to success, giving a Π⁰₂ test in contradiction to strictness.
+\paragraph{Formal status.}
+Lean checks the program-to-table equivalences and the varying row. The coding,
+controller construction, hierarchy arguments, and pattern-size argument are
+ordinary proofs. The present paper is a mathematical account of those claims,
+not a claim that the entire degree theorem is machine checked.
+
+Codex assisted with research, writing and review.
+
+\begin{thebibliography}{9}
+\bibitem{statman}
+R. Statman. \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{TLCA open problem 10}. 1993, updated 4 February 2014.
+
+\bibitem{statman93}
+R. Statman. \href{https://doi.org/10.1016/0304-3975(93)90096-C}{Some examples of non-existent combinators}. Theoretical Computer Science, 121, 441--448, 1993.
+
+\bibitem{peng}
+X. Peng. \href{https://hexagonmath.org/pdf/2612.01327v1}{Double Fixed Points and Uniform Universal Generators}. Hexagon preprint 2612.01327v1, 2026.
+\end{thebibliography}
 
 \end{document}

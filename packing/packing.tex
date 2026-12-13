@@ -1,135 +1,400 @@
 % Build with papers/build.sh packing/packing
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+
+\newcommand{\holeterm}{\square}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\Nat}{\mathbb{N}}
+
+\title{Four symbols suffice for the third jump}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
+
 \begin{document}
-\paperinfo{FOUR SYMBOLS}{6}{11.15}{14.25}
+\maketitle
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L8-L50}{Decision predicates} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{Original controller argument} · \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Hierarchy theorem}}
+\begin{abstract}
+For finite lists of combinator rules on four symbols, existence of a uniform
+generator is $\Sigma^0_3$-complete under computable many-one reductions. This
+holds for one hole, for any positive number of identical holes chosen with the
+witness, and for each prescribed positive count. Checking a supplied pair is
+$\Pi^0_2$-complete. The construction uses arities one, two, two, and five,
+never duplicates a parameter, and allows one empty rule list. The proof packs
+a finite two-stack controller into four rows. A finite history argument and a
+cost induction bound every reduction path, including paths that begin from a
+forged source.
+\end{abstract}
 
-\papertitle{Four symbols suffice for the third jump}
+\section{Result and scope}\label{orig:1}
 
-\textbf{Theorem.} For finite lists of combinator rules on four symbols, existence of a uniform generator is Σ⁰₃-complete under computable many-one reductions. This holds for one hole, for any positive number of identical holes chosen with the witness, and for each prescribed positive count. Checking a supplied pair is Π⁰₂-complete. The respective Turing degrees are 0‴ and 0″.
+\begin{theorem}[Four-symbol degree]\label{thm:packing-degree}
+For finite lists of combinator rules on four symbols, the existence of a
+uniform generator is $\Sigma^0_3$-complete under computable many-one
+reductions. The result holds for one hole, for any positive number of
+identical holes selected with the witness, and for each prescribed positive
+hole count. Checking a supplied source and pattern is $\Pi^0_2$-complete.
+The respective Turing degrees are $\mathbf 0'''$ and $\mathbf 0''$.
+\end{theorem}
 
-The lower bounds use arities 1, 2, 2 and 5. No rule uses a parameter twice. An empty rule list is allowed. \textbf{We choose the four rows freely.} This leaves open the degree when three specific rows are S, K and I. \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman’s question} concerns the standard calculi. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng, Theorem 1.3} settled those. Our starting point is the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{printer proof} with many more symbols.
+The lower bounds use arities one, two, two, and five. No rule uses a parameter
+twice, and an empty rule list is allowed. The four rows are chosen freely.
+This leaves open the degree when three specific rows are $S$, $K$, and $I$.
+Statman's question concerns the standard calculi
+\cite{statman}. Peng's Theorem~1.3 settles those standard cases
+\cite{peng}. The present construction starts from the printer proof with a
+larger alphabet in the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{earlier degree paper}.
 
-\textbf{Problem.} Terms are finite binary application trees with symbol or variable leaves. Application associates left. A closed term has no variables. A rule f x₁ … xₙ → r substitutes arguments for distinct parameters in r. Any occurrence may contract at any time. A fresh choice is made at each contraction. We ask for X and a fixed pattern C such that X →* C[t] for every closed t, by zero or more forward steps. The result must contain t literally, including any redexes. Open sources and fixed parts are allowed. All holes receive t. A proper application can always be required by adding a fixed sibling.
+Terms are finite binary application trees with symbol or variable leaves.
+Application associates to the left. A closed term has no variables. A rule
+$f x_1\cdots x_n\to r$ substitutes arguments for distinct parameters in $r$.
+Any occurrence may contract at any time, and a fresh choice is made at each
+contraction. We ask for a source $X$ and a fixed pattern $C$ such that
 
-\textbf{Idea.} Print the tree first. Each operation leaves one token. To hide the tokens a program must make enough signals on a single input, recorded visibly beside the result. Only one symbol besides the printer, a marker and K is available. We use it both to compute and to fetch program instructions. The danger is that reductions inside an instruction could lose tokens before it runs. We record the finite history of each occurrence, then finish two computations to the same normal form.
+\begin{equation}\label{eq:packing-target}
+  X\to^*C[t]
+  \qquad\text{for every closed term }t.
+\end{equation}
 
-\textbf{Input problem.} A finite deterministic program uses two binary stacks. Instructions swap, push, pop with branches for empty and the two bits, or signal without changing either stack. Input i gives i zeros on the active stack and the other empty. An input is productive if its finite runs have unbounded signal counts. Existence of a productive input is Σ⁰₃-hard. Productivity at zero is Π⁰₂-hard. Section 6 gives the reduction.
+The result contains $t$ literally, including any redexes. Open sources and
+fixed parts are allowed, and every hole receives the same $t$. A proper
+application can always be required by adding a fixed sibling.
 
-\textbf{Why the input matters.} A program could signal once for each input zero and then run silently. It can pay for any one tree by choosing a long input. It cannot keep paying on a fixed input. The printer therefore leaves one permanent frame for each zero. The same context must work for arbitrarily large trees, so only finitely many input lengths can contribute to a successful witness.
+The idea is to print the tree first. Each operation leaves one token. To hide
+the tokens, a program must make enough signals on one input, with the record
+remaining visible beside the result. Only one symbol besides the printer, a
+marker, and $K$ is available. We use it both to compute and to fetch program
+instructions. Reductions inside an instruction could otherwise lose tokens
+before the instruction runs. We record the finite history of each occurrence,
+then finish two computations to the same normal form.
 
-\newpage
+The input problem is a finite deterministic program with two binary stacks.
+Its instructions swap stacks, push, pop with branches for empty and the two
+bits, or signal without changing either stack. Input $i$ gives $i$ zeros on
+the active stack and an empty other stack. An input is productive when its
+finite runs have unbounded signal counts. Existence of a productive input is
+$\Sigma^0_3$-hard, and productivity at zero is $\Pi^0_2$-hard. A program
+could signal once for every input zero and then run silently. It can pay for
+one tree by choosing a long input, but it cannot keep paying on one fixed
+input. The printer therefore leaves one permanent frame for each zero. Since
+the same context must work for arbitrarily large trees, only finitely many
+input lengths can contribute to a successful witness.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Pack.lean}{Lean compiler} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/packing/compiler.py}{Executable tables} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{Stack convention}}
+\section{The four rows and their finite code}\label{orig:2}
 
-\section*{2. The four rows and their finite code}
+The alphabet is $B,K,E,U$ in that order. $B$ has arity one and no rule.
+The symbol $K$ has the rule $Kxy\to x$. Section~\ref{orig:3} lists the six
+$E$ rules. Use exactly two $U$ rules, one for each of $R_0$ and $R_1$ below.
+The term $F=BK$ is permanent at every arity.
 
-The alphabet is B, K, E, U in that order. B has arity one and no rule. K x y → x. Section 3 lists the six E rules. Use exactly two U rules, one for each of R₀ and R₁ defined below. F = B K is permanent at every arity.
+\begin{align}
+ Utlgbc&\longrightarrow tR_0(lc)(gb)K
+       \mid tR_1(lc)(gb)K,\label{eq:U-rows}\\
+ I&=U(KK)KKK, &J&=U(K(KK))K, &P&=U(KJ)II.\label{eq:library-combinators}
+\end{align}
 
-\formula{U t l g b c → t R₀ (l c) (g b) K\quad |\quad t R₁ (l c) (g b) K}
-\formula{I = U (K K) K K K\quad J = U (K (K K)) K\quad P = U (K J) I I}
+Substitution followed by discarding the library with $K$ gives
+$Ix\to^*x$ and
+$Jgbc\to^*KK(Kc)(gb)K\to^*gb$. Hence
+$Pw f\to^*J(If)(Iw)K\to^*fw$. The fixed parts of $Pw$ are normal, and the
+outer $U$ lacks its fifth argument.
 
-Substitute and discard the library via K. Then I x →* x and J g b c →* K K (K c) (g b) K →* g b. Thus P w f →* J (I f) (I w) K →* f w. The fixed parts of P w are normal and the outer U lacks its fifth argument.
+\subsection{The compiler}\label{subsec:packing-compiler}
 
-\textbf{Compiler.} All other names below are abbreviations. Expand λ by eliminating the last parameter first. Set [x]x = I and [x]a = K a if x is absent. For x in a and absent from f use
+The remaining names are abbreviations. Expand lambda terms by eliminating the
+last parameter first. Set $[x]x=I$ and set $[x]a=Ka$ when $x$ is absent. If
+$x$ occurs in $a$ and is absent from $f$, use
 
-\formula{[x](f a) = U (K (J (J f))) ([x]a) K K}
-\formula{[x](a f) = U (K J) ([x]a) (K f) K.}
+\begin{align}
+ [x](fa)&=U(K(J(Jf)))[x]aKK,\label{eq:compiler-left}\\
+ [x](af)&=U(KJ)[x]a(Kf)K.\label{eq:compiler-right}
+\end{align}
 
-Applied to z, the first reduces to f (([x]a) z), the second to (([x]a) z) f. By induction these give literal substitution, also after instantiating the other parameters. They do no work in f or z. Every administrative use of U drops its library. A closed subterm F remains intact. Each used argument occurs once throughout the substitution calculation until the selected code itself runs.
+Applied to $z$, the first term reduces to $f([x]a)z$, and the second reduces
+to $([x]a)zf$. Induction gives literal substitution, including after the
+other parameters are instantiated. These terms do no work in $f$ or $z$.
+Every administrative use of $U$ drops its library. A closed subterm $F$
+remains intact. Each used argument occurs once throughout the substitution
+calculation until the selected code itself runs.
 
-\textbf{Library.} Number the states from 1 to n and let s be the start. For 0 ≤ j ≤ n define the closed terms below, before constructing any handlers.
+\subsection{The finite library}\label{subsec:packing-library}
 
-\formula{pj = λx₀ … xₙ. xj\quad Lj = U (λv a b c. v pj) K K K K\quad A = L0\quad Qj = Lj}
+Number the states from $1$ to $n$, and let $s$ be the start state. For
+$0\leq j\leq n$, define the closed terms below before constructing handlers.
 
-Use N = λe f g. e, Z = λr e f g. f r, O = λr e f g. g r and V = K I. Set T0 = Z, T1 = O. For each state q its handler hq is λr l w. body, from this list.
+\begin{align}
+ p_j&=\lambda x_0\ldots x_n.x_j,
+ &L_j&=U(\lambda v a b c.vp_j)KKKK,\nonumber\\
+ A&=L_0,&Q_j&=L_j.\label{eq:library-states}
+\end{align}
 
-\formula{swap j ↦ Qj l r w\quad push b,j ↦ Qj (Tb r) l w}
-\formula{pop e,f,g ↦ r (Qe N) Qf Qg l w\quad signal j ↦ w (Qj r l)}
+Use
+$N=\lambda e f g.e$,
+$Z=\lambda r e f g.fr$,
+$O=\lambda r e f g.gr$, and $V=KI$. Set $T_0=Z$ and $T_1=O$.
+For each state $q$, let its handler $h_q$ be $\lambda r l w.\,\mathit{body}$,
+with body selected from
 
-The two chooser handlers are a₀ = λw r. F (A w (Z r)) and a₁ = λw r. Qs r N w. Set Rᵢ = λz. z aᵢ h₁ … hₙ. No Lj contains a library. Neither library contains E. Each B in either one lies inside a literal F. Choosing rule i gives Lj →* Rᵢ pj and selects slot j, starting at zero.
+\begin{align}
+ \mathsf{swap} j&\longmapsto Q_jlrw,&
+ \mathsf{push}\ b,j&\longmapsto Q_j(T_b r)lw,\label{eq:handler-stack}\\
+ \mathsf{pop}\ e,f,g&\longmapsto r(Q_eN)Q_fQ_glw,&
+ \mathsf{signal}\ j&\longmapsto w(Q_jrl).\label{eq:handler-control}
+\end{align}
 
-\newpage
+The chooser handlers are
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/packing/check.py}{Raw rule replays} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/results/packing.log}{Recorded examples} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{Earlier printer}}
+\begin{equation}\label{eq:chooser-handlers}
+ a_0=\lambda w r.F(Aw(Zr)),
+ \qquad
+ a_1=\lambda w r.Q_s r N w.
+\end{equation}
 
-\section*{3. Printing and recording a finite path}
+Set $R_i=\lambda z.z\,a_i\,h_1\ldots h_n$. No $L_j$ contains a library,
+and neither library contains $E$. Every $B$ in either one lies inside a
+literal $F$. Choosing rule $i$ gives $L_j\to^*R_i p_j$ and selects slot $j$,
+starting at zero.
 
-Here are all remaining rules. For each a in B, K, E, U take one copy of the first rule. Use one copy of each other rule. Only w and y are parameters.
+\section{Printing and recording a finite path}\label{orig:3}
 
-\formula{E w y → E (P w) (Cell a y)\quad E w y → E (P w) (y Join)}
-\formula{E w y → F (A w N) (y Top)}
+For each $a$ in $B,K,E,U$, take one copy of the first $E$ rule below. Use one
+copy of every other rule. Only $w$ and $y$ are parameters.
 
-Use Cell = λa y f. f a y, Take = λa b y. Cell (b a) y, Join = λa y. y (Take a), and Top = λa y. a. These are finite closed terms by Section 2.
+\begin{align}
+ Ewy&\longrightarrow E(Pw)(\mathsf{Cell}\,a\,y),
+ &Ewy&\longrightarrow E(Pw)(y\mathsf{Join}),\label{eq:packing-print}\\
+ Ewy&\longrightarrow F(AwN)(y\mathsf{Top}).\label{eq:packing-finish}
+\end{align}
 
-\textbf{Print.} Start with X = E V I. Put any tree t on any stack by induction. Push an atom. For an application, print the left child, then the right child, then join. For example, push B, push E and join. The top is obtained as follows.
+Use the closed terms
+$\mathsf{Cell}=\lambda a y f.fay$,
+$\mathsf{Take}=\lambda a b y.\mathsf{Cell}(ba)y$,
+$\mathsf{Join}=\lambda a y.y(\mathsf{Take}\,a)$, and
+$\mathsf{Top}=\lambda a y.a$. These are finite closed terms by
+Section~\ref{subsec:packing-compiler}.
 
-\formula{Cell E (Cell B I) Join →* Join E (Cell B I) →* Cell B I (Take E) →* Cell (B E) I}
+\begin{proposition}[Printing]\label{prop:packing-print}
+Starting with $X=EVI$, the printer can put any tree $t$ on any stack by
+induction. It pushes an atom. For an application, it prints the left child,
+then the right child, and then joins them. For example,
 
-Finish to get F (A (P³ V) N) (B E). Selecting a₀ twice surrounds the chooser by two F frames. Selecting a₁ starts the program on input 2. Four signals suffice. In general m operations need m+1 signals. Each signal applies the current counter to the next state with both stacks supplied. P passes its tail, and V returns I. For productive i we obtain F (Fⁱ I) t. Copies yield every prescribed multiplicity. No reduction inside t is needed.
+\begin{align}
+ \mathsf{Cell}\,E(\mathsf{Cell}\,B I)\mathsf{Join}
+ &\to^*\mathsf{Join}\,E(\mathsf{Cell}\,B I)\nonumber\\
+ &\to^*\mathsf{Cell}\,B I(\mathsf{Take}\,E)\nonumber\\
+ &\to^*\mathsf{Cell}(BE)I.\label{eq:packing-example}
+\end{align}
 
-\textbf{Guard lemma.} Let L count all leaves except B, including variables. Fix k and suppose every input i ≤ k has at most b signals. For every term v, even an open term or an active printer, we claim
+Finish to get $F(A(P^3V)N)(BE)$. Selecting $a_0$ twice surrounds the chooser
+with two $F$ frames. Selecting $a_1$ starts the program on input two. Four
+signals suffice. In general, $m$ operations need $m+1$ signals. Each signal
+applies the current counter to the next state with both stacks supplied. $P$
+passes its tail and $V$ returns $I$. For a productive input $i$, the result is
+$F(F^iI)t$. Copies yield every prescribed multiplicity. No reduction inside
+$t$ is needed.
+\end{proposition}
 
-\formula{A (Pᵈ v) N →* g\quad and\quad L(g) ≤ k\quad imply\quad d ≤ b+k.}
+\begin{lemma}[Guard bound]\label{lem:packing-guard}
+Let $L$ count all leaves except $B$, including variables. Fix $k$ and suppose
+every input $i\leq k$ has at most $b$ signals. For every term $v$, including
+an open term or an active printer,
+\[
+ A(P^d v)N\to^*g\quad\text{and}\quad L(g)\leq k
+ \quad\Longrightarrow\quad d\leq b+k.
+\]
+\end{lemma}
 
-\textbf{Record the path.} Give distinct labels to the initial U and E leaves. At each step preserve the labels of surviving argument leaves. No rule copies an argument. For a contracted U or E, record the chosen body with fresh labels on its literal U and E leaves. In particular each new lookup gets its own label. Record no choices for K. Each label fires at most once. Its children were born strictly later, so this finite construction gives a forest of records. It also covers erased subtrees and contractions inside v.
+\subsection{Finite histories and their normal forms}\label{subsec:packing-history}
 
-\newpage
+Give distinct labels to the initial $U$ and $E$ leaves. At each step preserve
+the labels of surviving argument leaves. No rule copies an argument. For a
+contracted $U$ or $E$, record the chosen body with fresh labels on its literal
+$U$ and $E$ leaves. Each new lookup therefore gets its own label. Record no
+choices for $K$. Each label fires at most once, and its children were born
+strictly later. This finite construction gives a forest of records. It also
+covers erased subtrees and contractions inside $v$.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/RowGuard.lean}{Earlier guard for the larger alphabet} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/research/approaches/A034.md}{Finite-history argument}}
+Give every recorded label its single recorded rule. Unused $E$ labels are
+inert. For every unused $U$ label, use the displayed $U$ rule with a new inert
+atom in place of $R_i$. Tag the $K$ of the outer $KJ$ in each initial $P$
+layer and the $K$ of $F$ in every recorded increment handler. Tags distinguish
+occurrences but do not change the $K$ rule. These decorations lift the
+original path step by step because no step tests argument labels.
 
-\section*{4. Why the record bounds every path}
+Count at every live $U$ or $E$ the size of its finite record tree, counting an
+unused label as one node, and sum these counts. Each $U$ or $E$ step strictly
+decreases the sum by replacing its root by at most its children. A $K$ step
+cannot increase the sum and shortens the term. Every path therefore
+terminates, first comparing sums and then sizes. Two steps at the same
+position agree. Disjoint steps commute. A nested step lies inside an argument
+because every shorter head prefix is unsaturated. Take it after the outer
+step when it survives. Otherwise both orders already agree. These local joins
+give unique normal forms by induction on the decreasing pair, including tags.
 
-Give each recorded label its single recorded rule. Unused E labels are inert. For every unused U label use the displayed U rule with a new inert atom in place of Rᵢ. Tag the K of the outer K J in each initial P layer and the K of F in every recorded increment handler. Tags distinguish occurrences but do not change the K rule. These decorations lift the original path step by step, since each fired label has its prescribed body and no step tests argument labels.
+At the decorated $g$, no fired label remains. The remaining rules introduce
+no tagged $K$, so the common normal form has at most $L(g)$ tags. A tag lost on
+the given path cannot be recreated later.
 
-\textbf{Unique final form.} Count at each live U or E the size of its finite record tree, counting an unused label as one node. Sum these counts. Each U or E step strictly decreases this sum, replacing its root by at most its children. A K step cannot increase the sum and shortens the term. Thus every path terminates, first comparing sums, then sizes. Two steps at the same position agree. Disjoint steps commute. A nested step must be inside an argument since every shorter head prefix is unsaturated. Take it after the outer step if it survives. Otherwise both orders already agree. These local joins give unique normal forms by induction on the decreasing pair, including the tags.
+\subsection{Counting the recorded tags}\label{subsec:packing-tags}
 
-At the decorated g no fired label is left. The remaining rules can introduce no tagged K. Therefore the common normal form has at most L(g) tags. A tag lost on the given path cannot be recreated later.
+From the same decorated source, perform only the substitutions of
+Sections~\ref{subsec:packing-compiler} and~\ref{subsec:packing-library}.
+The compiler ignores arbitrary labels on administrative $U$ leaves. A
+recorded lookup selects its actual handler with all its internal labels. A
+default lookup gives an inert atom applied to $p_j$ and the pending
+arguments. Only finitely many lookups can succeed.
 
-\textbf{Count tags a second way.} From the same decorated source perform just the substitutions of Sections 2 and 3. The compiler ignores arbitrary labels on its administrative U leaves. A recorded lookup selects its actual handler with all its internal labels. A default lookup gives an inert atom applied to pj and the pending arguments. Only finitely many lookups can succeed.
+Superscripts on $F$, $Z$, and $P$ mean nesting. After $i$ increments there
+are $i$ tagged frames around $A(P^d v)(Z^iN)$. Each survives arbitrary later
+steps. Nothing can contract the $B$ head, even with more arguments, so
+$i\leq k$. A default chooser retains the counter. Otherwise the start runs
+on this input. After $h$ signals, while $h<d$, the counter is exactly the last
+$d-h$ original layers on $v$. Swap and push leave it alone. Pop selects a
+destination on canonical data before receiving the counter, including the
+empty case $Q_eN$. Even a default destination retains the counter as an
+argument. Only a signal uses one layer, consuming its outer $U$ and passing
+the untouched tail. Count the signal on dispatch, even when the original path
+stops with $P$ still applied to its continuation.
 
-Superscripts on F, Z and P mean nesting. After i increments there are i tagged frames around A (Pᵈ v) (Zⁱ N). Each survives arbitrary further steps. Nothing can contract the B head, even with more arguments. Thus i ≤ k. A default chooser retains the counter. Otherwise the start runs on this input. After h signals, while h < d, the counter is exactly the last d−h original layers on v. Swap and push leave it alone. Pop selects a destination on canonical data before receiving the counter. This includes the empty case Qe N. Even a default destination retains the counter as an argument. Only a signal uses a layer, consuming its outer U and passing the untouched tail. Count the signal on dispatch, even if the original path stopped with P still applied to its continuation.
+If $d>b$, no more than $b$ signals are possible. A default is reached before
+the counter is exhausted. Finish normalizing. The remaining prefixes are
+underapplied and their fixed code is normal. At least $d-b$ original tags
+survive. This proves Lemma~\ref{lem:packing-guard} without any assumption on
+the schedule of the given path.
 
-If d > b, no more than b signals are possible. A default is reached before exhausting the counter. Finish normalizing. Its remaining prefixes are underapplied and their fixed code is normal. Thus at least d−b original tags survive. This proves the lemma. We made no assumption about how the given path was scheduled.
+\section{Excluding every forged source}\label{orig:4}
 
-\newpage
+Fix $k,b$ as in Lemma~\ref{lem:packing-guard} and set $D=1+b+k$. Write $M(t)$
+for the number of $B$ leaves. Allow cost $n$ for $t$ by the following
+inductive clauses, with costs and depths in $\Nat$. If $i$ and $j$ are the
+costs of $w$ and $y$, then a leaf costs one when it is $B$ and zero otherwise,
+and $wy$ can cost $i+j$. In addition, $F=BK$ can cost zero.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{Earlier cost argument} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/RowCost.lean}{Larger-alphabet cost induction}}
+For $i+j\leq n+d$, add two discounts. The term $Ewy$ can cost $n$ when
+$w=P^d v$ for some $v$. The term $Fwy$ can cost $n$ when
+$A(P^d v)N\to^*w$ for some $v$. There is no eligibility test on $y$ or $v$.
 
-\section*{5. Excluding every forged source}
+\begin{lemma}[Cost preservation]\label{lem:packing-cost}
+After any step, some possible cost no larger than the previous one remains.
+Induct on the cost derivation. An ordinary application clause handles an
+internal step by induction. Under either discount, the fixed prefix has no
+steps and the side condition persists. Every reduction within $P^dv$ stays
+inside $v$, guard reachability is transitive, and $F$ is normal. No outside
+contraction can take a discounted $F$ apart. It can only keep or discard it as
+an argument, since a $B$-headed prefix is never a proper function prefix of a
+redex.
 
-Fix k,b as above and set D = 1+b+k. Write M(t) for the number of B leaves. Allow cost n for t by exactly the following inductive clauses. Costs and depths are natural numbers. Here i and j are costs of w and y respectively.
+At an $E$ contraction with ordinary application cost, the proper prefix $Ew$
+has only ordinary application cost. Use the discount with $d=0$. Under that
+discount or any other, a push adds at most one to the stack cost. A join adds
+zero. Each puts one more layer on $w$ at no cost and increases $d$ by one.
+Finish gives $D(AwN)(y\mathsf{Top})$, where $AwN$ is a guard of the same
+depth. The second argument keeps cost $j$, so the discount transfers to the
+result.
 
-\textbf{Basic clauses.} A leaf costs one if B and zero otherwise. The application w y can cost i+j. In addition F = B K can cost zero.
+At a $K$ or $U$ contraction, every proper function prefix uses plain addition.
+The cost includes every argument's cost. Each argument occurs at most once in
+the body. Fresh syntax costs zero by the $F$ clause at each literal $BK$.
+This includes both libraries. Rebuild by plain addition, retaining cheaper
+costs already inside surviving arguments. No condition on the source or on
+forged control states was used.
+\end{lemma}
 
-\textbf{Discounts.} For i+j ≤ n+d allow cost n in two more cases. At E w y require w = Pᵈ v for some v. At F w y require A (Pᵈ v) N →* w for some v. There is no eligibility test on y or v.
+For $L(t)\leq k$ and any cost $n$, induction gives
 
-\textbf{Preservation.} After a step there is a possible cost at most the previous one. Induct on the cost derivation. An ordinary application clause handles an internal step by induction. Under either discount the fixed prefix has no steps and the side condition persists. Every reduction within Pᵈ v stays in v. Guard reachability is transitive. F itself is normal. No outside contraction can take it apart. It can only keep or discard it as part of an argument, since a B-headed prefix is never a proper function prefix of a redex.
+\begin{equation}\label{eq:packing-cost-bound}
+  M(t)\leq n+D L(t).
+\end{equation}
 
-At an E contraction with ordinary application cost, its proper prefix E w can have only ordinary application cost. Use the discount with d = 0. Under that discount or any other, a push adds at most one to the stack cost. A join adds zero. Each puts one more layer on w at no cost and increases d by one. Finish gives the new guard A w N at cost i since A and N contain no B. The second argument y Top keeps cost j. Transfer the discount at depth d to the result.
+Basic addition is immediate. In a discounted clause, both arguments meet the
+induction bound. At $E$, $d\leq L(w)\leq k$. At $F$,
+$d\leq b+k$ by Lemma~\ref{lem:packing-guard}. The head contributes one
+nonmarker leaf in either case. This covers the discount and at most one extra
+$B$, since $1+d\leq D$.
 
-At a K or U contraction, each proper function prefix uses plain addition. The cost includes every argument’s cost. Each argument occurs at most once in the body. Fresh syntax costs zero, using the F clause at each literal B K. This includes both libraries. Rebuild by plain addition, keeping any cheaper costs already inside surviving arguments. No condition on the source or on forged control states was used.
+\section{Contradiction and degree}\label{orig:5}
 
-\textbf{Estimate.} For L(t) ≤ k and any cost n, induction gives M(t) ≤ n + D L(t). Basic addition is immediate. Even an F assembled from unrelated parts can cost zero because its K contributes one to L. In a discounted clause both arguments meet the induction bound. At E, d ≤ L(w) ≤ k. At F, d ≤ b+k by the guard lemma. The head contributes one nonmarker in either case. This covers both the discount and at most one extra B, since 1+d ≤ D.
+Suppose that no input is productive. For an alleged witness $X,C$, take $k$
+to be the number of nonmarkers in the fixed parts of $C$. The finitely many
+inputs up to $k$ have a common finite signal bound $b$. Use targets made of
+arbitrarily many $B$ leaves and no other symbol. At $C[t]$, $L=k$ and there
+are at least as many $B$ leaves as in $t$. Yet $M(C[t])\leq M(X)+Dk$ by
+Lemma~\ref{lem:packing-cost}, a contradiction. This argument works for any
+positive hole count and for open witnesses.
 
-\newpage
+For completeness, start with a $\Sigma^0_3$ predicate
+$\exists i\,\forall j\,\exists s\,R(e,i,j,s)$ with decidable $R$. On input
+$i$, search in order for witnesses for $j=0,1,\ldots$. Signal once on each
+success. For a $\Pi^0_2$ predicate, ignore $i$. Encode the fixed parameter
+$e$ in finite control. Simulate a tape with two stacks using fixed-width
+binary blocks as in the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{finite compiler lemma}.
+Replace a pad by successive pushes and use no pad when the input is already on
+the stack. The resulting finite control, selectors, handlers, and four rows
+are computable from $e$. For the supplied-pair test, use $X=EVU$ and
+$C=FI\holeterm$, with zero increments. Failure in the $\Pi^0_2$ reduction
+leaves no productive input.
 
-\footlinks{\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{Earlier degree paper} · \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/sources/README.md}{Source notes} · \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Original problem}}
+Conversely, guess a finite source and pattern, then require a checkable finite
+path for each closed target. For a supplied pair, omit the guess. These
+quantifiers give the claimed upper bounds by
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Post's theorem} and the
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=69}{arithmetical hierarchy}.
 
-\section*{6. The contradiction and the degree}
+If at least one rule per symbol is required, add $Bx\to Bx$. Delete these
+identity steps from any path before applying the proof. All reachability
+statements remain unchanged.
 
-Suppose no input is productive. For an alleged witness X,C take k to be the number of nonmarkers in the fixed parts of C. The finitely many inputs up to k have a common finite signal bound b. Use targets made of arbitrarily many B leaves and no other symbol. At C[t] we have L = k and at least as many B leaves as t. Yet X starts with cost M(X), so M(C[t]) ≤ M(X)+D k, a contradiction. This proof works for any positive hole count and open witnesses.
+\section{Verification and limitations}\label{orig:6}
 
-\textbf{Completeness.} For a Σ⁰₃ predicate ∃i ∀j ∃s R(e,i,j,s) with decidable R, on input i search in order for witnesses for j = 0,1,… . Signal once per success. For a Π⁰₂ predicate ignore i. Encode the fixed parameter e in the finite control. A tape is simulated by two stacks using fixed-width binary blocks as in the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{finite compiler lemma}. Replace a pad by successive pushes. Use no pad when the input is already on the stack. The resulting finite control, selectors, handlers and four rows are computable from e. For the pair test supply X and F I □, choosing zero increments. Failure in the Π⁰₂ reduction leaves no productive input.
+The Lean module
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Pack.lean}{Pack.lean}
+proves literal substitution, token handling, and lookup for arbitrary finite
+libraries with one varying slot. The earlier formal reduction
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/RowResult.lean}{RowResult.lean}
+uses a larger alphabet. The four-letter history argument, cost induction, and
+computability reduction here are ordinary mathematics.
 
-Conversely, guess a finite source and pattern, then require for each closed target a checkable finite path. For a supplied pair omit the guess. These give the claimed upper bounds by the \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=69}{arithmetical hierarchy}.
+The executable table compiler is
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/packing/compiler.py}{packing/compiler.py}.
+Raw rule replays are in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/packing/check.py}{packing/check.py},
+with recorded examples in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/results/packing.log}{packing.log}.
+The checks use the actual four rows for five sample paths. They include a
+target that is itself an active printer and a recursive call inside a library
+about to be discarded. Reproduce them with
+\texttt{python3 -B packing/check.py} from the repository root.
 
-\textbf{Nonempty rows.} If at least one rule per symbol is required, add B x → B x. Delete these identity steps from any path before applying the proof. All reachability statements are unchanged.
+The proof gives an upper bound of four on the alphabet size needed for
+hardness, not the minimum. The $K$ and $U$ rows compute without copying. The
+ordinary $S$ rule copies one argument, so these finite histories would need a
+different argument for the SKI switch. The larger-alphabet guard and cost
+records are linked at
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/RowGuard.lean}{RowGuard.lean},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/research/approaches/A034.md}{the finite-history approach}, and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/RowCost.lean}{the larger-alphabet cost induction}.
+The source notes preserve provenance and limits at
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/sources/README.md}{sources/README.md}.
 
-\textbf{Verification.} The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Pack.lean}{Lean module} proves literal substitution, token handling and lookup for arbitrary finite libraries with one varying slot. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/RowResult.lean}{earlier formal reduction} uses a larger alphabet. The four-letter history argument, cost induction and computability reduction here are ordinary mathematics. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/packing/compiler.py}{table compiler} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/packing/check.py}{checks} use the actual four rows for five sample paths. These checks include a target that is itself an active printer and a recursive call inside a library about to be discarded. Run python3 -B packing/check.py from the repository root.
+The decision predicates and their earlier formal statement are retained at
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L8-L50}{Choice.lean}.
+The earlier stack convention is in
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/details.pdf}{degree/details.pdf},
+and the earlier degree paper is at
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{degree/degree.pdf}.
 
-\textbf{Limit.} This proves an upper bound of four on the alphabet size needed for hardness. It does not determine the minimum. The K and U rows compute without copying. The ordinary S rule copies one argument, so the finite histories used here would require a different argument for the SKI switch.
+Codex assisted with research, writing and review.
+
+\begin{thebibliography}{9}
+\bibitem{statman}
+R. Statman. \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{TLCA open problem 10}. 1993, updated 4 February 2014.
+
+\bibitem{peng}
+X. Peng. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Double Fixed Points and Uniform Universal Generators}. Hexagon preprint 2612.01327v1, 2026.
+
+\bibitem{project}
+TLCA 10 research notes. \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/9e96c259496b2cd1bf03220e927522a91d690e4e}{Uniform universal generators}, 2026.
+\end{thebibliography}
 
 \end{document}

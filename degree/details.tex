@@ -1,177 +1,469 @@
 % Build with papers/build.sh degree/details
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca}
+
+\newcommand{\holeterm}{\square}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\Nat}{\mathbb{N}}
+
+\title{Proof details for the degree of uniform generation}
+\author{TLCA 10 research notes}
+\date{13 December 2026}
+
 \begin{document}
-\paperinfo{COMBINATOR SYSTEMS}{7}{11.25}{14.6}
+\maketitle
 
-\papertitle{Proof details for the degree of uniform generation}
+\begin{abstract}
+This appendix gives the two inductions and the computable transformation used
+in the paper \emph{The degree of uniform generation}, whose earlier reading
+copy is the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{degree paper}.
+It uses only the rules displayed in the construction and makes no assumption
+about reduction strategy. The guard estimate handles arbitrary stopping
+points, the possible cost relation handles forged sources, and the finite
+compiler gives a fixed two-stack controller for the hierarchy reductions.
+\end{abstract}
 
-This appendix supplies the two inductions and the computable transformation used in \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/degree/degree.pdf}{the paper}. It uses only the rules displayed in Section 2. No assumption about a reduction strategy is needed.
+\section{Trees, quantifiers, and literal printing}\label{orig:1}
 
-\section*{1. Trees and quantifiers}
+An atom or a variable is a leaf, and an application has two children. The
+signature has no typing or formation restrictions. Even when a symbol has
+arity one, a term can apply it to two arguments. Arity gives only the length
+of a left side. For example, $Duv$ is the tree $((Du)v)$. It has no
+contraction headed by $D$ when $D$ has no bodies, although a contraction in an
+argument remains allowed.
 
-An atom or a variable is a leaf. An application has two children. The signature has no typing or formation restrictions. Even if a symbol has arity one, a term can apply it to two arguments. Arity tells us the length of a left side. For example, D u v is the tree ((D u) v). It has no contraction headed by D because D has no bodies. A contraction in an argument is still allowed.
+A pattern is a tree with some leaves marked as holes. A successful pair is a
+term $X$ and a pattern $C$ such that every closed term $t$ has a finite
+forward reduction from $X$ to the literal tree $C[t]$. Every marked position
+receives the same $t$. The three existence tests require exactly one marked
+position, an arbitrary positive count selected with the witness, or a
+prescribed number $h\geq 1$. A fourth convention requiring at least two holes
+is covered as well.
 
-A pattern is a tree with some leaves marked as holes. A successful pair consists of one term X and one pattern C such that for every closed t, some finite forward reduction from X ends at the literal tree C[t]. Every marked position gets the same t. The three existence tests require exactly one marked position, an arbitrary positive count chosen with the witness, or a prescribed number h ≥ 1. Each count is fixed before t. A fourth convention requiring at least two is also covered.
+The printer stack operation for an application is checked directly. Starting
+with the right part on top, the four steps are
 
-The printer stack operation for an application can be checked directly. Starting with the right part on top, the four steps are
+\begin{align}
+ \mathsf{Cell}\,b(\mathsf{Cell}\,a\,y)\mathsf{Join}
+ &\longrightarrow \mathsf{Join}\,b(\mathsf{Cell}\,a\,y)\nonumber\\
+ &\longrightarrow \mathsf{Cell}\,a\,y(\mathsf{Take}\,b)\nonumber\\
+ &\longrightarrow \mathsf{Take}\,b\,a\,y\nonumber\\
+ &\longrightarrow \mathsf{Cell}(ab)y.\label{eq:details-join}
+\end{align}
 
-\formula{Cell b (Cell a y) Join}
-\formula{→ Join b (Cell a y)}
-\formula{→ Cell a y (Take b)}
-\formula{→ Take b a y}
-\formula{→ Cell (a b) y.}
+Thus, for each closed tree $t$ and each stack $y$, the printer can extend $y$
+by $\mathsf{Cell}\,t\,y$. Induct on the tree and process the left child
+before the right child. Pay one token for each leaf and one token for each
+application. No contraction inside an already built piece is needed. Finish,
+take the chosen number $i$ of increments, and begin. The top reduces to $t$.
+The other branch starts on $i$ zeros. Each dispatched machine instruction
+acts on canonical stacks by the displayed rules. A pulse applied to $Pv$
+resumes with $v$, and a pulse applied to $V$ gives $U$. If $i$ is productive,
+there is a finite run with more pulses than tokens. This gives a closed proper
+pair with source $EVU$ and pattern $D(H^iU)\holeterm$.
 
-So for each closed tree t and each stack y the printer can extend y by Cell t y. Induct on the tree, doing the left child before the right. Pay one token for each leaf and one per application. No contraction inside an already built piece is needed. Finish, take the chosen number i of increments, then begin. The top reduces to t. The other branch starts on i zeros. Each dispatched machine instruction acts on the canonical stacks by the displayed rules. A pulse applied to P v resumes with v. One applied to V gives U. If i is productive there is a finite run with more pulses than tokens. This gives one closed proper pair with source E V U and pattern D (H\textasciicircum{}i U) □.
+For $h$ copies, use the application tree of $h$ such sources and the same
+application tree of $h$ such patterns. Reduce the copies independently in
+their original positions. This gives exactly $h$ holes. We never extract a
+one-hole witness from an arbitrary repeated witness. Such an implication can
+fail, as shown by the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{two-symbol example}.
 
-For h copies use the application tree of h such sources and the same application tree of h such patterns. Reduce the copies independently in their original positions. This gives exactly h holes. We never extract a one-hole witness from an arbitrary repeated witness. In general that implication fails, as the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/choice/choice.pdf}{two-symbol example} shows.
+\section{Guard estimates at every stopping point}\label{orig:2}
 
-\section*{2. Guard estimate at every stopping point}
+Fix $K$, and assume that none of $0$ through $K$ is productive. For each such
+input there is a finite bound on the number of pulses in any finite prefix,
+by negating productivity. Let $b$ be their maximum. Count all leaves other
+than $B$, including variables, by $L$. In particular,
+$L(Hu)=1+L(u)$. Put $F=b+K$.
 
-Fix any K. Assume just that \textbf{none of 0 through K is productive}. For each such input there is a finite bound on the number of pulses in any finite prefix, by negating productivity. Take their maximum b. Let L count leaves other than B, including variables. In particular L(H u) = 1 + L(u). Let F = b + K.
+Write $P^d v$ for $d$ nested applications of $P$ to an arbitrary $v$. A
+step in this term preserves at least $d$ outer layers. For $d=0$ there is
+nothing to prove. For $d+1$, the head $P$ has one argument, so the step is in
+that argument and the induction hypothesis applies.
 
-Write P\textasciicircum{}d v for d nested applications of P to an arbitrary v. A step in this term preserves at least d outer layers. For d = 0 there is nothing to show. For d + 1 the head P has just one argument, so the step is in that argument and the induction hypothesis applies.
+A depth-$d$ guard is any reduct of $A(P^d v)N$ for some $v$. It remains a
+guard after a step by concatenation. We claim that a depth-$d$ guard $g$ with
+$L(g)\leq K$ has $d\leq F$.
 
-A depth-d guard is any reduct of A (P\textasciicircum{}d v) N for some v. It stays a guard after a step by concatenation. We claim that \textbf{a depth-d guard g with L(g) ≤ K has d ≤ F}.
+Before entering the program, the guard has the form
 
-Before entering the program the guard has the form
+\begin{equation}\label{eq:guard-before-entry}
+ H^i\bigl(A(P^d v')(Z^iN)\bigr).
+\end{equation}
 
-\formula{H\textasciicircum{}i (A (P\textasciicircum{}d v′) (Z\textasciicircum{}i N)).}
+This holds at the start. The $i$ frame heads $H$ are inert. A reduction in
+the counter preserves the prefix, and $Z^iN$ is irreducible. The only other
+possibilities are increment and entry. Increment produces the next form in
+Equation~\eqref{eq:guard-before-entry}. Entry produces the initial machine
+configuration on $i$ zeros, still under those $i$ frames. In the choosing case
+$d\leq L(g)$. In the running case $i\leq L(g)\leq K$ because no step can
+remove an $H$ from the outer string, so $b$ bounds this input.
 
-This holds at the start. The i frame heads H are inert. A reduction inside the counter preserves the prefix. The stack Z\textasciicircum{}i N is irreducible. The only other possibilities are increment and entry. Increment produces exactly the next displayed form. Entry produces the initial machine configuration on i zeros, still under those same i frames. In the choosing case d ≤ L(g). In the running case i ≤ L(g) ≤ K because no step can remove an H in that outer string. Hence b bounds this input.
+If $d\leq b$, the claim follows. Otherwise consider the path after entry,
+ignoring the $i$ inert frames. Use simultaneous induction on its length.
+At an instruction boundary the machine prefix is $Q_q r l w$ for the correct
+configuration with $w=P^{d-h}v'$, where $h$ is the number of completed
+pulses. Each data constructor lacks its selection arguments. The proper
+function prefix $Q_qrl$ lacks its counter. These terms have no steps, and a
+step in $w$ preserves the required layers. Dispatch of swap, push, or pad
+gives the next correct boundary with unchanged $h$.
 
-If d ≤ b the claim follows. Otherwise consider the part of the path after entry, ignoring the i inert frames. Use simultaneous induction on its length with the following three cases. A completed machine prefix has h pulses. Its stack words r and l are represented by nested Z and O with base N. Write r and l also for those trees.
+At a pop, the term is
+
+\begin{equation}\label{eq:guard-pop}
+ r(Q_eN)Q_fQ_glw.
+\end{equation}
+
+Besides steps in $w$, only the selection in the left prefix is possible. When
+$r$ is empty it selects $Q_eN$. At $Zu$ or $Ou$ it gives $Q_fu$ or $Q_gu$.
+The remaining $l$ and $w$ are still applied to that result. This is the
+correct next boundary with $h$ unchanged.
+
+At a pulse, the next prefix has $h+1$ pulses, so $h+1\leq b<d$. The counter
+therefore has an outer $P$. The term is
+
+\begin{equation}\label{eq:guard-pulse}
+ P u(Q_jrl),
+\end{equation}
+
+with $u$ protected to depth $d-h-1$. The continuation $Q_jrl$ is
+irreducible. Steps inside $u$ preserve its layers, and the $P$ contraction
+resumes the correct next boundary with $h+1$ pulses.
+
+The initial boundary has $h=0$. These cases include paths ending between
+dispatch and selection or payment. At each point at least $d-b$ copies of $P$
+remain, counting the exposed $P$ before its contraction. Hence
+$d-b\leq L(g)\leq K$. This proves the claim for arbitrary $v$. A forged pop
+can erase its counter, but the stack it needs cannot appear at a canonical
+boundary during this induction.
+
+\section{Induction on possible costs}\label{orig:3}
+
+Let $M$ count $B$ leaves. Write $\cost(x,k)$ for the least relation generated
+by the following clauses, with all costs in $\Nat$.
 
 \begin{enumerate}
-\item At an instruction boundary we have Qq r l w for the correct configuration, with w = P\textasciicircum{}(d−h) v′. Each data constructor lacks its selection arguments. The proper function prefix Qq r l lacks its counter. They have no steps. A step in w preserves the required layers. Dispatch of swap, push or pad gives the next correct boundary with unchanged h. Dispatch of pop or pulse enters one of the next two cases.
-\item At a pop the term is r (Qe N) Qf Qg l w. Besides steps in w, only the selection in the left prefix is possible. When r is empty it selects Qe N. At Z u or O u it gives Qf u or Qg u. The remaining l and w are still applied to that result. This is the correct next boundary with h unchanged.
-\item At a pulse the machine has a next prefix with h + 1 pulses, so h + 1 ≤ b < d. The counter therefore has an outer P. The term is P u (Qj r l), with u protected to depth d − h − 1. The continuation Qj r l is irreducible. Steps inside u preserve its layers. The P contraction resumes the correct next boundary with h + 1 pulses.
+\item A leaf costs one when it is $B$ and zero otherwise.
+\item From $\cost(x,a)$ and $\cost(y,c)$ infer
+      $\cost(xy,a+c)$.
+\item From $\cost(w,a)$ and $\cost(y,c)$ infer $\cost(Ewy,k)$ when $w$ is
+      protected to depth $d$ and $a+c\leq k+d$.
+\item Under the same inequality, infer $\cost(Dwy,k)$ when $w$ is a guard
+      of depth $d$.
 \end{enumerate}
 
-The initial boundary has h = 0. These cases include paths ending between dispatch and a selection or payment. At each point at least d − b copies of P remain, counting the exposed P before its contraction. Hence d − b ≤ L(g) ≤ K. This proves the claim even for arbitrary v. For example, the forged pop in the paper can erase its counter, but the stack it needs cannot appear at a canonical boundary during this induction.
+Ignoring both optional discounts always gives $\cost(x,M(x))$. We prove that
+if $\cost(x,k)$ and $x\to z$, then $\cost(z,j)$ for some $j\leq k$ by
+induction on the derivation of $\cost(x,k)$.
 
-\section*{3. Induction on possible costs}
+A leaf cannot step. If the last clause used is ordinary addition and the step
+is in a child, use induction there, keep the other cost, and add. At a
+discounted node, a step strictly below the root is in $w$ or $y$ because
+$Ew$ and $Dw$ have no root step. Use induction on that argument. The prefix
+or guard property persists and the inequality remains valid with the old $k$.
+At $D$ there is no further case.
 
-Let M count B leaves. Write cost(x,k) for the least relation generated by the following clauses, with all costs natural numbers.
+For a step at the root under ordinary addition, inspect the costs along the
+function spine. Every proper function prefix of the left side has too few
+arguments to fire. In particular it cannot be a discounted $E$ with two
+arguments. Its head cannot be $D$, since $D$ has no rule. The cost there was
+therefore ordinary addition down to the head. Each actual argument has its
+own derivation. This rules out a contraction that removes only part of a
+discounted item by matching it as a proper function prefix.
+
+For any head other than $E$, each right side contains no $B$ and uses every
+formal parameter at most once. The pop rule supplies the state continuations
+$Q_eN$, $Q_f$, and $Q_g$ and uses $r$, $l$, and $w$ once each. The two bit
+rules discard two unchosen continuations, and $V$ discards its argument. The
+old derivations for retained arguments and ordinary addition therefore give
+cost at most $k$. No intended data type is required of an argument.
+
+At $E$, the ordinary case starts at depth zero. In the discounted case, use
+its given depth. Write $a,c$ for the argument costs, so $a+c\leq k+d$.
+For a push, adding $P$ to the counter and Cell and the atom to the stack
+adds at most one to the cost. Only that atom can be $B$. Thus the new costs
+sum to at most $a+c+1\leq k+(d+1)$, and the new prefix has depth $d+1$.
+A join also adds one $P$, but the other new symbol is Join, so the new costs
+sum to at most $a+c\leq k+(d+1)$. Finish gives
+$D(AwN)(y\mathsf{Top})$. The new costs sum to $a+c$, and $AwN$ is a
+depth-$d$ guard. The appropriate discount gives cost $k$ in every case.
+This completes preservation. Induction on path length gives a cost at most
+$M(X)$ for every reduct of every source $X$.
+
+For the second induction, suppose $\cost(x,k)$ and $L(x)\leq K$. We claim
+
+\begin{equation}\label{eq:details-cost-estimate}
+  M(x)\leq k+F L(x).
+\end{equation}
+
+The leaf case is immediate. Ordinary addition adds the two inequalities,
+since each child has $L\leq K$. At a discounted node both arguments satisfy
+the hypothesis. The new head is one non-$B$ leaf outside both arguments. At
+$E$, $d\leq K$ by prefix length. At $D$, $d\leq F$ by the guard estimate.
+Therefore
+
+\begin{align}
+ M(x)&=M(w)+M(y)\nonumber\\
+ &\leq a+c+F(L(w)+L(y))\nonumber\\
+ &\leq k+d+F(L(w)+L(y))\nonumber\\
+ &\leq k+F(1+L(w)+L(y)).\label{eq:details-cost-chain}
+\end{align}
+
+This charges each discount to a different head, even when discounted nodes
+nest. Set $K$ to the fixed non-$B$ count of $C$. Any all-$B$ target has
+$L(C[t])=K$. If none of $0$ through $K$ is productive, the two inductions
+bound $M(C[t])$ by $M(X)+FK$. A tree with one more $B$ than this bound,
+inserted in every hole, contradicts it. Therefore every successful pattern
+bounds a productive input, with no restriction on $X$.
+
+\section{An effective reduction with fixed states}\label{orig:4}
+
+Use the unrelativized arithmetical hierarchy. A computable many-one reduction
+maps each instance to one new instance by a total algorithm and preserves both
+answers. Fix decidable relations $R$ and $S$ so that
+
+\begin{align}
+ A_3&=\{e\mid \exists i\,\forall j\,\exists s\,R(e,i,j,s)\},\label{eq:A3}\\
+ A_2&=\{e\mid \forall j\,\exists s\,S(e,j,s)\}.\label{eq:A2}
+\end{align}
+
+are respectively $\Sigma^0_3$-complete and $\Pi^0_2$-complete. One may take
+the third jump of the empty set for $A_3$ and the complement of its second
+jump for $A_2$. Normal forms and completeness follow from
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=67}{the hierarchy notes},
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Post's theorem}, and
+\href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=69}{the strictness result},
+by complementing the second normal form and encoding tuples by one natural
+number. The deciders for the two matrices are fixed finite programs.
+
+\begin{lemma}[Controller]\label{lem:controller}
+There is one deterministic finite control, apart from a single pad length
+$k$, whose input $i$ is productive exactly under these conditions. For
+$k=2e$, the condition is $\forall j\,\exists s\,R(e,i,j,s)$. For
+$k=2e+1$, it is $\forall j\,\exists s\,S(e,j,s)$, independently of $i$.
+\end{lemma}
+
+\begin{proof}
+On a stack of $i$ zeros, push a one and then pad with $k$ zeros, in two
+distinct initial states. The active word read from the top is
+$0^k10^i$, and the other stack is empty. Neither header state is reachable
+from the later controller.
+
+Use a fixed deterministic tape algorithm on this word. Scan the first segment
+in pairs to obtain $e$ in unary and the parity bit. Read the second segment
+up to blank as $i$, possibly zero. Use registers for $e,i,j,s$ in delimited
+unary blocks. Start $j$ and $s$ at zero. On even parity, run the fixed
+decider for $R$ on copies of these blocks. On odd parity, run the decider for
+$S$ while omitting $i$. On failure increment $s$ and repeat. On success pass
+through one distinguished signal state, increment $j$, reset $s$ to zero, and
+repeat.
+
+All of this uses finite control over a finite tape alphabet. A separate work
+track can carry the decider tape. Keep the registers and a permanent origin on
+other tracks. Mark the ends of the visited work interval, extending the marks
+when the simulated head crosses one. This allows the finite interval to be
+cleared on return from the decider. Scanning to delimiters, copying a unary
+block by marking each processed stroke, and shifting a finite suffix by one
+cell implement the register operations. Several tracks are single tape
+symbols from a finite product alphabet. The only unbounded storage is on the
+tape. Every call returns because both matrices are decidable.
+
+Reaching $j$ successes takes finite time exactly when the first $j$ searches
+succeed. A first failed search increments $s$ without producing another pulse.
+The finite compilation below completes the controller proof.
+\end{proof}
+
+\subsection{Finite compiler lemma}\label{subsec:finite-compiler}
+
+The input is any finite deterministic one-tape control. Use a tape infinite in
+both directions, initially blank away from the input. A transition on state
+$q$ and symbol $a$ specifies a written symbol $c$, a direction that is stay,
+right, or left, a flag for one pulse or none, and a next state $t$. A visit to
+the distinguished signal state sets the flag on its outgoing transition.
+Halting without more signals can be replaced by a stationary loop with the
+flag clear. The lemma compiles this transition table. Existence of the two
+fixed matrix deciders uses the definition of computability.
+
+\paragraph{Labels.}
+Reserve one entry label $T(q)$ for every tape state, two header labels, the
+three initialization labels below, and an error label $\mathsf{Err}$. The
+instruction at $\mathsf{Err}$ is $\mathsf{swap}(\mathsf{Err})$, a silent
+loop. The expressions $\mathsf{swap}(u)$,
+$\mathsf{push}(b,u)$, $\mathsf{pop}(u,v,w)$, and $\mathsf{pulse}(u)$ each
+allocate one fresh label holding that instruction, then denote the new label.
+Each argument $u,v,w$ denotes a label rather than the result of running it. A
+displayed equation with a reserved label fills that label. A reference to a
+reserved label never recursively expands it.
+
+\paragraph{Blocks.}
+Number the tape alphabet, including blank and the distinct input letters zero
+and one. Use binary codes of common width $d\geq 1$, most significant bit
+first. On each stack the first bit is nearest the top. The following
+definitions generate finite instruction sequences or finite instruction trees.
 
 \begin{itemize}
-\item A leaf costs one for B and zero otherwise.
-\item From cost(x,a) and cost(y,c) infer cost(x y,a+c).
-\item From cost(w,a) and cost(y,c) infer cost(E w y,k) when w is protected to depth d and a+c ≤ k+d.
-\item With the same inequality infer cost(D w y,k) when w is a guard of depth d.
+\item Put$(\mathord{\epsilon},u)=u$. For a bit string $v$ and final bit $b$,
+      Put$(vb,u)=\mathsf{push}(b,\operatorname{Put}(v,u))$. Write
+      $W(a,u)$ for Put$(\operatorname{code}(a),u)$.
+\item For a finite vector of continuations $f$ indexed by symbols, define
+      $\operatorname{Read}(f)=R(\mathord{\epsilon},f)$. When $p$ has length
+      $d$, $R(p,f)$ is $f(a)$ if $p$ codes $a$ and $\mathsf{Err}$ otherwise.
+      For shorter $p$, use
+      $\mathsf{pop}(z,R(p0,f),R(p1,f))$. Take $z=f(\mathsf{blank})$ when
+      $p$ is empty and $z=\mathsf{Err}$ otherwise. Recursive calls shorten
+      the remaining width. On a stack of whole blocks this removes the top
+      block and goes to its continuation. An empty stack stays empty and
+      selects blank.
+\item $\operatorname{Other}(v,u)=\mathsf{swap}(\operatorname{Put}(v,
+      \mathsf{swap}(u)))$. It pushes raw bit string $v$ onto the other stack
+      and restores orientation.
 \end{itemize}
 
-Ignoring both optional discounts always gives cost(x,M(x)). We prove \textbf{if cost(x,k) and x → z, then cost(z,j) for some j ≤ k} by induction on the derivation of cost(x,k).
+\paragraph{Initialization.}
+Begin with $i$ raw zeros on the active stack and the other stack empty. The
+following two instructions are the only header. Reverse and Pack are loops,
+and StartTape is the single orientation change after packing.
 
-A leaf cannot step. If the last clause used is ordinary addition and the step is in a child, use induction there, keep the other cost and add. At a discounted node, a step strictly below the root is in w or y because E w and D w have no root step. Use induction on that argument. The prefix or guard property persists and the inequality still holds with the old k. At D there is no further case.
+\begin{align}
+ \mathsf{Start}&=\mathsf{push}(1,\mathsf{Pad}),\nonumber\\
+ \mathsf{Pad}&=\mathsf{pad}(k,\mathsf{Reverse}),\nonumber\\
+ \mathsf{Reverse}&=\mathsf{pop}(\mathsf{swap}(\mathsf{Pack}),
+   \operatorname{Other}(0,\mathsf{Reverse}),
+   \operatorname{Other}(1,\mathsf{Reverse})),\nonumber\\
+ \mathsf{Pack}&=\mathsf{pop}(\mathsf{StartTape},
+   \operatorname{Other}(\operatorname{code}(0),\mathsf{Pack}),
+   \operatorname{Other}(\operatorname{code}(1),\mathsf{Pack})),\nonumber\\
+ \mathsf{StartTape}&=\mathsf{swap}(T(\mathsf{initial})).
+ \label{eq:compiler-init}
+\end{align}
 
-For a step at the root under ordinary addition, inspect the costs along the function spine. Every proper function prefix of the left side has fewer arguments than its head needs to fire. In particular it cannot be a discounted E with two arguments. Its head cannot be D either, since D has no rule. Thus the cost there was ordinary addition down to the head. Each actual argument has its own derivation and the head has cost zero. This rules out a contraction that removes only part of a discounted item by matching it as a proper function prefix.
+The zero and one in the Reverse line are single raw bits. Every successful
+Reverse pop transfers one raw bit. The empty continuation selects the reversed
+word on the other stack. Each Pack pop transfers one coded letter back.
+StartTape then enters tape control with the first symbol on top of the active
+stack in block form and an empty left stack. This includes either unary
+segment having length zero.
 
-For any head other than E, each right side contains no B and uses each formal parameter at most once. Check the pop in particular. It supplies the state continuations Qe N, Qf and Qg and uses r, l and w once each. The two bit rules discard two unchosen continuations. V discards its argument. So the old derivations for retained arguments and ordinary addition give cost at most k. There is no requirement that any argument have an intended data type.
+\paragraph{Transitions.}
+At a tape boundary, the active stack starts at the head and runs right. The
+other stack starts at its left neighbour and runs left. Both end in implicit
+blanks. Use $T(q)$ as the root instruction of $\operatorname{Read}(f_q)$.
+For each symbol $a$, use the transition
+$(c,\mathord{direction},\mathord{flag},t)$ for $(q,a)$. Let
+$u=\mathsf{pulse}(T(t))$ when the flag is set, and $u=T(t)$ otherwise. The
+entry $f_q(a)$ is
 
-At E the ordinary case starts with d = 0. In the discounted case use its given d. Write a,c for the argument costs, so a+c ≤ k+d.
+\begin{align}
+ \mathord{stay}&\quad W(c,u),\nonumber\\
+ \mathord{right}&\quad \operatorname{Other}(\operatorname{code}(c),u),\nonumber\\
+ \mathord{left}&\quad W\bigl(c,\mathsf{swap}(\operatorname{Read}
+       (z\mapsto\mathsf{swap}(W(z,u))))\bigr).
+ \label{eq:compiler-transitions}
+\end{align}
 
-\begin{itemize}
-\item Push adds P to the counter and Cell and the atom to the stack. Only that atom can equal B. By ordinary addition the two new costs sum to at most a+c+1 ≤ k+(d+1). The new prefix has depth d+1.
-\item Join also adds one P. The other new symbol is Join. The new costs sum to a+c ≤ k+(d+1).
-\item Finish gives D (A w N) (y Top). The new costs sum to a+c, and A w N itself is a depth-d guard.
-\end{itemize}
+In the left case, the vector in Read is indexed by all symbols, including
+blank. After reading the old cell, first restore its written value on the
+right. Switch to the left stack, pop its nearest neighbour or use blank,
+switch back, and put this neighbour before the written cell. The right and
+stay cases place the written cell on the required side. Each branch restores
+the representation and takes exactly the indicated pulse, if any. No error
+label is reachable on whole blocks. Induction on tape steps proves
+correspondence in both directions at boundaries. Each intervening fragment is
+finite and contributes at most the indicated pulse, so no extra unbounded
+sequence of pulses can occur mid-simulation.
 
-The appropriate discount gives cost k in each case. This completes preservation. Induction on path length now gives a cost at most M(X) for every reduct of any source X.
+The procedure uses only finite expansions, with references to $T(t)$ even for
+loops. Enumerate tape states and symbols in order, and allocate fresh labels
+in a fixed order of traversal. Number the resulting labels consecutively. The
+graph and numbering do not inspect $k$. Only the Pad instruction contains it.
+No branch from a tape label enters the header or initialization again.
 
-For the second induction suppose cost(x,k) and L(x) ≤ K. We claim
+\subsection{The two reductions}\label{subsec:details-reductions}
 
-\formula{M(x) ≤ k + F L(x).}
+Number the resulting states once. Use the same fifteen non-state symbols and
+numbered state symbols for all $k$. Put the rule list in the fixed order of
+the main construction, with one $E$ push alternative per symbol. Use a length
+for each list and prefix trees with separate tags for application, symbol
+index, and formal argument index. Encode naturals as that many ones followed
+by zero, and index the last formal argument by zero. The only variable row
+has left side $Q_{\mathsf{pad}}rlw$ and body
 
-The leaf case is immediate. Ordinary addition adds both inequalities, since each child has L ≤ K. At a discounted node, both arguments satisfy the hypothesis. The new head is one non-B leaf outside both arguments. Depth d is at most K by prefix length at E or at most F by the guard estimate at D. Therefore
+\begin{equation}\label{eq:varying-row}
+ Q_{\mathsf{next}}(Z^k r)lw.
+\end{equation}
 
-\formula{M(x) = M(w) + M(y)}
-\formula{≤ a+c + F (L(w)+L(y))}
-\formula{≤ k+d + F (L(w)+L(y))}
-\formula{≤ k + F (1+L(w)+L(y)).}
+Each $Q$ with its index denotes one symbol. To emit $Z^k r$, repeat the
+application tag and symbol code for $Z$ exactly $k$ times and then emit the
+parameter code for $r$. The table writer terminates for every $k$. The
+alphabet, arities, branching lists, and every other row remain unchanged.
+Thus the map does not search for a witness.
 
-This charges each discount to a different head even when discounted nodes nest.
+For existence, send $e$ to the table for $2e$. The construction and the last
+paragraph of the main proof give both directions for every stated
+multiplicity, including at least two. If $e$ lies outside $A_3$, no context
+works even with free variables. If $e$ lies in $A_3$, the positive pair is
+closed and has an application at its root.
 
-Set K to the fixed non-B count of C. Any all-B target leaves L(C[t]) = K. If none of 0 through K is productive, the two inductions bound M(C[t]) by M(X) + F K. A tree with one more B than this bound, inserted in every hole, contradicts it. Thus \textbf{every successful pattern bounds a productive input}. There is no restriction on X.
+For a supplied pair, send $e$ to the table for $2e+1$ together with
+$EVU$ and $DU\holeterm$, copying both a fixed number of times for other
+multiplicities. This pair is computable without any witness. Membership in
+$A_2$ makes input zero productive. Nonmembership makes every input
+unproductive, so even this pair fails. This does not assert that input zero is
+the only successful input for arbitrary programs.
 
-\section*{4. An effective reduction with a fixed set of states}
+For upper bounds, encode variables by natural indices and add a hole tag for
+a pattern. Reject malformed tables or invalid supplied pairs. Ignore strings
+that do not encode closed targets in the specified alphabet. A derivation
+certificate is a finite list of pairs consisting of a binary tree address and
+a rule index. For each step inspect the function prefix for the exact left
+side at that address, perform the indicated substitution, and compare the
+final tree with the filled pattern. Invalid steps fail. These finite tests
+also cover an empty path and an empty signature. The resulting quantifiers are
+an existential pair followed by a universal target and an existential
+certificate, or just the latter two for a supplied pair. Completeness and
+Post's theorem give degrees $\mathbf 0'''$ and $\mathbf 0''$.
 
-Use the unrelativized \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=67}{arithmetical hierarchy}. A computable many-one reduction maps each instance to a single new instance by a total algorithm, preserving both answers. Fix decidable relations R and S once so that the following sets are respectively Σ⁰₃-complete and Π⁰₂-complete.
+There is no total computable bound on minimum pattern size. If such a bound
+dominated the fixed non-$B$ count $K$, it would bound the least productive
+input on every positive table. Denote the computed bound by $f$. For every
+$b$, ask whether some $i\leq f$ has a finite run with more than $b$ pulses.
+This is a $\Pi^0_2$ test because the input and run are finite existential
+data. A productive input in range gives a positive answer. Conversely, when
+none in range is productive, the maximum of their finitely many bounds refutes
+the test. This would put $A_3$ in $\Pi^0_2$, contradicting strictness.
 
-\formula{A₃ = \{ e | ∃i ∀j ∃s R(e,i,j,s) \}}
-\formula{A₂ = \{ e |\quad ∀j ∃s S(e,j,s) \}}
+\section{Attribution and verification}\label{orig:5}
 
-For existence one can take the third jump of the empty set for A₃ and the complement of its second jump for A₂. Their normal forms and completeness follow from \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=68}{Post’s theorem}, complementing the second normal form and encoding tuples of natural numbers by a single number. The deciders for the two matrices are fixed finite programs.
+\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman's original question}
+concerns the standard calculi. Peng's Theorem~1.3, cited in the main paper,
+at \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{page 2},
+proves the two lambda answers by a recurrent closed $\beta$ generator and the
+negative answer for weak SK with or without primitive I
+\cite{peng}. The present table classification is separate. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/sources/README.md}{source notes}
+record the precise version and reading limits.
 
-\textbf{Controller lemma.} There is one deterministic finite control, except for a single pad length k, whose input i is productive exactly under the following conditions.
+Lean proves the program-to-table implications and their local estimate. The
+effective coding, fixed controller, arithmetic hierarchy, and pattern-size
+noncomputability arguments in Section~\ref{subsec:details-reductions} are
+ordinary proofs.
 
-\begin{itemize}
-\item For k = 2e, the condition is ∀j ∃s R(e,i,j,s).
-\item For k = 2e+1, it is ∀j ∃s S(e,j,s), independent of i.
-\end{itemize}
+Codex assisted with research, writing and review.
 
-\textbf{Proof.} On a stack of i zeros, push a one and then pad with k zeros, in two distinct initial states. The active word read from the top is now 0\textasciicircum{}k 1 0\textasciicircum{}i. The other stack is empty. Neither header state is reachable from the subsequent controller.
+\begin{thebibliography}{9}
+\bibitem{statman}
+R. Statman. \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{TLCA open problem 10}. 1993, updated 4 February 2014.
 
-Use a fixed deterministic tape algorithm on this word. Scan the first segment in pairs to obtain e in unary and the parity bit. Read the second segment up to blank as i, possibly zero. Use registers for e,i,j,s in delimited unary blocks. Start j and s at zero. Run the fixed decider for R on copies of these blocks on even parity, or S on copies omitting i on odd parity. On failure increment s and repeat. On success pass through a distinguished signal state once, increment j, reset s to zero and repeat.
+\bibitem{statman93}
+R. Statman. \href{https://doi.org/10.1016/0304-3975(93)90096-C}{Some examples of non-existent combinators}. Theoretical Computer Science, 121, 441--448, 1993.
 
-All of this uses finite control over a finite tape alphabet. For clarity, a separate work track can carry the decider’s tape. Keep the registers and a permanent origin on other tracks. Mark the ends of the visited work interval, extending the marks whenever the simulated head crosses one. This allows clearing the finite interval on return from the decider. Scanning to delimiters, copying a unary block by marking each processed stroke, and shifting a finite suffix by one cell implement the register operations. Several tracks are single tape symbols from a finite product alphabet. The only unbounded storage is on the tape. Every call returns because both matrices are decidable.
+\bibitem{peng}
+X. Peng. \href{https://hexagonmath.org/pdf/2612.01327v1}{Double Fixed Points and Uniform Universal Generators}. Hexagon preprint 2612.01327v1, 2026.
 
-Thus reaching j successes takes finite time exactly when the first j searches succeed. A first failed search keeps incrementing s without ever producing another pulse. The following finite compilation completes the controller proof.
-
-\subsection*{Finite compiler lemma}
-
-Here is a transition-level construction for the standard two-stack simulation. Its input is any finite deterministic one-tape control as above. A transition on state q and symbol a specifies a written symbol c, a direction (stay, right or left), a flag for one pulse or none, and a next state t. Use a tape infinite in both directions, initially blank off the input. A visit to the distinguished signal state sets the flag on its outgoing transition. Halting without more signals can be replaced by a stationary loop with the flag clear. This lemma compiles a given transition table. Existence of the two fixed matrix deciders uses the definition of computability.
-
-\textbf{Labels.} Reserve one entry label T(q) for each tape state, two header labels, the three initialization labels below, and an error label Err. The instruction at Err is swap(Err), a silent loop. The expressions swap(u), push(b,u), pop(u,v,w) and pulse(u) each allocate one fresh label holding that instruction, then denote the new label. Each argument u,v,w denotes a label, not the result of running it. A displayed equation with a reserved label fills that label with the indicated instruction. A reference to a reserved label never recursively expands it.
-
-\textbf{Blocks.} Number the tape alphabet, including blank and the distinct input letters 0 and 1. Use binary codes of common width d ≥ 1 sufficient for those numbers, most significant bit first. On each stack this first bit is nearest the top. The following definitions generate finite instruction sequences or finite trees of instructions.
-
-\begin{itemize}
-\item Put(empty,u) = u. For bit string v and final bit b, Put(vb,u) = push(b,Put(v,u)). Write W(a,u) for Put(code(a),u). Execution puts a whole block above the old stack and goes to u.
-\item For a finite vector of continuations f indexed by symbols, define Read(f) = R(empty,f). When p has length d, R(p,f) is f(a) if p codes a and Err otherwise. For shorter p use pop(z,R(p0,f),R(p1,f)). Take z = f(blank) if p is empty and Err otherwise. All recursive calls strictly shorten the remaining width. On a stack of whole blocks this removes the top block and goes to its continuation. An empty stack stays empty and selects blank.
-\item Other(v,u) = swap(Put(v,swap(u))). It pushes the raw bit string v onto the other stack and restores orientation.
-\end{itemize}
-
-\textbf{Initialization.} Begin with i raw zeros on the active stack and the other empty. The following two instructions are the only header. Reverse and Pack are loops, and StartTape is the single orientation change after packing.
-
-\formula{Start\quad = push(1,Pad)}
-\formula{Pad\quad = pad(k,Reverse)}
-\formula{Reverse\quad = pop(swap(Pack),Other(0,Reverse),Other(1,Reverse))}
-\formula{Pack\quad = pop(StartTape,Other(code(0),Pack),Other(code(1),Pack))}
-\formula{StartTape = swap(T(initial))}
-
-Here 0 and 1 in Other on the Reverse line are single raw bits. Each successful Reverse pop transfers one raw bit. The empty continuation selects the reversed word on the other stack. Each Pack pop then transfers one coded letter back. Thus StartTape enters the tape control with the first symbol on top of the active stack in block form and an empty left stack. This includes either unary segment having length zero.
-
-\textbf{Transitions.} At a tape boundary the active stack starts at the head and runs right. The other stack starts at its left neighbour and runs left. Both end in implicit blanks. Use T(q) as the label of the root instruction of Read(fq). For each symbol a use the transition (c,direction,flag,t) for (q,a). Let u = pulse(T(t)) for a set flag, and u = T(t) otherwise. The entry fq(a) for that symbol is
-
-\formula{stay\quad W(c,u)}
-\formula{right\quad Other(code(c),u)}
-\formula{left\quad W(c,swap(Read(z ↦ swap(W(z,u)))))}
-
-In the left case the vector in Read is indexed by all symbols z, including blank. After reading the old cell we first restore its written value on the right. We switch to the left stack, pop its nearest neighbour or use blank, switch back and put this neighbour before the written cell. The right and stay cases place the written cell directly on the required side. Each branch restores the representation and takes exactly the indicated pulse, if any. No error label is reachable on whole blocks. Induction on tape steps proves correspondence in both directions at boundaries. Each intervening fragment is finite and contributes at most the indicated pulse, so no extra unbounded sequence of pulses can occur mid-simulation.
-
-The procedure uses only finite expansions, with references to T(t) even for loops. Enumerate tape states and symbols in order and allocate fresh labels in a fixed order of traversal. Number the resulting labels consecutively. The graph and numbering do not inspect k. Only the Pad instruction contains it. No branch from the tape labels enters the header or initialization again.
-
-\subsection*{The two reductions}
-
-\textbf{Encoding the output.} Number the resulting states once. Use the same 15 non-state symbols and these numbered state symbols for all k. Put the rule list of Section 2 in this fixed order, with one E push alternative per symbol. Use a length for each list and prefix trees with separate tags for application, symbol index and formal argument index. Encode naturals, for example, as that many ones followed by zero. Index the last formal argument by zero. The only variable row has left side Qpad r l w and body
-
-\formula{Qnext (Z\textasciicircum{}k r) l w.}
-
-Each Q with its index denotes a single symbol. To emit the subterm Z\textasciicircum{}k r, repeat the application tag and symbol code for Z exactly k times, then emit the parameter code for r. The table writer terminates for every k. Alphabet, arities, branching lists and all other rows are unchanged. Thus the map does not have to run any search to produce its output.
-
-\textbf{Existence.} Send e to the table for 2e. Section 1 and the last paragraph of Section 3 prove both directions for each stated multiplicity, including at least two. If e lies outside A₃, no context can work even with free variables. If it lies in A₃, the positive pair is closed and has an application at its root.
-
-\textbf{Supplied pair.} Send e to the table for 2e+1 together with E V U and D U □, copying both a fixed number of times for other multiplicities. This pair is computable without any witness. Membership in A₂ makes input zero productive. Nonmembership makes every input unproductive, so even this pair fails. We do not assert that the pair for input zero works only when zero is productive on arbitrary programs.
-
-\textbf{Upper bounds.} Encode variables by natural indices and use an additional hole tag for a pattern. Reject malformed tables or invalid supplied pairs. Ignore strings that do not encode closed targets in the specified alphabet. A derivation certificate is a finite list of pairs consisting of a binary tree address and a rule index. For each step inspect the function prefix for the exact left side at that address, perform the indicated substitution and compare the final tree with the filled pattern. Invalid steps fail. These finite tests also cover an empty path and an empty signature. The resulting quantifiers are existential pair, universal target, existential certificate, or just the latter two for a supplied pair. By completeness and Post’s theorem the degrees are 0‴ and 0″, respectively.
-
-\textbf{Pattern size.} If a total computable function of a table bounded the minimum size of a successful context whenever one exists, the same function would bound the least productive input on these positive tables, provided size dominates the fixed non-B leaf count. Denote the computed bound by f. For every b ask if some i ≤ f has some finite run with more than b pulses. This is Π⁰₂ because the input and run are finite existential data. A productive input in range gives a positive answer. Conversely, if none in range is productive, the maximum of their finitely many bounds refutes the test. This would put A₃ in Π⁰₂, contradicting \href{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=69}{strictness}. Counting only holes would not meet the condition on size.
-
-\section*{5. Attribution and verification}
-
-\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman’s original question} concerns the standard calculi. \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Peng, Theorem 1.3, p. 2} proves the two lambda answers by a recurrent closed β generator and the negative answer for weak SK with or without primitive I. The present table classification is a separate question. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/sources/README.md}{source notes} include the precise version and reading limits.
-
-Lean proves the program-to-table implications and their local estimate. The arguments for effective coding, the fixed controller, the arithmetic hierarchy and pattern-size noncomputability in Section 4 are ordinary proofs.
+\bibitem{project}
+TLCA 10 research notes. \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/9e96c259496b2cd1bf03220e927522a91d690e4e}{Uniform universal generators}, 2026.
+\end{thebibliography}
 
 \end{document}
