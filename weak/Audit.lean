@@ -1,6 +1,7 @@
 import Controlled
 import Boundary
 import Examples
+import SpineSource
 
 #print axioms Interval.rankCriterion
 #print axioms Interval.slotBound
@@ -32,3 +33,43 @@ import Examples
 #print axioms Presentation.Examples.noMutualK
 #print axioms Presentation.Examples.allTrees
 #print axioms Presentation.Examples.sproutUniform
+
+#print axioms Interval.Whole.finiteSeen
+#print axioms Interval.Whole.lower
+#print axioms Interval.Whole.high
+#print axioms Interval.Whole.syncCost
+#print axioms Interval.Whole.advance
+#print axioms Interval.Whole.forget
+#print axioms Interval.Whole.combine
+#print axioms Interval.Whole.move
+#print axioms Interval.Whole.route
+#print axioms Interval.Whole.project
+#print axioms Interval.Whole.entry
+#print axioms Interval.Source.app
+#print axioms Interval.Source.before
+#print axioms Interval.AllSlots.top
+#print axioms Interval.AllSlots.mono
+#print axioms Interval.AllSlots.part
+#print axioms Interval.AllSlots.slot
+#print axioms Interval.Whole.Tree.top
+#print axioms Interval.Whole.Tree.mono
+#print axioms Interval.Whole.finiteTree
+#print axioms Interval.Whole.preserve
+#print axioms Interval.Whole.boundedRun
+#print axioms Interval.Whole.transfer
+#print axioms Interval.Whole.uniform
+#print axioms Interval.Whole.through
+#print axioms Interval.Whole.small
+#print axioms Interval.Whole.back
+#print axioms Interval.Whole.root
+#print axioms Interval.Whole.layer
+#print axioms Interval.allSpines
+#print axioms Interval.simultaneous
+#print axioms Interval.AllSlots.profile
+#print axioms Interval.Profile.replace
+#print axioms Interval.profileBound
+#print axioms Interval.sourceIffProfile
+#print axioms Interval.Whole.rowExit
+#print axioms Interval.Whole.unfoldWalk
+#print axioms Interval.Whole.longSpines
+#print axioms Interval.Whole.nested
