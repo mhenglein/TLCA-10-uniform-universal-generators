@@ -1874,20 +1874,31 @@ $I$ or to be dark. Keep $B=h\,h$ of \cref{thm:register}. Set
  D_F=d\,d\,F,\qquad A_F=D_F\,I .
 \]
 Supplying $F$ separately leaves it as a literal subtree. We have
-$D_F\,s\,x\steps D_F\,(x\,(F\,s))$. After any list of inputs
-we can therefore stop at the last bracket, again an idle $S$
-with two arguments. This proves the first property by confluence.
+$D_F\,s\,x\steps D_F\,(x\,(F\,s))$. After any list of inputs,
+even arbitrary open terms, we can therefore stop at the last
+bracket, again an idle $S$ with two arguments. This partial head
+persists on that list. Confluence excludes a variable head, also
+for the two selectors that reach the literal alternatives.
 
 If $F\steps I$, each update can reduce the inner copy
 $F\,s\steps s$ while keeping the other $F$ in $D_F$ intact.
-Use the same source and replace $D$ by $D_F$ in the final context
-of \cref{thm:register}. If $F$ is dark, generation for the literal
+Use the source of \cref{thm:register}, including its unchanged
+stream. Only the program wrapping the output changes, from $D$
+to $D_F$. If $F$ is dark, generation for the literal
 pair would imply generation after replacing its occurrence in
 $A_F$ by $J=K\,I$, by \cref{lem:darkslot}. But $D_J\,s\,x\steps
-D_J\,(x\,I)$, so just two templates suffice, namely $D_J\,I$
-and $D_J\,(z\,I)$. Apply \cref{ex:templates,thm:prefix}.
-The negative conclusion for the encoded pair follows by
-\cref{lem:replace} and unary inclusion.
+D_J\,(x\,I)$. Thus over any finite alphabet $\mathcal A$ all
+prefix classes lie in
+\[
+       \{[D_J\,I]\}\cup\{[D_J\,(z\,I)]:z\in\mathcal A\}.
+\]
+Indeed a nonempty word needs only its last letter $z$. The
+reset $B$ has one class. Apply \cref{thm:prefix}. The encoded
+pair has the same negative answer by \cref{lem:replace}.
+As in \cref{sec:letters}, each idle selector reduct must have
+completed Boolean selection and shed the retained wrapper,
+so is a reduct of the corresponding literal program. Unary
+inclusion finishes the exclusion.
 
 For the second property use the instructions $K,J$. After $n$
 inputs $K$ the first program reaches $D_F\,s_n$, where
@@ -1898,8 +1909,9 @@ One more input $J$ returns to $A_F$ for every $n$. When
 $F\steps I$ the states reduce to the distinct normal forms
 $K^n I$. When $F$ is dark, $I$ cannot join a partial $K$.
 Joining two successor states requires joining $F\,s_i$ and
-$F\,s_j$. Neither application can be crossed, so $s_i,s_j$
-must join too. Cancellation proves pairwise nonconvertibility.
+$F\,s_j$. A first step crossing either application would require
+an idle reduct of $F$, so the two arguments reduce separately
+and $s_i,s_j$ must join too. Cancellation proves pairwise nonconvertibility.
 
 To see that $D_F$ preserves this distinction, reduce
 $D_F\,s$ up to the last bracket. Its right argument is exactly
@@ -1912,8 +1924,9 @@ only internal reductions. A common reduct for two such partial
 brackets would give a common reduct of their states. Confluence
 therefore separates the unreduced prefixes as well, including
 those of the first selector. Thus the alphabet
-$\{K,J,A_F\}$ already gives infinitely many classes in
-$\mathcal P_{A_F}$, even in the negative case.
+$\{K,J,A_F\}$ suffices. Take the word of $n$ copies of $K$,
+the one-letter suffix $J$ and the return value $A_F$. This
+gives infinitely many classes even in the negative case.
 
 Finally take $F=T_e$ of \cref{lem:machine}. With the program
 as input this gives the exact degree of halting. With the
@@ -1921,6 +1934,75 @@ two possible outcomes for $F$ promised, enumeration of paths
 to $I$ also gives a computably enumerable extension. With only
 the two numbered properties promised we obtain hardness alone.
 \end{proof}
+
+\subsection{A finite necessary test}
+
+The prefix obstruction yields a test with the opposite implication
+to \cref{thm:applied}. It requires no prior decision about the
+existence of a response.
+
+\begin{proposition}\label{prop:necessary}
+If a finite list of closed ordinary alternatives generates,
+at least one alternative $B$ has one of the following witnesses.
+\begin{enumerate}
+\item A variable response on a finite list of distinct fresh inputs.
+\item Two words $u,v$ of ordinary terms of lengths $i<j$ with
+$B\cdot u\simeq B\cdot v$, and an idle primitive head on $j$
+distinct fresh inputs.
+\end{enumerate}
+Either witness implies that $B$ admits an idle reduct on every
+fresh list. For either switch the test on the two alternatives
+is $\Sigma^0_1$-complete and is not sufficient for generation.
+\end{proposition}
+\begin{proof}
+In the absence of responses, \cref{thm:prefix} supplies a single
+$B$ without a finite darkness threshold and with infinitely
+many prefix classes over some finite $F$. Successful words
+therefore have unbounded lengths. Two of different lengths return
+to the same class represented in $F$. Their endpoints have a
+common reduct. The longer length has an idle primitive head on
+fresh inputs.
+
+A response persists on extension, whereas a dark prefix stays
+dark. Thus in the presence of a response all lengths admit idle
+reducts. Otherwise suppose we have the second witness. A first
+dark length $m$ would have to exceed $j$. On the shorter length
+$i+m-j$ we can reach an idle primitive head. This path and its
+head shape persist under arbitrary substitution.
+
+Darkness on the fresh list of length $m$ also persists under
+substitution. To check this, start with the symbolic variables
+marked and allow arbitrary replacements of marked subtrees.
+As in \cref{lem:keep}, ignore a step inside a mark and enlarge
+a marked function prefix through a crossing redex. A step with
+unmarked prefixes contracts symbolically and transports its
+argument marks. All marked subtrees still have symbolic variable
+heads. Every symbolic reduct has a saturated primitive head,
+so its outer spine has no mark. No concrete reduct can be idle.
+
+Append the same $m-j$ fresh arguments to the two joined terms.
+One extended term admits an idle primitive head and the other
+is dark, contradicting confluence. In fact, without responses
+the idle primitive and its argument count coincide at lengths
+$i+n$ and $j+n$ for every $n$, by the same comparison.
+
+Enumerate the displayed paths, including a common reduct for
+conversion. With $M=T_e$ from \cref{lem:machine}, halting gives
+a response and divergence gives two dark selectors. The test is
+therefore complete as claimed. In \cref{thm:filter} both outcomes
+pass, since there are returns at different lengths even for the
+first selector. This proves strictness.
+\end{proof}
+
+\begin{example}
+The repeated head shape alone is insufficient. Put
+$d=[r,s,x]\,r\,r\,(K\,s)$ and $B=d\,d\,I$. Every word of
+length $n$ leads to $d\,d\,(K^n I)$. The last bracket is
+always a partial $S$ with two arguments. Its right argument
+$S\,(K\,K)\,(K\,s)$ retains the state rigidly as in
+\cref{thm:filter}. A join at different lengths would join
+distinct normal forms. Thus neither witness exists.
+\end{example}
 
 \section{Verification and the remaining degree question}
 
