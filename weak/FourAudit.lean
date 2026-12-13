@@ -7,6 +7,7 @@ import Alphabet
 import Carrier
 import Register
 import Filtered
+import SavedResult
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -258,3 +259,45 @@ import Filtered
 #print axioms Presentation.Choice.Filtered.output
 #print axioms Presentation.Choice.Filtered.generates
 #print axioms Presentation.Choice.Filtered.bare
+
+#print axioms Presentation.Choice.Saved.literal
+#print axioms Presentation.Choice.Saved.advance
+#print axioms Presentation.Choice.Saved.project
+#print axioms Presentation.Choice.Saved.guarded
+#print axioms Presentation.Choice.Saved.Calls.observed
+#print axioms Presentation.Choice.Saved.Calls.freshRight
+#print axioms Presentation.Choice.Saved.variableImage
+#print axioms Presentation.Choice.Saved.fixedCall
+#print axioms Presentation.Choice.Saved.recover
+#print axioms Presentation.Choice.Saved.initial
+#print axioms Presentation.Choice.Saved.excludes
+#print axioms Presentation.Choice.Saved.Observed.pre
+#print axioms Presentation.Choice.Saved.Observed.red
+#print axioms Presentation.Choice.Saved.Observed.constArg
+#print axioms Presentation.Choice.Saved.Observed.pair
+#print axioms Presentation.Choice.Saved.closed
+#print axioms Presentation.Choice.Saved.update
+#print axioms Presentation.Choice.Saved.partialState
+#print axioms Presentation.Choice.Saved.history
+#print axioms Presentation.Choice.Saved.safe
+#print axioms Presentation.Choice.Saved.keeps
+#print axioms Presentation.Choice.Saved.pure
+#print axioms Presentation.Choice.Saved.select
+#print axioms Presentation.Choice.Saved.live
+#print axioms Presentation.Choice.Saved.stored
+#print axioms Presentation.Choice.Saved.outside
+#print axioms Presentation.Choice.Saved.inputPath
+#print axioms Presentation.Choice.Saved.beginWalk
+#print axioms Presentation.Choice.Saved.advanceState
+#print axioms Presentation.Choice.Saved.follow
+#print axioms Presentation.Choice.Saved.output
+#print axioms Presentation.Choice.Saved.generates
+#print axioms Presentation.Choice.Saved.separation
+#print axioms Presentation.Choice.Saved.letters
+#print axioms Presentation.Choice.Saved.bare
+#print axioms Presentation.Choice.Saved.resetList
+#print axioms Presentation.Choice.Saved.atResponse
+#print axioms Presentation.Choice.Saved.excluded
+#print axioms Presentation.Choice.Saved.machine
+#print axioms Presentation.Choice.Saved.machineOutside
+#print axioms Presentation.Choice.Saved.allLetters
