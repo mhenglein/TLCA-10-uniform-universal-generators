@@ -3,6 +3,7 @@ import Mixed
 import PlugOnce
 import Pack
 import Shadow
+import Alphabet
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -95,3 +96,51 @@ import Shadow
 #print axioms Presentation.Choice.Shadow.oneProbe
 #print axioms Presentation.Choice.Shadow.impossible
 #print axioms Presentation.Choice.Shadow.switches
+
+#print axioms Presentation.Choice.Response.gateBasis
+#print axioms Presentation.Choice.Response.unaryBasis
+#print axioms Presentation.Choice.Response.strip
+#print axioms Presentation.Choice.Response.diff
+#print axioms Presentation.Choice.Response.longer
+#print axioms Presentation.Choice.Response.clashFork
+#print axioms Presentation.Choice.Response.closePair
+#print axioms Presentation.Choice.Response.direct
+#print axioms Presentation.Choice.Response.iff_bare
+#print axioms Presentation.Choice.Response.iff_exit
+#print axioms Presentation.Choice.Response.necessary
+#print axioms Presentation.Choice.Response.bareExit
+#print axioms Presentation.Choice.Response.switchTests
+#print axioms Presentation.Choice.Response.controls
+#print axioms Presentation.Choice.Delay.closed
+#print axioms Presentation.Choice.Delay.same
+#print axioms Presentation.Choice.Delay.openBox
+#print axioms Presentation.Choice.Delay.split
+#print axioms Presentation.Choice.Delay.atom
+#print axioms Presentation.Choice.Delay.advance
+#print axioms Presentation.Choice.Delay.project
+#print axioms Presentation.Choice.Delay.keep
+#print axioms Presentation.Choice.Delay.response
+#print axioms Presentation.Choice.Delay.forget
+#print axioms Presentation.Choice.Delay.clash
+#print axioms Presentation.Choice.Delay.loss
+#print axioms Presentation.Choice.Delay.tests
+#print axioms Presentation.Choice.Delay.frozen
+#print axioms Presentation.Choice.Delay.literal
+#print axioms Presentation.Choice.Alphabet.gz
+#print axioms Presentation.Choice.Alphabet.tagged
+#print axioms Presentation.Choice.Alphabet.leaf
+#print axioms Presentation.Choice.Alphabet.decode
+#print axioms Presentation.Choice.Alphabet.finite
+#print axioms Presentation.Choice.Alphabet.recover
+#print axioms Presentation.Choice.Alphabet.eraser
+#print axioms Presentation.Choice.Alphabet.one
+#print axioms Presentation.Choice.Alphabet.fill
+#print axioms Presentation.Choice.Alphabet.uniformize
+#print axioms Presentation.Choice.Alphabet.forward
+#print axioms Presentation.Choice.Alphabet.expand
+#print axioms Presentation.Choice.Alphabet.sameSource
+#print axioms Presentation.Choice.Alphabet.classify
+#print axioms Presentation.Choice.Alphabet.safe
+#print axioms Presentation.Choice.Alphabet.notZ
+#print axioms Presentation.Choice.Alphabet.unique
+#print axioms Presentation.Choice.Alphabet.gap
