@@ -38,7 +38,7 @@ An argument A carries i if i ∈ F(A). A **hit** at i means that the step leaves
 
 **Projection.** For a move X to Y, mark the disjoint redexes in X. To match a head state of Y, take marked head steps on the X side alone until none remains. Each removes one mark and contains no others. Any remaining mark lies inside an argument, since the only possible redex on the spine is the head redex. The heads and list lengths now agree, with corresponding arguments related by moves. Step together. On K keep the first argument's marks only. On I pass them through. On S copy the third argument's marks twice and keep the others. Contracting all transported marks therefore produces exactly the next Y state. Newly formed redexes receive no marks. Stopped states match forever. This matches all Y times in increasing order to X times.
 
-Hits pull back at matched times by rank pullback on each argument. Hits at i ≥ L survive forward by protection. Skipped labels are ≤ L by smallness. Thus the same map sends labels back to at least their value and matches the labels above L exactly, in order and onto. Composing bijections on the positions above L keeps L unchanged for any number of moves at b. Every finite path has some budget, hence some threshold.
+**Position lemma.** Each Y time matches a distinct X time. Pullback on arguments gives label Y ≤ label X. If the X label exceeds L, its maximizing hit has i ≥ L and survives by protection, forcing equality. Skips have labels ≤ L by smallness. Hence this same map bijects positions above L, preserving order and values. Composition keeps L for any path at b. Every finite path has some budget.
 
 [Moves and focus](../weak/Events.lean) · [Head alignment](../weak/Project.lean)
 
@@ -50,17 +50,19 @@ Fix a rank F, a position k, a term X and a budget b. Consider all diagrams
 
     X ↠ V ↠ R     and     U ↠ R by moves at b,     U ∈ D(b).
 
-There is no uniform budget on either arrow through V. Write W(T) for the word of labels in Section 2.
+There is no budget restriction on either arrow through V. Write W(T) for the word of labels in Section 2.
 
 **Order lemma.** The first positive label of W(V), when present, is bounded uniformly over these diagrams.
 
-Fix U. If there are no diagrams use bound zero. Otherwise choose one ending at R₀. Take H to be the larger of this path's threshold for X ↠ R₀ and the uniform one for b. Delete labels ≤ H. The words of X and U both equal the filtered word of R₀, by projection. Every allowed R also has U's filtered word, since U ↠ R uses budget b. Call this common subsequence A.
+Fix U. With no diagram use bound zero. Otherwise choose one ending at R₀. Take H to be the larger of this path's threshold for X ↠ R₀ and the uniform one for b. Delete labels ≤ H. The words of X and U both equal the filtered word of R₀, by projection. Every allowed R also has U's filtered word, since U ↠ R uses budget b. Call the common word A, indexed from zero.
 
-If W(X) is bounded, projection suffices. Otherwise A has unbounded labels. Identify the positions of A in X and R by their order. Project **along the actual path** from R back through V to X. High labels can only grow going back. Thus we have a strictly increasing injection of the positions of A into themselves.
+If W(X) is bounded, projection suffices. Otherwise enumerate the positions above H in W(X) and W(R) as x(j) and r(j). Their labels agree term by term. Project times back along the actual path by p from V to X and q from R to V. Labels cannot decrease going back, so
 
-This very injection is an order bijection on the subsequence above a possibly larger cutoff, by projection on the actual path. The j-th such position must map to the j-th, even for repeated labels. Those fixed positions occur arbitrarily late, since the labels are unbounded. An increasing injection fixing arbitrarily late positions fixes all positions. Indeed it maps each prefix ending at a fixed point bijectively onto itself.
+    p(q(r(j))) = x(h(j))    for a strictly increasing map h.
 
-Fix a position n in W(X) whose value exceeds H. Its partner in R projects through a positive position in V back to n. Hence the first positive position in V projects to a position at most n. Its value is bounded by the maximum of the fixed prefix through n in X. Take the maximum of these bounds over U ∈ D(b).
+Take D ≥ H above both actual path thresholds. On indices j where A(j) > D, h is an order bijection onto that same set by the position lemma. It fixes its first member, then its second, and so on, even if values repeat. These fixed points occur arbitrarily late because A is unbounded. Each prefix ending at a fixed point maps increasingly onto itself. Thus h fixes every index.
+
+The time q(r(0)) has positive label in V. Its first positive time t therefore satisfies p(t) ≤ p(q(r(0))) = x(0). The maximum label of W(X) through x(0) bounds the label at t independently of V and R. Maximize over U ∈ D(b).
 
 **Visit bound.** Write J(b,X) for the indices i for which some such V has an initial focus at i. We claim that J(b,X) is finite.
 
