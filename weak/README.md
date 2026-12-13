@@ -20,9 +20,13 @@ Run `./weak/verify.sh` from the repository root with Git, Python 3.9+ and Lean 4
 
 The [inventory](weakcl.txt) names all WeakCL names in the six-root export, including generated names. It includes Peng's syntax and markers, disjoint developments, confluence, finite bounds, head steps, spine transport and the permanently pending argument lemma. The build imports WeakCL.Occurrences, which **builds** WeakCL.Replacement transitively. The exported proof **uses** no conversion-class control, finite replacement theorem, event counting comparison or upstream impossibility theorem. See the [audit and review](../reviews/lift.md). The proof shares ideas and infrastructure with Peng.
 
+## Simultaneous bounds on all prefixes and arguments
+
+[SpineTrace](SpineTrace.lean) gives an entry-time bound using all consumed arguments. [SpineSource](SpineSource.lean#L225-L288) supplies one budget for every prefix and every argument, with a converse under a uniform exit. [Examples](SpineSource.lean#L312-L336) include a fixed source with unbounded lengths. [Proof scope](../research/claims/C068.md) · [Latest clean verification](../results/spine.log). The cumulative run has 513 roots, 191 upstream names, three axioms and 5,292 checked declarations. The counts below describe the individual releases.
+
 ## Finite factors and recursive rules
 
-The same command checks the [companion paper](../extensions/factors.pdf). The six original roots still have their own export and the same dependency check. A second export adds [30 named theorems](Audit.lean). Lean's kernel and Nanoda replay the union. See the [clean log](../results/extension.log), [expected axioms for each extra theorem](extension-axioms.txt) and [30 additional upstream names](extension-names.txt). In this larger proof we use conversion, subterm control, depth and uniqueness of normal payloads. We adapt Peng's finite replacement idea in Controlled.lean. Neither export uses his finite replacement theorem or impossibility result.
+The same command checks the [companion paper](../extensions/factors.pdf). The six original roots still have their own export and the same dependency check. The original second export added [30 named theorems](Audit.lean#L6-L35). The simultaneous bound below adds a further 39. Lean's kernel and Nanoda replay the union. See the [clean log](../results/extension.log), [expected axioms for each extra theorem](extension-axioms.txt) and [30 additional upstream names](extension-names.txt). In this larger proof we use conversion, subterm control, depth and uniqueness of normal payloads. We adapt Peng's finite replacement idea in Controlled.lean. Neither export uses his finite replacement theorem or impossibility result.
 
 | File | What to check |
 | --- | --- |
@@ -64,7 +68,7 @@ The answers are true and false. The two systems differ only in the last symbol o
 
 ## Competing rules
 
-Run the same `./weak/verify.sh` from the root. [ChoiceAudit](ChoiceAudit.lean) adds 63 roots to the three earlier inventories. The combined export checks 142 statements with 191 names from WeakCL. The [three added names](choice-names.txt) are generated facts for injectivity of variable and application constructors. [Exact axiom reports](choice-axioms.txt) are compared on every run. The union is propext, Classical.choice and Quot.sound. The [clean replay](../results/choice.log) checked 3,940 declarations with Lean and Nanoda.
+Run the same `./weak/verify.sh` from the root. [ChoiceAudit](ChoiceAudit.lean) adds 63 roots to the three earlier inventories. That release checked 142 statements with 191 names from WeakCL. The [three added names](choice-names.txt) are generated facts for injectivity of variable and application constructors. [Exact axiom reports](choice-axioms.txt) are compared on every run. The union is propext, Classical.choice and Quot.sound. The [clean replay](../results/choice.log) checked 3,940 declarations with Lean and Nanoda.
 
 | Read | What to check |
 | --- | --- |
@@ -91,7 +95,7 @@ Run `./weak/verify.sh`. The [paper](../degree/degree.pdf) classifies the two exi
 | [RowChecks](RowChecks.lean) | A perpetual signal, silence, and exactly i pulses on input i. |
 | [RowFixed](RowFixed.lean) and [DegreeBound](DegreeBound.lean) | One variable deterministic body. Every successful pattern bounds the least productive input. |
 
-[DegreeAudit](DegreeAudit.lean) compares the [47 axiom reports](degree-axioms.txt) exactly. An isolated export checks the seven upstream names, all from WeakCL.Star. A combined export checks all 189 roots and 191 upstream names before replay in both kernels. The [clean checkout](../results/degree.log) passed with 4,360 declarations. The construction of a fixed search program from a complete predicate, effective coding and arithmetic hierarchy results are ordinary proofs. See the [proof appendix](../degree/details.pdf), [C023](../research/claims/C023.md) and [review](../reviews/degree.md).
+[DegreeAudit](DegreeAudit.lean) compares the [47 axiom reports](degree-axioms.txt) exactly. An isolated export checks the seven upstream names, all from WeakCL.Star. That release checked 189 roots and 191 upstream names before replay in both kernels. The [clean checkout](../results/degree.log) passed with 4,360 declarations. The construction of a fixed search program from a complete predicate, effective coding and arithmetic hierarchy results are ordinary proofs. See the [proof appendix](../degree/details.pdf), [C023](../research/claims/C023.md) and [review](../reviews/degree.md).
 
 ## Four symbols
 
