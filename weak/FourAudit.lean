@@ -5,6 +5,7 @@ import Pack
 import Shadow
 import Alphabet
 import Carrier
+import Register
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -176,3 +177,60 @@ import Carrier
 #print axioms Presentation.Choice.Carrier.sampleTest
 #print axioms Presentation.Choice.Carrier.sampleWorks
 #print axioms Presentation.Choice.Carrier.machine
+
+#print axioms Presentation.Choice.Silent.exposed.step
+#print axioms Presentation.Choice.Silent.exposed.red
+#print axioms Presentation.Choice.Silent.exposed.idle
+#print axioms Presentation.Choice.Silent.liftArgs
+#print axioms Presentation.Choice.Silent.Safe.red
+#print axioms Presentation.Choice.Silent.Safe.pre
+#print axioms Presentation.Choice.Silent.Safe.app
+#print axioms Presentation.Choice.Silent.ofDark
+#print axioms Presentation.Choice.Silent.Mask.same
+#print axioms Presentation.Choice.Silent.Mask.step
+#print axioms Presentation.Choice.Silent.Block.app
+#print axioms Presentation.Choice.Silent.Block.step
+#print axioms Presentation.Choice.Silent.Mask.head
+#print axioms Presentation.Choice.Silent.Block.ne
+#print axioms Presentation.Choice.Silent.Mask.args
+#print axioms Presentation.Choice.Silent.ofFresh
+#print axioms Presentation.Choice.Silent.advance
+#print axioms Presentation.Choice.Silent.project
+#print axioms Presentation.Choice.Silent.fresh.closed
+#print axioms Presentation.Choice.Silent.fresh.step
+#print axioms Presentation.Choice.Silent.fresh.red
+#print axioms Presentation.Choice.Silent.Protected.closed
+#print axioms Presentation.Choice.Silent.Protected.step
+#print axioms Presentation.Choice.Silent.Protected.red
+#print axioms Presentation.Choice.Silent.atom
+#print axioms Presentation.Choice.Silent.reflect
+#print axioms Presentation.Choice.Silent.covered
+#print axioms Presentation.Choice.Silent.init
+#print axioms Presentation.Choice.Silent.normal
+#print axioms Presentation.Choice.Silent.unprotected
+#print axioms Presentation.Choice.Silent.excludes
+
+#print axioms Presentation.Choice.Register.update
+#print axioms Presentation.Choice.Register.reset
+#print axioms Presentation.Choice.Register.branches
+#print axioms Presentation.Choice.Register.closed
+#print axioms Presentation.Choice.Register.select
+#print axioms Presentation.Choice.Register.left
+#print axioms Presentation.Choice.Register.right
+#print axioms Presentation.Choice.Register.unfoldRun
+#print axioms Presentation.Choice.Register.initial
+#print axioms Presentation.Choice.Register.follow
+#print axioms Presentation.Choice.Register.output
+#print axioms Presentation.Choice.Register.generates
+#print axioms Presentation.Choice.Register.excluded
+#print axioms Presentation.Choice.Register.machine
+#print axioms Presentation.Choice.Register.controls
+#print axioms Presentation.Choice.Register.stuck
+#print axioms Presentation.Choice.Register.noReply
+#print axioms Presentation.Choice.Register.storeSafe
+#print axioms Presentation.Choice.Register.resetSafe
+#print axioms Presentation.Choice.Register.model
+#print axioms Presentation.Choice.Register.outside
+#print axioms Presentation.Choice.Register.separation
+#print axioms Presentation.Choice.Register.machineOutside
+#print axioms Presentation.Choice.Register.freshExcludes
