@@ -59,3 +59,4 @@
 57. A057 tests a program storing successive inputs against a reset. Require literal targets and check whether a proof excluding every applied-variable witness survives unbounded arity. Verify the separate halting reduction.
 58. A058 formalizes both sides of the counterexample and the machine equivalences. Check distinct fresh lists, open reductions with independent copies, actual output paths and divergent programs.
 59. A059 tests infinite conversion classes on prefixes with a uniform return instruction. Verify both outcomes of a filtered state against a fixed reset, with an idle partial head on every input list.
+60. A060 extracts a finite necessary test from returning prefixes. Check preservation of darkness under substitution, varying word lengths, eventual periodicity and failure of the converse.

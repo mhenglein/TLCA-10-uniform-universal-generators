@@ -16,7 +16,7 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Why the test misses generators.** One program can store a target as its argument without ever returning it. The other discards every input. This [single example](four/four.pdf#page=22) works for both switches and fails the two-path test. [Lean proof](weak/Register.lean#L202-L223) · [Replay](results/register.log)
 
-[Even infinitely many distinct states can fail](four/four.pdf#page=25). Deciding which systems work remains at least as hard as halting when all these states return to the start on one more input.
+Every generator must pass a [different finite test](four/four.pdf#page=27). [Passing it leaves a problem at least as hard as halting](four/four.pdf#page=25), even with infinitely many distinct states that reset on one more input.
 
 With **one rule per symbol**, a nonempty finite system works exactly when its rules can be ordered as `A₁ → A₂ → … → Aₙ → A₁ A₁`. [Lean decision test](weak/Classification.lean) · [Ground systems with competing rules](choice/ground.md)
 

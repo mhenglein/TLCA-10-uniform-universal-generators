@@ -210,7 +210,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test the one-letter case when applying the retained variable also fails.
 
-- [A052: Supply a surviving variable with an argument](../research/approaches/A052.md) (active)
+- [A052: Supply a surviving variable with an argument](../research/approaches/A052.md) (completed)
   - Owner: mhenglein
   - Next: The converse fails for both switches in C057 and C058.
 
@@ -226,21 +226,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Compare the unbounded extension C056.
 
-- [A056: Select any argument on an unbounded spine](../research/approaches/A056.md) (active)
+- [A056: Select any argument on an unbounded spine](../research/approaches/A056.md) (completed)
   - Owner: mhenglein
-  - Next: Check the remaining case of infinitely many returning prefix classes.
+  - Next: Use C059 to test stronger necessary conditions.
 
-- [A057: An unreturned state updated by each new argument](../research/approaches/A057.md) (active)
+- [A057: An unreturned state updated by each new argument](../research/approaches/A057.md) (completed)
   - Owner: mhenglein
   - Next: Use C058 for the verified counterexample to necessity.
 
-- [A058: Check the hidden state and the negative test implication](../research/approaches/A058.md) (active)
+- [A058: Check the hidden state and the negative test implication](../research/approaches/A058.md) (completed)
   - Owner: mhenglein
   - Next: Retain a literal Z and a nonhalting control.
 
-- [A059: Insert an ordinary term before each state update](../research/approaches/A059.md) (active)
+- [A059: Insert an ordinary term before each state update](../research/approaches/A059.md) (completed)
   - Owner: mhenglein
   - Next: Test other filters that admit neither promised outcome.
+
+- [A060: Extract a finite necessary test from returning prefixes](../research/approaches/A060.md) (completed)
+  - Owner: mhenglein
+  - Next: Seek a test that also controls what can be read from a saved state.
 
 ## Claims
 
@@ -326,7 +330,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C028: Bounds for the two SKI switches](../research/claims/C028.md) (established)
   - Owner: mhenglein
-  - Next: Test whether unbounded productive prefixes admit finite witnesses or encode a harder problem.
+  - Next: Close the gap between the sufficient and necessary tests or separate the lower bound from halting.
 
 - [C029: A finite erasure test suffices](../research/claims/C029.md) (established)
   - Owner: mhenglein
@@ -408,21 +412,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use bounded frames alongside the unbounded frames of C056.
 
-- [C056: Finitely many returning prefix classes exclude generation without responses](../research/claims/C056.md) (supported)
+- [C056: Finitely many returning prefix classes exclude generation without responses](../research/claims/C056.md) (established)
   - Owner: mhenglein
-  - Next: Separate infinite returning prefixes from actual output generation.
+  - Next: Look beyond prefix classes, which fail as a sufficient condition by C059.
 
-- [C057: Generation and halting hardness without any fresh response](../research/claims/C057.md) (supported)
+- [C057: Generation and halting hardness without any fresh response](../research/claims/C057.md) (established)
   - Owner: mhenglein
   - Next: Study other programs without responses against a reset.
 
-- [C058: Checked separation and program equivalences outside the two-path test](../research/claims/C058.md) (supported)
+- [C058: Checked separation and program equivalences outside the two-path test](../research/claims/C058.md) (established)
   - Owner: mhenglein
   - Next: Check any proposed exact criterion against both machine outcomes.
 
-- [C059: Halting hardness despite infinitely many returning prefixes on both outcomes](../research/claims/C059.md) (supported)
+- [C059: Halting hardness despite infinitely many returning prefixes on both outcomes](../research/claims/C059.md) (established)
   - Owner: mhenglein
   - Next: Classify filters outside the two-outcome promise.
+
+- [C060: A finite necessary condition and periodicity without responses](../research/claims/C060.md) (established)
+  - Owner: mhenglein
+  - Next: Test whether paths returning after different numbers of inputs can carry arbitrary data.
 
 ## Experiments
 

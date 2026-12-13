@@ -97,3 +97,17 @@ The ten papers now total 74 pages. For the full build a clean public clone regen
 | [LaTeX](../four/four.tex) | `e5c237b84c84c8ff30842a71fe684852d77ee33100789eeec913ce0b8b119163` |
 | [PDF](../four/four.pdf) | `3b4a1da5fd58f319453d0a51a2facb088ad97cb940b487e46890cbf3f0fb759a` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `cc7f0590740277a82b0b5bdbcf2934ed5043aba17c1d232ba1925ea600148a1d` |
+
+## Returning prefixes and the two finite tests
+
+13 December 2026. The [revised switch paper](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ca4733f0713ef7083a20bc87dca5b00baad78ad8/four/four.tex) adds Sections 15 and 16. It retains the results and page links through Section 14 of [the earlier edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/fe18b1b1824dfef5d38d7b5dcab30552fafa7035). Section 15 answers the former question about necessity. Section 16 gives a different necessary condition, with a counterexample to sufficiency. Section 17 separates the checked construction and machine equivalences from the paper proofs. The only edited manuscript is [the switch paper](../four/four.pdf). All 29 pages were rendered and inspected. On comparison with [9d16bae](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/9d16bae9cc64b9d554211d08972f7106b9efd372), pages 1–24 had identical images. Pages 25–28 were checked again at 52314eb. After adding Lemma 16.5, pages 1–25 were identical to that revision. The changed pages 26–29 were re-inspected.
+
+The manuscripts at 9d16bae, 52314eb and the [final revision at ca4733f](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/ca4733f0713ef7083a20bc87dca5b00baad78ad8) each reproduced in a fresh public clone. For each, regeneration gave the committed archive and a second build from its extracted sources gave the same PDF. No warnings appeared. Run `python3 papers/package.py` and `papers/build.sh four/four` from the project root. The archive differs from the prior release only in `tlca-10/four/four.tex`. The nine remaining papers and all shared build inputs are unchanged from their clean builds.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `255f198219f6aa1143e709049451ee4f27024c4a72c5b9b53d9e7cfbcdcf8a1e` |
+| [PDF](../four/four.pdf) | `2abf6094d37d743967241cb7367e277df39945418cabc2f8234aae30e3ff714a` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `1af94780d914085be3ad2949106c1205c90699d379918e25ed3fb77527acc69b` |
+
+The ten reading copies have 81 A4 pages and 231 link destinations summed by paper. The revised paper has 65. All previous explicit link destinations were retained. Checks covered metadata, page numbers, missing characters, unresolved references, 104 distinct pinned Git paths and 78 line ranges. See [review](four.md), [Lean replay](../results/register.log) and the [public build commands](../papers/README.md).

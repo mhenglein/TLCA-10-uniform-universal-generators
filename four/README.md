@@ -19,3 +19,5 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 [Section 16](four.pdf#page=23) bounds the prefixes of computations that can return to a finite set up to conversion. This gives [an exact promise against a reset](four.pdf#page=25). These are paper arguments using [ordinary finite control](../weak/Controlled.lean#L108-L115).
 
 [Theorem 16.4](four.pdf#page=25) gives a fixed reset with infinitely many returning prefixes on both outcomes of a halting reduction. The [proof](../research/claims/C059.md) is on paper. [Bracket and reset checks](../experiments/records/E059.md)
+
+[Proposition 16.6](four.pdf#page=27) extracts a [finite necessary test](../research/claims/C060.md). It forces eventual periodicity of the idle head shapes of one choice when neither exposes a variable. Theorem 16.4 refutes sufficiency.

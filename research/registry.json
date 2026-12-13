@@ -1011,7 +1011,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "mhenglein",
-      "next_step": "Test whether unbounded productive prefixes admit finite witnesses or encode a harder problem.",
+      "next_step": "Close the gap between the sufficient and necessary tests or separate the lower bound from halting.",
       "depends_on": [
         "A028",
         "C023",
@@ -1906,7 +1906,7 @@
     {
       "id": "A052",
       "title": "Supply a surviving variable with an argument",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A052.md",
       "owner": "mhenglein",
       "next_step": "The converse fails for both switches in C057 and C058.",
@@ -2109,10 +2109,10 @@
     {
       "id": "A056",
       "title": "Select any argument on an unbounded spine",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A056.md",
       "owner": "mhenglein",
-      "next_step": "Check the remaining case of infinitely many returning prefix classes.",
+      "next_step": "Use C059 to test stronger necessary conditions.",
       "depends_on": [
         "C006",
         "C055"
@@ -2128,10 +2128,10 @@
     {
       "id": "C056",
       "title": "Finitely many returning prefix classes exclude generation without responses",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C056.md",
       "owner": "mhenglein",
-      "next_step": "Separate infinite returning prefixes from actual output generation.",
+      "next_step": "Look beyond prefix classes, which fail as a sufficient condition by C059.",
       "depends_on": [
         "A056",
         "C006",
@@ -2155,7 +2155,7 @@
     {
       "id": "A057",
       "title": "An unreturned state updated by each new argument",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A057.md",
       "owner": "mhenglein",
       "next_step": "Use C058 for the verified counterexample to necessity.",
@@ -2174,7 +2174,7 @@
     {
       "id": "C057",
       "title": "Generation and halting hardness without any fresh response",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C057.md",
       "owner": "mhenglein",
       "next_step": "Study other programs without responses against a reset.",
@@ -2219,7 +2219,7 @@
     {
       "id": "A058",
       "title": "Check the hidden state and the negative test implication",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A058.md",
       "owner": "mhenglein",
       "next_step": "Retain a literal Z and a nonhalting control.",
@@ -2241,7 +2241,7 @@
     {
       "id": "C058",
       "title": "Checked separation and program equivalences outside the two-path test",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C058.md",
       "owner": "mhenglein",
       "next_step": "Check any proposed exact criterion against both machine outcomes.",
@@ -2266,7 +2266,7 @@
     {
       "id": "A059",
       "title": "Insert an ordinary term before each state update",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A059.md",
       "owner": "mhenglein",
       "next_step": "Test other filters that admit neither promised outcome.",
@@ -2286,7 +2286,7 @@
     {
       "id": "C059",
       "title": "Halting hardness despite infinitely many returning prefixes on both outcomes",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C059.md",
       "owner": "mhenglein",
       "next_step": "Classify filters outside the two-outcome promise.",
@@ -2324,6 +2324,51 @@
         "experiments/check_filter.py",
         "experiments/check_spines.py",
         "results/filter.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A060",
+      "title": "Extract a finite necessary test from returning prefixes",
+      "status": "completed",
+      "path": "research/approaches/A060.md",
+      "owner": "mhenglein",
+      "next_step": "Seek a test that also controls what can be read from a saved state.",
+      "depends_on": [
+        "C056",
+        "C058",
+        "C059"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Silent.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "A finite necessary condition and periodicity without responses",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether paths returning after different numbers of inputs can carry arbitrary data.",
+      "depends_on": [
+        "A060",
+        "C030",
+        "C033",
+        "C056",
+        "C058",
+        "C059"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/Silent.lean"
       ],
       "reviews": [
         "reviews/four.md"
