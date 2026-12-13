@@ -4,6 +4,7 @@ import PlugOnce
 import Pack
 import Shadow
 import Alphabet
+import Carrier
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -144,3 +145,34 @@ import Alphabet
 #print axioms Presentation.Choice.Alphabet.notZ
 #print axioms Presentation.Choice.Alphabet.unique
 #print axioms Presentation.Choice.Alphabet.gap
+
+#print axioms Presentation.Choice.Carrier.passLevel
+#print axioms Presentation.Choice.Carrier.Hits.later
+#print axioms Presentation.Choice.Carrier.Hits.app
+#print axioms Presentation.Choice.Carrier.hit
+#print axioms Presentation.Choice.Carrier.cover
+#print axioms Presentation.Choice.Carrier.Covered.closed
+#print axioms Presentation.Choice.Carrier.selfCovered
+#print axioms Presentation.Choice.Carrier.weaker
+#print axioms Presentation.Choice.Carrier.Covered.collapse
+#print axioms Presentation.Choice.Carrier.Test.resume
+#print axioms Presentation.Choice.Carrier.Test.stop
+#print axioms Presentation.Choice.Carrier.readCell
+#print axioms Presentation.Choice.Carrier.nextCell
+#print axioms Presentation.Choice.Carrier.initial
+#print axioms Presentation.Choice.Carrier.Carries.red
+#print axioms Presentation.Choice.Carrier.Carries.shift
+#print axioms Presentation.Choice.Carrier.unfoldRun
+#print axioms Presentation.Choice.Carrier.follow
+#print axioms Presentation.Choice.Carrier.output
+#print axioms Presentation.Choice.Carrier.generates
+#print axioms Presentation.Choice.Carrier.Covered.project
+#print axioms Presentation.Choice.Carrier.unchanged
+#print axioms Presentation.Choice.Carrier.delay
+#print axioms Presentation.Choice.Carrier.arities
+#print axioms Presentation.Choice.Carrier.controls
+#print axioms Presentation.Choice.Carrier.sampleClosed
+#print axioms Presentation.Choice.Carrier.chooseSample
+#print axioms Presentation.Choice.Carrier.sampleTest
+#print axioms Presentation.Choice.Carrier.sampleWorks
+#print axioms Presentation.Choice.Carrier.machine
