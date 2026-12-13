@@ -49,7 +49,7 @@ def typeset(blocks, size):
         elif block.startswith("    "):
             yield paragraph(block.strip(), "Sans", size+0.6, size*1.38, TEAL, True), 10
         else:
-            yield paragraph(block, "Serif", size, size*1.36), 8
+            yield paragraph(block, "Serif", size, size*1.32), 8
 
 
 def draw_page(number, blocks):
@@ -81,7 +81,7 @@ source = Path("README.md").read_text(encoding="utf-8").strip()
 pages = [part.split("\n\n") for part in source.split("\n\n---\n\n")]
 if len(pages) != 4:
     raise ValueError("Expected four pages")
-SIZE = 11.7
+SIZE = 11.25
 canvas = Canvas("ranks.pdf", pagesize=A4, invariant=True)
 canvas.setTitle(pages[0][0][2:])
 canvas.setAuthor("TLCA 10 research notes")
