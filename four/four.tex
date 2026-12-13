@@ -91,18 +91,26 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 
 \formula{Z → S K K \quad | \quad S K g}
 
-Both alternatives return x when applied to x. For g = K I they are different normal forms, so neither darkness nor a common ordinary ancestor explains failure. Returning the same value alone would not justify identifying the alternatives. A path can stop partway through a call.
+Both alternatives return x when applied to x. For g = K I they are distinct normal forms. Neither darkness nor a common ordinary ancestor explains failure. We must also cover paths that stop partway through a call.
 
-\textbf{Simulate both choices.} In the ordinary source replace every Z by S K g. Relate subtrees by the following rules. Ordinary leaves stay unchanged, Z maps to S K g and applications can use the relation on both children. Allow two further pairs, writing primes for related trees.
+\textbf{Correspondence.} Let ↦ be the least relation to ordinary trees that fixes S, K, I and variables, maps Z to S K g, respects application and includes the following pairs whenever a ↦ a′ and b ↦ b′.
 
 \formula{S K K ↦ S K g \qquad K a (K b) ↦ K a′ (g b′)}
 
-Here the arrow describes a correspondence between trees. Each reduction step has a matching path of zero or more ordinary steps on the image. A choice of either alternative costs zero steps. An ordinary contraction with corresponding children just performs the same contraction, including the two copies of the last argument at S. The exceptional S K K has no internal step. When supplied with x, the S step on its image gives exactly the second exceptional pair, with a = b = x. In that pair only a or b can move internally. Their paths lift under the displayed applications. We leave g b′ untouched except for the corresponding moves in b′. At the outer K step both right arguments disappear. The second exceptional term already has a full redex, so it cannot act as a proper head prefix of any crossing rule. This exhausts the overlaps.
+Replacing every Z in X by S K g gives one fixed ordinary image X′.
 
-\textbf{Choose a protected target.} A plain K K (K u) could be changed by the second pair. Use instead
+\textbf{Lifting lemma.} If x ↦ x′ and x → y then x′ →* y′ for some y ↦ y′. Induct on the correspondence. A Z choice takes zero steps, using either the first exceptional pair or the ordinary image of S K g. Under an application lift a child step by induction. For a root step, corresponding ordinary prefixes perform the same contraction, including the two copies of the last argument at S. The only exceptional prefix that can complete a rule is S K K. It has no internal step. Supplying x and x′ gives exactly the second exceptional pair with a = b = x.
+
+In that pair only a or b can move internally. Apply induction there, leaving the head of g b′ alone. These arguments may evolve independently. At the outer K step both right arguments disappear. The term K a (K b) is already saturated and cannot be a proper prefix of a crossing redex. Iterating the lemma lifts any finite path from X.
+
+\textbf{Protect the target.} A plain K K (K u) could be changed by the second pair. Use
 
 \formula{tⱼ = K K (I (Kʲ S)).}
 
-Ask for tⱼ in every hole. Keep one fixed occurrence and reduce the other copies to K. The correspondence changes only Z leaves and certain K leaves. A changed K must be the final K of S K K or the head of the right child in K a (K b). Neither shape occurs inside tⱼ. Across its boundary the only parts of those shapes that can change are K itself or a subtree K b. The whole tⱼ is neither. Thus the selected tⱼ is preserved literally. Each fixed sibling has only finitely many images, since each leaf has finitely many possible replacements. In the ordinary image contract the displayed I, giving the marker of Section 4. Finitely many contexts give a common finite index bound, a contradiction. For g = K I the unary paths are also nullary paths, which proves the other case.
+Choose one hole once. Ask for tⱼ everywhere. Contract the outer K of each other copy. The holes are disjoint leaves of the pattern, so these steps retain the chosen tⱼ in one fixed context. Neither exceptional left side occurs inside it. On descending through an exceptional pair, the only extra subtree pairs are K ↦ g and K b ↦ g b′. The root of tⱼ matches neither. Thus its ordinary image is literally tⱼ.
+
+\textbf{Finite images.} Allow those extra pairs when following the address of the chosen hole. An ordinary leaf has at most its own image and g, and Z has just S K g. Every application image combines images of its two children, even in the extra cases. Induction thus gives finitely many images of each fixed sibling. This counts the correspondence before any further reduction of g.
+
+In the image contract the displayed I. Section 4 bounds the resulting marker indices for X′, which may be open, in each of the finitely many ordinary contexts. Their maximum contradicts arbitrary j. The same proof covers the unary row Z x → S K K x | S K g x since each step is nullary choice under application. Lean checks the general nullary result and both switches at g = K I.
 
 \end{document}
