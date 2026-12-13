@@ -12,7 +12,7 @@
 
 **Why the hole count disappears.** Suppose X works for a pattern with at least one hole. Pick one occurrence once. Ask for K K t in every hole. Reduce the other copies to K. Leave this occurrence untouched. The new fixed pattern has one designated hole, inside K K □. For example, from C[u] = u u we get (K K t) K. In fact the same source can deliver an ordered tuple of any prescribed number of independent closed targets. Insert their right-associated application in the remaining hole. Using equal entries realizes every count. This argument works with any fixed one-hole W taking closed inputs to closed terms with one common reduct.
 
-[Pattern definitions](../weak/Choice.lean#L25-L54) · [Same source and counts](../weak/PlugOnce.lean) · [Original two rows](../choice/README.md)
+[Pattern definitions](../weak/Choice.lean#L25-L54) · [Same source and counts](../weak/PlugOnce.lean) · [Original two rows](../choice/choice.pdf)
 
 ---
 
@@ -43,7 +43,11 @@ From D D Lₙ, unfold once. Skip the whole level to get D D Lₙ₊₁, or go to
 
 ## 3. A choice with no direct generator
 
-Define δ = S I I, Ω = δ δ, and E f a = S f (K a). Put M = E (E I I) (K Ω). Then M b →* b I (K Ω). Thus M K →* I and M (K I) →* K Ω. We have the test of Section 2 with b = Z and r = Ω. Both rows work. In contrast **no term can reach both K and S**.
+Define δ = S I I, Ω = δ δ, and E f a = S f (K a). Put M = E (E I I) (K Ω). Then M b →* b I (K Ω). Thus M K →* I and M (K I) →* K Ω. We have the test of Section 2 with b = Z and r = Ω. For clarity, in the unary system the prefix Z (K k) consumes only K k. The last argument t stays outside.
+
+    Z (K k) t → M (K I) (K k) t →* K Ω (K k) t → Ω t
+
+The other choice gives I (K k) t →* k. The same paths use the nullary choice under application. In contrast **no term can reach both K and S**.
 
 Call an ordinary term dark if none of its reducts is idle, meaning free of redexes on the left spine. Darkness persists under reduction and further application. Indeed a dark function cannot supply any proper head prefix of a root redex. Darkness also pulls back along a path by confluence, since idle heads stay idle. Ω is dark. Every reduct has two sides each equal to δ with zero or more I wrappers. Removing a wrapper keeps this shape, and contracting S when the left side is δ creates two wrapped copies of the right side. The head always has a step.
 
@@ -59,14 +63,14 @@ Internal steps disappear. External ordinary steps project as usual, copying or d
 
 ## 4. How the halting problem enters
 
-For fixed ordinary SKI source and one-hole context, the indices j of reachable markers K K (Kʲ S) are bounded. Here Kʲ means nesting. We use the [rank proof](../negative/README.md) following Peng’s Section 8. In the last projection, if a hidden block covers the chosen position, apply the bound to its recorded source and the remaining address. Otherwise the marker survives unchanged. Its subtrees all have idle reducts. Each fixed sibling has finitely many images, since each hidden part is replaced by a. Take the maximum of the finitely many bounds. Thus the mixed case has no generator.
+For fixed ordinary SKI source and one-hole context, the indices j of reachable markers K K (Kʲ S) are bounded. Here Kʲ means nesting. We use the [rank proof](../negative/ranks.pdf) following Peng’s Section 8. In the last projection, if a hidden block covers the chosen position, apply the bound to its recorded source and the remaining address. Otherwise the marker survives unchanged. Its subtrees all have idle reducts. Each fixed sibling has finitely many images, since each hidden part is replaced by a. Take the maximum of the finitely many bounds. Thus the mixed case has no generator.
 
-**Machine lemma.** Effectively form a closed T from a two-stack program and configuration. On halting T reaches I. Otherwise T is dark. Use the [dispatcher](../choice/README.md) with the two resulting Boolean answers both applied to I and I. A dispatched transition begins with an S head step, followed by an ordinary path to the next configuration. This includes swap, push and both pop cases.
+**Machine lemma.** Effectively form a closed T from a two-stack program and configuration. On halting T reaches I. Otherwise T is dark. Use the [dispatcher](../choice/choice.pdf) with the two resulting Boolean answers both applied to I and I. A dispatched transition begins with an S head step, followed by an ordinary path to the next configuration. This includes swap, push and both pop cases.
 
 Here is why arbitrary internal steps cannot fake termination. If some ordinary reduct is idle, the deterministic head computation stops in finite time by head projection. A bound n on that time cannot increase under any reduction. In the [alignment lemma](../negative/README.md) each head time j after one disjoint move matches a time p(j) ≥ j before it. At that time an available head step after the move requires one before it. Stopped states repeat. Hence n still bounds the new time. Iterate along the path. At each nonhalting instruction the first head step now strictly decreases this bound. Infinite runs therefore have no idle reduct.
 
 **Apply the lemma.** Taking M = T gives direct generation on halting by the [finite menu](../weak/Gate.lean#L80-L141) and the unary version. Divergence excludes even a context by the mixed obstruction. More sharply take M = E (E I I) (T (K Ω)). Its head is idle. The first alternative reaches I. The second reaches K Ω on halting and is dark otherwise. Section 3 excludes direct generation throughout, while Sections 2 and 3 make context generation equivalent to halting.
 
-The [two-stack simulation](../degree/details.md) uses fixed-width tape blocks and finite control. Thus ordinary halting hardness applies. Direct generation is enumerable by checking paths to the four atoms and to X X, sufficient by tree induction. For context generation we still have ∃ X,C ∀ t ∃ finite path. We have no converse to Section 2 and no matching third-jump lower bound on these SKI rows.
+The [two-stack simulation](../degree/details.pdf) uses fixed-width tape blocks and finite control. Tape coding and the hierarchy bounds here use ordinary mathematics. Thus ordinary halting hardness applies. Direct generation is enumerable by checking paths to the four atoms and to X X, sufficient by tree induction. For context generation we still have ∃ X,C ∀ t ∃ finite path. We have no converse to Section 2 and no matching third-jump lower bound on these SKI rows.
 
 [Head time](../weak/SharpStop.lean) · [Machine lemma](../weak/SharpMachine.lean) · [Both reductions](../weak/Sharp.lean) · [Idle family](../weak/Mixed.lean)
