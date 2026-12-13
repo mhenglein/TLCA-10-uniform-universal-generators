@@ -27,7 +27,7 @@ halting reduction for all three. A new sufficient test lets a stopping
 branch keep the variable if it supplies an argument to it. This test
 is also $\Sigma^0_1$-complete. For a fixed letter against a branch
 with no idle reduct on one fresh argument, the test is exact.
-In general it fails. A program can store successive inputs without
+The converse fails in general. A program can store inputs without
 ever exposing a variable. We give a necessary condition on the
 prefixes of such computations.
 This working paper leaves both
@@ -1652,7 +1652,16 @@ A primitive would respond after sufficiently many more inputs.
 Thus all marks are inside arguments and opening still has a
 structural root. At an external crossing in \cref{lem:keep}
 there is no restriction on appending $r$ more arguments.
-The internal induction is unchanged and retains the outer frame.
+For example, the partial head $S\,a\,b$ may take one more
+argument. Contract symbolically, carrying the marks in $a,b$ and
+the new one in the last argument. The internal induction is
+unchanged and retains the outer frame. After every step the new
+symbolic tree remains a reduct of the original closed program
+applied to the formal inputs. Its only possible variables are
+these inputs. None can head such a reduct, by nonresponse at
+that length. In particular no mark can ever occupy a function
+prefix. The concrete head is therefore the same primitive,
+even though its arity may have changed.
 
 For the fresh test append any finite list of fresh variables as
 singleton marks before reducing. The resulting frame retains
@@ -1786,8 +1795,12 @@ instances replace variables by variables only. Any reduction
 to a variable head of a given arity lifts to the original template
 with the same arity, since no rule tests variable names. Confluence
 allows at most one response arity per template without further
-inputs. A response of $B$ would give unbounded arities on longer
-lists, transferred to their template instances by confluence.
+inputs. Take the maximum of these finitely many arities and zero.
+A response of $B$ with $j$ arguments would have $j+n$ arguments
+after $n$ further fresh inputs. Confluence transfers that arity
+to the corresponding instance, contradicting the maximum. Allowing
+compound replacements would break the proof. For instance
+$T(s)=D\,s$ can update to $T(x\,s)$ in \cref{thm:register}.
 \end{example}
 
 \begin{corollary}\label{cor:reset}
@@ -1801,7 +1814,10 @@ its Boolean encoding with either switch.
 \end{corollary}
 \begin{proof}
 Take the first $p$ partial applications, starting with $R$ itself,
-as templates in \cref{ex:templates}. If $B$ fails to respond,
+as templates in \cref{ex:templates}. In particular $R$ cannot
+respond. Indeed a response would persist on extending the list
+to a multiple of $p$, when a competing path returns the closed
+$R$, contradicting confluence. If $B$ fails to respond,
 apply \cref{thm:prefix}, then \cref{lem:replace} to the two
 selectors as in \cref{sec:letters}, and unary inclusion.
 Otherwise extend the response list to a positive multiple of $p$.
@@ -1823,9 +1839,10 @@ Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
 Lean 4.36.0. It fetches Peng's library~\cite{upstream}, audits dependencies
 and replays the export in Lean and Nanoda. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
-covers the earlier roots. The current
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/four-axioms.txt}{four-letter audit}
-includes thirty further roots. The union is
+covers the earlier roots. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b138054494495bf433b26aa2011775128424eff3/weak/four-axioms.txt}{first stream audit}
+adds thirty roots. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/four-axioms.txt}{present audit}
+adds 55 more, bringing the combined count to 411. The union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -1861,13 +1878,29 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 check both arities, \cref{ex:small} and the compiled halting equivalences.
 Strictness uses the paper proof of \cref{thm:copies}.
 
+\paragraph{Nonresponding choices.}
+For \cref{thm:register} the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/Register.lean\#L44-L101}{initialization and output}
+use the same stream. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/Silent.lean\#L62-L179}{symbolic reduction}
+can forget everything inside a variable-headed subtree.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/Silent.lean\#L182-L260}{projection}
+then uses a single reset image. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/Silent.lean\#L380-L419}{incompatible endpoints}
+exclude the test. Here $Z,v,g$ are represented by $0,1,2$ after
+conversion to the auxiliary syntax. See
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/Register.lean\#L123-L138}{\texttt{machine} and the controls}
+and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43588a0bbe899447831c24ddcfb07de614da79b4/weak/Register.lean\#L202-L223}{\texttt{separation}, \texttt{machineOutside} and \texttt{freshExcludes}}.
+The latter uses a list of distinct variables at every arity.
+This verification avoids the full frame relation.
+
 \paragraph{Paper proofs.} The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/41}{arity reduction} uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/UnaryChoice.lean\#L8-L39}{unary rules} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Alphabet.lean\#L124-L161}{one-pattern lemma}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/42}{thirteen-query argument}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Mixed.lean}{one-live-alternative obstruction} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Sharp.lean}{halting instances}. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/43}{competing implementation proof}
 uses the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ae2722dbd8ed30f640a2a87d6054913724c9de5c/weak/Factors.lean\#L168-L177}{formal finite-factor bound}.
 These proofs and
-\cref{thm:copies,cor:hidden,sec:common,sec:frames,sec:unbounded,sec:prefix}
+\cref{thm:copies,cor:hidden,sec:common,sec:frames,lem:unbounded,sec:prefix}
 are on paper. We use the checked \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/BoundsExt.lean\#L168-L186}{slot bound}
 and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Factors.lean\#L143-L152}{uniform factor bound},
 together with \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1e59f108373b23be04b0b274b1ce12121330db02/weak/Controlled.lean\#L108-L115}{finite control}
