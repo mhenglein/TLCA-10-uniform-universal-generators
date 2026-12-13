@@ -19,7 +19,8 @@ lean -DwarningAsError=true --root=../trace -o build/Rigidity.olean ../trace/Rigi
 for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled Boundary Compiler Signatures Examples Audit \
     Closing Ground HeadBound Opaque Prune Observation Align Visits Shield Nonerasing Classification ClassAudit \
     Choice Inert InertTable Gate Machine MachineRun MachineChecks UnaryChoice \
-    ChoiceGround ChoiceGroundProfile ChoiceGroundAction ChoiceGroundChecks ChoiceAudit; do
+    ChoiceGround ChoiceGroundProfile ChoiceGroundAction ChoiceGroundChecks ChoiceAudit \
+    Row RowPrint RowStage RowGuard RowCost RowTable RowResult RowChecks RowFixed DegreeBound DegreeAudit; do
   lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
 done
 cat build/Rigidity.log build/Lift.log
@@ -45,7 +46,14 @@ cat build/ChoiceAudit.log
 choice=$(awk -F"'" '{print $2}' choice-axioms.txt)
 leanexport ChoiceAudit -- $roots $extra $classification $choice > build/choice.ndjson
 python3 dependencies.py build/choice.ndjson --choice
-leanchecker --from-export build/choice.ndjson
-nanoda_bin ../trace/nanoda.json < build/choice.ndjson > build/nanoda.log
+diff -u degree-axioms.txt build/DegreeAudit.log
+cat build/DegreeAudit.log
+degree=$(awk -F"'" '{print $2}' degree-axioms.txt)
+leanexport DegreeBound -- $degree > build/degree-only.ndjson
+python3 dependencies.py build/degree-only.ndjson --degree-only
+leanexport DegreeAudit -- $roots $extra $classification $choice $degree > build/degree.ndjson
+python3 dependencies.py build/degree.ndjson --degree
+leanchecker --from-export build/degree.ndjson
+nanoda_bin ../trace/nanoda.json < build/degree.ndjson > build/nanoda.log
 cat build/nanoda.log
 grep -Eq '^Checked [0-9]+ declarations with no errors$' build/nanoda.log
