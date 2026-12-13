@@ -1,0 +1,46 @@
+import Audit
+import Classification
+
+#print axioms Presentation.imageClosed
+#print axioms Presentation.closedUniform
+#print axioms Presentation.emptyUniform
+#print axioms Presentation.Ground.root
+#print axioms Presentation.Ground.chain
+#print axioms Presentation.Ground.Chain.generate
+#print axioms Presentation.Ground.uniform_iff
+#print axioms Presentation.Ground.test_iff
+#print axioms Presentation.HeadBound.project
+#print axioms Presentation.HeadBound.fromSpine
+#print axioms Presentation.HeadBound.long
+#print axioms Presentation.HeadBound.finite
+#print axioms Presentation.divergentOfUniform
+#print axioms Shield.Blur.path
+#print axioms Shield.Blur.tail
+#print axioms Shield.Wave.cut
+#print axioms Shield.Wave.diamond
+#print axioms Shield.join
+#print axioms Shield.budget
+#print axioms Shield.Wait.step
+#print axioms Shield.focusKeep
+#print axioms Shield.alignAll
+#print axioms Shield.permanent
+#print axioms Shield.visitBound
+#print axioms Shield.liftedStable
+#print axioms Shield.stableSplit
+#print axioms Shield.separated
+#print axioms Shield.guard
+#print axioms Shield.erase
+#print axioms Shield.observe
+#print axioms Shield.markerBound
+#print axioms Presentation.specimenClosed
+#print axioms Presentation.specimenImage
+#print axioms Presentation.mixed
+#print axioms Presentation.awakeImage
+#print axioms Presentation.uniform_ground
+#print axioms Presentation.classify
+#print axioms Presentation.singleSource
+#print axioms Presentation.proper_iff
+#print axioms Presentation.decideUniform_iff
+#print axioms Presentation.Check.decisions
+#print axioms Presentation.Check.positive
+#print axioms Presentation.Check.negative

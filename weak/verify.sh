@@ -16,7 +16,8 @@ export PATH="$prefix/bin:$PATH"
 mkdir -p build
 export LEAN_PATH="$PWD/build:$PWD/source/.lake/build/lib/lean"
 lean -DwarningAsError=true --root=../trace -o build/Rigidity.olean ../trace/Rigidity.lean > build/Rigidity.log
-for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled Boundary Compiler Signatures Examples Audit; do
+for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled Boundary Compiler Signatures Examples Audit \
+    Closing Ground HeadBound Opaque Prune Observation Align Visits Shield Nonerasing Classification ClassAudit; do
   lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
 done
 cat build/Rigidity.log build/Lift.log
@@ -32,7 +33,12 @@ cat build/Audit.log
 extra=$(awk -F"'" '{print $2}' extension-axioms.txt)
 leanexport Audit -- $roots $extra > build/full.ndjson
 python3 dependencies.py build/full.ndjson --extensions
-leanchecker --from-export build/full.ndjson
-nanoda_bin ../trace/nanoda.json < build/full.ndjson > build/nanoda.log
+diff -u class-axioms.txt build/ClassAudit.log
+cat build/ClassAudit.log
+classification=$(awk -F"'" '{print $2}' class-axioms.txt)
+leanexport ClassAudit -- $roots $extra $classification > build/class.ndjson
+python3 dependencies.py build/class.ndjson --classification
+leanchecker --from-export build/class.ndjson
+nanoda_bin ../trace/nanoda.json < build/class.ndjson > build/nanoda.log
 cat build/nanoda.log
 grep -Eq '^Checked [0-9]+ declarations with no errors$' build/nanoda.log
