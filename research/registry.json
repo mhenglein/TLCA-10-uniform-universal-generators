@@ -274,7 +274,7 @@
       "status": "established",
       "path": "research/claims/C008.md",
       "owner": "mhenglein",
-      "next_step": "Investigate systems without erasure separately.",
+      "next_step": "Use C010 for the exact criterion, including systems without erasure.",
       "depends_on": [
         "A008",
         "C006"
@@ -310,6 +310,185 @@
       ],
       "reviews": [
         "reviews/extension-paper.md"
+      ]
+    },
+    {
+      "id": "A010",
+      "title": "Classify finite deterministic combinator systems",
+      "status": "completed",
+      "path": "research/approaches/A010.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the one-rule restriction explicit.",
+      "depends_on": [
+        "A008"
+      ],
+      "evidence": [
+        "weak/Closing.lean",
+        "weak/Classification.lean",
+        "weak/ClassAudit.lean",
+        "weak/verify.sh"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "A011",
+      "title": "Guarded deletion and non-erasing rules",
+      "status": "completed",
+      "path": "research/approaches/A011.md",
+      "owner": "mhenglein",
+      "next_step": "Use C011 to rule out opposite head behaviours.",
+      "depends_on": [
+        "A004",
+        "A008",
+        "C003"
+      ],
+      "evidence": [
+        "weak/Opaque.lean",
+        "weak/Prune.lean",
+        "weak/Observation.lean",
+        "weak/Align.lean",
+        "weak/Visits.lean",
+        "weak/Shield.lean",
+        "weak/Nonerasing.lean"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "Opposite head behaviours obstruct generation",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "mhenglein",
+      "next_step": "Apply with C013 to any positive arity.",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [
+        "weak/Shield.lean",
+        "weak/Nonerasing.lean",
+        "results/classification.log"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "A012",
+      "title": "Nullary walks and unary rules",
+      "status": "completed",
+      "path": "research/approaches/A012.md",
+      "owner": "mhenglein",
+      "next_step": "Use C012 for ground rules and C010 for unary rules.",
+      "depends_on": [
+        "A008"
+      ],
+      "evidence": [
+        "weak/Ground.lean"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "The exact ground criterion",
+      "status": "established",
+      "path": "research/claims/C012.md",
+      "owner": "mhenglein",
+      "next_step": "Retain coverage and the exact first pair in the test.",
+      "depends_on": [
+        "A012"
+      ],
+      "evidence": [
+        "weak/Ground.lean",
+        "results/classification.log"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "A013",
+      "title": "Project literal reducts to finite head paths",
+      "status": "completed",
+      "path": "research/approaches/A013.md",
+      "owner": "mhenglein",
+      "next_step": "Bound left comb width directly.",
+      "depends_on": [
+        "A004",
+        "A008"
+      ],
+      "evidence": [
+        "weak/Closing.lean",
+        "weak/HeadBound.lean"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "Uniformity needs a divergent closed translation",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "mhenglein",
+      "next_step": "Use a symbol to close the diagram first.",
+      "depends_on": [
+        "A013"
+      ],
+      "evidence": [
+        "weak/HeadBound.lean",
+        "results/classification.log"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "A decision theorem for finite deterministic combinator systems",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "mhenglein",
+      "next_step": "Investigate competing rules separately.",
+      "depends_on": [
+        "A010",
+        "C011",
+        "C012",
+        "C013"
+      ],
+      "evidence": [
+        "weak/Classification.lean",
+        "weak/ClassAudit.lean",
+        "weak/class-axioms.txt",
+        "weak/dependencies.py",
+        "results/classification.log"
+      ],
+      "reviews": [
+        "reviews/classification.md"
+      ]
+    },
+    {
+      "id": "A014",
+      "title": "Paper and independent checks of the classification",
+      "status": "completed",
+      "path": "research/approaches/A014.md",
+      "owner": "mhenglein",
+      "next_step": "Keep the source and scope comparison with the paper.",
+      "depends_on": [
+        "C010"
+      ],
+      "evidence": [
+        "classification/README.md",
+        "classification/classification.pdf",
+        "negative/render.py"
+      ],
+      "reviews": [
+        "reviews/classification.md"
       ]
     }
   ]

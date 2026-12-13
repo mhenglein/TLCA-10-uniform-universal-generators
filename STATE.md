@@ -1,7 +1,11 @@
 # Research state
 
-[Peng settled TLCA 10](sources/README.md). This repository studies shorter proofs and stronger results in weak combinatory logic. The [companion paper](extensions/factors.pdf) develops two extensions. [Clean replay of 36 roots](results/extension.log).
+[Peng settled TLCA 10](sources/README.md). This repository studies shorter proofs and stronger results in weak combinatory logic. The [classification paper](classification/classification.pdf) gives an exact test for finite deterministic presentations. [Clean replay of 79 roots](results/classification.log) · [Reviews](reviews/classification.md).
 
+- [C010](research/claims/C010.md) classifies precisely the systems of C008. A nonempty system works exactly when its nullary rules form a chain through all symbols ending in two copies of the first. [Decision theorem](weak/Classification.lean#L60-L68).
+- [C011](research/claims/C011.md) rules out two different head behaviours by permitting a guarded deletion in a proof relation.
+- [C012](research/claims/C012.md) classifies the nullary case and proves the bound on the test.
+- [C013](research/claims/C013.md) uses finite head paths at fixed addresses to force a divergent closed translation.
 - [C006](research/claims/C006.md) bounds both factors of a reachable application with a fixed local reduct, up to SKI conversion. The uniform version yields Peng's Theorem 8.2. The [review](reviews/factors.md) distinguishes the scopes.
 - [C007](research/claims/C007.md) rules out a common outside exit or pairwise joins as substitutes. [Review](reviews/boundary.md).
 - [C008](research/claims/C008.md) covers finite recursive rule systems with a K realizer or with an erasable argument and an arity of at least two. Repeated holes are allowed. [Review](reviews/signatures.md).
@@ -10,6 +14,6 @@
 
 ## Limits
 
-The finite list is existential. The results give sufficient conditions for impossibility. A complete classification of finite systems, in particular systems without erasure, remains outside these claims. The nullary example shows why a restriction matters. The original problem statement is unchanged.
+C010 resolves the classification for one unconditional rule of fixed arity per symbol. There is no remaining case in that grammar. The empty signature works vacuously for open sources. Competing rules, matching inside arguments and strong reduction are separate questions. The finite list in C006 remains existential. The original problem statement is unchanged.
 
 [Issues](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues?q=is%3Aissue) record ownership and revisions. The [paper](negative/ranks.pdf) follows the finite tests. The [comparison](research/approaches/A005.md) explains the difference in scope. No priority claim is made.

@@ -42,6 +42,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Keep the scope and attribution separate from the original problem.
 
+- [A010: Classify finite deterministic combinator systems](../research/approaches/A010.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the one-rule restriction explicit.
+
+- [A011: Guarded deletion and non-erasing rules](../research/approaches/A011.md) (completed)
+  - Owner: mhenglein
+  - Next: Use C011 to rule out opposite head behaviours.
+
+- [A012: Nullary walks and unary rules](../research/approaches/A012.md) (completed)
+  - Owner: mhenglein
+  - Next: Use C012 for ground rules and C010 for unary rules.
+
+- [A013: Project literal reducts to finite head paths](../research/approaches/A013.md) (completed)
+  - Owner: mhenglein
+  - Next: Bound left comb width directly.
+
+- [A014: Paper and independent checks of the classification](../research/approaches/A014.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep the source and scope comparison with the paper.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -70,7 +90,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C008: An obstruction for finite recursive combinator systems](../research/claims/C008.md) (established)
   - Owner: mhenglein
-  - Next: Investigate systems without erasure separately.
+  - Next: Use C010 for the exact criterion, including systems without erasure.
+
+- [C010: A decision theorem for finite deterministic combinator systems](../research/claims/C010.md) (established)
+  - Owner: mhenglein
+  - Next: Investigate competing rules separately.
+
+- [C011: Opposite head behaviours obstruct generation](../research/claims/C011.md) (established)
+  - Owner: mhenglein
+  - Next: Apply with C013 to any positive arity.
+
+- [C012: The exact ground criterion](../research/claims/C012.md) (established)
+  - Owner: mhenglein
+  - Next: Retain coverage and the exact first pair in the test.
+
+- [C013: Uniformity needs a divergent closed translation](../research/claims/C013.md) (established)
+  - Owner: mhenglein
+  - Next: Use a symbol to close the diagram first.
 
 ## Experiments
 

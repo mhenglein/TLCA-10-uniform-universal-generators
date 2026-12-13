@@ -9,3 +9,8 @@
 7. A007 tests the exit assumption with a closed SK loop and a surrounding eraser. Check both pairwise joins and the absence of a common reduct.
 8. A008 simulates mutually recursive head rules by diagonal application in SKI. Preserve partial applications with tags. Test a definable K, a system without K and a positive generator.
 9. A009 assembles a companion paper. Have a fresh reader reconstruct the implications. Check proof dependencies, examples, PDF, links and the integrated release.
+10. A010 combines the independent ground and head arguments into an exact test. Check nontrivial one-hole contexts, repeated holes, open sources and the empty case.
+11. A011 tests whether two different head behaviours already obstruct universal generation, even without erasing rules. Prove stability before using the extra deletion.
+12. A012 follows deterministic walks of nullary symbols until the first application and tests whether a unary exception is possible.
+13. A013 projects reachable terms to finitely many head states whenever a required instance reaches idle. Use left combs to force unbounded width.
+14. A014 reconstructs the classification in ordinary mathematics. Review the paper from the original statement and independently audit Lean, its dependencies, controls and clean replay.

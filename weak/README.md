@@ -33,3 +33,31 @@ The same command checks the [companion paper](../extensions/README.md). The six 
 | [Compiler](Compiler.lean) | Finite recursive rules simulate forward in weak SKI. |
 | [Signatures](Signatures.lean) | Theorem 2 covers any fixed positive number of identical holes. |
 | [Examples](Examples.lean) | A definable projection, erasure without a projection, and a system that generates every tree. |
+
+## Exact classification
+
+The [classification paper](../classification/README.md) treats exactly one unconditional saturated rule per symbol. Read [Rules and Step](Compiler.lean#L6-L42), [Uniform](Signatures.lean#L91-L107) and [classify](Classification.lean#L14-L28) together. The new [audit](ClassAudit.lean) adds 43 roots. The script verifies the previous two inventories separately, checks the exact [axioms per new root](class-axioms.txt) and replays the combined export once. The full export has 79 roots, the same 188 upstream names as the preceding release and three standard axioms. [Fresh run](../results/classification.log) · [Independent reviews](../reviews/classification.md).
+
+| Files | Role |
+| --- | --- |
+| [Closing](Closing.lean), [HeadBound](HeadBound.lean) | Closing the original diagram lets us project to a finite head run whenever a required instance is reachable and reaches idle. |
+| [Opaque](Opaque.lean), [Prune](Prune.lean) | The guard uses ordinary reduction. Prove invariance under the extra deletion, then the move square. |
+| [Observation](Observation.lean), [Align](Align.lean), [Visits](Visits.lean) | Rework the observation argument for a head path that stops descending at the outermost permitted deletion. |
+| [Shield](Shield.lean), [Nonerasing](Nonerasing.lean) | Separate the codes and transfer the bound back along the simulation. No assumption on omitted or copied parameters. |
+| [Ground](Ground.lean) | Project a chosen hole by unique first split. Prove the walk bound and both directions of the ground test. |
+| [Classification](Classification.lean) | Combine both obstructions. Prove the exact criterion, a proper one-hole witness, and the executable test with positive and negative controls. |
+
+After `./weak/verify.sh`, to try the test locally from the repository root run
+
+```sh
+cd weak
+LEAN_PATH="$PWD/build:$PWD/source/.lake/build/lib/lean" lean --stdin <<'LEAN'
+import Classification
+open Presentation
+#eval decideUniform (Check.fork 0)
+#eval decideUniform (Check.fork 1)
+#check decideUniform_iff
+LEAN
+```
+
+The answers are true and false. The two systems differ only in the last symbol of the final rule. See [Check](Classification.lean#L70-L110) to supply another presentation.
