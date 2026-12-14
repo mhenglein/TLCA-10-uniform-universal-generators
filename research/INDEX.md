@@ -426,6 +426,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Which already supplied calls in a nonerasing competitor preserve enough information to obstruct generation?
 
+- [A108: Finite extensional agreement](../research/approaches/A108.md) (completed)
+  - Owner: mhenglein
+  - Next: Determine which additional conditions are needed when matching public calls carry different hidden arguments.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -791,6 +795,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C107: The short eraser problem has the halting degree for arbitrary A](../research/claims/C107.md) (established)
   - Owner: mhenglein
   - Next: Which already supplied calls in a nonerasing competitor preserve enough information to obstruct generation?
+
+- [C108: Branches equal in λβη cannot generate](../research/claims/C108.md) (established)
+  - Owner: mhenglein
+  - Next: Determine which additional conditions are needed when matching public calls carry different hidden arguments.
 
 ## Experiments
 

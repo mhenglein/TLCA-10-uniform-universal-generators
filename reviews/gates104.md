@@ -54,3 +54,9 @@ Both independent readers identified the same incorrect strict inequality in the 
 * The criterion uses C029 after abstraction in the exposed variable. Compare the lower bound in C105 and the one-input example in C054. Ordinary conversion by C106 covers both Boolean wrappers. No necessity of erasure for arbitrary competitors is claimed.
 
 For the finite controls and their limits see [E104](../experiments/records/E104.md). The raw selection and packing checks are finite examples. No Lean theorem is claimed for the closure construction or its hierarchy consequences.
+
+## Extensional agreement
+
+Three separate readers checked [C108](../research/claims/C108.md) and the [ordinary proof](../notes/2026-12-14-gates-extensional.md). Two independently found the example with D D and G G refuting transitivity of the earlier literal-head test. The repair allows a separate witness for the function of an application, even after saturation. The written proof uses the beta factorization and eta postponement references in §1. All three readers passed that reduction, including a head run ending partway through a primitive.
+
+Two readers asked for a uniformity clarification in §3. For a structural application still containing a forbidden name, induction is now on the size bound of the exit, since both child endpoints are strictly smaller. An application that loses the forbidden names instead uses the lower-rank ordinary assertion for the whole term. No inference from an arbitrary bounded application to bounded exits of both operands is made. The readers checked zero-step weights, suffix removal, prior substitutions, the K and I boundary cases and uniformity of the source bound along a whole head segment. This is an obstruction only.

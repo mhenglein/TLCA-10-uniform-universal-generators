@@ -4835,6 +4835,47 @@
       "reviews": [
         "reviews/gates104.md"
       ]
+    },
+    {
+      "id": "A108",
+      "title": "Finite extensional agreement",
+      "status": "completed",
+      "path": "research/approaches/A108.md",
+      "owner": "mhenglein",
+      "next_step": "Determine which additional conditions are needed when matching public calls carry different hidden arguments.",
+      "depends_on": [
+        "A104",
+        "C106"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-extensional.md",
+        "notes/2026-12-14-gates-agreement.md"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "Branches equal in λβη cannot generate",
+      "status": "established",
+      "path": "research/claims/C108.md",
+      "owner": "mhenglein",
+      "next_step": "Determine which additional conditions are needed when matching public calls carry different hidden arguments.",
+      "depends_on": [
+        "A108",
+        "C030",
+        "C035",
+        "C067",
+        "C099"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-extensional.md",
+        "notes/2026-12-14-gates-agreement.md"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
     }
   ]
 }
