@@ -406,6 +406,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test unbounded parameter growth and successive responses with no fresh input.
 
+- [A101: Bound visit indices from finite observations on an infinite tree](../research/approaches/A101.md) (completed)
+  - Owner: mhenglein
+  - Next: Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -751,6 +755,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C100: A last fresh input at every state of a finite system of response equations excludes generation against short dark competitors](../research/claims/C100.md) (established)
   - Owner: mhenglein
   - Next: Test unbounded parameter growth and successive responses with no fresh input.
+
+- [C101: The halting degree persists on one infinite chain with fixed increasing delays](../research/claims/C101.md) (supported)
+  - Owner: mhenglein
+  - Next: Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.
 
 ## Experiments
 

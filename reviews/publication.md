@@ -461,3 +461,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `59fb87aae1d4744cc9db0318f02618e40a29254031b25fd10a19e17bfd8da864` |
 | [PDF](../four/four.pdf) | `32688e743b98cb04140306b10090e9a13541c862ce5456a76e8df9fa48a44a4e` |
 | [Archive](../papers/tlca-10-sources.zip) | `f773deac8c43fa379323a41db48b337c85fb59722af95f1fbae8b2f277ef560d` |
+
+## Changing inputs and fixed delays, 14 December 2026
+
+[Issue 101](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/101) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/864643156d69438afc53d25120f2c194ad7493af). The [preceding manuscript](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/c17cc20ee57766568a1fbd8714ee240e4c2345bc/four/four.pdf) and the new version have identical rendered pages 1–123. Inspected pages 124–132 of the first typeset extension, then 124–133 again after adding the fixed schedule theorem. Checked that the order of cross-references matches the cases in Corollary 40.5. The ten manuscripts have 188 A4 pages. All previous links remain. The audit counted 352 destinations, 182 pinned paths and 179 line checks. The [review](four.md) separates these results from the earlier Lean lemmas.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `2e00f12e8c4c947873d1cd202d7464ee2f025ed84704b1acbe9396f7ae0c1e2b` |
+| [PDF](../four/four.pdf) | `7eadc27b6e466be15e8194dafc764a9b6bcd04745e56841c585cfa740025f741` |
+| [Archive](../papers/tlca-10-sources.zip) | `19b7c3e20cff4e693d0d1aea775743378c1e4fe47bef94826f3a9c620ddbebc6` |

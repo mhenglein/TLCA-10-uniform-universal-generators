@@ -4580,6 +4580,59 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A101",
+      "title": "Bound visit indices from finite observations on an infinite tree",
+      "status": "completed",
+      "path": "research/approaches/A101.md",
+      "owner": "mhenglein",
+      "next_step": "Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.",
+      "depends_on": [
+        "C052",
+        "C070",
+        "C078",
+        "C089",
+        "C095",
+        "C098",
+        "C099",
+        "C100"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "The halting degree persists on one infinite chain with fixed increasing delays",
+      "status": "supported",
+      "path": "research/claims/C101.md",
+      "owner": "mhenglein",
+      "next_step": "Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.",
+      "depends_on": [
+        "A101",
+        "C052",
+        "C070",
+        "C078",
+        "C089",
+        "C095",
+        "C098",
+        "C099",
+        "C100"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

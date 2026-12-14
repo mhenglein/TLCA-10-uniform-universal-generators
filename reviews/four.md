@@ -505,3 +505,33 @@ for j in range(32):
 assert fire(fire(bracket("vy", ("y", "v")), "v"), "I") == ("I", "v")
 assert idle(("I", "v")) == "v"
 ```
+
+## Growing parameters and fixed delays, 14 December 2026
+
+[Paper candidate](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/864643156d69438afc53d25120f2c194ad7493af/four/four.pdf#page=124) · [Approach](../research/approaches/A101.md) · [C101](../research/claims/C101.md).
+
+Finite controls for Example 40.3 and Theorem 40.6 passed in Python 3.12.5. Run the following with `PYTHONPATH=experiments python3 -B` at the root. The first loop normalizes 12 raw arguments **separately** for comparison, retaining the uncontracted argument for the next input. The second checks both possible heads and 70 shorter prefixes on delays 2 through 8. It uses the bracket bodies after dispatch. These are finite checks of the formulas, without a machine simulation or a test for all infinite branches.
+
+```python
+from check_spines import apply, bracket, fire, idle, normal, peel
+L = bracket("rvy", ("y", apply("r", "r", ("K", "v"))))
+W, p = apply(L, L, "v"), "v"
+for n in range(1, 13):
+    h, args = peel(idle((W, f"y{n}")))
+    assert h == f"y{n}" and len(args) == 1
+    W, p = args[0], ("K", p)
+    fixed = apply("S", ("K", L), ("K", L))
+    tail = apply("S", ("K", "K"), ("K", p))
+    assert normal(W) == apply("S", "I", apply("S", fixed, tail))
+for d in range(2, 9):
+    xs = [f"x{i}" for i in range(d)]
+    for a in ("v", xs[-1]):
+        t = bracket(["v"]+xs, (a, apply("r", "r", "next", "v")))
+        t = fire(t, "private")
+        for x in xs:
+            h, terms = peel(t)
+            assert h == "S" and len(terms) == 2
+            t = fire(t, x)
+        goal = "private" if a == "v" else xs[-1]
+        assert t == (goal, apply("r", "r", "next", "private"))
+```
