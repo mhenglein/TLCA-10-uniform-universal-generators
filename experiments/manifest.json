@@ -72,6 +72,15 @@
       ],
       "timeout_seconds": 30,
       "mode": "acceptance"
+    },
+    {
+      "id": "E078",
+      "command": [
+        "{python}",
+        "experiments/check_tree_tests.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "acceptance"
     }
   ]
 }

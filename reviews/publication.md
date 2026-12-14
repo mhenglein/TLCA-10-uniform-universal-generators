@@ -241,3 +241,19 @@ The only new archive member content is four/four.tex. In clean public clones of 
 | [LaTeX](../four/four.tex) | `d3b4ddd2cd919774de10118ea019dd0e4f156ec5b4c9d2d771c3734790d14caf` |
 | [PDF](../four/four.pdf) | `18f0f2862ae21cd3e53946c0540cb12dbc5867e16221ad6d7ac572ed7b3cdd05` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `a1915797744a2ca63725b33ca162ef0636405f1472cafdbaa5196949e45e5f74` |
+
+
+## Tests on the entire symbolic tree, 14 December 2026
+
+The [manuscript](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/1a2c369f2541d5bb1144b7a38ce370abd615bd0e) adds §26 and cites the text of Comon et al. for the definition of tree automata. Compared with [the preceding edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/d2f5481b9c12c2fed38156b86411b988d167a4e9), pp. 1–2 update the abstract and finish Definition 1.1 on the first page. On pp. 3–54 only citation numbers changed. Checked the extracted text differences on pp. 3, 11, 21, 24, 42 and 43 against the bibliography. The end of §25 now states explicitly that the lengths are distinct, a tag step adds one argument and right iteration uses the context version of the period theorem. Section 27 starts on p. 60. No previous source, claim, qualification, credit, disclosure or verification link was removed.
+
+Rendered and inspected all 62 pages. Checked pp. 55–62 at long side 1120 pixels, including the displays, the proof with a uniform probe, the verification section and the references. Inspected the edited pages again after clarifications in §§26–27 and the abstract. The ten PDFs have 117 numbered A4 pages and 284 outgoing destinations counted by manuscript, with no lost destinations. Verified all 132 pinned paths and 122 line ranges. No build warnings, unresolved references or missing characters.
+
+At 4a31e87 a clean public clone with Python 3.12.5 and Tectonic 0.17.0 ran `python3 -B papers/package.py` and `papers/build.sh` with no Git difference. Independently ran the same full build from the extracted sources. All ten PDF files matched byte for byte. At c62b33e and 1a2c369 only the switch article changed. Repeated its clean clone and extracted archive builds with matching bytes. Relative to the previous edition the only archive members with changed contents are four/four.tex and papers/references.bib. [Mathematical review](four.md).
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `8e8092d4c9e0f1171efb910438c90768bd09aad962eace872f6d35fef813f33b` |
+| [Bibliography](../papers/references.bib) | `b501887db738adbf5f80bc76553e2b47b4367ac4c3dfba8601f9f832fcc9e7a6` |
+| [PDF](../four/four.pdf) | `5196e6ca41f8d8a7ea8ffd07adb240476bf50c917976d713b77b7e1810ec388f` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `0a044d493c7ae279bc9abb0d9fcfd0ce75ab070343ba80e654b7b00f696d4b29` |

@@ -314,6 +314,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Determine what a caller can carry inside the arguments hidden by a record.
 
+- [A078: Test regular languages inside symbolic calls](../research/approaches/A078.md) (completed)
+  - Owner: mhenglein
+  - Next: Account for the difference between inert labels and executable input terms in generation.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -568,6 +572,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Determine what a caller can carry inside the arguments hidden by a record.
 
+- [C078: Return gives regularity for all finite tree tests](../research/claims/C078.md) (established)
+  - Owner: mhenglein
+  - Next: Account for the difference between inert labels and executable input terms in generation.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -601,6 +609,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E074: Replay a changing filter beside a live prefix](../experiments/records/E074.md) (completed)
   - Owner: mhenglein
   - Next: Replay if the update or bracket changes.
+
+- [E078: Check protected probes and executable input programs](../experiments/records/E078.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay after changes to the brackets or protected addresses.
 
 ## Questions
 

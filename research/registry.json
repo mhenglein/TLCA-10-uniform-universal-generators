@@ -3333,6 +3333,71 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A078",
+      "title": "Test regular languages inside symbolic calls",
+      "status": "completed",
+      "path": "research/approaches/A078.md",
+      "owner": "mhenglein",
+      "next_step": "Account for the difference between inert labels and executable input terms in generation.",
+      "depends_on": [
+        "C061",
+        "C070",
+        "C075",
+        "C077"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "research/claims/C077.md"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "Return gives regularity for all finite tree tests",
+      "status": "established",
+      "path": "research/claims/C078.md",
+      "owner": "mhenglein",
+      "next_step": "Account for the difference between inert labels and executable input terms in generation.",
+      "depends_on": [
+        "A078",
+        "C030",
+        "C075",
+        "C077"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "research/claims/C077.md"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "E078",
+      "title": "Check protected probes and executable input programs",
+      "status": "completed",
+      "path": "experiments/records/E078.md",
+      "owner": "mhenglein",
+      "next_step": "Replay after changes to the brackets or protected addresses.",
+      "depends_on": [
+        "A078"
+      ],
+      "evidence": [
+        "experiments/check_tree_tests.py",
+        "experiments/check_spines.py",
+        "results/tree-tests.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }
