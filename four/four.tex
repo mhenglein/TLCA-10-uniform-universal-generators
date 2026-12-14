@@ -4215,7 +4215,7 @@ Which inputs can survive in a fixed part of a symbolic
 calculation? We can mark several positions, count arguments
 up to a threshold or modulo a fixed integer, and ask for a
 specified combination of these observations. The resulting
-tests always define regular word languages. The key is to
+tests with finite tags define regular word languages. The key is to
 bound the possible effects of \emph{all} prefixes, including
 those at which the desired result cannot yet be reached.
 
@@ -4250,7 +4250,8 @@ In particular the record depends on where we stop.
 
 Adjoin the rules $a\,z\to\delta(a)$ for $a\in A$. Write
 $P\cdot w=P\,a_1\cdots a_n$ in this enlarged system. For
-a target with no tag in function position,
+a target with a tag in function position $L_v$ is empty.
+For all other targets,
 \begin{equation}\label{eq:tags}
                 w\in L_v\quad\Longleftrightarrow\quad
                 P\cdot w\steps v .
@@ -4267,7 +4268,8 @@ covered. At the end the marked calls are maximal, since no
 tag is in function position.
 
 The bounds of \cref{lem:profiles,thm:period} apply to this
-enlargement. To check this, the only new head step drops
+enlargement, with tags allowed in the contexts as well as
+in the inputs and targets. The only new head step drops
 one argument and changes the atom. A disjoint contraction
 inside that argument disappears, and one in a trailing
 argument is unchanged. The head step is unique when present.
@@ -4352,13 +4354,14 @@ $P\,u_1\cdots u_n\steps e$. The arguments may be open
 and vary with $n$.
 \item For unboundedly many $n$ some record on $n$ inputs,
 using only the tag $b$, has uniformly bounded size.
-\item The same bound condition holds at every length,
-possibly with a larger bound.
+\item One finite bound suffices at all lengths. For each $n$
+there is a one-tag record within that bound.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
 For the first implication use $R$ in every slot. For the next
-one follow the path to $e$. Mark the $u_i$ and read each marked
+one take formal variables fresh for the entire path to $e$.
+Mark the inputs $u_i$ and read each marked
 subtree as $b$. Ignore steps inside a mark. Replay ordinary
 steps outside the marks, copying or erasing marks as needed.
 If a mark supplies a proper function prefix of a redex,
@@ -4372,8 +4375,10 @@ record exists by \cref{eq:tags} and is no larger than $e$.
 Under the third condition a single record occurs at
 unboundedly many lengths. Use the prefix argument of
 \cref{thm:tags} with one tag and again absorb all remaining
-tag arguments. The finite pool bounds the size at every
-length. Finally a fixed record recurs by finiteness. In the
+tag arguments. Now no tag is a function child, so
+\cref{eq:tags} gives actual records. The finite pool bounds
+their size uniformly, possibly with a larger bound.
+Finally a fixed record recurs by finiteness. In the
 corresponding symbolic paths substitute $R$ for each $x_i$.
 Every maximal call reduces to $R$, giving a fixed ordinary
 endpoint at unboundedly many lengths. This endpoint need
