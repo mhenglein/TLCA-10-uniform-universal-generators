@@ -10,6 +10,7 @@ import Filtered
 import SavedResult
 import ClockResult
 import Period
+import SparseChecks
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -365,3 +366,29 @@ import Period
 #print axioms Observation.three
 #print axioms Observation.expanding
 #print axioms Observation.delayed
+
+-- Sparse prefixes and arbitrary continuations.
+#print axioms Interval.Sparse.Erase.same
+#print axioms Interval.Sparse.Erase.step
+#print axioms Interval.Sparse.Erase.project
+#print axioms Interval.Sparse.Erase.finite
+#print axioms Interval.Sparse.Future.before
+#print axioms Interval.Sparse.orbit_add
+#print axioms Interval.Sparse.Erase.tail
+#print axioms Interval.Sparse.exitBound
+#print axioms Interval.Sparse.orbit_conv
+#print axioms Interval.Sparse.cycle
+#print axioms Interval.Sparse.Stays.up
+#print axioms Interval.Sparse.Stays.conv
+#print axioms Interval.Sparse.Stays.next
+#print axioms Interval.Sparse.uniformOrbit
+#print axioms Interval.Sparse.sparseProfile
+#print axioms Interval.Sparse.sparse
+#print axioms Interval.Sparse.literal
+#print axioms Interval.Sparse.many
+#print axioms Interval.Sparse.sample
+#print axioms Interval.Sparse.Counter.feed
+#print axioms Interval.Sparse.Counter.build
+#print axioms Interval.Sparse.Counter.twoReads
+#print axioms Interval.Sparse.Counter.active
+#print axioms Interval.Sparse.noExit

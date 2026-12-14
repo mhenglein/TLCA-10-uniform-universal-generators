@@ -342,3 +342,27 @@
 'Observation.three' depends on axioms: [propext]
 'Observation.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Observation.delayed' does not depend on any axioms
+'Interval.Sparse.Erase.same' does not depend on any axioms
+'Interval.Sparse.Erase.step' does not depend on any axioms
+'Interval.Sparse.Erase.project' does not depend on any axioms
+'Interval.Sparse.Erase.finite' depends on axioms: [propext, Quot.sound]
+'Interval.Sparse.Future.before' does not depend on any axioms
+'Interval.Sparse.orbit_add' does not depend on any axioms
+'Interval.Sparse.Erase.tail' does not depend on any axioms
+'Interval.Sparse.exitBound' depends on axioms: [propext, Quot.sound]
+'Interval.Sparse.orbit_conv' does not depend on any axioms
+'Interval.Sparse.cycle' depends on axioms: [propext, Quot.sound]
+'Interval.Sparse.Stays.up' does not depend on any axioms
+'Interval.Sparse.Stays.conv' does not depend on any axioms
+'Interval.Sparse.Stays.next' does not depend on any axioms
+'Interval.Sparse.uniformOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.Sparse.sparseProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.Sparse.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.Sparse.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.Sparse.many' depends on axioms: [propext]
+'Interval.Sparse.sample' depends on axioms: [propext]
+'Interval.Sparse.Counter.feed' depends on axioms: [propext]
+'Interval.Sparse.Counter.build' depends on axioms: [propext, Quot.sound]
+'Interval.Sparse.Counter.twoReads' depends on axioms: [propext, Quot.sound]
+'Interval.Sparse.Counter.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.Sparse.noExit' depends on axioms: [propext, Classical.choice, Quot.sound]

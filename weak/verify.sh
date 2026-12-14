@@ -21,7 +21,8 @@ for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled
     Choice Inert InertTable Gate Machine MachineRun MachineChecks UnaryChoice \
     ChoiceGround ChoiceGroundProfile ChoiceGroundAction ChoiceGroundChecks ChoiceAudit \
     Row RowPrint RowStage RowGuard RowCost RowTable RowResult RowChecks RowFixed DegreeBound DegreeAudit \
-    SharpStop SharpMachine Sharp Splice SpliceStrict PlugOnce Mixed Pack Shadow HeadChoice Delay Alphabet CarrierStream Carrier Silent Register Filtered SavedImage SavedStore SavedWalk SavedResult ClockColors ClockBox ClockResult Pending Profiles Period FourAudit; do
+    SharpStop SharpMachine Sharp Splice SpliceStrict PlugOnce Mixed Pack Shadow HeadChoice Delay Alphabet CarrierStream Carrier Silent Register Filtered SavedImage SavedStore SavedWalk SavedResult ClockColors ClockBox ClockResult Pending Profiles Period \
+    SparseReset SparseOrbit SparseWord SparseChecks FourAudit; do
   lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
 done
 cat build/Rigidity.log build/Lift.log
