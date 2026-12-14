@@ -409,3 +409,55 @@
 'Reading.Indexed.identityAll' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.Indexed.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.Indexed.erasedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.positive' depends on axioms: [propext]
+'ParallelInput.children' depends on axioms: [propext, Quot.sound]
+'ParallelInput.dark_stack' does not depend on any axioms
+'ParallelInput.dark_retains' depends on axioms: [propext, Quot.sound]
+'ParallelInput.Pair.same' does not depend on any axioms
+'ParallelInput.mark' does not depend on any axioms
+'ParallelInput.Mark.more' does not depend on any axioms
+'ParallelInput.Pair.head' does not depend on any axioms
+'ParallelInput.Pieces.pos' depends on axioms: [propext, Quot.sound]
+'ParallelInput.Pieces.bound' depends on axioms: [propext, Quot.sound]
+'ParallelInput.Fits.app' does not depend on any axioms
+'ParallelInput.Fits.one' does not depend on any axioms
+'ParallelInput.Fits.up' does not depend on any axioms
+'ParallelInput.Fits.before' does not depend on any axioms
+'ParallelInput.smallLift' depends on axioms: [propext, Quot.sound]
+'ParallelInput.classes.conv' does not depend on any axioms
+'ParallelInput.classes.start' does not depend on any axioms
+'ParallelInput.classes.letter' does not depend on any axioms
+'ParallelInput.classes.paired' does not depend on any axioms
+'ParallelInput.atExit' depends on axioms: [propext, Quot.sound]
+'ParallelInput.initial' depends on axioms: [propext, Quot.sound]
+'ParallelInput.repeatAt' does not depend on any axioms
+'ParallelInput.cycle' depends on axioms: [propext, Quot.sound]
+'ParallelInput.goodPrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.GoodAt.up' does not depend on any axioms
+'ParallelInput.GoodAt.start' does not depend on any axioms
+'ParallelInput.uniformClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.allWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.classes.word' depends on axioms: [propext, Quot.sound]
+'ParallelInput.classes.orbit' does not depend on any axioms
+'ParallelInput.wordClass' depends on axioms: [propext, Quot.sound]
+'ParallelInput.listBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.codeClosed' depends on axioms: [propext]
+'ParallelInput.branchClosed' depends on axioms: [propext]
+'ParallelInput.update' depends on axioms: [propext]
+'ParallelInput.initialPair' depends on axioms: [propext]
+'ParallelInput.twoLists' depends on axioms: [propext]
+'ParallelInput.bracket' depends on axioms: [propext]
+'ParallelInput.liftInput' depends on axioms: [propext]
+'ParallelInput.expose' depends on axioms: [propext]
+'ParallelInput.survive' does not depend on any axioms
+'ParallelInput.Output.unique' depends on axioms: [propext]
+'ParallelInput.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.finiteExits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.sourceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParallelInput.Checks.dark' depends on axioms: [propext, Quot.sound]
+'ParallelInput.Checks.empty' depends on axioms: [propext]
+'ParallelInput.Checks.sample' depends on axioms: [propext]
+'ParallelInput.Checks.twoLetters' depends on axioms: [propext]
+'ParallelInput.Checks.erases' depends on axioms: [propext, Quot.sound]
+'ParallelInput.Checks.eraseWord' depends on axioms: [propext]
+'ParallelInput.Checks.counter' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,6 +13,7 @@ import Period
 import SparseChecks
 import ReadChecks
 import ReadPositions
+import ListChecks
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -439,3 +440,55 @@ import ReadPositions
 #print axioms Reading.Indexed.identityAll
 #print axioms Reading.Indexed.erased
 #print axioms Reading.Indexed.erasedPair
+#print axioms ParallelInput.positive
+#print axioms ParallelInput.children
+#print axioms ParallelInput.dark_stack
+#print axioms ParallelInput.dark_retains
+#print axioms ParallelInput.Pair.same
+#print axioms ParallelInput.mark
+#print axioms ParallelInput.Mark.more
+#print axioms ParallelInput.Pair.head
+#print axioms ParallelInput.Pieces.pos
+#print axioms ParallelInput.Pieces.bound
+#print axioms ParallelInput.Fits.app
+#print axioms ParallelInput.Fits.one
+#print axioms ParallelInput.Fits.up
+#print axioms ParallelInput.Fits.before
+#print axioms ParallelInput.smallLift
+#print axioms ParallelInput.classes.conv
+#print axioms ParallelInput.classes.start
+#print axioms ParallelInput.classes.letter
+#print axioms ParallelInput.classes.paired
+#print axioms ParallelInput.atExit
+#print axioms ParallelInput.initial
+#print axioms ParallelInput.repeatAt
+#print axioms ParallelInput.cycle
+#print axioms ParallelInput.goodPrefixes
+#print axioms ParallelInput.GoodAt.up
+#print axioms ParallelInput.GoodAt.start
+#print axioms ParallelInput.uniformClasses
+#print axioms ParallelInput.allWords
+#print axioms ParallelInput.classes.word
+#print axioms ParallelInput.classes.orbit
+#print axioms ParallelInput.wordClass
+#print axioms ParallelInput.listBound
+#print axioms ParallelInput.codeClosed
+#print axioms ParallelInput.branchClosed
+#print axioms ParallelInput.update
+#print axioms ParallelInput.initialPair
+#print axioms ParallelInput.twoLists
+#print axioms ParallelInput.bracket
+#print axioms ParallelInput.liftInput
+#print axioms ParallelInput.expose
+#print axioms ParallelInput.survive
+#print axioms ParallelInput.Output.unique
+#print axioms ParallelInput.recover
+#print axioms ParallelInput.finiteExits
+#print axioms ParallelInput.sourceBound
+#print axioms ParallelInput.Checks.dark
+#print axioms ParallelInput.Checks.empty
+#print axioms ParallelInput.Checks.sample
+#print axioms ParallelInput.Checks.twoLetters
+#print axioms ParallelInput.Checks.erases
+#print axioms ParallelInput.Checks.eraseWord
+#print axioms ParallelInput.Checks.counter
