@@ -152,3 +152,7 @@ For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../resea
 ## One input processing two lists
 
 [The numerical retention condition](ListRetention.lean#L49-L53) holds for [dark terms](ListRetention.lean#L60-L73). [Lifting](ListLift.lean#L107-L113), [classes](ListClasses.lean#L45-L65) and [all words](ListPrefix.lean#L33-L40) extend one finite exit to a bound on the possible classes for all shorter words over the input pool. The [actual update](ListDisplay.lean#L26-L44) and [second list](ListRecover.lean#L81-L90) give the [full source estimate](ListRecover.lean#L94-L108). [C086](../research/claims/C086.md) states the limits. Run `./weak/verify.sh` with Lean 4.36.0. [Controls](ListChecks.lean) · [Replay](../results/list-transfer.log). Both kernels accepted 5,919 declarations, with 691 audited roots and 191 upstream names.
+
+### Two matching displays
+
+[The display relation](MaskShift.lean#L10-L20) permits different variable calls avoiding the future names. [The shift](MaskShift.lean#L75-L81) allows prefixes convertible to the displayed trees. [The bound](MaskCount.lean#L94-L109) uses small counts at arbitrarily large lengths. [C088](../research/claims/C088.md) explains the hypotheses. Run `./weak/verify.sh` with Lean 4.36.0. [Controls](MaskChecks.lean) · [Replay](../results/mask-shift.log). Lean and Nanoda checked 6,013 declarations, with 725 audited roots and 191 upstream names.

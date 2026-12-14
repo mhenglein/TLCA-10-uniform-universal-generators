@@ -341,3 +341,27 @@ A clean public checkout and the standalone extraction both reproduced the PDF wi
 | [LaTeX](../four/four.tex) | `dab24efcae63f15848b4bb8f40748b5419c78f5491215940f11ee5300dfae178` |
 | [PDF](../four/four.pdf) | `70c1f71b9679b737c6e975cf18a47e8aa212e493e63e015b475ac7664ec3e895` |
 | [Archive](../papers/tlca-10-sources.zip) | `5d61f32d0c9ff15f84b657c6f162f401b493d5767dc8eeb1e5d83548ce720350` |
+
+## A single command, 14 December 2026
+
+[Issue 87](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/87) adds a new §32 and moves verification to §33. Relative to [the prior edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/b42f18dfbc8645133183f9500f37a86481e595ab) the first 79 pages of the paired article match at the comparison scale. Reviewed the twelve remaining pages including the shift inequality, argument order, repeated changes and one-letter corollary. The final two clarifications affected pp. 85–91, all inspected again. Updated pointers to pp. 88 and 90. No previous theorem, proof or link removed. The nine other articles retain their clean builds. All ten papers, 146 A4 pages, 316 destinations, 154 pinned paths and 151 line checks passed.
+
+The [revised manuscript](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/d60576bbe1ab9202c6aa9ec843aa62b833a681e9) reproduced byte for byte in a clean Git clone and a separate source extraction using Tectonic 0.17.0 and `papers/build.sh four/four`. No significant warning. Python 3.12.5 rebuilt the package. Only four/four.tex changed inside the ZIP.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `ef2756daed0e95ffae7471466eb1ce6bfd968cde8546bc5a2b2453a5a5a93cf9` |
+| [PDF](../four/four.pdf) | `8e71214e294f7e20849818df7330f6fd3d12a89551f9aee6f6110e4b0fae9fe2` |
+| [Archive](../papers/tlca-10-sources.zip) | `053975b2dd1ec4501e2bc96b50bcdb3f8476b48184f76b041b61a1eaf13b25e2` |
+
+## Comparing the displayed calls, 14 December 2026
+
+[Issue 88](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/88) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/27fa9aa982a27df8ff1c384742716f304265221c). In the 91-page article only p. 91 changed at the comparison scale. Read back the new paragraph against the statements and inspected the rendered page. It names the precise hypotheses and keeps the application on paper. The other nine papers retain their verified builds. Ten papers, 146 A4 pages, 323 destinations, 160 pinned paths and 157 line checks passed.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `59b4594a208412940f61736f89d589c13c583aa9cdc8dc0ae6d1cb2d96f5f726` |
+| [PDF](../four/four.pdf) | `dd8515ae2cf2eaf2bb9e7d7226d4617b9ffb223a76022bdf369b546d5186b17b` |
+| [Archive](../papers/tlca-10-sources.zip) | `c81c90026f3c9d51b27790e12e4dbc2c7b53fb7bcdb4173872a535a3ad30491b` |

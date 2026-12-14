@@ -14,6 +14,7 @@ import SparseChecks
 import ReadChecks
 import ReadPositions
 import ListChecks
+import MaskChecks
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -492,3 +493,37 @@ import ListChecks
 #print axioms ParallelInput.Checks.erases
 #print axioms ParallelInput.Checks.eraseWord
 #print axioms ParallelInput.Checks.counter
+#print axioms Reading.Mask.symm
+#print axioms Reading.Mask.name
+#print axioms Reading.Mask.head
+#print axioms Reading.Mask.call
+#print axioms Reading.Mask.step
+#print axioms Reading.Mask.red
+#print axioms Reading.Mask.operand
+#print axioms Reading.Mask.reads
+#print axioms Reading.Mask.visible
+#print axioms Reading.Mask.hidden
+#print axioms Reading.Display.atName
+#print axioms Reading.E_iff
+#print axioms Reading.E.earlier
+#print axioms Reading.along_conv
+#print axioms Reading.Hidden.joined
+#print axioms Reading.Display.along
+#print axioms Reading.Hidden.before
+#print axioms Reading.shift
+#print axioms Reading.tally_le
+#print axioms Reading.tally_mono
+#print axioms Reading.tally_add
+#print axioms Reading.count_step
+#print axioms Reading.count_grow
+#print axioms Reading.tail_step
+#print axioms Reading.tail_good
+#print axioms Reading.bounded
+#print axioms Reading.Display.closed
+#print axioms Reading.MaskChecks.extra
+#print axioms Reading.MaskChecks.survives
+#print axioms Reading.MaskChecks.internal
+#print axioms Reading.MaskChecks.expanded
+#print axioms Reading.MaskChecks.resetWord
+#print axioms Reading.MaskChecks.empty
+#print axioms Reading.MaskChecks.squares
