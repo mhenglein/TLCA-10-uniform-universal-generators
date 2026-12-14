@@ -42,3 +42,13 @@ python3 -B scripts/check.py --experiments
 ```
 
 The [script](../weak/verify-terminal.sh) builds the local dependency closure on one Lean thread at the pinned upstream revision. The [audit](../weak/TerminalAudit.lean) checks 27 roots for C109 and two for C104. The export has exactly the three axioms propext, Classical.choice and Quot.sound. We checked the one extra upstream name beyond the previous inventory, WeakCL.normal_K, proved by cases on a purported step at K in [Syntax.lean](https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators/blob/075d307f1acc50eb6585c66221867a56ddab7cd6/WeakCL/Syntax.lean#L140). [Output](../results/terminal.log) includes the Lean kernel and Nanoda replay. These focused checks leave the existing 794-root audit unchanged. The finite fixtures in [E109](../experiments/records/E109.md) exercise short words and literal paths independently. They do not infer any universal statement from a cutoff.
+
+## Committed verification
+
+Local revision `dae086e0f4e03ffe9a9e52bcd7c7755e4c78b772`, 14 December 2026, arm64 macOS. The earlier complete check was repeated after the two comments were clarified. Two clean procedures were run in sequence with existing installed runtimes.
+
+* **PASS** for `python3 -B scripts/reproduce.py --output <fresh-directory>` from a clean committed checkout. The output directory is outside the checkout being checked. Python 3.12.4 passed 41 tests and all 16 registered experiments. The E109 output matched [the saved log](../results/gates109.log) byte for byte.
+* **PASS** for the separate `./weak/verify-terminal.sh` on the same revision starting without weak/source or weak/build. The script checked out the pinned upstream, compiled with warnings as errors and one Lean thread and exported the transitive dependencies of all 29 roots. Lean 4.36.0 and Nanoda accepted the export, with 3,035 declarations reported by Nanoda. The output matched [the saved log](../results/terminal.log) byte for byte, SHA-256 `94dac6c300215000ae767993ae516978944f629721e51f9c53ab7474dbc3289d`. No holes or project axioms were added.
+* **NOT RUN** for the unrelated optional infrastructure smoke proof (the formal field of the Python receipt), the larger historical audit, and manuscript builds. The check above is the dedicated proof audit. No manuscript was edited.
+
+The next question is the same-input comparison in [C109](../research/claims/C109.md). It remains open.
