@@ -9740,6 +9740,362 @@ The finite equations need positive delays and bounded
 parameter lists with the stated substitutions. An arbitrary
 infinite response tree is not assumed to admit them.
 
+\section{An index for each visit}\label{sec:indexvisits}
+
+Consider a small change to the recursive call in
+\cref{sec:cycles}. Put
+\begin{equation}\label{eq:wrap}
+ L=[r,v,y]\,y\,(r\,r\,(K\,v)),\qquad A=L\,L,\qquad
+ A\,v\,y\steps y\,(A\,(K\,v)).
+\end{equation}
+The parameter is now $K^n v$ after $n$ calls. These are
+pairwise distinct normal forms, so a selection from a
+fixed list of variables no longer describes the update.
+We will use an ordinary stack identifying the vertex.
+At a fixed endpoint one can bound the stack if a call
+is unfinished. When the whole answer has already been
+supplied to a mark, the extra witness will suffice instead.
+
+\begin{definition}\label{def:indexvisits}
+Start with a closed ordinary $A$ and use the actual head
+answers of \cref{def:early}. At every vertex require a
+least extension by $d\ge1$ new variables, with answer on
+the last one. Thus if the term at the vertex is $W$,
+\begin{equation}\label{eq:indexanswer}
+             W\,x_1\cdots x_d\ \to_h^*\
+                         x_d\,W_1\cdots W_l .
+\end{equation}
+The inherited variables are distinct from the $x$'s.
+Continue at each $W_a$ with all earlier variables in scope.
+Count vertices by their paths, even for identical terms.
+The delay $d$ and arity $l$ can vary. Bare answers are
+allowed.
+
+A \emph{short presentation} at this vertex is obtained by
+choosing $0\le k<d$ and an ordinary path
+$W\,x_1\cdots x_k\steps Q$. Replace disjoint variable-headed
+calls in $Q$ by single labels, covering all occurrences
+of variables, inherited or new. A call may be a variable
+alone. Give different occurrences different labels and
+count all atoms and applications of the resulting tree.
+We impose the following finiteness condition:
+\begin{equation}\label{eq:indexfinite}
+ \text{For each $b$, only finitely many vertices admit a
+ short presentation of size at most $b$.}
+\end{equation}
+\end{definition}
+
+\begin{theorem}\label{thm:indexvisits}
+Under \cref{def:indexvisits}, no generator exists against
+a nonempty finite list of closed ordinary competitors dark
+on positive lengths strictly below the root delay. This
+holds for both switch arities and all positive hole counts,
+including open sources and fixed parts and both selector
+implementations of a pair.
+\end{theorem}
+
+\subsection{Two ways to check the hypothesis}
+
+The first uses syntax. Suppose the term at a vertex of
+delay one reaches a normal form in which every variable
+occurrence is bare, never the head of an application.
+Any short presentation reaches the same normal form up
+to renaming or separating its variable leaves. Indeed,
+$k=0$, so confluence takes $Q$ to that normal form.
+Perform the same steps with the marked calls replaced by
+labels, omitting steps inside them. A variable head
+cannot supply a primitive at a crossing. A surviving
+marked call must be bare, since it cannot lose any of
+its own arguments. Thus the abbreviated reduction ends
+in the asserted normal form. In particular, if infinitely
+many such vertices have pairwise different normal forms
+even on forgetting variable names, a single presentation
+up to renaming fits at most one of them, by confluence.
+
+\begin{example}\label{ex:wrap}
+For \cref{eq:wrap} the root has delay two. Its only child
+and all subsequent vertices have delay one. The $n$th
+vertex after the root, $n\ge1$, has a term reaching
+$A\,(K^n v)$. Indeed the displayed path gives the first
+such assertion by head factorization and proves the next
+one in just the same way after appending a fresh input.
+The last fresh variable is essential at each answer by
+persistence of any earlier variable head. With $p=K^n v$,
+the last bracket of $A\,p$ gives
+\[
+        S\,I\,\bigl(S\,(S\,(K\,L)\,(K\,L))\,
+                          (S\,(K\,K)\,(K\,p))\bigr).
+\]
+This is normal: an unoptimized abstraction is built from
+partial $S$ and $K$ and the atom $I$ here. The sole variable
+is bare. The normal forms have different sizes. Finitely
+many trees of bounded size up to renaming now give
+\cref{eq:indexfinite}. Hence generation against $K\,\Omega$
+fails. The root alone does not affect finiteness.
+
+These terms also show why the example is outside
+\cref{def:equations}. That definition would give each
+actual operand a reduct from a finite list of terms up to
+replacement of parameters by variables, by
+\cref{lem:cyclesraw}. Up to renaming there are only finitely
+many such instances, even allowing identifications. They
+cannot have these infinitely many different normal forms.
+Removing the $K$ in the update reverses the comparison:
+all the later vertices can reach $A\,v$ for that modified
+$A$, violating \cref{eq:indexfinite}, while
+\cref{thm:cycles} applies.
+\end{example}
+
+The second check uses only delays and ordered branching.
+Two equal short presentations up to renaming force the
+same ordered trees of delays below their answers. To see
+this, extend each presentation by fresh variables. Expanding
+a label to a variable call preserves and reflects every
+head step up to a variable head. At the first answer this
+head must be the last new variable, so it is outside the
+labels. The remaining delays agree, and so do the arity
+and the abbreviated head operands. On expansion each such
+operand is a reduct of the corresponding actual child by
+head factorization. Passing to a reduct preserves the least
+extension, the variable head and its arity by confluence,
+and gives corresponding argument reducts. Thus the same
+argument repeats at each child. Equivalently, induct on
+the finite depth to which the two trees are compared.
+The original delays at the presentations themselves may
+differ, since the two initial values of $k$ can differ.
+
+\begin{corollary}\label{cor:aperiodic}
+If every vertex in \cref{eq:indexanswer} has exactly one
+child and the delay sequence is not ultimately periodic,
+then \cref{eq:indexfinite} holds.
+\end{corollary}
+\begin{proof}
+An infinite set of vertices with bounded short presentations
+would repeat a presentation. The two sequences starting
+immediately after those vertices coincide by the preceding
+argument, giving a period equal to the distance between them.
+\end{proof}
+
+\subsection{Computing the next stage}
+
+Number finite paths injectively by natural numbers with
+computable coding and decoding. Use the unary stacks $N_n$
+of \cref{sec:treetests}. Different lengths are distinguished
+by pops, so they are pairwise inconvertible. From the index
+$n$ of a vertex one can compute its delay, its arity and
+the indices $n_1,\ldots,n_l$ of its children. Follow the path
+from $A$ using actual head reduction. Each extension can
+be found by dovetailing head computations on increasing
+numbers of distinct fresh variables until one answers on
+the last new one. This certifies minimality, since an
+earlier variable answer would persist. On a valid path all
+these searches terminate.
+
+Keep the history $h=R\,V_1\cdots V_j$ of
+\cref{sec:cycles} separately. We need a fixed closed
+ordinary program $P$ satisfying
+\begin{equation}\label{eq:indeximage}
+ P\,N_n\,h\cdot\vec u\steps
+    u_d\,(P\,N_{n_1}\,(h\cdot\vec u))\cdots
+          (P\,N_{n_l}\,(h\cdot\vec u))
+\end{equation}
+for $\vec u=(u_1,\ldots,u_d)$. At $k<d$ it must reach
+a fixed expression, depending on $n,k$, on the single
+argument $h\,u_1\cdots u_k$. For $l=0$ require
+$P\,N_n\,h\steps K^{d-1}I$ literally.
+
+For each $n$ form the stages $E_n(r)$ in the construction
+of \cref{eq:cycleimage}, replacing each recursive selector
+$c_{j_a}$ by the actual stack $N_{n_a}$. In particular the
+recursive program in the last stage is $r\,r$. The required
+output syntax $[r]E_n(r)$ is a computable closed ordinary
+term on valid indices. There is a closed $D$ with
+$D\,N_n\steps [r]E_n(r)$. For detail, compute an index of
+this literal tree in the finite levels of \cref{sec:carriers}.
+Use the unary input and output stack construction of
+\cref{sec:iter}, returning the entry at that index. Replace
+the data letter $Z$ in the enumeration by $I$ throughout.
+The walk uses only ordinary rules, and the required entry
+itself has no $Z$. This uses a partial computation only on
+indices where its output has just been specified.
+
+Put $g=[r,s]\,D\,s\,r$ and $P=g\,g$. Then
+$P\,N_n\steps D\,N_n\,g\steps E_n(g)$. Bracket substitution
+leaves the recursive occurrences $g\,g$ untouched. This
+proves all the required literal paths without any fixed
+upper bound on $d$ or $l$.
+
+For instance the chain in \cref{cor:aperiodic} can have
+any computable sequence $d_n\ge1$ of delays. Use $n$
+for depth and the same dispatcher construction with
+\[
+         E_n(r)=[x_1,\ldots,x_{d_n}]\,
+                             x_{d_n}\,(r\,r\,N_{n+1}).
+\]
+Starting at $g\,g\,N_0$, each raw child reaches
+$g\,g\,N_{n+1}$ at the next depth by head factorization.
+The last variable is necessary by persistence. In particular
+$d_n=n+2$ gives an example against $K\,\Omega$ which
+has no finite list of possible delays.
+
+\subsection{Where the index is bounded}
+
+\begin{proof}[Proof of \cref{thm:indexvisits}]
+Use the frames of \cref{sec:cycles} with the left path
+\[
+                   P'\steps P\,N_n\,h\,u_1\cdots u_k
+\]
+and the actual symbolic path from $W\,x_1\cdots x_k$.
+At the switch use the root index and $h=R$. Give the
+competitors this same image. Use \cref{eq:indeximage}
+for the second witness, through the prefix already received
+at the selected mark. Construction, stability and opening
+are unchanged. More precisely, the proof of
+\cref{lem:cycroot} uses just the current threshold, the
+singleton at a new last input and the literal stage paths.
+The new argument derivations at an enlargement use the
+actual children $W_a$ with positive delay at length zero.
+Induction on the given finite derivation never calls
+itself on those new derivations. No equation reducing a
+child to a fixed state is needed for this step.
+
+Fix a concrete tree $t$. We prove that all its left sides
+reach a finite set of terms, by induction on $t$. The
+structural cases follow at once. Competitors use the
+root index and a short stage with the reset exit.
+In a responding frame abbreviate the disjoint marked
+calls of $Q$ by separate labels, obtaining $q$. Since
+each filling has size at least one, $|q|\le |t|$.
+\begin{enumerate}
+\item At $k<d$ this is a short presentation. Only finitely
+many $n$ are possible by \cref{eq:indexfinite}, hence also
+only finitely many $k$. Use the corresponding short stages
+and the exit $h\,u_1\cdots u_k\steps R$.
+\item At $k=d$ let the selected mark contain $a$ of the
+$l$ arguments. Its second witness ends on a proper subtree
+since the symbolic head is primitive. This gives an exit
+for the prefix by induction. If $a=l$, this already
+suffices by \cref{eq:indeximage}, regardless of $n$.
+\item If $a<l$, the deterministic head answer of $q$
+has the selected label at its head followed by $l-a$
+arguments. There are only finitely many such answers up
+to renaming, since $q$ ranges over a finite set up to
+renaming. Expanding the labels in the first trailing
+argument gives a reduct of $W_{a+1}$ by head factorization.
+Hence that argument presents this child at length zero:
+use the expanded calls as the disjoint marks, separating
+copies of a label if necessary. Its size is bounded.
+By \cref{eq:indexfinite} only finitely many such children
+are possible. Each has one parent, so again the possible
+$n$ form a finite set. All remaining children therefore
+range over a finite set as well. They start at length zero
+and have short exits by the reset. Combine with the prefix.
+\end{enumerate}
+This proves the fixed-tree assertion. The proof uses no
+bound on the sizes of head answers in terms of an arbitrary
+program. It takes a maximum over a finite set of terminating
+runs encountered here.
+
+Descend to the marker $K\,I\,(K^j I)$ as in
+\cref{sec:cycles}. Before opening a frame, expose its
+literal left application with a reflexive path. The
+separate collapse of the marker to $I$ gives that
+application a uniform exit. Its source is bounded by
+forward reduction. Thus \cref{lem:budgetcompare} bounds
+the source of $N_n$, even in the case $a=l$. Since the
+stacks are pairwise inconvertible and ordinary conversion
+is reflected, a finite source pool allows only finitely
+many $n$. This time the bound applies to the original
+uncollapsed derivation. In particular $W$, its list of
+earlier variables and $k$ now have bounded size. As before,
+bound every saved input by applying \cref{lem:budgetcompare}
+to the exposed application and then to $h$ with exit $R$.
+The opening is a bounded expression on bounded inputs.
+There is no need to reverse a path from $W$ to a finite
+state.
+
+Structural descent uses the two child exits. On the two
+chains any marked earlier variable would answer before
+the last new one. Hence the bare stage recovers the exact
+remaining number of links, as in \cref{thm:cycles}.
+The marker would give bounded sources for all $K^j I$,
+a contradiction. The same inclusion and selector transfers
+finish the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:indexdegree}
+Against fixed $K^m\Omega$, promise the hypothesis of
+\cref{thm:indexvisits} with root delay greater than $m$,
+wholly nonresponding $A$, or a successful reading as in
+\cref{cor:treehalt}. Generation holds precisely in the
+last case. The promise has the halting degree for both
+arities and each positive hole count, for the literal
+and selector versions.
+\end{corollary}
+\begin{proof}
+The first two cases are excluded by \cref{thm:indexvisits}
+and \cref{thm:tworeturn}. A read suffices by
+\cref{thm:applied}. Enumerate readings and use $A=T_e$ for
+hardness, as in \cref{cor:cycledegree}. We do not decide
+the finiteness hypothesis on arbitrary programs.
+\end{proof}
+
+\begin{theorem}\label{thm:constantshape}
+Fix $m\ge1$ and the competitor $K^m\Omega$. The halting
+degree already holds with the following promise on $A$.
+Keep taking raw arguments even after a private head.
+There is one infinite chain. At depth $n\ge0$ the least
+extension has length $d_n=m+1+n$, and the answer has
+exactly one argument. The root answers on the last new
+input. Thereafter the head is either the last new input or
+the very first input of the root. Generation is equivalent
+to some occurrence of the latter head. Both arities, the
+literal and selector versions and all positive hole counts
+are covered.
+\end{theorem}
+\begin{proof}
+If all heads are last, \cref{cor:aperiodic} applies
+because the delays strictly increase. This excludes generation
+by \cref{thm:indexvisits}. Otherwise use $K\,w$ for the
+first input, $I$ for every other input through the first
+private answer and a fresh $w$. Each public $I$ selects
+its sole operand. The private answer now gives $w$ and
+the competitor erases the private list, as required in
+\cref{thm:applied}. Search for the private answer to obtain
+a computably enumerable positive extension.
+
+For hardness let $e$ be a machine index. For $n\ge1$
+use the dispatcher above with
+\begin{align*}
+ E_n(r)&=[v,x_1,\ldots,x_{d_n}]\,
+                      a_n\,(r\,r\,N_{n+1}\,v),\\
+ a_n&=
+ \begin{cases}
+ v&\text{if $e$ has halted within $n$ steps},\\
+ x_{d_n}&\text{otherwise}.
+ \end{cases}
+\end{align*}
+This is a bounded test, so $g\,g\,N_n\steps E_n(g)$
+for every $n\ge1$. Put
+\[
+       A_e=[v_1,\ldots,v_m,y]\,y\,(g\,g\,N_1\,v_1).
+\]
+At depth $n\ge1$ the raw argument reaches
+$g\,g\,N_n\,v_1$ by induction using head factorization.
+Indeed the displayed path for the preceding answer has
+the very same variable head with just this one argument.
+The last fresh input is necessary at the root by
+persistence. At every later shorter extension the term can
+reach an unsaturated $S$ with two operands: the innermost
+body is an application and unoptimized abstraction keeps
+an application at the root of every remaining bracket.
+Such a head precludes any variable answer by confluence,
+including when $a_n=v$. Thus the entire prescribed chain
+is present in both cases. A private answer occurs exactly
+on halting. This also gives an ordinary many-one completeness
+result for the set of successful machine descriptions.
+\end{proof}
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -10172,6 +10528,9 @@ operands. The passage from disjoint rounds to single steps,
 the application to costs in \cref{lem:cyclesraw}, the
 projections of the switches, the exit bounds and the
 degree results in \cref{sec:early,sec:cycles} are on paper.
+The argument of \cref{sec:indexvisits}, including the
+stack computation and the finiteness tests, is also an
+ordinary proof.
 
 The counterexample
 to necessity of \cref{eq:applied} rules out
