@@ -7892,7 +7892,37 @@ checked 6,013 declarations with the same three axioms.
 The construction of the displays, the passage to open
 prefixes, the substitution and change arguments, and the
 equivalence and degree in \cref{sec:block} are on paper.
-The classification in that section requires the paired program. The counterexample
+The classification in that section requires the paired program.
+
+\paragraph{Two returning alternatives.}
+For \cref{lem:finitebase} the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0aa3700a328851a0a2f8fc345ae2f5cbc6c0c3b4/weak/DirectedTable.lean\#L31-L66}{finite table}
+assumes specified small ancestors and representatives of
+all successive prefixes. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0aa3700a328851a0a2f8fc345ae2f5cbc6c0c3b4/weak/Directed.lean\#L8-L12}{position maps}
+in \cref{lem:cutoffcompare} need preserve order only above
+the given budget, with exact matching above a possibly
+larger cutoff. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0aa3700a328851a0a2f8fc345ae2f5cbc6c0c3b4/weak/Directed.lean\#L30-L73}{order proof}
+includes splitting an exact match at any intermediate word.
+Given the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0aa3700a328851a0a2f8fc345ae2f5cbc6c0c3b4/weak/DirectedPath.lean\#L21-L29}{local estimate},
+the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0aa3700a328851a0a2f8fc345ae2f5cbc6c0c3b4/weak/DirectedPath.lean\#L97-L102}{uniform bound}
+applies to every point on a path between members of a fixed
+finite pool. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0aa3700a328851a0a2f8fc345ae2f5cbc6c0c3b4/weak/DirectedChecks.lean\#L9-L61}{controls}
+include arbitrarily many insertions and a strict shift
+without eventual matching.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0aa3700a328851a0a2f8fc345ae2f5cbc6c0c3b4/weak/FourAudit.lean\#L532-L551}{20 additional roots}
+bring the count to 745. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d2e399255dd0f9dd1b80d63cdadba681150b3716/results/directed.log}{replay}
+checked 6,115 declarations with the same three axioms.
+The term languages, the proof of the local estimate, the
+finite prefix classes at a stop and the switch obstruction
+in \cref{thm:tworeturn} are on paper.
+
+The counterexample
 to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
