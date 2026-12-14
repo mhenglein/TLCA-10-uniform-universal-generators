@@ -15,28 +15,28 @@
 \maketitle
 
 \begin{abstract}
-We study two extensions of weak SKI with one switch, chosen either
-before or after it receives an argument. With either convention, all
-positive hole counts agree. Direct generation and a weaker finite
-test for erasure are both $\Sigma^0_1$-complete. We give a common
-example that generates in context while failing both tests.
-Even there generation is at least as hard as halting.
-The nullary problem has the combined Turing degree of the unary one
-and three fixed-letter problems. One idle competitor gives a common
-halting reduction for all three. A new sufficient test lets a stopping
-branch keep the variable if it supplies an argument to it. This test
-is also $\Sigma^0_1$-complete. For a fixed letter against a branch
-with no idle reduct on one fresh argument, the test is exact.
-The test can fail even against a responding program. We retain
-its entire call and use a second slot for the output. We give
-a necessary condition on prefixes without responses and prove
-halting hardness even when that condition holds.
-With one reset and simultaneous filtered updates, generation
-is equivalent to a directed cycle. With a live call and a separate
-filtered slot we give an exact readability test. A finite bound
-on hits makes ordinary recurrence $\Sigma^0_1$-complete, hence
-also the families with filters chosen by the current iterate.
-The full problems are $\Sigma^0_1$-hard and in $\Sigma^0_3$.
+We add one switch to weak SKI, choosing before or after
+it receives an argument. For each convention all positive
+hole counts agree.
+Both problems are $\Sigma^0_1$-hard and in $\Sigma^0_3$.
+Direct generation and a weaker erasure test are
+$\Sigma^0_1$-complete. Generation is still halting-hard when
+both tests fail. One closed source works in both conventions
+on a common counterexample to necessity of erasure.
+The nullary degree is the Turing join of the unary degree and three fixed-letter degrees, with one
+idle competitor giving hardness for all three. Allowing
+applied variables to survive gives a $\Sigma^0_1$-complete
+sufficient test, exact against a fixed letter if the competitor
+has no idle reduct on a fresh input. It can fail when a
+live call survives beside a separate output. Without responses
+we obtain a necessary prefix condition and halting hardness
+under it. For simultaneous filtered updates with a reset we
+prove a cycle criterion, and beside a live call a readability
+criterion. A finite bound makes ordinary recurrence and the
+associated clock families $\Sigma^0_1$-complete. For returning
+programs, finite tree tests on symbolic reducts give regular
+word languages. Infinitude is $\Sigma^0_1$-complete with return
+and $\Pi^0_2$-complete without that requirement.
 \end{abstract}
 
 \section{The two switches}\label{sec:switch}\label{orig:1}
@@ -4462,7 +4462,8 @@ where $q$ is the number of states and $\ell(u)$ counts
 primitive and blank leaves with multiplicity.
 \end{lemma}
 \begin{proof}
-For a single blank, $X$ reaches a variable-headed tree.
+For a single blank, $X$ reaches a tree headed by an inert
+letter, equivalently a variable.
 No reduct of $X$ is an idle partial primitive. Otherwise its
 persistent primitive head would contradict confluence with
 the variable head. Thus a copy of $X$ can never supply a
