@@ -6321,8 +6321,10 @@ closed tuples the result reduces to $v$. With them all set
 to $F$ it reduces to the corresponding instance of $t$
 with the same additional arguments, a closed term independent
 of $v$. Indeed ordinary paths survive substitution for the
-undistinguished variables. This gives the forbidden block.
-If no parameter remains, add an unused one.
+undistinguished variables. If a parameter remains we have
+a forbidden block. Otherwise one ordinary term would
+reduce both to the variable $v$ and to a closed term,
+impossible by confluence.
 \end{proof}
 
 \begin{lemma}\label{lem:goodcuts}
