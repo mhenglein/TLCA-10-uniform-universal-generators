@@ -6590,15 +6590,44 @@ Use the shapes of \cref{thm:manyinputs} with changes
 from $R$ to $P_F$. An entry is the whole application
 $P_F\,y\cdot w$ after such a change, or the starting
 application. Allow also $P_F$ with no operands.
-Write $k=|w|$. At each nonempty entry require
+Write $k=|w|$.
+
+\begin{lemma}\label{lem:directsecond}
+For every finite set of ordinary exits $L$ there is
+a finite set $L'$ such that
+\[
+   P_F\,y\cdot w\steps t\in L
+      \quad\Longrightarrow\quad
+   y\cdot F^{|w|}\steps e\quad\text{for some }e\in L'.
+\]
+There is no condition on the inputs or on retention by $F$.
+\end{lemma}
+\begin{proof}
+Colour $y$ and the occurrences of the parameter $F$ black.
+The white calculation of \cref{eq:bothLists} followed by
+expansion of the last abstraction places the black term
+$y\cdot F^{|w|}$ at the fixed address under the partial
+heads $S,S,K$ in the proof of \cref{prop:twoSource}.
+By \cref{lem:clock} each coloured $t$ reduces by white
+steps to a reduct of this display. The address persists
+and contains a black reduct of the indicated term.
+Any two such white results from one coloured $t$ join
+by white steps. These cannot change the black subtree,
+so that subtree is unique. Forget the colours and take
+one such subtree per attainable colouring of a member
+of $L$. This is the required finite set.
+\end{proof}
+
+At each nonempty entry require
 \begin{equation}\label{eq:secondexit}
                  y\cdot F^k\steps e
 \end{equation}
 with $e$ in a fixed finite list. An entire successful
 shape has these exits. Indeed the suffix from each entry
 has a direct exit in a finite list by \cref{thm:manyinputs}.
-Use the first, purely coloured, part of the proof of
-\cref{prop:twoSource}, which uses no retention hypothesis.
+At a change the unchanged $R$ consumes all its operands,
+at the marker use $K$, and at each split reassemble the
+fixed sibling. Now apply \cref{lem:directsecond}.
 
 A prefix with $h$ changes consists of the intervening splits
 and their fixed sibling tests, ending immediately upon the
@@ -6622,20 +6651,38 @@ Induct on $h$, with arbitrary initial budget and fixed data.
 For $h=0$ the source bound gives finitely many classes for
 $y$, so \cref{cor:goodwidth} applies.
 
-For the induction step keep the first operand of the
-initial entry fixed and represent the remaining initial
-operands by distinct slots, called old slots, with their
-actual values as assignment. For an empty initial entry
-there are no old slots. We construct a symbolic execution
-through the $h$ changes, fixing boundedly many old slots.
-Every earlier split, sibling and second exit already tested
-must work under \emph{all} remaining assignments. Each
-operand passed on has a bound at every fixed level on the
-old slots, separately and uniformly. At the assignment
-its value may still need ordinary reductions to reach the
-original operand. Those reductions can always be prepended
-to the next computation. Initially these conditions hold
-with single slots as operands.
+\paragraph{Inner induction on the prefix already processed.}
+Write the initial application as $P_F\cdot a$.
+Keep the first operand, if present, fixed. Give every
+other position of $a$ a distinct \emph{old slot} with
+its actual value as assignment. Only positions of $a$
+will ever be counted as exceptions in \cref{lem:sparse}.
+
+For $i=0,\ldots,h$ construct the prefix through $i$
+changes with a bounded set of these slots fixed to their
+actual values. Keep a list of symbolic operands at the
+current entry with the following properties.
+\begin{enumerate}
+\item For every common assignment of all remaining old
+slots, the earlier splits, changes, sibling tests and
+earlier second exits hold, ending at exactly this list
+under that assignment. The lengths and arities in the
+chosen test are unchanged.
+\item Under the actual assignment the symbolic operands
+reduce separately to the original operands at this entry.
+\item For each fixed level the symbolic operands have
+uniform bounds on the old slots. This is a bound for
+each operand, independent of the length of the list.
+\end{enumerate}
+At $i=0$ the slots themselves and the fixed first operand
+give these assertions. At every step, a further fixing
+means one simultaneous substitution in this whole prefix.
+It restricts the universal quantifier in the first assertion,
+preserves the second and preserves bounds by part~1 after
+\cref{lem:paidwidth}. No disjointness of the sets of
+old slots used at different stages is assumed.
+
+\paragraph{The two kinds of names.}
 
 Consider an entry after $i$ changes, $0\le i\le h$, with
 symbolic operands $Y,U_1,\ldots,U_k$. First preserve
@@ -6648,36 +6695,65 @@ $k$. Now consider
 \]
 This has bounds on the old slots by the same assertion.
 We claim it has bounds also on the fresh $z_i$.
-At the initial entry this follows from the base case.
+At $i=0$ this follows from the base case. This is the
+\emph{only} use of \cref{cor:goodwidth}. In particular,
+we assume no finite set of conversion classes for later
+symbolic operands $Y$.
 
-At a later entry, choose any observation at level $p$ in
-$T$ with a set of fresh names freely readable together.
+Suppose $1\le i\le h$. Choose any observation at level $p$
+in $T$ with a set of fresh names freely readable together.
 Apply \cref{lem:paidwidth} to the old slots with their
-identity fillings. Keep just the indicated bounded number
-of old names inert and set all other still free old slots
-to $R$. The kept names can be renamed to one fixed
-variable, disjoint from the new names, by identifying
-clear heads. Equivalently, use one bounded stock of
-variables, chosen before the fresh $z_i$. Their source
-budgets are bounded. All earlier tests and the latest
-second exit hold by the symbolic execution. In the
-original list there are now only boundedly many exceptions
-to $R$, counting the initial first operand too.
+identity fillings. Retain the indicated bounded number
+of old names as distinct inert variables and set all other
+still free old slots to $R$. Use the same assignment
+$\rho$ throughout the prefix. The retained variables can
+use a fixed finite stock, choosing the $z_j$ and all fresh
+appends outside it. Indeed rename the retained heads
+injectively into that stock. Even coincidence with an
+unrelated clear name in a fixed value preserves these
+paths, since no step tests variable equality. We have
+bounded source budgets for this stock. By construction
+the chosen fresh readings still hold for
+$P_F\,Y\rho\,z_1\cdots z_k$. The actual prefix under
+$\rho$ uses the operands $U_j\rho$ and still has all
+its earlier tests and the new second exit.
 
-The first change is present since $i>0$. Stop there
-\emph{before} replacing $R$. Its application reduces to
-$R$ and the intervening fixed siblings reassemble to a
-literal exit of the whole initial application in a fixed
-finite list. Hence \cref{lem:sparse} bounds its source.
-The simultaneous estimate at that change now bounds
-the sources of \emph{all} passed operands, as in
-\cref{thm:manyinputs}. Start with those operands and
-drop the first change. This leaves a permitted prefix
-with $i-1<h$ changes, including the exit for the latest
-specialized $Y$. Apply the induction hypothesis. It
-bounds the number of fresh names in the chosen observation,
-since they are still readable there. This proves the claim.
-The sparse assignment was used only for this comparison.
+\paragraph{Which list is sparse?}
+Denote the specialized \emph{initial} list by $a^\rho$
+and the list passed at the \emph{first change} by $b$.
+There are boundedly many exceptions to $R$ in $a^\rho$,
+counting its first operand, earlier fixings and retained
+variables. These operands have bounded sources. The
+entries of $b$ may be arbitrary derived terms.
+
+Stop immediately before replacing the first $R$. The
+earlier splits and fixed sibling tests give
+\[
+ P_F\cdot a^\rho \steps C[R\cdot b]\steps C[R]
+\]
+for the fixed context $C$ of this initial segment.
+Here $R\cdot b\steps R$ consumes the \emph{whole} list.
+Apply \cref{lem:sparse} to $P_F\cdot a^\rho$ with
+empty continuation and this literal exit. Hence the
+initial application has bounded source. Apply the
+simultaneous estimate at $R\cdot b$ with its exit $R$
+and the fixed siblings in $C$, exactly as in
+\cref{thm:manyinputs}. It gives a common source budget
+for all operands of $b$. We never require $b$ to be sparse.
+
+Start now at $P_F\cdot b$. The prefix under $\rho$
+from this point to the current entry has $i-1<h$
+changes. Every required second exit holds, including
+that of $Y\rho$ at length $k$. If $i=1$, $Y\rho$ is
+itself the first operand of $b$. In general apply the
+outer induction hypothesis to this shorter prefix.
+It bounds the readings on the new formal list $z_1,\ldots,z_k$
+after $Y\rho$. The bound depends only on the fixed data,
+$p$ and the new initial budget, so bounds our chosen
+observation. This proves the claim for $T$.
+
+\paragraph{Restoring the symbolic operands.}
+Discard the comparison assignment $\rho$.
 
 Thus $T$ has bounds on the combined set of names. In
 the original symbolic execution substitute $U_j$ for
@@ -6692,8 +6768,11 @@ the first operand to the actual $y$ cannot increase this
 bound, since the reduction can precede any observation.
 This gives the asserted conclusion.
 
-It remains to justify the symbolic execution from one
-entry to the next. Group the splits as in the proof of
+\paragraph{The step from $i$ to $i+1$.}
+For $i<h$ prepend the separate reductions from the
+second assertion to the test starting at the actual
+entry. The bounds just obtained for the full symbolic
+entry let us make this test uniform. Group the splits as in the proof of
 \cref{thm:jointneed}. At a bounded spine expose the
 head, using part~2 above, and test the fixed siblings
 by part~3. The selected piece is one argument or a
@@ -6710,8 +6789,14 @@ their separate reductions. Each has the required bounds
 by part~2. No union of $l$ fixing sets is taken. All
 groups together require only boundedly many fixings,
 since their number and the literal tests are fixed.
-Taking unions preserves the earlier universal assertions.
-This constructs the next entry and completes the induction.
+Take the union of the fixings for all the exposed heads
+and the boundedly many tested pieces. Every assignment
+outside the union now reproduces those heads and tests,
+with the same untested symbolic operands carried forward.
+At the actual assignment their postponed reductions are
+available separately. Part~1 preserves their individual
+bounds under the union of fixings. This proves the three
+assertions at $i+1$, completing both inductions.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:block}]
