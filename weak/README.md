@@ -22,7 +22,7 @@ The [inventory](weakcl.txt) names all WeakCL names in the six-root export, inclu
 
 ## Literal recurrence on reset inputs
 
-[ClockColors](ClockColors.lean#L146-L199) commutes colored reductions. [ClockBox](ClockBox.lean#L65-L106) proves that a fixed protected position yields a unique output. [ClockResult](ClockResult.lean#L108-L157) relates repeated literal reducts to a finite list of outputs at unboundedly many input lengths. The parameters can be open. [Controls](ClockResult.lean#L159-L207) include a closed expanding chain. The [paper](../four/four.pdf#page=44) gives the rest of the switch reduction. [Proof scope](../research/claims/C071.md) · [Latest clean replay](../results/clock.log). Lean and Nanoda checked 5,427 declarations. The audit covers 551 roots, 191 upstream names and three axioms. Earlier counts are historical.
+[ClockColors](ClockColors.lean#L146-L199) commutes colored reductions. [ClockBox](ClockBox.lean#L65-L106) proves that a fixed protected position yields a unique output. [ClockResult](ClockResult.lean#L108-L157) relates repeated literal reducts to a finite list of outputs at unboundedly many input lengths. The parameters can be open. [Controls](ClockResult.lean#L159-L207) include a closed expanding chain. The [paper](../four/four.pdf#page=44) gives the rest of the switch reduction. [Proof scope](../research/claims/C071.md) · [Clock replay](../results/clock.log). Lean and Nanoda checked 5,427 declarations. The audit covers 551 roots, 191 upstream names and three axioms. These counts precede the finite certificate.
 
 ## Simultaneous bounds on all prefixes and arguments
 
@@ -138,3 +138,5 @@ For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../resea
 ## Saving the competing call
 
 [SavedImage](SavedImage.lean) proves an obstruction to the applied-variable test via a second derivation for each blocked call. [SavedStore](SavedStore.lean) verifies its protected slot. [SavedWalk](SavedWalk.lean) checks generation and a common initializer for all three letters. [SavedResult](SavedResult.lean) extends the separation to every responding program and checks both machine equivalences. See [C066](../research/claims/C066.md) for the exact scope. The [clean audit](../results/saved.log) adds 41 roots, bringing the total to 474, with 191 upstream names and the same three axioms. Both kernels accepted 5,209 declarations.
+
+[Pending](Pending.lean#L159-L172) and [Profiles](Profiles.lean#L108-L124) transfer the same literal observation between two ordinary terms. [Period](Period.lean#L76-L127) proves periodicity after enough hits and gives a finite certificate for recurrence. The exit table is noncomputable. The threshold and the paths in a certificate require no table. [Scope](../research/claims/C076.md) · [Latest clean replay](../results/period.log). Lean and Nanoda checked 5,548 declarations, with 572 audited roots, 191 upstream names and the same three axioms.
