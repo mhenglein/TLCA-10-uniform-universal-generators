@@ -321,3 +321,24 @@
 'Clock.negative' depends on axioms: [propext, Quot.sound]
 'Clock.chain' depends on axioms: [propext]
 'Clock.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.project' does not depend on any axioms
+'Observation.Around.comp' does not depend on any axioms
+'Observation.Around.red' does not depend on any axioms
+'Observation.Le.refl' does not depend on any axioms
+'Observation.Le.trans' does not depend on any axioms
+'Observation.Le.back' does not depend on any axioms
+'Observation.Le.map' does not depend on any axioms
+'Observation.Le.app' does not depend on any axioms
+'Observation.replace' does not depend on any axioms
+'Observation.listed' depends on axioms: [propext, Quot.sound]
+'Observation.exits_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.profile_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.finiteCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.three' depends on axioms: [propext]
+'Observation.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.delayed' does not depend on any axioms

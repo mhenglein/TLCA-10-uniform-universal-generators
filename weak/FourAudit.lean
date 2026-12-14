@@ -9,6 +9,7 @@ import Register
 import Filtered
 import SavedResult
 import ClockResult
+import Period
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -341,3 +342,26 @@ import ClockResult
 #print axioms Clock.negative
 #print axioms Clock.chain
 #print axioms Clock.control
+
+-- Contextual tests and the finite certificate for ordinary recurrence.
+#print axioms Observation.project
+#print axioms Observation.Around.comp
+#print axioms Observation.Around.red
+#print axioms Observation.Le.refl
+#print axioms Observation.Le.trans
+#print axioms Observation.Le.back
+#print axioms Observation.Le.map
+#print axioms Observation.Le.app
+#print axioms Observation.replace
+#print axioms Observation.listed
+#print axioms Observation.exits_imp
+#print axioms Observation.profile_size
+#print axioms Observation.transfer
+#print axioms Observation.agree
+#print axioms Observation.collision
+#print axioms Observation.periodic
+#print axioms Observation.threshold
+#print axioms Observation.finiteCertificate
+#print axioms Observation.three
+#print axioms Observation.expanding
+#print axioms Observation.delayed
