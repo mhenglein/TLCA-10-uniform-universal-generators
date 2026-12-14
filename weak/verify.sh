@@ -21,7 +21,7 @@ for m in Budget Events SharedExecution Project Detour Lift Controls BoundsExt Fa
     Choice Inert InertTable Gate Machine MachineRun MachineChecks UnaryChoice \
     ChoiceGround ChoiceGroundProfile ChoiceGroundAction ChoiceGroundChecks ChoiceAudit \
     Row RowPrint RowStage RowGuard RowCost RowTable RowResult RowChecks RowFixed DegreeBound DegreeAudit \
-    SharpStop SharpMachine Sharp Splice SpliceStrict PlugOnce Mixed Pack Shadow HeadChoice Delay Alphabet CarrierStream Carrier Silent Register Filtered SavedImage SavedStore SavedWalk SavedResult ClockColors ClockBox ClockResult Pending Profiles Period \
+    SharpStop SharpMachine Sharp Splice SpliceStrict PlugOnce Mixed Pack Shadow HeadChoice Delay SharedExecutionSwitch Alphabet CarrierStream Carrier Silent Register Filtered SavedImage SavedStore SavedWalk SavedResult ClockColors ClockBox ClockResult Pending Profiles Period \
     SparseReset SparseOrbit SparseWord SparseChecks ReadPath ReadCover ReadCut ReadChecks ReadFresh ReadPositions \
     ListRetention ListLift ListClasses ListPrefix ListDisplay ListRecover ListChecks \
     Mask MaskShift MaskCount MaskChecks Directed DirectedPath DirectedChecks DirectedTable \

@@ -104,7 +104,8 @@ theorem travel (s : Safe f b L) (p : Star (Skip b) (run x n) z) :
 
 theorem alignment (m : Move b x y) :
     ∃ p, SharedExecution.Alignment (Skip b) (Sync b) (run x) (run y) p :=
-  SharedExecution.align (run x) (run y) (fun e => jump e.head) expose (fun e => next e) m
+  SharedExecution.align (run x) (run y) (fun e => jump e.head)
+    (fun e => expose e) (fun e => next e) m
 
 /-- Between successive aligned positions every skipped label is small. -/
 theorem alignAll (s : Safe f b L) (m : Move b x y) (k : Nat) :

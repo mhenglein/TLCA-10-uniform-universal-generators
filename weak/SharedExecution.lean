@@ -31,7 +31,7 @@ structure Alignment (skip sync : α → α → Prop) (a b : Nat → α) (p : Nat
 /-- Start by exposing a move. After each aligned pair restart one tick
     later on both sides, so even zero-valued positions stay in order. -/
 theorem align (a b : Nat → α) (jump : ∀ {i t}, skip (a i) t → a (i+1) = t)
-    (expose : ∀ {u v}, move u v → ∃ t, Star skip u t ∧ sync t v)
+    (expose : ∀ {i j}, move (a i) (b j) → ∃ t, Star skip (a i) t ∧ sync t (b j))
     (next : ∀ {i j}, sync (a i) (b j) → move (a (i+1)) (b (j+1)))
     (m : move (a 0) (b 0)) : ∃ p, Alignment skip sync a b p := by
   let OK (n i j : Nat) := i ≤ j ∧ sync (a j) (b n) ∧
@@ -54,12 +54,10 @@ theorem align (a b : Nat → α) (jump : ∀ {i t}, skip (a i) t → a (i+1) = t
   have strict (i) : p i < p (i+1) := (step i (all i)).1
   refine ⟨p, all, ?_, ?_⟩
   · intro i j h
-    induction j with
-    | zero => exact (Nat.not_lt_zero _ h).elim
-    | succ j ih =>
-      rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with rfl|e
-      · exact strict _
-      · exact Nat.lt_trans (ih e) (strict _)
+    change i+1 ≤ j at h
+    induction h with
+    | refl => exact strict _
+    | step _ ih => exact Nat.lt_trans ih (strict _)
   intro j keep
   have cover (i) (le : j ≤ p i) : ∃ n, p n = j := by
     induction i with
