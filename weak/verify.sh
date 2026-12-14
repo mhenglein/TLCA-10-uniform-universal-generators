@@ -26,7 +26,7 @@ for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled
     ListRetention ListLift ListClasses ListPrefix ListDisplay ListRecover ListChecks \
     Mask MaskShift MaskCount MaskChecks Directed DirectedPath DirectedChecks DirectedTable \
     SelectorSingle SelectorChain SelectorRestore SelectorChecks \
-    SelectedLabel SelectedPrefix SelectedControls FourAudit; do
+    SelectedLabel SelectedPrefix SelectedControls OldSteps FourAudit; do
   lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
 done
 cat build/Rigidity.log build/Lift.log

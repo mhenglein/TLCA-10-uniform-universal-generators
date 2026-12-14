@@ -553,3 +553,14 @@
 'Selected.Controls.noReverse' depends on axioms: [propext, Quot.sound]
 'Selected.Controls.wrongMark' depends on axioms: [propext]
 'Selected.Controls.copied' depends on axioms: [propext, Quot.sound]
+'OldSteps.project' does not depend on any axioms
+'OldSteps.projectPath' depends on axioms: [propext, Quot.sound]
+'OldSteps.ordinary' depends on axioms: [propext]
+'OldSteps.app' depends on axioms: [propext]
+'OldSteps.round_avoid' depends on axioms: [propext]
+'OldSteps.future_iff' depends on axioms: [propext]
+'OldSteps.projectOld' depends on axioms: [propext, Quot.sound]
+'OldSteps.Controls.prior' depends on axioms: [propext]
+'OldSteps.Controls.copied' depends on axioms: [propext, Quot.sound]
+'OldSteps.Controls.erasure' does not depend on any axioms
+'OldSteps.Controls.not_old' depends on axioms: [propext]

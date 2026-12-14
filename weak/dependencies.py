@@ -50,10 +50,11 @@ if sys.argv[2:] in (["--degree"], ["--four"], ["--degree-only"]):
     if len(roots) != size + 47:
         sys.exit("Expected 47 additional degree roots")
 if sys.argv[2:] == ["--four"]:
+    expected.update(pathlib.Path("four-names.txt").read_text(encoding="utf-8").splitlines())
     four = pathlib.Path("four-axioms.txt").read_text(encoding="utf-8").splitlines()
     roots.update(line.split("'")[1] for line in four)
-    if len(roots) != 783:
-        sys.exit("Expected 228 earlier and 555 four-symbol roots")
+    if len(roots) != 794:
+        sys.exit("Expected 228 earlier and 566 four-symbol roots")
 if missing := roots - theorems:
     sys.exit(f"Missing theorem roots: {sorted(missing)}")
 if axioms != {"Classical.choice", "Quot.sound", "propext"}:

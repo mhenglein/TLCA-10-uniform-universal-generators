@@ -1,0 +1,2 @@
+WeakCL.Rule.lhs
+WeakCL.Rule.lhs.match_1
