@@ -535,3 +535,9 @@ for d in range(2, 9):
         goal = "private" if a == "v" else xs[-1]
         assert t == (goal, apply("r", "r", "next", "private"))
 ```
+
+The first independent AI-assisted mathematical reader checked Example 40.3 and the criterion for a nonperiodic chain. The reader verified the normal form, the lifting of the path after abbreviation and the finite-state obstruction. Two details of the report need care. The actual uncontracted child **reduces to** A (Kⁿ v), with no literal equality assumed. In the displayed normal form three right edges reach K p, and the fourth reaches p = Kⁿ v. Checked both the whole tree and this last address on the twelve examples above. The proof uses no address convention. The argument must not be generalized to arbitrary partial primitives as wrappers. For instance K K applied to p erases p. The stated K update passes the normal-form test.
+
+On a further reading of Theorem 40.6 and the dispatcher, the same reader checked the indexing from the root through the first child, the bounded simulation and the incomplete brackets on both outcomes. The verdict was positive under Theorem 40.2. The delay counts newly supplied variables only. As above the assertion about the raw child is a forward reduction.
+
+For the bridge in Theorem 40.2 the reader also accepted the fixed-endpoint argument assuming the earlier frame lemmas. The suggestion was to apply the trailing-operand argument to each missing child. It does work separately for every such child. The paper uses only the first, which identifies a member of a finite set of parents. Each has a finite child list. At a fully received answer the conclusion is an exit for the **combined** image. No exit for a swallowed argument on its own is inferred. The fixed-marker collapse later supplies the bound on the stack on the exposed left side.

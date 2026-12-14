@@ -756,7 +756,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test unbounded parameter growth and successive responses with no fresh input.
 
-- [C101: The halting degree persists on one infinite chain with fixed increasing delays](../research/claims/C101.md) (supported)
+- [C101: The halting degree persists on one infinite chain with fixed increasing delays](../research/claims/C101.md) (established)
   - Owner: mhenglein
   - Next: Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.
 

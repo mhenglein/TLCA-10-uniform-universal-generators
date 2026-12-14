@@ -4610,7 +4610,7 @@
     {
       "id": "C101",
       "title": "The halting degree persists on one infinite chain with fixed increasing delays",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C101.md",
       "owner": "mhenglein",
       "next_step": "Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.",
