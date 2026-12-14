@@ -5162,30 +5162,31 @@ The unbounded row omits the arity constraint. A table
 entry already accounts for all internal arguments, however
 many there are.
 
-\begin{proof}[Proof of \cref{thm:markreg}]
 Compare two terms by inclusion of their attainable tree states,
 table bits and $L_j$ successes for $0\le j\le d$, in every
 one-hole context. This is a compatible preorder. Each reduct
 compares to its source by prepending the reduction. Mutual
 comparison in particular preserves $L_0$ in every context.
 
-Use the records of \cref{lem:treeprofile}, adding the table
-at each leaf of the chosen skeleton. We show by induction
-that equal records imply mutual comparison. At a primitive
-head, factor both paths as in that lemma. The head endpoints
-compare both ways by induction on the arguments. Thus the
-first endpoint compares to the second source. At a blank,
-each source reaches a variable head. We give the details of
-discharge since they differ for the two tests.
-
-In the first source $X$ mark a pending copy as in
+\begin{lemma}[Discharge with selections]\label{lem:table}
+Suppose $X$ and $Y$ have equal tables and equal sets of
+attainable tree states. Suppose also that either both
+reach variable heads or both admit head paths to endpoints
+which compare in both directions. Then $X$ and $Y$
+compare in both directions.
+\end{lemma}
+\begin{proof}
+Call the variable-head case a blank. In the other case
+the first head endpoint compares to the second source,
+by transitivity. In an arbitrary context around $X$
+mark the occurrence of $X$ as in
 \cref{lem:discharge}. At a blank keep the mark on every
 reduct as in \cref{lem:treeprofile}. Read each marked copy
 as the other source $Y$. No mark supplies a proper function
 prefix of an outside redex. At an internal step keep the
 mark or discharge it as before. In the latter case the
 exposed term compares to $Y$ through the first head endpoint.
-If the chosen head path at a primitive is empty the endpoint
+If a chosen head path is empty in this direction, the endpoint
 comparison already suffices.
 
 First transfer paths for $L_j$ and table bits. A table path
@@ -5194,8 +5195,10 @@ selects an argument and continues with the requested $L_j$.
 A path for $L_j$ can append fresh variables, select at the
 stated costs and stop at a red head. Induct on the remaining
 path, counting the selection in a table query as one operation.
-Ordinary steps work by the preceding paragraph, using the
-comparison on discharge for the remaining query. Appending
+At an ordinary step, induction gives the remaining query
+on the new reading. It holds on the old reading since
+the new one compares to it, including upon discharge.
+This argument lets different copies finish at different times. Appending
 a fresh variable works on both sides. Away from marks the
 same stop or selection works, continuing in the selected
 argument with its induced marks.
@@ -5232,8 +5235,17 @@ Consequently $L_0$ agrees at every ancestor of the replaced
 copies, by replacing one at a time and using conversion
 invariance. Below each replacement its root state already
 summarizes the whole computation. This gives the same tree
-state. Interchange the sources to finish the induction.
+state. Interchange the sources to finish the proof.
+\end{proof}
 
+\begin{proof}[Proof of \cref{thm:markreg}]
+Use the records of \cref{lem:treeprofile}, adding the table
+at each leaf of the chosen skeleton. Equal records give
+mutual comparison by induction. At a blank apply
+\cref{lem:table} directly. At a primitive factor both
+paths as in \cref{lem:treeprofile}. The head endpoints
+compare both ways by induction on their arguments.
+Apply \cref{lem:table} again.
 For the prefix pool $\mathcal U$ of \cref{thm:treetests}
 a bound on the number of continuation languages is therefore
 \[
@@ -5297,7 +5309,8 @@ display of the given address at that length.
 For a common encoding, fix one display and a free reading
 path for each successful position. Choose $M$ bounding the
 arities at every selection and every terminal red head,
-over all these paths. For arbitrary payloads $b_i$ use
+over all these paths. This $M$ is for the chosen display
+and length only. For arbitrary payloads $b_i$ use
 \[
      x_i\ :=\ [a_1,\ldots,a_M,z]\,z\,a_1\cdots a_M\,b_i ,
 \]
@@ -5408,11 +5421,16 @@ so substitution affects only arguments. Write the symbolic
 endpoint as $a\,u_1\cdots u_k$ with $1\le k\le c$.
 
 If marking $x_i$ fails $J_{c,d}$ then $L_d$ fails in
-\emph{every} $u_h$. Fill all other inputs by their current
-ordinary values. By \cref{lem:price} and its proof we can
-change $x_i$ to $R$ throughout the displayed application
-and retain success in the whole test. Each $u_h$ is a block
-at level $d$ and the outer application is built from them.
+\emph{every} $u_h$. In each $u_h$ use $x_i$ as the sole
+private slot, even when absent, and use every other input
+name as an environment variable. There are no other free
+names because $B$ is closed. Fill these environment slots
+with the current ordinary values, which are fixed expressions
+built from atoms and application. Thus each filled $u_h$
+is one block at level $d$. The outer application is built
+from these blocks and the primitive $a$. As in the proof
+of \cref{lem:price}, change the one common input $x_i$ to
+$R$ throughout, preserving the entire test.
 The head path still works by substitution. Repeat for each
 failing position, using the same symbolic endpoint and the
 new fillings. The minimum in \cref{thm:manyinputs} is
