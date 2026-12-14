@@ -7068,8 +7068,8 @@ uses the same budget throughout.
 \begin{lemma}\label{lem:storestop}
 Suppose $s,t$ differ by one generating comparison at budget
 $p$ in an applicative context, directed from $s$ to $t$.
-If the head run on $s$ stops at a stored atom, so does that on
-$t$. Their two records
+The head run on $s$ stops at a stored atom if and only if
+the run on $t$ does. In that case their records
 \[
                        (f\,;\,\pi u_1,\ldots,\pi u_k)
 \]
@@ -7127,7 +7127,11 @@ marked run has an infinite partner, and a finite one ends
 with both sides stopped. For a reversed contraction read
 the paired states in the requested direction.
 
-At the stop the disjoint marks fall into the following cases.
+At an ordinary idle head the marks can only change operands.
+At level zero a stop at $b$ also stays a stop at $b$,
+even if a mark absorbs or restores its first operand.
+Thus neither case gives a stored head on either side.
+At a stored stop consider the disjoint marks.
 \begin{itemize}
 \item Within $u_l$ each residual acts in its original
 applicative context at this stage. In particular a reversed
@@ -7168,7 +7172,7 @@ bound on $f$.
 \begin{proof}
 Follow a comparison at fixed budget $p$ from a small term to
 $[f]$. Every intermediate term stops at a stored atom, by
-\cref{eq:flatten}. A change by part~3 of \cref{def:compare}
+\cref{lem:storestop} read back from the last term. A change by part~3 of \cref{def:compare}
 can be followed as a single mark on the atom. At the stopped
 spines track three assertions about \cref{eq:flatten}.
 \begin{enumerate}
