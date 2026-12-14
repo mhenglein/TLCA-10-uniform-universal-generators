@@ -8198,9 +8198,13 @@ old as well as new variables.
 and a tree for each $(U_i,t)$. We call $t$ the length at
 this vertex. Allow $l=0$, a bare answer.
 \end{enumerate}
+This is the \emph{strict} version used in this section.
+In the \emph{immediate} version clause~2 instead requires
+$t\ge s$ and $t\ge1$, with the same head $x_t$, and uses
+that version recursively at every child.
 \end{definition}
 
-The second clause forces a response on the \emph{last new}
+The strict second clause forces a response on the \emph{last new}
 variable. No earlier response can occur, by confluence and
 persistence of its earlier head. The first clause is a semantic
 hypothesis. Finiteness of the tree does not make this a
@@ -8649,11 +8653,11 @@ $x_{m+1}$ with operands each of which either never responds
 or can expose some $x_j$ with $j\le m$ on further inputs.
 A single such exposure suffices. Supply the corresponding
 selector for $x_{m+1}$ and append those further inputs.
-The other case gives a tree. This one-stage promise already
-contains the machine family above. In contrast, an operand
+The other case gives a strict tree. This one-stage promise
+already contains the machine family above. An operand
 which immediately calls $x_{m+1}$ itself need not meet
-either hypothesis. The proof also makes no assertion
-for an infinite branch of successively later responses.
+either hypothesis. We next allow such calls, still within
+finite trees.
 
 \section{Repeated calls on the same input}\label{sec:sameinput}
 
@@ -8665,9 +8669,8 @@ for $V\,u$ gives no general exit bound for $V$ alone.
 We shall follow all the calls that still need an exit.
 
 \begin{theorem}\label{thm:sameinput}
-In \cref{def:resptree} permit $t=s$ when $s\ge1$, still
-requiring head $x_t$ and a finite tree. Then
-\cref{thm:resptree} holds with this enlarged hypothesis.
+The conclusion of \cref{thm:resptree} holds for the
+immediate version of \cref{def:resptree}.
 In particular the root length is still strictly greater
 than the darkness thresholds of all competing programs.
 \end{theorem}
@@ -8714,8 +8717,13 @@ definition, each expansion is a variable call, so expanding
 labels preserves and reflects those steps. In particular a
 step in the expanded tree can use no primitive hidden
 inside the expansion. All variables of $p$ are labels.
-Confluence and head factorization give the finite head
-run in \cref{eq:visit}, as well as
+By ordinary confluence $e(p)$ reaches a variable head.
+Factor that path into head steps followed by reductions
+in arguments, as proved after \cref{eq:delayed} in
+\cref{sec:filterdepth}. The finite head part already
+has that variable head. Reflect it through the labels
+to obtain \cref{eq:visit}. Factoring the composite from
+$G$ on the whole list gives
 \[
              W_i\steps T_i\quad(i\le h),\qquad
              W_i\steps e(p_i)\quad(i>h).
@@ -8797,8 +8805,13 @@ trailing argument of the head run is a reduct of its old
 counterpart by head factorization. Induct on the visits to
 get the same labels at every vertex. When copies are given
 distinct labels again, the head paths are unchanged up to
-names. Copy the witness for that vertex to the selected
-surviving mark.
+names. More explicitly, give every surviving occurrence
+a new name with a map back to its old label. This map
+preserves and reflects the head steps at every visited
+vertex. Before the contraction the names in $q$ were
+distinct. Thus the map identifies one old occurrence for
+the selected new occurrence. Copy its witness for this
+vertex. The new copies can subsequently reduce separately.
 
 For an enlargement let $b$ be the new label and $a$ the
 old one. The substitution $\sigma$ with
@@ -8819,7 +8832,10 @@ arguments. If it is $b$, the old head is $a$ with the
 $d$ extra arguments $u_1,\ldots,u_d$ first, followed by
 the substituted trailing arguments. If $a$ already
 represented $h$ operands, the new call therefore includes
-$h+d\le l$ operands. For each $u_j$ the old visit supplies
+$h+d\le l$ operands. This bound concerns a merge inside
+the symbolic term at a visited call. It does not bound
+additional operands supplied from outside the frame.
+For each $u_j$ the old visit supplies
 the path from $W_{h+j}$ to its expansion. For an immediate
 child the old visits under that argument supply all data
 for \cref{lem:visitsbuild}. For any other child take its
@@ -8839,8 +8855,18 @@ down, with the stated path bound by \cref{lem:visitsbuild}.
 \begin{proof}[Proof of \cref{thm:sameinput}]
 Use the weight sum and secondary size induction of
 \cref{lem:treekeep}, including every additional witness
-as a separate branch. Within a mark apply induction for
-the same concrete step to all its witnesses. At a crossing
+as a separate branch. The induction maintains all
+\cref{eq:visitprefix} derivations simultaneously. In
+particular a child with $i\le h$, even an immediate one,
+is already accounted for in the derivation for the
+\emph{whole} prefix. We never try to recover a derivation
+for that child separately after its operand has been
+consumed. At initialization no such child is present.
+An operand first enters a prefix at enlargement, when
+its visit witnesses are still available to
+\cref{lem:visitsbuild}. Copying carries the entire prefix
+witness. Within a mark apply induction for the same
+concrete step to all its witnesses. At a crossing
 inside the frame first enlarge the mark by
 \cref{lem:visitstransport}. Each path in the witnesses
 for the resulting redex has strictly smaller weight sum
@@ -8849,9 +8875,12 @@ frame strictly lighter than that enclosing frame. Thus
 induction applies to the contraction. At a symbolic step
 use the same lemma for transport. When a variable answer
 appears, apply \cref{lem:visitsbuild} without a call to
-stability. Introduction at the last argument was checked
-above. The other stability cases and structural opening
-are unchanged.
+stability. For an external crossing use
+\cref{lem:treekeep}. append only the variables needed by
+the partial primitive, initialize the witnesses if the
+length is now full, then contract. Further external
+operands stay outside this redex. The other stability
+cases and structural opening are unchanged.
 
 In the fixed-tree exit induction, at a full frame all
 saved inputs have sources at the lower levels. For each
@@ -8860,13 +8889,16 @@ too. Its associated concrete filling is a proper subtree
 of the \emph{original} concrete frame, since every label
 is from $q$ and the retained frame has primitive head.
 Thus tree induction gives the exit for every visited
-prefix at the current level. Work upwards through the
+prefix at the current level. If $h=0$, the selected
+singleton itself has a derivation from $V_t$ and gives
+that exit directly. For $h>0$ this argument gives an
+exit only for the applied prefix. Work upwards through the
 finite visit tree. At a visit the outstanding immediate
 children now have exits by this upwards induction.
 The remaining operands have exits by the preliminary
 bound of \cref{sec:resptree}. Combine them with the prefix
-exit to get the exit of $P_G\cdot\vec V$. This needs no
-exit of $V_t$ alone at the same level.
+exit to get the exit of $P_G\cdot\vec V$. No independent
+exit hypothesis on $V_t$ is required.
 
 The test terms, opening and final descent are unchanged.
 In particular a retained responding frame on $K$ or
