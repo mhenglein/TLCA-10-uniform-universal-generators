@@ -5438,6 +5438,396 @@ against $R$ for either switch. The separate reading paths
 need not implement a common computation.
 \end{proof}
 
+\section{Many readings from the same term}\label{sec:shared}
+
+In \cref{thm:readnecessary} the chosen argument and the
+subsequent paid selections can change with the marked
+position. We can require all of them to be the same.
+The key observation is that if a later input is still
+readable, the possible sets of earlier readable inputs can
+be described using only a bounded number of sets, even at
+an arbitrary cut in a long word.
+
+For any term $t$ let $V(t)$ be the set of input positions
+whose variables, marked one at a time, pass $L_0(t)$.
+Newly appended variables are never counted.
+Start from $P\,x_1\cdots x_n$ and select an argument from
+an ordinary reduct of outer length at most $c$ as in
+$J_{c,d}$. Then allow ordinary steps, appending fresh
+variables and selections, treating \emph{all} variables
+as clear. Allow at most $d$ selections at primitive heads.
+Stop anywhere and call the result $t$. Call these the
+observations with bounds $c,d$. In particular many
+positions in $V(t)$ means that one fixed observation
+retains them all. As in \cref{prop:address}, one encoding
+suffices to read any of them from $t$.
+
+\begin{theorem}\label{thm:shared}
+For a returning $P$ and fixed $c,d$, the following are
+equivalent.
+\begin{enumerate}
+\item The sizes $|V(t)|$ are unbounded over observations
+and input lengths.
+\item For fixed $n,j$ count the $i<j$ such that some
+observation on $n$ inputs has $i,j\in V(t)$. These
+counts are unbounded as $n,j$ vary.
+\end{enumerate}
+In that case some arithmetic progression of lengths admits
+observations with linearly many readable positions.
+Return together with the first condition for some $c,d$
+is $\Sigma^0_1$-complete.
+\end{theorem}
+
+\subsection{A cut before the last position}
+
+\begin{lemma}\label{lem:cut}
+Fix $P$ returning and $1\le j\le n$. There is a list of
+at most $s$ subsets of $\{1,\ldots,j-1\}$, for $s$ independent
+of $n,j$, such that every $V(t)$ containing $j$ is a union
+of list members on those earlier positions. The list is
+chosen before the observation.
+\end{lemma}
+\begin{proof}
+Take $X=P\,x_1\cdots x_{j-1}$. Use the prefix pool of
+\cref{thm:treetests} to choose a reduction
+$X\steps U$ with bounded skeleton $u$. Keep the actual
+variable calls filling its blanks. Take as the list
+the sets $V(W)$ of these calls $W$, one per blank.
+We may take $s$ to be the maximum number of leaves
+in the pool, increased to at least one.
+
+Here are details ensuring that the chosen path need not
+be taken by the observation. At each nonblank node with
+primitive head, factor its path as
+\[
+       A\to_h^* a\,A_1\cdots A_k=H,\qquad
+       A_i\steps U_i .
+\]
+Here $U_i$ are the corresponding argument subtrees of
+the chosen realization. Recurse on the $A_i$. At a blank
+keep the path from $A$ to its call $W$.
+
+Allow expressions built by application from primitives,
+later variables, newly appended variables and the following
+marked terms, with no mark strictly inside another.
+At a blank mark any reduct of $A$. At a primitive node
+mark a term $z$ only if
+\[
+                A\steps z,\qquad z\to_h^+ w,\qquad H\steps w .
+\]
+Every marked term uses only earlier variables. Neither kind
+of mark can be a proper function prefix of a redex, as in
+\cref{lem:treeprofile,lem:discharge}.
+
+Each node source $A$ has such a representation using its
+own subtree of the factorization, and the representations
+are closed under ordinary steps. To verify both assertions
+induct on that subtree. A blank stays marked. At a
+primitive node the head endpoint $H$ can be built using
+the child representations. If the head path is nonempty
+mark $A$ itself, and otherwise use $H$. An ordinary step
+inside a mark at this node projects the pending head path
+as in \cref{lem:discharge}. Either keep a pending mark or
+obtain a reduct of $H$. In the latter case use closure
+already proved for expressions built with child marks.
+Outside marks ordinary steps only transport, copy or
+erase them. This proves closure without requiring $U$
+to be normal.
+
+In a path to $t$ with $j\in V(t)$, an internal selection
+from a mark on the spine is impossible. It would leave
+only earlier variables, with no way to reintroduce $x_j$.
+Selecting a trailing argument, even one containing other
+marks, keeps a representation. The same holds for a
+selection outside marks, and for adjoining a new variable.
+This includes the initial selection. Thus $t$ has a
+representation of the indicated kind.
+
+Replace each remaining mark by the corresponding chosen
+realization, using conversion. This preserves $V$.
+All earlier inputs now occur inside copies of the fixed
+calls $W$. To see the union assertion, replace those copies
+temporarily by separate fresh variables. Keep a copy if
+its fresh variable is freely readable. Each kept copy
+contributes all of $V(W)$. Indeed, lift a free path to its
+head and then read inside the call, ignoring extra operands
+at the first selection. If the desired head was encountered
+earlier the reading has already succeeded. Conversely, trace
+a free path to an earlier variable. A call with variable
+head stays such a call. Ignore its internal reductions
+until the path stops there or selects an internal argument.
+Selections of trailing arguments can be made on the fresh
+head instead. A stop or an internal selection gives a
+kept copy and a reading from it. No earlier variable is
+available by any other route. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:shared}]
+For the forward implication take $j=\max V(t)$ in each
+nonempty example. Conversely if there are $m$ partners
+of $j$, at least one list member occurring in a successful
+union has size at least $m/s$. Use an observation realizing
+that union.
+
+Mark $i,j$ in two different colours. The language of
+successful pairs is regular with an effective bound $N$
+given a return certificate. To see this, use the table
+proof of \cref{thm:markreg} for the two single-colour
+readings, treating the other colour as clear. Add a table
+for the path that treats both colours as clear and can
+stop at any term where both free readings hold. More
+explicitly its argument bits ask whether that continuation
+succeeds within each remaining budget. Before stopping,
+use the same ordinary steps, appends and selections.
+Retain the two colours and the unmarked variables as
+separate head types. In the transfer of a stop the two
+free bits agree in the entire context by conversion and
+the two single-colour comparisons. In the transfer of a
+selection use the additional table, dropping all outside
+arguments on an internal selection. This proves the same
+finite record bound with the bits of all three tables
+added. The initial selection uses the row at cap $c$.
+All positive entries used in accepting a pair have finite
+witnesses.
+
+For fixed $n,j$ at most $2N$ partners have fewer than
+$N$ letters before $i$ or between $i$ and $j$. A success
+with neither defect gives the two loops of \cref{lem:margins}
+in exactly these intervals. At each pumped length the last
+mark is fixed across all choices of the first. The number
+of partners grows at least linearly, and so does the
+maximum size of $V(t)$ by \cref{lem:cut}. Search for
+$c,d$, a certificate and one such pair. For hardness the
+same $T\,D$ with $F=I$ as in \cref{thm:readnecessary}
+suffices. When $T$ halts, selecting $s_n$ alone leaves
+every position freely readable.
+\end{proof}
+
+\subsection{Passing an unbounded list to the next branch}
+
+\begin{theorem}\label{thm:jointneed}
+If no alternative responds and the system generates, then
+some returning branch $B\ne R$ has observations with
+unbounded $|V(t)|$ for some fixed $c,d$.
+This holds for either switch and every positive hole count.
+\end{theorem}
+
+This strengthens \cref{thm:readnecessary}. The difficulty
+is a change of head. A single stop at a primitive can reveal
+arbitrarily many arguments, each having its own readable
+inputs. Paying for every one of them would lose the bound.
+Instead we keep them separate until we know which of them
+the next branch can actually use.
+
+\begin{proof}
+Take the branch and shape of \cref{thm:manyinputs}.
+We may use the shapes in its proof, with no change to
+the literal $R$. Assume the conclusion false. We show
+that a uniformly bounded number of positions suffices
+to preserve the test, contradicting that theorem.
+
+\paragraph{Organizing the tests.}
+Keep every prescribed split, in particular the first
+split and the first one after each change of head.
+For an unprescribed split following the right child
+we can impose a finite cap. First reduce the left
+child to its required literal sibling. The length is
+then one plus its outer length. Similarly test a fixed
+tree by its exact splits, and use two exact splits for
+$K\,K\,(K^m I)$, stopping at the chain.
+
+Group a run of unprescribed splits following the function
+child with the next instruction. The run just adds a fixed
+number of trailing operands, each with a fixed literal test.
+Indeed reductions of the successive function prefixes can
+be taken under the operands already set aside. Conversely
+a reduct displaying all the trailing operands allows those
+splits in order. Thus each group can be processed by one
+head exposure followed by tests on separate pieces.
+It ends either at a bounded spine or at
+\[
+                 R\,u_1\cdots u_k\,v_1\cdots v_l .
+\]
+Here $l$ is fixed by the run. Test the prefix literally
+against $R$ and the $v_i$ against the siblings. Pass the
+$u_i$ to the next branch. A group ending at an atom or a
+chain with extra operands uses the bounded outer length
+of the atom or chain. With no extra operands an atom or
+chain is tested directly. By head factorization we may
+use the spine \emph{before} the separate reductions in its
+arguments. Their remaining reductions can be prepended to
+the corresponding tests, including after the head change.
+The grouping preserves success and the prescribed lengths.
+Only finitely many instructions remain, independently of
+$k,m$ and the original word length.
+
+Choose $D$ greater than the number of these exposures,
+including those in all the fixed literal tests. Let $c$
+bound the first split for each branch. At every entry into
+a returning branch, all observations up to $c,D$ have
+at most $b$ readable positions for one common $b\ge1$,
+by the supposition and finiteness. For a nonreturning
+branch, the number of operands at a successful entry is
+bounded. Indeed the remaining test supplies a finite set
+of direct exits by \cref{thm:manyinputs}, so otherwise
+\cref{prop:record-return} gives return. Enlarge $b$ by
+these length bounds. Thus for every entry actually used
+we have the same observation bound on its formal inputs.
+
+\paragraph{Which fillings must be fixed?}
+We count original positions fixed to their actual values.
+A term depending on the other positions will be represented
+by an expression in those inputs, with simultaneous substitution.
+The following finite constructions specify what it means for
+such an expression to be ready at level $p$, with bound $q\ge1$.
+\begin{enumerate}
+\item Fixed atoms are ready and application preserves readiness.
+\item Use a template $T$ of primitives and formal variables.
+Partition its variables into inputs and auxiliary names.
+Auxiliary names always have ready fillings. Require that in $T$ and every term obtainable by the operations
+defining observations \emph{after} the first selection,
+with at most $p$ paid selections, at most $b$ of its input
+variables are freely readable together. Every input variable
+freely readable in $T$ itself must have a ready filling.
+Each other filling need only become ready after fixing
+at most $q$ further positions, independently for each filling. The fixed positions may differ.
+The resulting filled template is ready.
+\end{enumerate}
+These are finite derivations. Each filling used in the second
+clause comes with a smaller derivation, possibly after making
+its indicated fixings. More positions may always be fixed,
+$p$ lowered and $q$ increased, by induction on the derivation.
+Count newly appended variables as auxiliary names.
+Only input variables enter the bound $b$.
+
+At level zero and above every ready expression preserves
+each atom and chain test with no further fixings. Indeed
+in a template of the second kind vary one presently unreadable
+filling at a time, the others fixed to arbitrary terms. The
+free test fails, so \cref{lem:price} at level zero applies,
+also in a surrounding expression as in \cref{prop:support}.
+For the ready fillings use induction, with all their
+occurrences in that surrounding expression. We use this
+argument in the strengthened form allowing an arbitrary
+fixed context at each node. This gives
+the claim in arbitrary contexts, including at applications.
+
+\paragraph{Exposing a head.}
+For a ready expression at level $p>0$ a prescribed head
+path at the original assignment can be reproduced to the
+same head and arity under all remaining changes.
+Each resulting argument can be made ready at level $p-1$
+with bound $q$ by fixing at most $bq$ positions
+\emph{per argument}. No simultaneous bound on the cost of
+the whole list is asserted.
+
+To prove this follow the exposure in \cref{lem:expose}.
+At a variable head of a template move into its filling,
+which is ready. Each internal argument moved onto the
+stack is itself ready. A free selection led to it, so all
+input variables freely readable there were already freely
+readable in the parent. At a primitive step supply any
+trailing operands as fresh variables with ready fillings
+and take the step symbolically. This too uses no paid
+selection. The same bounds therefore persist. At a primitive
+stop each internal argument is obtained by one paid selection.
+At most $b$ of its input variables are freely readable.
+Fix the at most $q$ positions for each corresponding filling
+that was not already ready. The argument now qualifies
+at level $p-1$, since every later observation also fits
+the original allowance. Outside the template the trailing
+arguments are already ready. The finite descent between
+contractions is the same as in \cref{lem:expose}.
+
+\paragraph{Entry and induction.}
+Suppose each operand at an entry can be made ready at level
+$p$ with bound $q$ by fixing at most $q$ positions of its
+own. Initially take $p=D,q=1$, since fixing any single
+original position makes its value fixed. Lift the head
+path to the first prescribed split to the formal word,
+as in \cref{thm:readnecessary}. Each of its at most $c$
+arguments is now a template of the second kind, before
+filling. Indeed it is an initial selection, so the observation
+bound applies throughout the remaining allowance. To make
+all those arguments ready fix at most $cbq$ positions,
+using the given operand derivations on the freely readable
+variables. The entire displayed term is then ready. The
+path to it works by substitution. The test still succeeds
+there at the original assignment.
+
+Process a bounded exposure by making all its arguments
+ready together. If its length is at most $a$ this costs
+at most $abq$ positions. Continue on the required pieces
+at level $p-1$. At the displayed change with $k$ passed
+operands, make ready only the arguments inside the fixed
+prefix and the $l$ trailing siblings. Their number is
+bounded independently of $k$. Test the prefix and siblings
+at level $p-1$. Obtaining the literal prefix uses reductions
+inside its own arguments. The passed operands can reduce
+independently for the next test. For the next entry each passed operand
+separately has the required derivation at level $p-1$
+with new bound $bq$. Use the entry argument again, without
+fixing the union over $k$. This is exactly where a prescribed
+short split immediately after a change is used.
+
+Thus the level never runs out. The bound $q$ increases by
+at most a factor $b$ per exposure. There are boundedly many
+pieces with fixed length bounds, so the union of all positions
+actually fixed has bounded size. All tests persist when the
+remaining positions are changed to $R$, as required for the
+contradiction. The switch and hole-count conclusions follow
+as in \cref{thm:readnecessary}.
+\end{proof}
+
+\subsection{What the joint condition distinguishes}
+
+\begin{example}\label{ex:joint}
+For $D$ of \cref{thm:commands} with $F=I$, one selection
+at cap four exposes $s_n$ with $n$ readable positions.
+With $F=K\,I$ the separate test still succeeds at every
+position, but the joint condition fails for every $c,d$.
+\end{example}
+\begin{proof}
+In the erasing case, use the forced boundary in
+\cref{thm:commands}. Before the first observation can
+reach its cap, all but at most $c+2$ inputs are in safe
+one-input blocks of \cref{sec:support}. Shorter words
+already have the required bound. The first exposure and
+selection can open at most one such block by
+\cref{lem:expose}. In counting freely readable positions
+treat the opened variable as an additional ordinary atom.
+It can occur anywhere. The remaining arguments are built
+from the same safe blocks.
+
+For clarity, one can follow the remaining observation by
+head steps, appending variables and selections. A path to
+any selection factors into head steps and reductions in
+the arguments. Prepend the latter just in the selected
+argument. Appends before that selection may be moved to
+the start of this part of the path, since reductions lift
+under application. After the last selection appending fresh variables cannot
+add any freely readable original variable, and ordinary
+conversion preserves all free readings. At a free selection
+the focused variable is outside the blocks or is reached
+by following an environment filling. This opens no new
+block. Newly appended variables are treated as ordinary
+atoms. At a paid selection open at most one more block.
+The templates in the forced boundary use only primitives,
+the private input and environment variables. When opening
+one template, retain the remaining blocks in its fillings.
+Thus at most $c+3+d$ original positions can be freely
+readable together. A position still confined to safe blocks
+cannot be read, by the focus proof with the other inputs
+arbitrary. This bound is independent of the observation.
+\end{proof}
+
+The joint condition by itself is still insufficient.
+For example take $D$ with $F=I$ twice as the alternatives,
+or take $D$ and one of its ordinary reducts. The first
+branch passes, but \cref{lem:mixed} excludes generation.
+A test for the interaction of distinct alternatives is
+still needed.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -5656,6 +6046,15 @@ regularity nor the negative implication.
 The cap and the budget measure two different restrictions.
 Even together they only give a necessary condition on the
 nonresponding branches.
+
+\paragraph{Joint readings.}
+The cut argument and the counting proof in
+\cref{sec:shared} are on paper. They use the first
+split and the finite exits from \cref{thm:manyinputs}.
+The separate observations of \cref{thm:readnecessary}
+can have incompatible witnesses. The new test uses one
+shared term for all positions, with separate free paths
+only after reaching that term.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
