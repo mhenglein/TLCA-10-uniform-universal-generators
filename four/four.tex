@@ -6487,14 +6487,45 @@ bring the count to 639. The
 checked 5,777 declarations with the same three axioms.
 
 \paragraph{Two lists.}
-The proofs in \cref{sec:twoLists} are on paper.
-The first slot has the same readings in the positive
-and negative examples. The obstruction uses the
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListRecover.lean\#L94-L108}{source bound}
+proves \cref{prop:twoSource} for the actual program.
+The formal
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListRetention.lean\#L49-L53}{hypothesis}
+uses only the numerical consequence of the disjoint
+proper subtrees. In each pool containing the result
+$t$ take a reduct of each argument with combined node
+count strictly less than $2\ell(t)-1$. The pool is closed
+under subtrees, and the root of $t$ is outside all the
+chosen subtrees. A
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListRetention.lean\#L60-L73}{dark term}
+satisfies this condition.
+
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListLift.lean\#L107-L113}{lifting argument}
+of \cref{lem:smallLift} counts pieces from the pool after
+individual replacements. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListPrefix.lean\#L33-L40}{prefix theorem}
+implements \cref{lem:allWords} up to conversion. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListDisplay.lean\#L26-L44}{update}
+and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListRecover.lean\#L46-L90}{extraction}
+supply the literal exit of the second list. The obstruction
+uses the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SpineSource.lean\#L271-L276}{converse for spine prefixes}
-after bounding whole sets of possible classes. It is
-the shared input to the two slots that matters.
-Run \path{experiments/check_parallel_inputs.py} with
-Python~3 for finite paths through both slots.
+after bounding whole sets of possible classes.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/ListChecks.lean\#L61-L83}{counterexample}
+shows why a common exit at every length alone does
+not suffice. Run \path{experiments/check_parallel_inputs.py}
+with Python~3 for finite paths through both slots.
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/12105709b3cbd5d5add144ffdc11833956059146/weak/FourAudit.lean\#L443-L494}{52 additional roots}
+bring the count to 691. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/26bf24ab4592fe2f16c4b2ec8dcc28e03abfa4e2/results/list-transfer.log}{replay}
+checked 5,919 declarations with the same three axioms.
+The application to arbitrary generators, the input
+assertions, the positive construction and the degree
+calculation in \cref{sec:twoLists} remain on paper.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
