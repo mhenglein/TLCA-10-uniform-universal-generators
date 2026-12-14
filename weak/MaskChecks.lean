@@ -26,7 +26,7 @@ theorem extra {i n : Nat} (p : 0 < i) (h : i ≤ n) :
     refine .blank ⟨_,rfl⟩ (fun j l => Nat.ne_of_lt l) ⟨_,rfl⟩ ?_
     intro j l
     exact ⟨Nat.ne_of_lt (by omega : 1 < j),Nat.ne_of_lt l⟩
-  exact shift one two d p h
+  exact shift one.conv two.conv d p h
 
 theorem survives (n : Nat) : E I (2+(n+1)) (2+(n+1)) :=
   (extra (Nat.zero_lt_succ n) (Nat.le_refl _)).mp
@@ -40,6 +40,16 @@ theorem internal :
   have h : Reads 1 (.var 0 ⬝ .var 1) := .select ⟨_,rfl⟩ .last (.hit rfl)
   have g : Hidden 1 (.var 0) := ⟨_,.refl,.ofAvoid (by decide : 0 ≠ 1)⟩
   exact ⟨⟨_,rfl⟩,⟨_,rfl⟩,fun e => e.unread h,g,fun m => g.unread (m.reads h)⟩
+
+/-- A displayed prefix need not itself be reachable. The new theorem
+also allows a pure expansion by I on the display side. -/
+theorem expanded {i n : Nat} (p : 0 < i) (h : i ≤ n) :
+    E K n i ↔ E (I ⬝ K) n i := by
+  have d : Display 0 0 (I ⬝ K) (I ⬝ K) := .app .id .k
+  have c : Conv (word K 0) (I ⬝ K) :=
+    ⟨_,.refl,.single (.i rfl)⟩
+  have r : Conv (word (I ⬝ K) 0) (I ⬝ K) := .refl _
+  simpa only [Nat.zero_add] using (shift c r d p h)
 
 theorem resetWord (n : Nat) : Red (word B n) B := by
   induction n with
@@ -64,7 +74,7 @@ theorem squares (n : Nat) : count B n ≤ 0 := by
   have hits (s : Nat) : ∃ i, s ≤ i ∧ count B i ≤ 0 :=
     ⟨(s+1)*(s+1),Nat.le_trans (Nat.le_succ _)
         (Nat.le_mul_of_pos_right _ (Nat.zero_lt_succ _)),by rw [empty]; exact Nat.le_refl _⟩
-  exact bounded (resetWord 0) (resetWord (0+1)) (.closed branches.2 _ _)
+  exact bounded (resetWord 0).conv (resetWord (0+1)).conv (.closed branches.2 _ _)
     (by decide) hits n
 
 end MaskChecks

@@ -506,7 +506,8 @@ import MaskChecks
 #print axioms Reading.Display.atName
 #print axioms Reading.E_iff
 #print axioms Reading.E.earlier
-#print axioms Reading.along_red
+#print axioms Reading.along_conv
+#print axioms Reading.Hidden.joined
 #print axioms Reading.Display.along
 #print axioms Reading.Hidden.before
 #print axioms Reading.shift
@@ -522,6 +523,7 @@ import MaskChecks
 #print axioms Reading.MaskChecks.extra
 #print axioms Reading.MaskChecks.survives
 #print axioms Reading.MaskChecks.internal
+#print axioms Reading.MaskChecks.expanded
 #print axioms Reading.MaskChecks.resetWord
 #print axioms Reading.MaskChecks.empty
 #print axioms Reading.MaskChecks.squares

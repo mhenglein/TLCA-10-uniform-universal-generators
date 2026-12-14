@@ -50,12 +50,6 @@ def Along (a : Nat) (x : T) : Nat → T
   | 0 => x
   | n+1 => Along a x n ⬝ .var (a+n+1)
 
-theorem along_red (e : Red (word p a) x) (s : Nat) :
-    Red (word p (a+s)) (Along a x s) := by
-  induction s with
-  | zero => exact e
-  | succ _ ih => exact ih.left _
-
 theorem Display.along (d : Display a b x y) (s : Nat) (h : 0 < i) :
     Mask (a+i) (b+i) (Along a x s) (Along b y s) := by
   induction s with
@@ -66,14 +60,24 @@ theorem Hidden.before (r : Red x y) (h : Hidden i y) : Hidden i x := by
   obtain ⟨_,d,g⟩ := h
   exact ⟨_,r.trans d,g⟩
 
+theorem along_conv (e : Conv (word p a) x) (s : Nat) :
+    Conv (word p (a+s)) (Along a x s) := by
+  induction s with
+  | zero => exact e
+  | succ _ ih => exact ih.app (.refl _)
+
+theorem Hidden.joined (e : Conv x y) (h : Hidden i x) : Hidden i y := by
+  obtain ⟨_,l,r⟩ := e
+  exact .before r (h.red l)
+
 /-- Only the displays, not the programs or their histories, have to
 agree. The equivalence concerns precisely the positions after each cut. -/
-theorem shift (l : Red (word p a) x) (r : Red (word q b) y)
+theorem shift (l : Conv (word p a) x) (r : Conv (word q b) y)
     (d : Display a b x y) (pos : 0 < i) (le : i ≤ s) :
     E p (a+s) (a+i) ↔ E q (b+s) (b+i) := by
   rw [E_iff (by omega) (by omega),E_iff (by omega) (by omega)]
   have m := d.along s pos
-  exact not_congr ⟨fun h => .before (along_red r s) (m.hidden (h.red (along_red l s))),
-    fun h => .before (along_red l s) (m.symm.hidden (h.red (along_red r s)))⟩
+  exact not_congr ⟨fun h => .joined (along_conv r s).symm (m.hidden (h.joined (along_conv l s))),
+    fun h => .joined (along_conv l s).symm (m.symm.hidden (h.joined (along_conv r s)))⟩
 
 end Reading

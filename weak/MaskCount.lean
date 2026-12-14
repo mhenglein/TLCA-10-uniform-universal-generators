@@ -57,13 +57,13 @@ theorem count_grow (p : T) (l : n ≤ r) : count p r ≤ count p n + (r-n) := by
 
 /-- Shift the tail, not the total. Positions at or before a are charged
 only once, when returning to the complete count. -/
-theorem tail_step (l : Red (word p a) x) (r : Red (word p (a+d)) y)
+theorem tail_step (l : Conv (word p a) x) (r : Conv (word p (a+d)) y)
     (m : Display a (a+d) x y) (s : Nat) :
     tally (E p (a+s)) a s ≤ tally (E p (a+(d+s))) a (d+s) := by
   rw [tally_add _ a d s, ← Nat.add_assoc a d s]
   exact Nat.le_add_left_of_le (tally_mono (fun _ h e => (shift l r m h e).mp))
 
-theorem tail_good (l : Red (word p a) x) (r : Red (word p (a+d)) y)
+theorem tail_good (l : Conv (word p a) x) (r : Conv (word p (a+d)) y)
     (m : Display a (a+d) x y) (pos : 0 < d) (s : Nat)
     (good : a+s ≤ n) :
     tally (E p (a+s)) a s ≤ count p n + (d-1) := by
@@ -91,7 +91,7 @@ theorem tail_good (l : Red (word p a) x) (r : Red (word p (a+d)) y)
 
 /-- Lemma 32.3 after the construction of the two displays. There
 is no bound on gaps between the lengths with small counts. -/
-theorem bounded (l : Red (word p a) x) (r : Red (word p (a+d)) y)
+theorem bounded (l : Conv (word p a) x) (r : Conv (word p (a+d)) y)
     (m : Display a (a+d) x y) (pos : 0 < d)
     (often : ∀ s, ∃ n, s ≤ n ∧ count p n ≤ k) (s : Nat) :
     count p s ≤ a + k + (d-1) := by

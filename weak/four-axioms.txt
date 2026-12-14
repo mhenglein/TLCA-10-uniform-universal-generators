@@ -474,7 +474,8 @@
 'Reading.Display.atName' depends on axioms: [propext]
 'Reading.E_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.E.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Reading.along_red' does not depend on any axioms
+'Reading.along_conv' does not depend on any axioms
+'Reading.Hidden.joined' depends on axioms: [propext, Quot.sound]
 'Reading.Display.along' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.Hidden.before' depends on axioms: [propext]
 'Reading.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -490,6 +491,7 @@
 'Reading.MaskChecks.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.internal' depends on axioms: [propext, Quot.sound]
+'Reading.MaskChecks.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.resetWord' depends on axioms: [propext]
 'Reading.MaskChecks.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
