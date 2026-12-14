@@ -3874,6 +3874,55 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A087",
+      "title": "Test necessity of erasing a state on the second list",
+      "status": "completed",
+      "path": "research/approaches/A087.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether a second returning alternative is necessary without responses.",
+      "depends_on": [
+        "C080",
+        "C083",
+        "C085",
+        "C086"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/ListRecover.lean",
+        "weak/ReadPositions.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "A one-letter criterion for every paired parameter",
+      "status": "established",
+      "path": "research/claims/C087.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether a second returning alternative is necessary without responses.",
+      "depends_on": [
+        "A087",
+        "C080",
+        "C083",
+        "C085",
+        "C086"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/ListRecover.lean",
+        "weak/ReadPositions.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

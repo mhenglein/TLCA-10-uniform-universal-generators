@@ -6274,25 +6274,40 @@ its colour to $t$. Here $V$ counts just the distinguished
 variables. Other variables are clear.
 \end{lemma}
 \begin{proof}
-Use the ordinary transport of colours, copying and discarding
-them with their leaves. Suppose colour $i$ disappears. Then
-the same result after forgetting colours can be obtained with an arbitrary
-term instead of the $i$th replacement.
+Transport colours by copying and dropping leaves with
+their subterms. We first show that if colour $i$ is absent
+from the result, then we can replace the corresponding
+copies of $F$ by any single term and still reach exactly
+the same result.
 
-To see this, enclose just the occurrences of that replacement
-in frames as in \cref{lem:unbounded}. A frame contains a
-symbolic reduct of $F$ on its saved arguments, the arguments
-represented by marks. Its symbolic head is a primitive of
-colour $i$ by nonresponse. On crossing its boundary extend
-the frame by all the new operands. Steps inside marks and
-duplication or erasure of marks are handled by
-\cref{lem:keep}. On the other side keep the proposed
-replacement applied to the saved sources. No contraction
-of this replacement is required. The initial frames here
-are on specified subterms of the starting tree, so no
-switch rule is used. Every surviving frame would have a
-head of colour $i$. Thus the final tree is wholly structural,
-proving the assertion.
+Use the head factorization of \cref{sec:filterdepth}.
+It applies with colours on primitive leaves. Indeed the
+contractions never inspect a colour, and moving an argument
+step past a head contraction simply repeats it in every
+surviving copy with the same colours. In particular, if
+all leaves of a head program $F$ have colour $i$, every
+reduct of $F\,u_1\cdots u_k$ has head of colour $i$.
+Follow the head steps with fresh variables in place of
+the $u_j$. A first step requiring a head from one of the
+$u_j$ would already give a variable head on this symbolic
+path, contrary to nonresponse. The same exclusion holds
+at the end of the head steps. Reductions in the final
+operands leave this head unchanged.
+
+Now substitute all distinguished positions except $i$
+and leave that one as a variable. Induct on the size of
+the colour-free result, where only colour $i$ is forbidden.
+Follow the factored head path symbolically. If the remaining
+variable is ever the head, the concrete state has the
+form $F\,u_1\cdots u_k$ just considered, which cannot
+lead to this result. Otherwise all head steps work without
+the replacement. At the end the head and arity agree
+with the result, including when the head is an unrelated
+variable. Each corresponding argument has a reduction to
+its required smaller subtree with colour $i$ absent. Apply
+induction to these reductions separately, with the same
+chosen replacement everywhere. This reproduces the entire
+tree, including the case of no arguments.
 
 If $i\in V(T)$, choose the tuple encoding and the finite
 list of additional arguments for this reading as in
@@ -6306,8 +6321,10 @@ closed tuples the result reduces to $v$. With them all set
 to $F$ it reduces to the corresponding instance of $t$
 with the same additional arguments, a closed term independent
 of $v$. Indeed ordinary paths survive substitution for the
-undistinguished variables. This gives the forbidden block.
-If no parameter remains, add an unused one.
+undistinguished variables. If a parameter remains we have
+a forbidden block. Otherwise one ordinary term would
+reduce both to the variable $v$ and to a closed term,
+impossible by confluence.
 \end{proof}
 
 \begin{lemma}\label{lem:goodcuts}
@@ -6326,42 +6343,74 @@ on one side of a conversion transfers to a common reduct.
 It also persists at later lengths for that old position,
 since we can append the new variables to a covered reduct.
 
-At a good length take a successful representative with
-exit $t$. Factor the path as in \cref{lem:smallLift} and
-follow it on distinct variables. Stop each part as soon
-as its head is a variable, including a free name of $y$.
-Otherwise follow the head steps to the matching primitive
-and recurse on its separate arguments. This gives a symbolic
-reduct $U$. Each maximal variable call, after the replacements
-by $F$, reduces to its own subterm of $t$. Those subterms
-are disjoint. By \cref{lem:lostcolour},
+Reserve the input names apart from all original free
+names, for instance by using two disjoint copies of the
+variable alphabet. At a good length take a successful
+representative with exit $t$. The following calculation
+needs no assumption that $F$ preserves its operands.
+
+For any ordinary $Y$ and substitution $\sigma$ of $F$
+for the distinguished variables, suppose $Y\sigma\steps t$.
+Induct on the size of $t$. Factor this path into head
+steps and separate operand reductions by
+\cref{sec:filterdepth}. Follow the head steps on $Y$
+until a variable is at the head, counting also the initial
+and final states. If this happens, leave the \emph{whole}
+variable call untouched. After substitution it still has
+the remaining path to $t$. This case stops the induction,
+even if the call has many arguments. Otherwise the symbolic
+head steps agree throughout and end at the same primitive
+with the same number of operands as in $t$. Apply induction
+to the operand paths, each with its own smaller output.
+Reassemble the symbolic reduct by reducing the operands
+independently. This also works for a bare primitive.
+
+Apply the calculation to $Y=y\,x_1\cdots x_n$. In the
+resulting symbolic reduct $U$ the stopped calls are exactly
+the maximal variable calls. After substitution each reduces
+to its own subterm of $t$. These subterms are disjoint,
+so by \cref{lem:lostcolour},
 \[
                   |E_n|\le |G(U)|\le \ell(t).
 \]
-Replacing the maximal calls by a single blank symbol
-gives a tree obtained by collapsing disjoint subtrees of
-$t$. There are only finitely many such trees.
+Replacing every maximal call by a blank gives the same
+tree as collapsing the corresponding subtrees of $t$.
+There are only finitely many such trees.
 
-Two equal trees after this collapse have identical survival
-sets for \emph{new} variables after any number of further
-inputs, matching those inputs in order. Here is the
-justification. Fill each blank on either side by its old
-variable call. These calls contain no new variable. Under
-a reduction retain boxes around the calls. An internal
-step leaves a variable call and can be omitted on the other
-side. Every other step can be matched, copying and dropping
-boxes, since no box can supply a primitive head. Thus the
-trees with boxes agree after matching the reductions.
-Their maximal calls correspond, including a box with
-additional trailing operands. Free readings of a new name
-agree as well. At a boxed head, selecting an internal
-operand loses every new name, whereas selecting a trailing
-operand works on both sides, irrespective of the two
-internal arities. Other selections and fresh appends
-match directly. Hence absence of a new position from $G$
-is possible on one side exactly when it is possible on the
-other. Passing to $E$ is legitimate since each displayed
-reduct has the same survival sets as its source.
+We claim that two equal trees after collapse have identical
+survival sets for \emph{new} positions after any number
+of further inputs, matched in order. Fix one such position.
+Relate the two names for it. Relate like primitives and
+allow any two variable calls omitting their respective
+observed names to match as a pair of boxes. Close these
+clauses under application. In particular other newly supplied
+names match as single-leaf boxes.
+
+This relation matches every step on either side by zero
+or one on the other. An internal step leaves a box with
+a variable head, still omitting the observed name. Every
+other contraction matches since no box can supply a
+primitive prefix. Thus it matches every finite reduction.
+It also preserves and reflects having a variable head,
+and having the observed variable at the head. To match
+a free reading, match reductions as above and fresh appends
+by single-leaf boxes. At a variable head, selecting an
+operand inside a box would lose the observed name. A
+trailing operand outside the box can be selected on either
+side, counting from the right regardless of the internal
+arities.
+
+Consequently membership in $G$ agrees. If the root is
+a variable call use the reading equivalence. Otherwise
+descend in the matching children, with the bare primitive
+case empty. Thus a reduct missing the observed position
+from $G$ exists on one side exactly when one exists on
+the other. Apply this to the two collapsed displays with
+the extra variables appended. They match, and each is a
+reduct of its own extended source. The conversion argument
+at the start of the proof transfers possible absence back
+and forth between each source and its display. This proves
+the claim about the intersections $E$.
 
 Fix a class with unbounded good lengths. Choose good
 $a<b$ with equal collapsed trees and put $d=b-a$.
@@ -6387,7 +6436,7 @@ a term $T$ and a set $A$ of distinguished names put
  W_p(T;A)=\max\{|V_A(u)|:\ u\text{ obtained from }T
                       \text{ with at most }p\text{ paid selections}\}.
 \]
-Include the empty path. There is no initial cap. Fresh
+Take $A$ finite. Include the empty path. There is no initial cap. Fresh
 appends are outside $A$. The set $V_A$ counts only names
 in $A$.
 
@@ -6408,8 +6457,14 @@ The cut proof allows arbitrary subtree descent, appends
 and ordinary steps from the outset. For an open prefix
 one may first abstract its free names and supply them
 as earlier, distinct inputs. At each cut the bracket
-reduces to the given prefix, so the survival test is
-unchanged. This also deals with the empty observation.
+reduces to the given prefix. If there are $l$ free names,
+position $i$ now has index $l+i$. Absence of $l+i$ in a
+reduct at the old cut gives absence at the extended cut
+by prepending this bracket reduction. Conversely, an
+absence at the extended cut persists to a common reduct
+with that prefix by coverage. Thus the bound on the new
+positions is unchanged. This also deals with the empty
+observation.
 \end{proof}
 
 \subsection{Keeping one observation under substitution}
@@ -6535,15 +6590,48 @@ Use the shapes of \cref{thm:manyinputs} with changes
 from $R$ to $P_F$. An entry is the whole application
 $P_F\,y\cdot w$ after such a change, or the starting
 application. Allow also $P_F$ with no operands.
-Write $k=|w|$. At each nonempty entry require
+Write $k=|w|$.
+
+\begin{lemma}\label{lem:directsecond}
+For every finite set of ordinary exits $L$ there is
+a finite set $L'$ such that
+\[
+   P_F\,y\cdot w\steps t\in L
+      \quad\Longrightarrow\quad
+   y\cdot F^{|w|}\steps e\quad\text{for some }e\in L'.
+\]
+There is no condition on the inputs or on retention by $F$.
+\end{lemma}
+\begin{proof}
+Colour $y$ and the occurrences of the parameter $F$ black.
+The white calculation of \cref{eq:bothLists} followed by
+expansion of the last abstraction places the black term
+$y\cdot F^{|w|}$ at the fixed address under the partial
+heads $S,S,K$ in the proof of \cref{prop:twoSource}.
+By \cref{lem:clock} each coloured $t$ reduces by white
+steps to a reduct of this display. The address persists
+and contains a black reduct of the indicated term.
+Any two such white results from one coloured $t$ join
+by white steps. These cannot change the black subtree,
+so that subtree is unique. Forget the colours and take
+one such subtree per attainable colouring of a member
+of $L$. This is the required finite set.
+\end{proof}
+
+At each nonempty entry require
 \begin{equation}\label{eq:secondexit}
                  y\cdot F^k\steps e
 \end{equation}
-with $e$ in a fixed finite list. An entire successful
-shape has these exits. Indeed the suffix from each entry
-has a direct exit in a finite list by \cref{thm:manyinputs}.
-Use the first, purely coloured, part of the proof of
-\cref{prop:twoSource}, which uses no retention hypothesis.
+with $e$ in a fixed finite list. To see this for a successful
+shape, start afresh at each entry. Induct on its ungrouped
+suffix as in \cref{thm:manyinputs}. At the terminal marker
+contract to $K$. At a change stop before changing programs
+and let $R$ consume the entire list. At a split reduce the
+chosen child to an exit supplied by induction and its sibling
+to the prescribed tree, rebuilding their application in the
+given order. Thus the entry itself reduces to a member of a
+finite list with no external continuation. Apply
+\cref{lem:directsecond} to this reduction.
 
 A prefix with $h$ changes consists of the intervening splits
 and their fixed sibling tests, ending immediately upon the
@@ -6567,78 +6655,131 @@ Induct on $h$, with arbitrary initial budget and fixed data.
 For $h=0$ the source bound gives finitely many classes for
 $y$, so \cref{cor:goodwidth} applies.
 
-For the induction step keep the first operand of the
-initial entry fixed and represent the remaining initial
-operands by distinct slots, called old slots, with their
-actual values as assignment. For an empty initial entry
-there are no old slots. We construct a symbolic execution
-through the $h$ changes, fixing boundedly many old slots.
-Every earlier split, sibling and second exit already tested
-must work under \emph{all} remaining assignments. Each
-operand passed on has a bound at every fixed level on the
-old slots, separately and uniformly. At the assignment
-its value may still need ordinary reductions to reach the
-original operand. Those reductions can always be prepended
-to the next computation. Initially these conditions hold
-with single slots as operands.
+\paragraph{Inner induction on the prefix already processed.}
+Write the initial application as $P_F\cdot a$.
+Keep the first operand, if present, fixed. Give every
+other position of $a$ a distinct \emph{old slot} with
+its actual value as assignment. Only positions of $a$
+will ever be counted as exceptions in \cref{lem:sparse}.
+
+For $i=0,\ldots,h$ construct the prefix through $i$
+changes with a bounded set of these slots fixed to their
+actual values. Keep a list of symbolic operands at the
+current entry with the following properties.
+\begin{enumerate}
+\item For every common assignment of all remaining old
+slots, the earlier splits, changes, sibling tests and
+earlier second exits hold, ending at exactly this list
+under that assignment. The lengths and arities in the
+chosen test are unchanged.
+\item Under the actual assignment the symbolic operands
+reduce separately to the original operands at this entry.
+\item For each fixed level the symbolic operands have
+uniform bounds on the old slots. This is a bound for
+each operand, independent of the length of the list.
+\end{enumerate}
+At $i=0$ the slots themselves and the fixed first operand
+give these assertions. At every step, a further fixing
+means one simultaneous substitution in this whole prefix.
+It restricts the universal quantifier in the first assertion,
+preserves the second and preserves bounds by part~1 after
+\cref{lem:paidwidth}. No disjointness of the sets of
+old slots used at different stages is assumed.
+
+\paragraph{The two kinds of names.}
 
 Consider an entry after $i$ changes, $0\le i\le h$, with
 symbolic operands $Y,U_1,\ldots,U_k$. First preserve
 \cref{eq:secondexit} for $Y$ by boundedly many further
-fixings. Indeed $Y\cdot F^k$ has the required bounds by
-the fixed expression assertion above, even for unbounded
-$k$. Now consider
+fixings. By consequences 1 and 3 of \cref{lem:paidwidth},
+$Y\cdot F^k$ inherits bounds from $Y$ independently of
+$k$. The literal test uses those bounds and the fixed
+exit, independently of $k$. Now consider
 \[
                         T=P_F\,Y\,z_1\cdots z_k .
 \]
 This has bounds on the old slots by the same assertion.
 We claim it has bounds also on the fresh $z_i$.
-At the initial entry this follows from the base case.
+At $i=0$ this follows from the base case. This is the
+\emph{only} use of \cref{cor:goodwidth}. In particular,
+we assume no finite set of conversion classes for later
+symbolic operands $Y$.
 
-At a later entry, choose any observation at level $p$ in
-$T$ with a set of fresh names freely readable together.
+Suppose $1\le i\le h$. Choose any observation at level $p$
+in $T$ with a set of fresh names freely readable together.
 Apply \cref{lem:paidwidth} to the old slots with their
-identity fillings. Keep just the indicated bounded number
-of old names inert and set all other still free old slots
-to $R$. The kept names can be renamed to one fixed
-variable, disjoint from the new names, by identifying
-clear heads. Equivalently, use one bounded stock of
-variables, chosen before the fresh $z_i$. Their source
-budgets are bounded. All earlier tests and the latest
-second exit hold by the symbolic execution. In the
-original list there are now only boundedly many exceptions
-to $R$, counting the initial first operand too.
+identity fillings. Retain the indicated bounded number
+of old names as distinct inert variables and set all other
+still free old slots to $R$. Use the same assignment
+$\rho$ throughout the prefix. The retained variables can
+use a fixed finite stock, choosing the $z_j$ and all fresh
+appends outside it. Indeed rename the retained heads
+injectively into that stock. Even coincidence with an
+unrelated clear name in a fixed value preserves these
+paths, since no step tests variable equality. We have
+bounded source budgets for this stock. By construction
+the chosen fresh readings still hold for
+$P_F\,Y\rho\,z_1\cdots z_k$. The actual prefix under
+$\rho$ uses the operands $U_j\rho$ and still has all
+its earlier tests and the new second exit.
 
-The first change is present since $i>0$. Stop there
-\emph{before} replacing $R$. Its application reduces to
-$R$ and the intervening fixed siblings reassemble to a
-literal exit of the whole initial application in a fixed
-finite list. Hence \cref{lem:sparse} bounds its source.
-The simultaneous estimate at that change now bounds
-the sources of \emph{all} passed operands, as in
-\cref{thm:manyinputs}. Start with those operands and
-drop the first change. This leaves a permitted prefix
-with $i-1<h$ changes, including the exit for the latest
-specialized $Y$. Apply the induction hypothesis. It
-bounds the number of fresh names in the chosen observation,
-since they are still readable there. This proves the claim.
-The sparse assignment was used only for this comparison.
+\paragraph{Which list is sparse?}
+Denote the specialized \emph{initial} list by $a^\rho$
+and the list passed at the \emph{first change} by $b$.
+There are boundedly many exceptions to $R$ in $a^\rho$,
+counting its first operand, earlier fixings and retained
+variables. These operands have bounded sources. The
+entries of $b$ may be arbitrary derived terms.
+
+Stop immediately before replacing the first $R$. The
+earlier splits and fixed sibling tests give
+\[
+ P_F\cdot a^\rho \steps C[R\cdot b]\steps C[R].
+\]
+Here $C$ ranges over a finite set determined by the shape
+and the fixed sibling exits. The whole derived list $b$
+occurs at the indicated hole under the consuming $R$.
+Apply \cref{lem:sparse} to $P_F\cdot a^\rho$ with
+empty continuation and this literal exit. Hence the
+initial application has bounded source. Apply the
+simultaneous estimate at $R\cdot b$ with its exit $R$
+and the fixed siblings in $C$, exactly as in
+\cref{thm:manyinputs}. It gives a common source budget
+for all operands of $b$. We never require $b$ to be sparse.
+
+Start now at $P_F\cdot b$. The prefix under $\rho$
+from this point to the current entry has $i-1<h$
+changes. Every required second exit holds, including
+that of $Y\rho$ at length $k$. If $i=1$, $Y\rho$ is
+itself the first operand of $b$. In general apply the
+outer induction hypothesis to this shorter prefix.
+It bounds the readings on the new formal list $z_1,\ldots,z_k$
+after $Y\rho$. The bound depends only on the fixed data,
+$p$ and the new initial budget, so bounds our chosen
+observation. This proves the claim for $T$.
+
+\paragraph{Restoring the symbolic operands.}
+Discard the comparison assignment $\rho$.
 
 Thus $T$ has bounds on the combined set of names. In
 the original symbolic execution substitute $U_j$ for
-$z_j$, keeping the old slots as identity fillings. The
-inequality of \cref{lem:paidwidth} gives bounds on the
-old slots of the entire entry, independently of $k$.
+$z_j$. Give all slots private names, with each old slot
+filled by its original name. Thus the counted names occur
+only in fillings. The inequality of \cref{lem:paidwidth} bounds the
+width of the entry on all old slots independently of $k$.
 For an empty entry all these bounds hold trivially.
 At the final entry instead fill the old slots with their
 actual values while leaving the $z_j$ untouched. Use the
-same inequality with the $z_j$ as counted names. Reducing
+same inequality with identity fillings for the counted $z_j$. Reducing
 the first operand to the actual $y$ cannot increase this
 bound, since the reduction can precede any observation.
 This gives the asserted conclusion.
 
-It remains to justify the symbolic execution from one
-entry to the next. Group the splits as in the proof of
+\paragraph{The step from $i$ to $i+1$.}
+For $i<h$ prepend the separate reductions from the
+second assertion to the test starting at the actual
+entry. The bounds just obtained for the full symbolic
+entry let us make this test uniform. Group the splits as in the proof of
 \cref{thm:jointneed}. At a bounded spine expose the
 head, using part~2 above, and test the fixed siblings
 by part~3. The selected piece is one argument or a
@@ -6652,11 +6793,22 @@ Here $j$ is fixed by the grouped splits. Test the bounded
 prefix for $R$ and the $j$ trailing siblings separately.
 Pass the intervening $l$ symbolic arguments \emph{before}
 their separate reductions. Each has the required bounds
-by part~2. No union of $l$ fixing sets is taken. All
+by part~2. For its bound at level $p$ use the preceding
+bound at $p+1$, including the step from $1$ to $0$.
+Across several selections work backwards, allowing one
+extra level per selection. Their number is fixed by the
+shape, and the preceding assertion holds at every level.
+No union of $l$ fixing sets is taken. All
 groups together require only boundedly many fixings,
 since their number and the literal tests are fixed.
-Taking unions preserves the earlier universal assertions.
-This constructs the next entry and completes the induction.
+Take the union of the fixings for all the exposed heads
+and the boundedly many tested pieces. Every assignment
+outside the union now reproduces those heads and tests,
+with the same untested symbolic operands carried forward.
+At the actual assignment their postponed reductions are
+available separately. Part~1 preserves their individual
+bounds under the union of fixings. This proves the three
+assertions at $i+1$, completing both inductions.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:block}]
@@ -6682,6 +6834,49 @@ ordinary paths of that proposition. This gives membership
 in $\Sigma^0_1$ on input $F$. The computable family in
 \cref{thm:twoLists} supplies hardness.
 \end{proof}
+
+\begin{corollary}\label{cor:oneblock}
+A block can always be chosen with just one letter.
+More precisely, write
+\[
+         c_m=[a_1,\ldots,a_m,b]\,b\,a_1\cdots a_m\,I .
+\]
+If a block exists then, for every sufficiently large $m$,
+some ordinary $J(v,z)$ and closed $e'$ satisfy
+\[
+                  J(v,c_m)\steps v,\qquad J(v,F)\steps e'.
+\]
+\end{corollary}
+\begin{proof}
+Since $H(v,\vec c)\steps v$, the name $v$ is freely
+readable in $H(v,\vec z)$ by \cref{lem:price}. Fix such
+a path and take $m$ at least all its selected and terminal
+arities. In the tuple calculation of \cref{prop:address}
+give $v$ its own payload $v$ and give all other names
+payload $I$. Thus every $z_i$ receives the very same
+term $c_m$. Write $b_m(v)$ for the tuple with payload $v$.
+All extra arguments $\vec u$ for the reading are closed,
+including codes for fresh appends, padding and selectors.
+Hence take
+\[
+                 J(v,z)=H(b_m(v),z,\ldots,z)\cdot\vec u .
+\]
+On $c_m$ the selectors give $v$. On $F$ the original
+erasure, with $b_m(v)$ substituted for $v$, gives the
+closed $e\cdot\vec u$. The letter is single even if $z$
+occurs many times in $J$.
+\end{proof}
+
+This also synchronizes any finite nonempty list of parameters
+$F_1,\ldots,F_l$ for which blocks exist separately. Choose
+one sufficiently large $m$ and compose the expressions
+$J_i(-,z)$ in their first argument. At $z=c_m$ they all
+transmit $v$. At $z=F_i$ the $i$th expression erases its
+entire input, leaving a closed result under the outer
+expressions. Thus one common command works for every
+member of the list, with a possibly different closed
+exit for each. Conversely such a command supplies each
+individual block.
 
 For example, compare $F=\Omega$ with $F=K\,\Omega$.
 The former admits no block by \cref{thm:twoLists} and
