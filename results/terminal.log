@@ -1,0 +1,34 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WeakCL 075d307f1acc50eb6585c66221867a56ddab7cd6
+'Terminal.row_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.finite_fibres_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.Output.compile_run' depends on axioms: [propext]
+'Terminal.evaluator_run' depends on axioms: [propext]
+'Terminal.decoder_run' depends on axioms: [propext]
+'Terminal.terminal' depends on axioms: [propext]
+'Terminal.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.factor' does not depend on any axioms
+'Terminal.commute' does not depend on any axioms
+'Terminal.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.no_link' depends on axioms: [propext]
+'Terminal.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.visible_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.expansion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.closed' depends on axioms: [propext]
+'Terminal.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.equivalences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.everyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.legal' depends on axioms: [propext, Quot.sound]
+'Terminal.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.sameSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Terminal.testing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightSlot.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightSlot.darkTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 29 roots, 3 axioms and 150 WeakCL names.
+Lean default kernel accepts the solution
+Checked 3035 declarations with no errors

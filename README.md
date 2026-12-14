@@ -10,9 +10,13 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. [Working paper](four/four.pdf) · [LaTeX](four/four.tex) · [Guide](four/README.md)
 
-For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). The [exact degrees](research/claims/C028.md) remain open.
+**Both restricted problems are [Σ⁰₃-complete](research/claims/C109.md)** for [every positive hole count](weak/PlugOnce.lean). Even one fixed closed source suffices for hardness when the pattern can be chosen. With both source and pattern fixed, [testing can already be Π⁰₂-complete](weak/TerminalCandidate.lean) as M varies.
 
-[Testing a supplied source](research/claims/C104.md) is Π⁰₂-complete even with one fixed M and one fixed proper pattern for each positive hole count. That M always admits a generator. [Lean checks the ordinary reduction bound](weak/RightSlot.lean).
+The new proof uses two commands. One counts. The other checks the count. A successful row of the arithmetic problem supplies one fixed pattern. If every row fails, a bound on unfinished calls rules out every source and pattern.
+
+[Proof](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean) · [Review](reviews/gates109.md) · [Kernel replay](results/terminal.log). Lean takes two finite machine specifications as inputs. The computability and hierarchy arguments are on paper. The working paper predates this result.
+
+[Varying the source alone](research/claims/C104.md) also gives Π⁰₂-completeness at one fixed M and one fixed proper pattern for each count. [Lean checks the ordinary reduction bound](weak/RightSlot.lean).
 
 [One obstruction applies to every input](research/claims/C108.md). If the two branches have βη-convertible lambda interpretations, generation fails. This includes [agreement on any one list of fresh variables](research/claims/C106.md).
 
@@ -22,7 +26,7 @@ For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each pro
 
 [Ordinary proof](notes/2026-12-14-gates-closures.md) · [Review](reviews/gates104.md) · [Finite examples](experiments/records/E104.md) · [Earlier proof for finite trees](four/four.pdf#page=115) · [Fixed schedule](four/four.pdf#page=127)
 
-The [guide to the switch results](four/README.md) covers [later responses](research/claims/C091.md), [necessary conditions when neither branch responds](research/claims/C089.md) and [an exact test for two lists](research/claims/C087.md). These results leave arbitrary closed M open.
+The [guide to the switch results](four/README.md) covers [later responses](research/claims/C091.md), [necessary conditions when neither branch responds](research/claims/C089.md) and [an exact test for two lists](research/claims/C087.md). It remains open whether the two arities always give the same answer on the same M.
 
 With **one rule per symbol**, a nonempty finite system works exactly when its rules can be ordered as `A₁ → A₂ → … → Aₙ → A₁ A₁`. [Lean decision test](weak/Classification.lean) · [Ground systems with competing rules](choice/ground.md)
 
@@ -50,6 +54,7 @@ With **one rule per symbol**, a nonempty finite system works exactly when its ru
 Use Git, Lean 4.36.0 and Python 3.10+. The first two commands fetch [Peng’s pinned library](sources/README.md). For the papers use [Tectonic 0.17.0](papers/README.md).
 
 ```sh
+./weak/verify-terminal.sh
 ./weak/verify.sh
 ./lambda/verify.sh
 python3 -B packing/check.py

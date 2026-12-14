@@ -1,0 +1,1 @@
+{"after_c": 45198, "after_x_before_c": 22599, "before_x": 282353, "identity_words": 255, "premature_stops": 350150, "raw_calls": 31, "status": "PASS", "summary": "Raw replies, protected slots, terminal suffixes and literal paths matched.", "targets_arity_0": 24, "targets_arity_1": 24}

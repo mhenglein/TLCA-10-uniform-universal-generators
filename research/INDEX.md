@@ -114,9 +114,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Ask how small the fixed alphabet can be.
 
-- [A028: The degree of the SKI gate](../research/approaches/A028.md) (active)
+- [A028: The degree of the SKI gate](../research/approaches/A028.md) (completed)
   - Owner: mhenglein
-  - Next: Find a matching upper or lower bound for each fixed SKI switch.
+  - Next: Do the two arities agree for every closed M? Applied success implies immediate success.
 
 - [A029: Can a fourth symbol discard a continuation?](../research/approaches/A029.md) (completed)
   - Owner: mhenglein
@@ -410,9 +410,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.
 
-- [A104: Unscheduled switches and the test for a supplied pair](../research/approaches/A104.md) (active)
+- [A104: Unscheduled switches and the test for a supplied pair](../research/approaches/A104.md) (completed)
   - Owner: mhenglein
-  - Next: Separate the fixed candidate argument from the two existential predicates.
+  - Next: Compare the two fixed-pair restrictions of C104 and C109.
 
 - [A105: Arbitrary trees of last fresh answers](../research/approaches/A105.md) (completed)
   - Owner: mhenglein
@@ -429,6 +429,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A108: Finite extensional agreement](../research/approaches/A108.md) (completed)
   - Owner: mhenglein
   - Next: Determine which additional conditions are needed when matching public calls carry different hidden arguments.
+
+- [A109: Two commands and a check at an arbitrary stopping time](../research/approaches/A109.md) (completed)
+  - Owner: mhenglein
+  - Next: Do the two arities agree for every closed M? Applied success implies immediate success.
 
 ## Claims
 
@@ -514,7 +518,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C028: Bounds for the two SKI switches](../research/claims/C028.md) (established)
   - Owner: mhenglein
-  - Next: Close the gap between the sufficient and necessary tests or separate the lower bound from halting.
+  - Next: Do the two arities agree for every closed M? Applied success implies immediate success.
 
 - [C029: A finite erasure test suffices](../research/claims/C029.md) (established)
   - Owner: mhenglein
@@ -800,6 +804,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Determine which additional conditions are needed when matching public calls carry different hidden arguments.
 
+- [C109: Both restricted SKI switches have Σ⁰₃-complete existence and Π⁰₂-complete testing](../research/claims/C109.md) (established)
+  - Owner: mhenglein
+  - Next: Do the two arities agree for every closed M? Applied success implies immediate success.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -861,6 +869,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E104: Uniform gates and public calls](../experiments/records/E104.md) (completed)
   - Owner: mhenglein
   - Next: Replay after changes to the witnesses or the comparison syntax.
+
+- [E109: Raw replies, protected states and terminal suffixes](../experiments/records/E109.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay after any change in the controllers, selectors or brackets.
 
 ## Questions
 

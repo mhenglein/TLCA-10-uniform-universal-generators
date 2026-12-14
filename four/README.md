@@ -2,7 +2,7 @@
 
 [Read the PDF](four.pdf) · [Edit the LaTeX](four.tex) · [Build](../papers/README.md)
 
-Working paper. The [exact degree](../research/claims/C028.md) is open for the two switches. A [separate proof](../packing/packing.pdf) allows the four symbols to have different rules.
+**Update, 14 December 2026.** Both switches have [Σ⁰₃-complete existence and Π⁰₂-complete testing](../research/claims/C109.md). [Two-command proof](../notes/2026-12-14-gates-terminal.md) · [Lean reduction](../weak/TerminalResult.lean) · [Scope and checks](../reviews/gates109.md). This guide describes the earlier working paper, which leaves [the degree question](../research/claims/C028.md) open. A [separate proof](../packing/packing.pdf) allows the four symbols to have different rules.
 
 [The unary problem reduces to the immediate one](four.pdf#page=7). The [remaining comparison](four.pdf#page=8) uses three fixed letters. [Requiring complete erasure fails](four.pdf#page=10).
 

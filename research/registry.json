@@ -983,10 +983,10 @@
     {
       "id": "A028",
       "title": "The degree of the SKI gate",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A028.md",
       "owner": "mhenglein",
-      "next_step": "Find a matching upper or lower bound for each fixed SKI switch.",
+      "next_step": "Do the two arities agree for every closed M? Applied success implies immediate success.",
       "depends_on": [
         "C017",
         "C020",
@@ -999,10 +999,12 @@
         "weak/four-axioms.txt",
         "weak/Sharp.lean",
         "weak/PlugOnce.lean",
-        "results/four.log"
+        "results/four.log",
+        "research/claims/C109.md"
       ],
       "reviews": [
-        "reviews/four.md"
+        "reviews/four.md",
+        "reviews/gates109.md"
       ]
     },
     {
@@ -1011,7 +1013,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "mhenglein",
-      "next_step": "Close the gap between the sufficient and necessary tests or separate the lower bound from halting.",
+      "next_step": "Do the two arities agree for every closed M? Applied success implies immediate success.",
       "depends_on": [
         "A028",
         "C023",
@@ -1025,10 +1027,12 @@
         "weak/four-axioms.txt",
         "weak/Sharp.lean",
         "weak/PlugOnce.lean",
-        "results/four.log"
+        "results/four.log",
+        "research/claims/C109.md"
       ],
       "reviews": [
-        "reviews/four.md"
+        "reviews/four.md",
+        "reviews/gates109.md"
       ]
     },
     {
@@ -4637,20 +4641,22 @@
     {
       "id": "A104",
       "title": "Unscheduled switches and the test for a supplied pair",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A104.md",
       "owner": "mhenglein",
-      "next_step": "Separate the fixed candidate argument from the two existential predicates.",
+      "next_step": "Compare the two fixed-pair restrictions of C104 and C109.",
       "depends_on": [
         "A028",
         "C032",
         "C101"
       ],
       "evidence": [
-        "research/claims/C104.md"
+        "research/claims/C104.md",
+        "research/claims/C109.md"
       ],
       "reviews": [
-        "reviews/gates104.md"
+        "reviews/gates104.md",
+        "reviews/gates109.md"
       ]
     },
     {
@@ -4875,6 +4881,81 @@
       ],
       "reviews": [
         "reviews/gates104.md"
+      ]
+    },
+    {
+      "id": "A109",
+      "title": "Two commands and a check at an arbitrary stopping time",
+      "status": "completed",
+      "path": "research/approaches/A109.md",
+      "owner": "mhenglein",
+      "next_step": "Do the two arities agree for every closed M? Applied success implies immediate success.",
+      "depends_on": [
+        "A028",
+        "C057",
+        "C067",
+        "C070",
+        "C075"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-terminal.md",
+        "weak/TerminalResult.lean",
+        "experiments/records/E109.md"
+      ],
+      "reviews": [
+        "reviews/gates109.md"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Both restricted SKI switches have Σ⁰₃-complete existence and Π⁰₂-complete testing",
+      "status": "established",
+      "path": "research/claims/C109.md",
+      "owner": "mhenglein",
+      "next_step": "Do the two arities agree for every closed M? Applied success implies immediate success.",
+      "depends_on": [
+        "A109",
+        "C017",
+        "C020",
+        "C023",
+        "C033",
+        "C057",
+        "C067",
+        "C068"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-terminal.md",
+        "weak/TerminalResult.lean",
+        "weak/TerminalCandidate.lean",
+        "weak/TerminalMachine.lean",
+        "weak/TerminalDescent.lean",
+        "weak/TerminalSimulation.lean",
+        "weak/TerminalAudit.lean",
+        "weak/verify-terminal.sh",
+        "results/terminal.log",
+        "experiments/records/E109.md"
+      ],
+      "reviews": [
+        "reviews/gates109.md"
+      ]
+    },
+    {
+      "id": "E109",
+      "title": "Raw replies, protected states and terminal suffixes",
+      "status": "completed",
+      "path": "experiments/records/E109.md",
+      "owner": "mhenglein",
+      "next_step": "Replay after any change in the controllers, selectors or brackets.",
+      "depends_on": [
+        "A109"
+      ],
+      "evidence": [
+        "experiments/gates109.py",
+        "tests/test_gates109.py",
+        "results/gates109.log"
+      ],
+      "reviews": [
+        "reviews/gates109.md"
       ]
     }
   ]
