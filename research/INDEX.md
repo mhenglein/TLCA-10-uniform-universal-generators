@@ -366,6 +366,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Instantiate the residual alignment for the stratified term calculus.
 
+- [A091: Protect the receiving program up to a prescribed response](../research/approaches/A091.md) (completed)
+  - Owner: mhenglein
+  - Next: Remove the marked syntax assumption for a branch returning a later input.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -671,6 +675,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C090: Uniform path and prefix estimates given edge bounds and representatives](../research/claims/C090.md) (established)
   - Owner: mhenglein
   - Next: Instantiate the residual alignment for the stratified term calculus.
+
+- [C091: Short prefix erasure excludes generation even with a later response](../research/claims/C091.md) (established)
+  - Owner: mhenglein
+  - Next: Remove the marked syntax assumption for a branch returning a later input.
 
 ## Experiments
 
