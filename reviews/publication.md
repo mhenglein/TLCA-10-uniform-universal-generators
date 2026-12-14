@@ -413,3 +413,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `2647619eb3caedf6e0c8ba163aa2fc2060ea57b0da7b2e937fc1dfc991a144b3` |
 | [PDF](../four/four.pdf) | `2f2bbf166e03b6b152f0a26d53c5608c2770a2f5c9d722e681a1010b6fba8092` |
 | [Archive](../papers/tlca-10-sources.zip) | `f4954c4441275fca59e891ea47baa519285256dbe03570f982b67b7779ab077b` |
+
+## Finite trees of later responses, 14 December 2026
+
+[Issue 96](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/96) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/1a1cf64a4744004ed8e790d0ba7dfd6f36cde81f). Added §36 with the one-stage and iterated arguments of issues 94 and 96, and the verification map for issue 95. Pages 1–103 match the previous rendering at comparison resolution. Inspected pp. 104–114 including the derivations, proof breaks, bibliography and statement of the remaining degree question. All ten manuscripts passed the checks on 169 A4 pages with 345 destinations, 177 pinned paths and 176 line references.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `29aeea63bc659ecb555b5c47701874194a9d5b367da8b9778ab6a4006ff577d0` |
+| [PDF](../four/four.pdf) | `18fea92c78c63306fe4e89ccffbb0c256d777c523c1ecb9230c1360c35e0e483` |
+| [Archive](../papers/tlca-10-sources.zip) | `5bb19462435dbdfa2c1ccd5d25d0c0968857b06811a1181215a60c480a5215b3` |

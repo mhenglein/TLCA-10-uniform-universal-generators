@@ -378,6 +378,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Study responses with one operand where a singleton can be delayed.
 
+- [A094: Following a call on the last input before it reaches the head](../research/approaches/A094.md) (completed)
+  - Owner: mhenglein
+  - Next: Allow the returned operands to respond at a greater length, as in C096.
+
+- [A095: Verify the prefix selected by the ordinary head path](../research/approaches/A095.md) (completed)
+  - Owner: mhenglein
+  - Next: Verify the construction of a new label when a mark is extended.
+
+- [A096: Iteration through a finite tree of later responses](../research/approaches/A096.md) (completed)
+  - Owner: mhenglein
+  - Next: Treat a caller that immediately invokes the same variable again.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -695,6 +707,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C093: Pullback of singletons and exact marked prefix reconstruction in Lean](../research/claims/C093.md) (established)
   - Owner: mhenglein
   - Next: Study responses with one operand where a singleton can be delayed.
+
+- [C094: Generation fails if the last fresh input receives only nonresponding arguments against a shorter dark rival](../research/claims/C094.md) (supported)
+  - Owner: mhenglein
+  - Next: Allow the returned operands to respond at a greater length, as in C096.
+
+- [C095: A stable label and componentwise reduction from the initial head prefix in Lean](../research/claims/C095.md) (established)
+  - Owner: mhenglein
+  - Next: Verify the construction of a new label when a mark is extended.
+
+- [C096: Finite response trees exclude generation against short dark competitors and give a halting-degree promise](../research/claims/C096.md) (supported)
+  - Owner: mhenglein
+  - Next: Treat a caller that immediately invokes the same variable again.
 
 ## Experiments
 

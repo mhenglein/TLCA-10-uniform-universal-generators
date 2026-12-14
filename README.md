@@ -14,6 +14,8 @@ For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each pro
 
 **What if a branch returns an input?** Suppose it returns exactly the qth input on a list of r fresh variables. If the other branch also responds or can never reach a partial head on that list, [Theorem 35.2](four/four.pdf#page=101) gives an exact test. Two projections generate exactly when their positions or list lengths differ. For each fixed projection the promised problem has the halting degree. [Proof and limits](research/claims/C092.md) · [Parts checked in Lean](research/claims/C093.md)
 
+**What if that input receives more arguments?** [Section 36](four/four.pdf#page=104) follows those arguments through a finite tree. Each further response must use the last new input. Against a fixed short eraser, [the resulting promise](research/claims/C096.md) has the halting degree. Lean verifies the [prefix of the response](weak/SelectedPrefix.lean#L48-L61). The switch theorem is on paper.
+
 The [guide to the switch results](four/README.md) covers [later responses](research/claims/C091.md), [necessary conditions when neither branch responds](research/claims/C089.md) and [an exact test for two lists](research/claims/C087.md). These results leave arbitrary closed M open.
 
 With **one rule per symbol**, a nonempty finite system works exactly when its rules can be ordered as `A₁ → A₂ → … → Aₙ → A₁ A₁`. [Lean decision test](weak/Classification.lean) · [Ground systems with competing rules](choice/ground.md)
@@ -49,4 +51,4 @@ python3 -B scripts/check.py --experiments
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/selector.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/selected.log) · [Contributing](CONTRIBUTING.md)
