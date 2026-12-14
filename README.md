@@ -10,11 +10,15 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). The [exact degrees](research/claims/C028.md) remain open.
 
+**Which inputs must survive?** Suppose no branch can bring an input variable to the head. If generation works, some branch must retain inputs at positions `i, i+p, i+2p, …` through every reduction of every prefix containing them. [Testing pairs of positions](four/four.pdf#page=71) detects this property on returning programs. This [necessary condition](research/claims/C083.md) alone cannot decide generation.
+
 **Filtered commands.** With one reset branch, let the other store a program `s` and update it by `s ↦ s (F x)` on command `x`. For [the programs in Theorem 28.4](four/four.pdf#page=64), the exact degree is halting for both switches and every positive hole count. Generation works exactly when a caller can recover a fresh variable at the head from `F v`. The [necessary condition for all nonresponding choices](four/four.pdf#page=63) goes further. Some calls must need arbitrarily many inputs other than the reset. [Paper proof](research/claims/C080.md) · [Finite checks](experiments/records/E080.md) · [Lean prefix bound](weak/SparseWord.lean#L95-L101)
 
 **Ordinary iteration has the halting degree.** Can infinitely many iterates `Dⁿ t` reach the same literal term `v`? [Theorem 24.1](four/four.pdf#page=53) gives a finite certificate. Count the `s` distinct subterms and `l` atom occurrences of `v`. More than `2^(s·l)` successful indices force a repeating pattern of hits. [Lean proof](weak/Period.lean#L76-L127) · [Why counting works](research/claims/C075.md)
 
 [Corollary 24.5](four/four.pdf#page=54) settles two families of switches at the halting degree. One has [no responding branch](four/four.pdf#page=43). The other [saves a live call and changes its filter at each step](four/four.pdf#page=50), even opposite a fixed `K`, `S` or `I`. In both families this holds for either arity and every positive hole count. The proof for ordinary iteration fixes a single output. A generator must handle all closed outputs.
+
+**Reading stored inputs.** If neither alternative returns an input at the head, generation forces a [finite test on one branch](four/four.pdf#page=69). Arbitrarily many positions must remain accessible after the program reaches a short argument list. The test permits a bounded number of extra inspections. [Why it is insufficient](research/claims/C082.md) · [Finite checks](experiments/records/E082.md)
 
 [Theorem 25.2](four/four.pdf#page=55) limits what input positions and argument counts can encode. For a fixed output shape, finite tests of these data give a regular language. When the program [returns on reset inputs](research/claims/C077.md), [Theorem 26.1](four/four.pdf#page=57) extends this to finite tests of the whole symbolic tree. [Executable inputs](four/four.pdf#page=59) can already recognize any computably enumerable set of lengths on a prescribed sequence of instructions. The generator may choose its own inputs.
 
@@ -73,6 +77,7 @@ python3 -B experiments/check_live.py
 python3 -B experiments/check_live_clock.py
 python3 -B experiments/check_tree_tests.py
 python3 -B experiments/check_commands.py
+python3 -B experiments/check_readings.py
 papers/build.sh
 ```
 
