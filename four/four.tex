@@ -29,10 +29,10 @@ applied variables to survive gives a $\Sigma^0_1$-complete
 sufficient test, exact against a fixed letter if the competitor
 has no idle reduct on a fresh input. It can fail when a
 live call survives beside a separate output. Without responses
-we obtain a necessary prefix condition and halting hardness
-under it. For simultaneous filtered updates with a reset we
-prove a cycle criterion, and beside a live call a readability
-criterion. A finite bound makes ordinary recurrence and the
+we prove necessary bounds on prefixes and input dependence.
+Filtered updates admit a cycle test. Readability decides
+filtered commands against a reset and stored values beside
+a live call. A finite bound makes ordinary recurrence and the
 associated clock families $\Sigma^0_1$-complete. For returning
 programs, finite tree tests on symbolic reducts give regular
 word languages. Infinitude is $\Sigma^0_1$-complete with return
@@ -4609,6 +4609,449 @@ three instructions on an arbitrary source in the switch
 problem.
 \end{example}
 
+\section{How many hidden inputs can a test need?}\label{sec:support}
+
+A word of executable inputs may carry an arbitrary computation.
+We now bound its influence if each input is supplied through a
+term from which no caller can extract it. The bound counts the
+nodes inspected in the output, independently of the time taken
+to produce it. In particular, inspecting the entire chain $K^n I$
+will cost nothing. We work throughout this section in ordinary
+weak SKI. Free variables are allowed. Write $|t|$ for the number
+of applications in $t$.
+
+\begin{theorem}\label{thm:support}
+In an ordinary expression insert terms $G_i[a_i]$, possibly
+several times, where no surrounding expression avoiding the fresh
+$v$ can bring $G_i[v]$ to a $v$ head. Suppose the result reaches
+$C[K^n I]$. There is a set of at most $|C|$ input indices such
+that replacing the $a_i$ at \emph{all other indices} by arbitrary
+terms still permits this exact output. Count a hole as an atom.
+One bound $|C|$ works also for several holes filled by chains
+with independent exponents.
+\end{theorem}
+
+The retained set may depend on the output and on the original
+assignment. We prove a stronger statement allowing nested inputs
+and a change of program during a test. The latter will let us
+treat a choice with arbitrarily many arguments.
+
+\subsection{Following a calculation through nested inputs}
+
+\begin{definition}
+In a template $G(v,y_1,\ldots,y_m)$ distinguish the private
+variable $v$, the environment variables $y_j$ and any fixed free
+names. Permit ordinary reductions, application to a fresh
+environment variable and selection of any one argument at an
+environment head
+\[
+                   y_j\,u_1\cdots u_k \ \longmapsto\ u_i
+                   \qquad (1\le i\le k).
+\]
+The last two operations act on the whole current term.
+A template is \emph{safe} if no finite sequence ends at a $v$
+head. Each permitted operation preserves safety.
+\end{definition}
+
+It suffices for safety that after every closed assignment to
+the environment, no surrounding expression avoiding $v$ can
+expose $v$. Indeed, for a proposed sequence to $v$ choose $M$
+at least as large as every arity at a selection. Substitute the
+same closed tuple constructor
+\[
+                  [a_1,\ldots,a_M,z]\,z\,a_1\cdots a_M
+\]
+for all environment variables, including later ones. Take $I$
+if $M=0$. At a selection supply $M-k$ copies of $I$, then
+$[a_1,\ldots,a_M]\,a_i$. This reaches the selected argument with
+all substitutions intact. At each selection the padding and selector are consumed in full,
+leaving exactly the selected argument. The extra arguments are
+supplied on the outside, giving one surrounding expression.
+Repeated occurrences of the same variable cause no conflict.
+By confluence the condition still suffices if it holds after
+reducing the template. A variable head persists in a common
+reduct.
+
+Build expressions from ordinary atoms, application and the
+following operation. Take a safe template, fill $v$ with the
+input at an index $i$, and fill the $y_j$ with previously built
+expressions. Call the result a \emph{block} with label $i$.
+Only this operation introduces a varying input. In particular,
+a bare varying input is never an environment filling. For example,
+$K\,y\,v$ is safe. It can return its entire filling for $y$,
+which is why that filling must itself have been built by these rules. Several blocks may have
+the same label. Substitution is simultaneous, with fresh formal
+names at each use. The fixed atoms and the input values may be
+open.
+
+\begin{lemma}\label{lem:expose}
+Suppose an expression built in this way takes head steps to
+$h\,t_1\cdots t_k$ under a given assignment, with $h$ an atom.
+After fixing at most one input to its actual value, one can
+take head steps to the same head and arity for all assignments
+of the remaining inputs. The arguments are again expressions
+of the indicated kind. They give exactly the $t_j$ at the
+original assignment. If $k=0$ no input need be fixed.
+\end{lemma}
+\begin{proof}
+Keep a current expression and a list of trailing operands.
+For an application move to its function and prepend its operand.
+At an ordinary atom perform the prescribed head contraction
+on these expressions, or stop if the path is finished.
+
+In a block the template head cannot be $v$. If it is $y_j$,
+move to the filling of $y_j$. Prepend its arguments in the
+template, each as a block with the same label and fillings.
+They are safe by selection. This changes no actual term.
+Between contractions, application moves and moves to a filling
+descend to strict constituents of the current expression.
+The size of the trailing list does not affect termination.
+
+At a primitive head with a contraction still to perform,
+append all trailing operands to the template as fresh
+environment variables with those operands as fillings.
+Contract symbolically. The result is one safe block with an
+empty trailing list. A fixed free head has no contraction.
+
+When stopping at a primitive or fixed free head, open this
+one block. Fix its private input and form the arguments from
+ordinary syntax, this fixed term and the existing environment
+fillings. Fix the same index throughout the expression.
+When there are no arguments the template is just the atom
+itself. In this case nothing has to be fixed.
+\end{proof}
+
+\subsection{Tests that preserve the trailing arguments}
+
+Allow ordinary reduction before each of the following tests.
+\begin{enumerate}
+\item Request a specified atom or $K^n I$, at cost zero.
+\item Request an application with a test on each child.
+One may also prescribe the full outer spine length at this
+split. Charge one plus both child costs.
+\item Request $W\,u_1\cdots u_k$, then test $B\,u_1\cdots u_k$
+with the same operands, for fixed ordinary $W,B$. Charge
+$1+|W|$ plus the next cost, independently of the specified $k$.
+This change of head is part of the test, not an SKI step.
+\end{enumerate}
+A literal tree $t$ can therefore be tested at cost $|t|$.
+
+\begin{proposition}\label{prop:support}
+If a built expression passes such a test, one can fix at most
+as many indices as its cost and still pass under every change
+of the remaining inputs.
+\end{proposition}
+\begin{proof}
+Factor a path to a requested tree into head steps followed
+by reductions in the arguments, as in \cref{sec:filterdepth}.
+For an atom apply \cref{lem:expose} with $k=0$.
+
+For the chain consider one block with its environment fixed.
+Give its private input a fresh name $v$, taken only at this
+block. No surrounding expression avoiding $v$ can expose it.
+Indeed, follow the head calculation of \cref{lem:expose} up
+to the point of stopping. No move introduces a bare $v$
+outside a block. At the stopping point the head is an ordinary
+atom outside the blocks, a primitive or a fixed free name.
+This argument permits arbitrary copies and applications.
+Thus \cref{lem:gain} at level zero allows any change of that
+private input while preserving the exact chain. Apply this
+argument by induction on the construction, in an arbitrary
+surrounding expression. At a block, first vary the private
+input, then vary each filling in the resulting context,
+which may duplicate it. At an application vary the two sides
+in turn. Repeated labels cause no difficulty since independent
+changes can in particular agree.
+
+For a split expose the final head and arity by \cref{lem:expose}.
+At the original assignment the two children already pass
+their tests, since remaining argument paths can be prepended
+in the two children. Apply induction separately and take
+the union of the two retained sets and the possible index
+fixed on exposure. This proves the assertion for all tests
+without changes of head, including \cref{thm:support}.
+
+For a change of head expose the final head and arity as above.
+Use the literal tree case on the prefix which must reach $W$.
+The remaining $k$ operands in the exposure can be passed
+directly to $B$. At the original assignment the next test
+succeeds by prepending their remaining reductions. Apply
+induction and unite the three sets. The prefix path and the
+next test use disjoint operands. The replayed operands need
+not equal the originals.
+\end{proof}
+
+\begin{example}
+The template $S\,K\,v$ is safe. On the first fresh input $x$
+it goes through $K\,x\,(v\,x)$ to $x$, retaining any further
+arguments. Yet the partial term $S\,K\,a$ records $a$ literally.
+For instance, with $a=I$ the same term cannot be reached after
+changing $a$ to $K$. The zero cost of a chain cannot be extended
+to every literal test.
+\end{example}
+
+\section{Sparse words and filtered commands}\label{sec:commands}
+
+Return to $h=[r,x]\,r\,r$ and $R=h\,h$, so $R\,u\steps R$.
+If none of the choices responds, we shall see that some
+successful calls need unboundedly many inputs other than $R$.
+This gives an exact answer when a stored program runs a
+filtered command. In \cref{thm:readable} the command instead
+runs on a filtered state.
+
+\subsection{A bound independent of the positions}
+
+\begin{lemma}\label{lem:sparse}
+Fix an ordinary $P$, a finite set of ordinary trees $E$ and
+bounds $b,j$. Consider applications $P\,a_1\cdots a_n$ reaching
+a member of $E$, with each $a_i$ of source budget at most $b$
+and at most $j$ positions different from $R$. The applications
+have a common source budget. No bound on $n$ or on the
+distances between the exceptional positions is needed.
+\end{lemma}
+\begin{proof}
+First bound the conversion classes of all prefixes. With no
+exceptions the classes follow the single map $[u]\mapsto[u\,R]$.
+If successful lengths are bounded, there are finitely many
+relevant prefixes. Otherwise two lengths ending in the same
+exit give equal classes, and the entire orbit is ultimately
+periodic. This works also for a finite set of starting classes.
+
+Induct on $j$, allowing any finite exit set. In a word having an
+exception replace its last exception by $R$. The changed word
+still reaches a member of a finite set. To see this, mark that
+input and read each residual mark as $R$. Ignore internal
+steps, copy or drop marks in ordinary steps and, at a crossing
+where a mark supplies a proper function prefix of the redex,
+mark the whole contractum. In the reading $R$ absorbs the extra
+arguments. This is the projection of \cref{prop:record-return}.
+The new exit is obtained by replacing disjoint subtrees of an
+old exit by $R$.
+
+Induction now bounds the prefix classes up to just before the
+last exception. Its actual value has bounded source, so restoring
+it gives only finitely many starting classes for the remaining
+homogeneous suffix. Apply the orbit argument to that suffix
+and the original exits. Include the fixed prefixes inside $P$.
+Finally use the converse to the simultaneous estimate~\cite{project}.
+A finite set of prefix classes and a common source budget on the
+arguments suffice. Indeed, replace the arguments by their source
+pool representatives. All subtrees of the resulting terms are
+controlled up to conversion, by the prefix classes and the
+finite pool. Apply finite control and pass to the common joins
+as in the proof of \cref{thm:prefix}.
+\end{proof}
+
+The reset matters. In \cref{ex:activeletters} take the probe
+that always returns $I$. Even with a fixed final answer, the
+prefixes before the last instruction carry distinguishable
+stacks. The removal argument need not work for the push letter.
+
+\subsection{A necessary condition on all nonresponding choices}
+
+Use the tests of \cref{prop:support} along one path. At each
+split follow one child and request a fixed literal tree on the
+other. Finish at the exact marker
+\[
+                          K\,K\,(K^m I).
+\]
+Allow changes from $R$ to a branch $B$, each immediately
+followed by a split whose prescribed outer spine length is at
+most a fixed $c$. For a \emph{shape} fix the operations,
+sides, siblings, prescribed split lengths and branch names,
+leaving $m$ and all arities at changes as parameters. Both
+the cost and the list of possible exits are bounded for any
+finite collection of shapes. More precisely every passing term itself
+reduces to a member of a finite set depending only on the shape.
+At the marker use $K\,K\,(K^m I)\to K$. At a split combine
+the fixed sibling with each possible exit on the chosen side,
+using reductions in both children. At a change, stop before
+changing programs and reduce $R\,u_1\cdots u_k$ to $R$.
+This induction applies also to each suffix. Including the finite
+set in one pool gives a common exit budget by the empty path
+on the pool side.
+
+\begin{theorem}\label{thm:manyinputs}
+Let $Z$ have a finite list of closed ordinary alternatives,
+none responding. If the system generates, there are a branch
+$B\ne R$, a source budget $b$ and a shape beginning with a
+split of prescribed length at most $c$ for which the following
+minimum is unbounded. Consider any
+$B\,a_1\cdots a_n$ passing the test, with each $a_i$ of budget
+at most $b$. Minimize the number of positions that must be
+retained when replacing the rest by $R$ to pass the very same
+test. The witness applications and test parameters may vary,
+but the parameters stay fixed during minimization.
+In particular this $B$ returns.
+\end{theorem}
+\begin{proof}
+Take a single hole by \cref{prop:counts}. Use \cref{lem:unbounded}
+with ordinary image $R$ at each switch. Follow the marker in
+the projected output. A structural application gives a split
+with one sibling exit from a finite list, by \cref{lem:frameexit}.
+At a frame we first reach $R\,a_1\cdots a_n$.
+Opening gives a path from $B\,a_1\cdots a_n$ to the symbolic
+frame with its saved operands substituted. The root is a
+structural application. Its outer length agrees with that in
+the concrete output, since no mark meets the spine. These
+lengths are bounded by the fixed context and the bound two
+inside the marker. Require just that length at this split.
+Omit a change from $R$ to $R$ by composing paths.
+
+No frame occurs anywhere in the marker since every subtree
+responds. Thus the final structural projection gives the
+literal marker. Each change uses a structural edge, so finitely
+many shapes suffice. The fixed ordinary image of the generator
+passes one of these tests for each $m$.
+
+Suppose the asserted unboundedness fails. For each branch,
+budget and suffix shape beginning with the required split,
+one bound then works simultaneously for every $m,n$, every
+choice of arities and all values and positions of the inputs.
+We show by induction
+on the allowed number of changes that from any family with
+bounded source and any finite set of shapes only bounded $m$
+can pass. With no change combine all splits into a single
+ordinary path to the marker with fixed siblings. The simultaneous
+estimate of \cref{sec:live} at the marker, with exit $K$, bounds
+the sources of all $K^m I$. These are distinct normal forms,
+so only finitely many occur.
+
+Otherwise follow the splits to the first change.
+The siblings have fixed exits and $R\,a_1\cdots a_n$ has exit
+$R$. The same estimate gives one source budget on all $a_i$,
+independently of $n$. By the supposition, after changing to
+$B$ we can pass the remaining test with boundedly many
+exceptions to $R$. Take maxima over the finitely many choices
+and suffix shapes. The new application has an exit in a finite
+list. By \cref{lem:sparse} it has bounded source, enlarging
+the input budget to include $R$. Induction with one fewer
+change now applies. We only need the new application to pass
+the test. There is no requirement to reconstruct a switch path.
+This contradicts generation. Finally the unbounded minimum
+forces unbounded $n$. The finite exits give return by
+\cref{prop:record-return}.
+\end{proof}
+
+\begin{corollary}\label{cor:short}
+For each $B\ne R$ as above run $B\,x_1\cdots x_n$ by head
+steps on distinct fresh variables. Stop at the first state of
+outer spine length at most $c$, if it exists. Suppose for every
+$c$ each such stopped term can be built as in
+\cref{lem:expose}, with the $x_i$ as inputs, except that
+boundedly many distinct indices may be used freely. The bound
+can depend on $c$ and $B$ but not on $n$. Then generation fails.
+\end{corollary}
+\begin{proof}
+Factor the path to the initial split in \cref{thm:manyinputs}.
+Its head steps follow the symbolic head run by substitution.
+Indeed a variable head on that run would be a response.
+The argument steps do not change the outer length, so the
+head path passes the indicated stopping point. We may also use any earlier
+state with such a construction. Keep the free
+indices. Apply \cref{prop:support} at that point to retain at
+most the fixed cost many further indices. Replace the others
+by $R$. The path up to the stopping point still works by
+substitution. This contradicts \cref{thm:manyinputs}.
+\end{proof}
+
+\subsection{A stored program that executes filtered commands}
+
+\begin{theorem}\label{thm:commands}
+For any closed ordinary $F$ put
+\[
+ d=[r,s,x]\,r\,r\,(s\,(F\,x)),\qquad D=d\,d,\qquad
+ M=E\,(E\,I\,D)\,R .
+\]
+For the literal choice $Z\to D\mid R$ and both switches at $M$,
+generation holds exactly when $F$ is readable. Each predicate
+of $F$ is $\Sigma^0_1$-complete for every positive hole count.
+\end{theorem}
+\begin{proof}
+We have $D\,s\,x\steps D\,(s\,(F\,x))$. The caller chooses
+the initial state $s$. Suppose $J[F\,v]\steps v\,t_1\cdots t_m$
+as in \cref{eq:readable}. Close all other variables. With the
+stream $q_0$, successor $P$ and reader $G$ of
+\cref{thm:register}, set
+\[
+\begin{aligned}
+ Y&=[r,q,z]\,J[z]\,r\,q, & y&=Y\,Y\,q_0,\\
+ u&=K^m([r,q]\,r\,r\,(P\,q)),&
+ w&=K^m([r,q]\,G\,q).
+\end{aligned}
+\]
+Substitution in the reading path followed by $m$ erasures gives
+\[
+ Y\,Y\,q\,(F\,u)\steps Y\,Y\,(P\,q),\qquad
+ Y\,Y\,q\,(F\,w)\steps G\,q.
+\]
+Use $T=[r,b]\,K\,(r\,r\,(b\,u))\,(b\,w)$ and start at
+$T\,T\,(Z\,y)$. Continue $n$ times by contracting the exposed
+$K$, then retain it. In the first copy choose $R$ and discard
+all operands. In the second choose $D$, execute the $n$
+advances and read. Whenever $G\,(P^n q_0)\steps t$ this gives
+the literal output $K\,(T\,T\,R)\,(D\,t)$. Every switch already
+has an argument. Use \cref{prop:counts} for the remaining
+hole counts.
+
+For the converse both branches fail to respond. On any nonempty
+list $D$ can process all inputs and stop at the last abstraction
+with head $S$ and two arguments. At length zero one more
+abstraction remains, again a partial $S$. For $R$ use its
+reset path. Confluence excludes a variable head on each list.
+
+Suppose $F$ unreadable. On formal $r,s,x$ factor the bracket path
+to $r\,r\,(s\,(F\,x))$ to obtain
+\[
+ d\,r\,s\,x\to_h^* r\,U\,V,\qquad U\to_h^*r,\qquad
+ V\steps s\,(F\,x).
+\]
+For the second path use head factorization again at the atom
+$r$. Both $U,V$ are safe for private input $x$ and environment
+$r,s$. After any closed environment assignment the first
+reduct omits $x$ and the second has it only under $F$.
+Confluence transfers this property back to the delayed terms.
+
+On $n\ge1$ formal inputs start at $d\,r_0\,s_0$ followed by
+$x_2,\ldots,x_n$, with $r_0=d$, $s_0=x_1$. Form $r_{i+1},s_{i+1}$
+by simultaneously filling $U,V$ with $r_i,s_i$ and $x_{i+2}$.
+The successive boundaries and their invariants are
+\[
+ d\,r_i\,s_i\,x_{i+2}\cdots x_n,\qquad
+ r_i\to_h^*d,\qquad s_{i+1}\steps s_i\,(F\,x_{i+2})
+\]
+where the last clause applies when another command remains.
+Indeed substitution gives $r_{i+1}\to_h^*r_i$ and the stated
+state reduction. The head path displays $r_i$ with the two new
+operands. Its head path to $d$ gives the next boundary.
+Each intermediate state retains the entire unused suffix.
+We do not reduce $s_i$ on this path.
+
+Perform the updates for which more than $c$ inputs remain
+after the update. No state of outer length at most $c$ could
+yet have occurred. At this boundary each processed command
+has entered only through safe blocks. Keep $x_1$ and the at
+most $c+1$ remaining commands free. Use this earlier
+boundary in the proof of \cref{cor:short}. Head factorization
+forces the whole path up to it. Thus at most $c+2$ free indices
+plus the fixed test cost suffice. At length zero there are no
+inputs to keep. This contradicts \cref{thm:manyinputs} for the
+literal choice.
+
+The selector paths have the idle reduct property used in
+\cref{thm:queries}. Apply \cref{lem:replace} and unary inclusion.
+Finally readability is computably enumerable, and the same
+programs from \cref{lem:machine} as in \cref{thm:readable}
+give the halting lower bound.
+\end{proof}
+
+\begin{example}
+For $F=K$ take $J[z]=z\,I$. For $F=S\,I\,I$ use $J[z]=z$
+and $m=1$. The extra argument is discarded before the command
+uses $r,q$. For $F=K\,I$ no such observation is possible,
+by confluence with $J[I]$.
+\end{example}
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -4793,6 +5236,15 @@ shape as a protected counter. The replay follows the two
 specific addresses in $l_n$. Counting equal subtrees would
 include the guard. The proof for arbitrary machines uses
 confluence and the stack simulation above.
+
+\paragraph{Hidden inputs.}
+We prove \cref{sec:support,sec:commands} on paper, using
+the simultaneous estimate and its
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L271-L276}{converse}.
+For finite tests run \texttt{python3 experiments/check\_commands.py}.
+This checks four
+delayed paths and 72 finite executions with $P=K$ and $G=I$.
+These do not test arbitrary filters or the negative direction.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
