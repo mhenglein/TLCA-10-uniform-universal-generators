@@ -29,7 +29,7 @@ applied variables to survive gives a $\Sigma^0_1$-complete
 sufficient test, exact against a fixed letter if the competitor
 has no idle reduct on a fresh input. It can fail when a
 live call survives beside a separate output. Without responses
-we prove necessary bounds on prefixes and input dependence.
+two programs must return and disagree at every arity.
 Filtered updates admit a cycle test. Readability decides
 filtered commands against a reset and stored values beside
 a live call. A finite bound makes ordinary recurrence and the
@@ -6884,6 +6884,693 @@ sufficiency. The latter admits the one-letter block
 $H(v,z)=z\,v$ even though $F$ has no normal form. The argument
 uses the second output of the paired program. An arbitrary
 $M$ in \cref{eq:null,eq:unary} need not have such an output.
+
+\section{Two returning alternatives are necessary}\label{sec:tworeturn}
+
+Return and response are different. A response exposes a variable
+on a list of fresh inputs. Return, as in \cref{sec:return},
+means reaching one fixed output on unboundedly long lists
+of resets. Generation requires the latter property on two sides of the
+choice. In fact, those sides must continue to disagree.
+
+\begin{theorem}\label{thm:tworeturn}
+Let the alternatives of $Z$ be a nonempty finite list of
+closed ordinary programs, none responding. If a fixed source
+generates in a fixed positive pattern, two returning alternatives
+$A,P$ satisfy
+\[
+            A\,x_1\cdots x_n\not\approx P\,x_1\cdots x_n
+            \qquad(n\ge0)
+\]
+on distinct fresh variables, where $\approx$ denotes ordinary
+weak conversion. In particular $A,P$ are distinct. The result holds for immediate and applied choice,
+in particular for both switches in \cref{sec:switch}. Open
+sources and open fixed siblings are allowed.
+\end{theorem}
+
+The obstacle is a short call that erases arbitrary data. For
+example, $K\,\Omega$ can erase its first operand, although it
+cannot return on long lists. Replacing it everywhere by a
+different program $P$ need not let that data disappear. We
+will store a calculation of $P$ one level below its caller.
+There, a bound on the sources of a short list will suffice.
+For a long list we will use the chosen program's own exit.
+One level per edge of the fixed context is enough.
+
+\begin{example}\label{ex:delayedreturn}
+Take $P=D\,I$ of \cref{thm:register}. Choosing between $P$
+and the reset generates. Instead take the alternative
+$A=S\,(K\,P)\,I$. Both programs return, since $P$ reaches
+$D\,R$ on every positive number of resets and $A\,x\steps P\,x$.
+Neither responds, by the same partial-head argument as for $P$.
+They are distinct even up to ordinary conversion. Indeed reducing
+$P$ up to its last bracket gives a partial $S$ with second
+operand $S\,I\,(K\,I)$, whereas the second operand of $A$ is
+$I$. These normal operands cannot join. Nevertheless one
+fresh argument makes the two programs convertible, excluding
+generation. Choosing $K\,\Omega$ instead of $A$ also fails.
+After its first input, darkness of $\Omega$ prevents consumption
+of any further input. Before that contraction all the trailing
+inputs are still present.
+\end{example}
+
+\subsection{Storing a calculation one level down}
+
+Use finitely many free names, enough for the given source and
+context. At level zero add an atom $b$ with $b\,u\to b$.
+At level $j+1$ add instead an atom $[f]$ for each level $j$
+term $f$. Brackets with no variable binder here denote storage.
+The projection $\pi$ down one level preserves application and
+ordinary atoms. At level one it takes $[f]$ to $b$, and higher
+up to $[\pi f]$. Use all ordinary rules and
+\begin{equation}\label{eq:store}
+                       [f]\,u\to[f\,(\pi u)] .
+\end{equation}
+Reduce anywhere, including inside $f$. A projection preserves
+reduction by induction on the level. Count one unit per atom
+and application, with $[f]$ costing one plus the size of $f$.
+Projection does not increase size. The pool up to any fixed
+size is finite. Write conversion for the equivalence generated
+by these reductions. It reflects ordinary conversion on ordinary
+terms, since sending every extra atom to $R$ preserves the
+rules up to conversion. Here $R=h\,h$,
+$h=[r,x]\,r\,r$, so $R\,u\steps R$.
+
+Run just the deterministic ordinary head steps, stopping at a
+head $b$ or $[f]$ even if arguments remain. Other stops are
+the usual idle heads. Runs may be infinite. A step preserves
+whether this run ends at a stored atom. When it does, the step
+preserves up to lower conversion the term
+\begin{equation}\label{eq:flatten}
+ f\,(\pi u_1)\cdots(\pi u_k)
+             \qquad\text{at the stop } [f]\,u_1\cdots u_k .
+\end{equation}
+Indeed mark the one redex. Follow the head run before the
+step, contracting the disjoint surviving marks to read the
+other run. Skip a marked head contraction, removing that mark.
+At any other ordinary head contraction, marks are inside
+arguments and are carried, copied or erased. Treat a step
+inside a stored atom as a change of that atom. At a stop,
+a mark on the first application of a stored atom absorbs the
+first operand and leaves \cref{eq:flatten} identical. All
+other changes act inside the stored term or the projected
+operands. No ordinary contraction can appear at a stopped
+head in this comparison. An infinite run cannot end with
+only skips, since consecutive skips exhaust a finite set of
+marks. In particular, convertible $[f],[g]$ have convertible
+contents. This argument uses no confluence of the added rules.
+
+\begin{definition}\label{def:compare}
+At budget $p$ use the following preorder $\trianglelefteq_p$, with
+the source on the left. A term has \emph{source} at $p$ if a
+pool term of size at most $p$ precedes it, and \emph{exit}
+at $p$ if it precedes such a term. Write $c(t)$ for the least
+source budget. These budgets are local to this section.
+
+Close the following comparisons under application in both
+positions, reflexivity and transitivity.
+\begin{enumerate}
+\item Every forward reduction is allowed.
+\item At $p>0$ reverse an ordinary contraction if each consumed
+operand has source at $p-1$. Use the same condition for the
+one operand of $b$ or \cref{eq:store}, requiring also $c(f)\le p$
+one level down for a reversal of \cref{eq:store}.
+\item Allow $[f]\trianglelefteq_p[g]$ if $f\trianglelefteq_p g$ one level
+down. Also allow both directions if $f,g$ are convertible
+there and both have lower source at $p$.
+\end{enumerate}
+\end{definition}
+
+First construct the entire preceding level. Within a level
+construct the budgets in increasing order, using just the
+source predicate at the previous budget in part~2. Thus the
+definition is well founded. By induction the preorders increase
+with $p$. Each comparison preserves conversion, including
+part~3 since reduction is allowed inside storage. Each given
+conversion allows comparison both ways at some finite budget,
+as each of its finitely many steps does. Projection preserves
+comparison at the same budget and hence does not increase $c$.
+For part~2, use the previous budget for the projected operands,
+and lower projection for the stored term. At level one the
+reverse storage rule projects to the reverse rule for $b$.
+Part~3 projects to the corresponding lower rule or equality.
+Forward reduction never increases $c$, and
+\[
+             s\trianglelefteq_p t\quad\Longrightarrow\quad
+             c(t)\le\max\{p,c(s)\}.
+\]
+Under application, two sources or two exits at budgets $q,q'$
+combine at $q+q'+1$. Indeed combine their pool terms by one
+application, raise both comparisons to this budget and use
+compatibility. More generally, for a fixed expression $e$
+on placeholders of source at most $q$ put
+\[
+ \begin{aligned}
+ d_q(x)&=q &&\text{for a placeholder},\\
+ d_q(a)&=1 &&\text{for an ordinary atom},\\
+ d_q(u\,v)&=d_q(u)+d_q(v)+1 .
+ \end{aligned}
+\]
+Substitution gives source at most $d_q(e)$ by induction.
+
+For a fixed ordinary conversion $\gamma$ on those placeholders
+choose a finite sequence of individual steps, closing any other
+new variables by $I$. Let $D_\gamma$ collect the consumed
+operands on the redex side of each step. Put
+\[
+ L_\gamma(q)=1+\max\bigl(\{q\}\cup
+       \{d_q(e): e\in D_\gamma\}\bigr).
+\]
+After substitution, every reversal in either direction of
+$\gamma$ is allowed by part~2 at $L_\gamma(q)$, since its
+operands have source at the preceding budget. Compare at
+that budget in either direction and append arbitrary trailing
+arguments unchanged. This bound can exceed the original $q$.
+
+\begin{lemma}\label{lem:finitebase}
+In a family of applications $f\,u_1\cdots u_k$ suppose $f$
+and the individual $u_i$ have bounded source, and all prefixes
+starting at $f$ lie in a fixed finite set of conversion classes.
+The whole applications have bounded source.
+\end{lemma}
+\begin{proof}
+Choose a representative of each class. Replace each operand
+by its small ancestor in the preorder, chosen from one finite
+pool. For one extension the new prefix representative can
+reach, by comparison, the old representative applied to the
+small ancestor, since they are convertible. All these comparisons
+have a common budget by finiteness. Include also comparisons
+from an initial representative to the small ancestor of $f$.
+Work back from the final representative. Replace each small
+ancestor by its actual value under application. Transitivity
+uses the same budget throughout.
+\end{proof}
+
+\begin{lemma}\label{lem:storestop}
+Suppose $s,t$ differ by one generating comparison at budget
+$p$ in an applicative context, directed from $s$ to $t$.
+Their ordinary head runs align by pairing contractions of
+the same primitive, with residual comparisons at $p$ in
+all corresponding operands. The only unpaired steps are
+copies of the original contraction, skipped on one side.
+Both runs are infinite or both stop, with the same kind of
+stop (ordinary idle, $b$, or storage). In particular the
+head run on $s$ stops at a stored atom if and only if the run
+on $t$ does. In that case their records
+\[
+                       (f\,;\,\pi u_1,\ldots,\pi u_k)
+\]
+at the stops are related by a finite sequence of the following
+moves, in the direction shown.
+\begin{enumerate}
+\item Move a single component forward by lower comparison at $p$,
+or replace the base by a convertible one of lower source at
+most $p$.
+\item Replace $(f\,;\,v,\vec w)$ by $(f\,v\,;\,\vec w)$.
+\item Reverse the preceding move when $c(f),c(v)\le p$.
+\end{enumerate}
+In particular, a prefix class can be added to the record
+only by the last move, and is then the class of $f$.
+\end{lemma}
+\begin{proof}
+Orient an ordinary, erasing or storage contraction temporarily
+from its redex to its contractum, even for a reversed edge.
+For a change inside a stored atom mark the whole atom, with
+its replacement specified. This includes a forward step anywhere
+in its contents, even inside nested storage. Such a step is a
+lower comparison at $p$. A lifted lower comparison or a
+convertible exchange in part~3 is likewise one atom change,
+regardless of the length of the lower derivation. None of
+the operations at this level enters a marked atom.
+
+Here is the invariant after $n$ ordinary head contractions
+on the marked side. The other run has taken $n-s$ ordinary
+head contractions, with $s$ skips, and its current state is
+obtained by performing a disjoint family of copies of the
+initial change on the current marked side. Each copy still
+has its original operands and replacement. At $n=0$ mark
+just the given occurrence. For the step, a mark on the
+head redex removes that mark and increases $s$ by one,
+leaving all other marks unchanged. Otherwise no mark can
+lie above the head redex, since a longer application of the
+same primitive is neither a redex at its root nor a stored
+atom. A proper function prefix of the redex is an ordinary
+primitive with too few operands, hence cannot be marked
+either. All marks are in the operands, including the trailing
+ones. Write the marked operands as $u,v,w$ as needed and
+their replacements as $u',v',w'$. At $I$ carry the marks
+in $u$. At $K$ carry those in $u$ and drop those in $v$.
+At $S$ the two next prefixes are
+\[
+                  u\,w\,(v\,w),\qquad u'\,w'\,(v'\,w').
+\]
+Carry all marks of $u,v$ and put a separate copy of every
+mark of $w$ at each of its two new sites. Each copy keeps
+its own local comparison. Trailing operands are unchanged.
+This proves the invariant at $n+1$. A block of consecutive
+skips has length at most the number of marks when it begins,
+by induction deleting one mark per skip. Thus an infinite
+marked run has an infinite partner, and a finite one ends
+with both sides stopped. In particular from any unpaired
+step a finite block leads either to the next pair or to the stop.
+Later copying can increase the mark count only at a pair.
+For a reversed contraction read the paired states in the
+requested direction. The comparisons in the operands then
+run in that direction too.
+
+At an ordinary idle head the marks can only change operands.
+At level zero a stop at $b$ also stays a stop at $b$,
+even if a mark absorbs or restores its first operand.
+Thus neither case gives a stored head on either side.
+At a stored stop consider the disjoint marks.
+\begin{itemize}
+\item Within $u_l$ each residual acts in its original
+applicative context at this stage. In particular a reversed
+copy has exactly its original cost witnesses. Projection
+therefore gives the first move on $\pi u_l$. Several such
+moves compose at $p$.
+\item At $[f]$ the atom changes by one of the lower comparisons
+or exchanges just listed. This is the first move on the base.
+\item On the spine above $[f]$ the only possible mark is
+the redex $[f]\,u_1$. Forward it gives the second move.
+In reverse it changes $[f\,(\pi u_1)]$ to $[f]\,u_1$.
+Here $c(f)\le p$ is a premise of the reversal and
+$c(\pi u_1)\le c(u_1)\le p-1$. This gives the third move.
+The mark excludes any simultaneous change inside these two
+components. Other marks can act only on trailing operands.
+\end{itemize}
+With no operands the last case cannot arise on the redex side.
+These cases give the asserted finite sequence. In the first move each prefix remains
+convertible to its previous value by congruence. The second
+deletes just the first prefix and the third restores just that
+prefix. The conclusion thus tracks individual prefixes even when
+the whole term in \cref{eq:flatten} stays unchanged.
+For example, reversing the first absorption with two
+trailing arguments changes the prefix list from
+\[
+          (f\,v,\ f\,v\,w,\ f\,v\,w\,u)
+          \quad\text{to}\quad
+          (f,\ f\,v,\ f\,v\,w,\ f\,v\,w\,u).
+\]
+Only the class of $f$ needs a new bound, however large
+the sources of $w,u$ may be.
+\end{proof}
+
+\begin{lemma}\label{lem:storedsource}
+A source bound on $[f]$ gives a uniform lower-level source
+bound on $f$.
+\end{lemma}
+\begin{proof}
+Follow a comparison at fixed budget $p$ from a small term to
+$[f]$. Every intermediate term stops at a stored atom, by
+\cref{lem:storestop} read back from the last term. A change by part~3 of \cref{def:compare}
+can be followed as a single mark on the atom. At the stopped
+spines track three assertions about \cref{eq:flatten}.
+\begin{enumerate}
+\item Each projected operand has bounded lower source.
+\item All successive prefixes including the initial stored
+term belong to a fixed finite set of lower conversion classes.
+\item The entire expression has bounded lower source.
+\end{enumerate}
+The finitely many starting terms give all three bounds at
+the start. Use \cref{lem:storestop} for each generator.
+Changes by lower comparison in individual operands
+preserve the classes and take at most the maximum
+with $p$ in the source bounds. A directed comparison on the
+base has the same effect.
+
+A forward absorption deletes an operand, retains a suffix of
+the prefixes and leaves the whole expression identical.
+An inverse absorption introduces a projected operand of source
+at most $p$ and a base of source at most $p$. Only the new
+base class is added, from the finite pool up to conversion.
+Thus the first two bounds depend just on the initial data
+and $p$.
+
+There remains the exchange of the base for a convertible
+one of bounded source under part~3. All prefix classes stay
+the same. Apply \cref{lem:finitebase} with the new base bound
+$p$ and the first two bounds. This restores the third bound
+independently of its previous value. Between exchanges only
+a maximum with $p$ is needed. This gives a single bound through
+arbitrarily many exchanges. At the final atom the list is empty. More explicitly, let $q$
+bound $p$ and the initial operand and whole-term sources,
+and let $V$ consist of all initial prefix classes and the
+classes of the lower pool up to $p$. For the third assertion
+take the maximum of $q$ and the bound of \cref{lem:finitebase}
+for sources at $q$ and classes in $V$. The move checks prove
+by induction that this same number works after every edge.
+\end{proof}
+
+\subsection{A simultaneous estimate along comparisons}
+
+At an ordinary head contraction record the maximum $c$ of
+the operands it consumes. Use zero after stopping, giving a
+word on the natural numbers. For $s\trianglelefteq_p t$ and a cutoff
+$a\ge p$, a \emph{match} means an order bijection of positions
+of labels greater than $a$, preserving those labels. The map
+runs from the word of $t$ back to the word of $s$.
+
+\begin{lemma}\label{lem:cutoffcompare}
+For each pair $s,t$ there is a cutoff $a\ge p$ such that
+along every finite comparison from $s$ to $t$ at $p$,
+each individual alignment matches above $a$.
+\end{lemma}
+\begin{proof}
+For one generating comparison in context use the alignment
+of \cref{lem:storestop}, with the same marking procedure on
+infinite runs. At paired contractions the primitive is the
+same and corresponding arguments are related by comparison
+at $p$. This includes the trailing arguments. An insertion on
+the later run comes from reversing a cheap contraction. Its
+consumed operands have source at most $p-1$, so its label is
+at most $p$. Thus later labels above $p$ inject in order into
+earlier ones at least as large. On raising the cutoff sufficiently
+the same alignment is exact in both directions. Indeed, raise
+the budget until the original change and its reverse are allowed.
+Call this budget $b$, raising it also to cover the original
+consumed operands. Each residual copy has exactly those
+operands until it is removed. Thus every skip or insertion
+has label at most $b$, even among infinitely many pairs.
+An erased mark contributes no contraction. At a pair the
+disjoint residuals compare each argument in both directions
+at $b$. Its two source costs $c,c'$ therefore satisfy
+$c'\le\max\{b,c\}$ and $c\le\max\{b,c'\}$. Taking maxima
+over the consumed arguments preserves these inequalities.
+Every label above $b$ consequently occurs on a pair with
+that very label on the other side.
+Composition gives both assertions for a finite comparison,
+taking the maximum of its raised budgets.
+
+If the initial word is bounded take a cutoff covering it and
+$p$. All high sets are empty. Otherwise, assuming some path
+exists, fix one such path and a cutoff $a\ge p$ where its
+alignment is exact. For another path follow the inverse of the
+fixed match and then the new injection. This is an increasing
+self-map of the initial positions above $a$. To see why it has fixed points, take $b\ge a$ at least
+as large as the exact cutoff of the new path. On positions
+above $b$ both paths match exactly, since an exact match
+preserves values and hence restricts to every larger cutoff.
+Thus the self-map restricts to an increasing bijection of the
+positions above $b$ onto themselves. Such a bijection fixes
+the least position and successively each next one. This uses
+surjectivity at $b$, which a strict shift would lack.
+Since the initial word is unbounded, those fixed positions
+are arbitrarily late. The high positions up to any
+one of them form a finite ordered set mapped increasingly into
+itself, hence fixed pointwise. The new injection therefore
+agrees with the fixed match above $a$.
+
+For clarity, split the actual injection at any intermediate
+word. Along each matched pair the two inequalities on values
+must be equalities. Any extra intermediate high position would
+inject to an initial one, which is already the image of a
+matched position. This contradicts injectivity. Thus both
+parts are matches, and iterating the split gives the assertion
+at every edge.
+\end{proof}
+
+\begin{lemma}\label{lem:budgetcompare}
+If a level $j$ term has source and exit at $p$, all its
+spine prefixes and all its arguments have a common source
+bound depending only on $j,p$ and the fixed names.
+\end{lemma}
+\begin{proof}
+Include the head alone and the whole application among the
+prefixes. For a cutoff $a$ consider every head state through
+the first contraction labelled above $a$, including its
+pre-contraction state. If none occurs consider the full run,
+including the terminal state when present. At \emph{each}
+such state measure all prefixes and all arguments, including
+every trailing argument.
+
+First, for one fixed starting term and $a$ the measurements
+are bounded. Only an infinite run without a high label needs
+proof. Keep a bound on all subterms of its literal head states.
+The initial tree is finite. The $K,I$ rules only expose old
+parts. At $S\,x\,y\,w\to x\,w\,(y\,w)$ the new proper
+applications $x\,w,y\,w$ have source at most $2a+1$ by the
+label bound. The whole redex and its extended prefixes reduce
+from old terms. The maximum of the initial bound and $2a+1$
+therefore suffices by induction.
+
+Next, suppose one generating comparison in context matches
+above $a\ge p$. A bound $B$ on the earlier measurements
+gives the later bound
+\[
+                    B'=\max\{B,\,4p+7\}.
+\]
+Indeed, at paired contractions corresponding arguments and
+prefixes move by comparison at $p$. None of the earlier states
+so used lies past the first high contraction, by the matching
+hypothesis. At a pair of terminal states the same argument
+works for ordinary heads and for changes of a stored atom.
+A first absorption replaces the head by a reduct of the first
+application. Each new prefix thus comes from a longer old
+prefix, and each remaining argument comes from an old one.
+At a reversed absorption every prefix including the new
+operand comes by comparison from a shorter prefix. The new
+operand has source at most $p$. The exposed $[f]$ has source
+at most $p+1$ by carrying a lower source comparison under
+storage. The atom $b$ costs one. Disjoint changes of trailing
+operands act under the prefixes too.
+
+It remains to justify the bound through an inserted segment.
+Every inserted contraction has a subsequent match or terminal
+pair, since consecutive skips on the redex side exhaust the
+marks. Before the first high contraction use only the segment
+through that match. Induct backwards over the finite segment,
+starting with bound $B'$ just proved at its end. The inserted
+head step has at most three consumed operands, each of source
+at most $p$. A new partial prefix made from a primitive
+and $l\le3$ of those operands has an ancestor consisting
+of that primitive applied to $l$ separate ancestors of size
+at most $p$. The comparison uses budget $p$ under application.
+The ancestor size is at most
+\[
+             1+l+lp\le 3p+4\le4p+7.
+\]
+This is the direct size sum, or equivalently $d_p$ above. Every longer prefix containing
+the full redex reduces to a prefix of the next state. In the
+needed direction this is an allowed reverse comparison at $p$.
+Every trailing argument occurs unchanged at that next state.
+Thus if the next state has bound $b$, the preceding state
+has bound at most $\max\{b,4p+7\}$. With $b=B'$ the result
+is exactly $B'$. Induction on the number of insertions back
+from the match proves this for the entire segment. Skipped
+states of the earlier word require no estimate on the later side.
+
+In particular, suppose both runs are infinite and all labels
+are at most $a$. Fix any position $n$ of the later run.
+If it is paired, its bound is $B'$ directly from its partner.
+Otherwise, on the redex side count the marks at that position.
+Within at most that many additional insertions there is a
+pair, since only a pair can copy a mark. Apply the preceding
+backwards induction from this pair to $n$. Its bound is again
+$B'$, independently of $n$ and the number of marks. Thus a
+single maximum bounds all states, even with infinitely many
+inserted segments. This argument never inducts backwards
+from the end of an infinite run.
+
+Finally take a source witness and an exit witness, giving
+$s\trianglelefteq_p u\trianglelefteq_p t$ with $s,t$ in the finite pool.
+Use \cref{lem:cutoffcompare} for this pair. Induction on the
+edges up to $u$ with the same cutoff costs the maximum with
+$4p+7$ only once. The initial state of $u$ is included even
+when its first label is zero. Take the maximum over all pairs.
+\end{proof}
+
+\subsection{Exits and descent in the fixed context}
+
+\begin{proof}[Proof of \cref{thm:tworeturn}]
+Suppose the conclusion fails. If any alternative returns,
+choose one such $P$. Every returning $A$ agrees with $P$
+up to ordinary conversion after some number of fresh arguments.
+Indeed the negation of the conclusion gives an agreeing
+length for each such pair $A,P$. Congruence under application
+to the next fresh variable preserves agreement. The maximum
+$r$ of these finitely many lengths therefore works for all. If none returns choose any $P$
+and put $r=0$.
+
+Use one distinguished occurrence as in \cref{prop:counts} and
+request $N_m=K\,K\,(K^m I)$ in a fixed context $C$. Contract
+the other copies to $K$. In \cref{lem:unbounded} take the
+ordinary image of $Z$ to be a fresh inert letter $z$. This
+uses only the stability part of the lemma. Equivalently take
+an extra free variable, distinct from all formal inputs.
+Each concrete endpoint has a derivation with left term the
+fixed source with $z$ for $Z$. Interpret $z$ by $b$ at level
+zero and by $[P]$ at every positive level. More explicitly
+let $P_i$ be the same ordinary syntax in language $i$, so
+$\pi P_{i+1}=P_i$ by induction on $P$. Set $z_0=b$ and
+$z_{i+1}=[P_i]$. Then $\pi z_1=b$ and
+$\pi z_{i+2}=[\pi P_{i+1}]=z_{i+1}$. For any left term
+$s$ its interpretations therefore satisfy $\pi(s_{j+1})=s_j$,
+and ordinary paths specialize at every level.
+
+At a structural application the left term reduces to the
+application of the children's left terms. A frame exposes
+$z\,a_1\cdots a_k$ instead. Opening the frame for the chosen
+$A$ gives a derivation for the same concrete tree from
+$A\,a_1\cdots a_k$, now with a structural root. All marks
+are strictly inside arguments by \cref{lem:unbounded}.
+No frame can occur anywhere in $N_m$, since all its subterms
+respond. Treat the whole marker as a leaf from now on.
+Its structural projection reaches $N_m$ literally.
+
+We give the finite set used to bound each nonreturning
+$A$. Let $H$ be the subtrees of $C[K]$. For $t\in H$ put
+\[
+ \mathcal D(t)=\{t[S\gets R]: S\text{ is a set of pairwise
+ incomparable tree addresses of }t\}.
+\]
+This notation replaces the entire subtree at each chosen
+address. The union over $H$ is finite. For any frame met here,
+its concrete tree contains either the single distinguished
+marker or none. In the former case contract that marker to
+$K$ on a separate path. The retained-frame assertion of
+\cref{lem:keep,lem:unbounded} gives a frame for the collapsed
+tree with the same $A,k$ and saved list. In the latter case
+keep the given frame. Its concrete tree $t$ is now in $H$.
+In the corresponding symbolic frame substitute $R$ for all
+formal inputs. All their occurrences lie within disjoint marks,
+each headed by a formal input. Reduce each such call to $R$.
+Outside the marks the symbolic tree agrees with $t$, hence
+\[
+                     A\cdot R^k\steps u\in\mathcal D(t).
+\]
+Unbounded $k$ would give return. This argument also applies
+after opening other frames. It does not bound discarded calls.
+
+Call a frame short if $A$ is nonreturning or $k<r$. These
+lengths have a common bound. In every other frame the two
+programs agree on $r$ fresh arguments. For the exposed and
+opened applications write
+\[
+ T_i=z_i\,a_{1,i}\cdots a_{k,i},\qquad
+ U_i(B)=B\,a_{1,i}\cdots a_{k,i},
+\]
+where the second subscript is the level. The following two
+observations will be used in both inductions.
+\begin{enumerate}
+\item\label{it:storagefirst}
+If $T_{i+1}$ has bounded source, so does $U_i(P)$.
+Indeed $T_{i+1}\steps[U_i(P)]$ by \cref{eq:store} and
+\cref{lem:storedsource} applies.
+\item\label{it:storagelist}
+If $T_i$ has bounded source and exit, every $a_{l,i}$
+has bounded source by \cref{lem:budgetcompare}. For a short
+frame this bounds the sources of both $U_i(A)$ and $U_i(P)$,
+by a bounded number of applications. In a long frame it gives
+comparisons in both directions between $U_i(A)$ and $U_i(P)$
+at a common budget. If $q$ is the resulting operand bound
+use $\max_A L_{\gamma_A}(q)$ from \cref{def:compare}, for the
+fixed conversions on the first $r$ inputs, and append all
+remaining inputs unchanged. There are only finitely many
+alternative programs.
+\end{enumerate}
+In particular, a bound on the sources and exits of $T_i$ and
+on the source of $T_{i+1}$ gives a source bound for the opened
+$U_i(A)$ in both cases.
+
+\paragraph{Exits.}
+For any of the trees above, the left interpretation $s_j$
+has a bounded exit if $s_i$ has bounded source at every
+$i<j$. The bounds may depend on the fixed shape, level and
+given budgets. Induct first on $j$, then on the concrete tree
+with the marker collapsed to one leaf. At level zero no
+premise is needed. Leaves have fixed exits, using $K$ for
+the marker.
+
+At a structural application expose the two children. At levels
+$i=0,\ldots,j-1$ in turn, their exits follow by lower-level
+induction, using only their sources already obtained at levels
+strictly below $i$. Their application thus has an exit. It has
+source at $i$ by forward reduction from $s_i$, so
+\cref{lem:budgetcompare} gives both child sources there.
+At level $j$ apply the tree induction to the children and
+combine the exits under application.
+
+At a frame, level zero erases all operands. If $j>0$, each
+$T_i$ for $i<j$ has source by exposure from $s_i$, and exit
+by lower-level induction on the same frame starting at its
+exposed application. In particular, the operand bounds in
+item~\ref{it:storagelist} at $j-1$ are already available
+before any appeal to the opened derivation.
+
+For a short frame use only item~\ref{it:storagelist}
+at $j-1$. If $q_0$ bounds each operand source there and
+$L$ bounds the short lengths, applying $P$ to that list
+gives $U_{j-1}(P)$ source at most $|P|+L(q_0+1)$.
+This step uses no source for $T_j$.
+Any such $f$ gives a bounded exit for $[f]$. Choose a small
+$g$ with $g\trianglelefteq_q f$ witnessing the source. They are
+convertible and both have lower source at $q$. Use part~3
+of \cref{def:compare} to obtain $[f]\trianglelefteq_q[g]$.
+The target $[g]$ costs at most $q+1$. Since
+$T_j\steps[U_{j-1}(P)]$, this gives exit at $q+1$.
+
+For a long frame, at each $i<j-1$ we have the source of
+$T_{i+1}$ and the source and exit of $T_i$. Items
+\ref{it:storagefirst} and \ref{it:storagelist} give the
+source of $U_i(A)$. Thus the opened derivation has all the
+premises for the exit assertion at $j-1$, including the
+vacuous case $j=1$. It yields an exit for $U_{j-1}(A)$.
+If that exit has budget $e$ and the comparison in
+item~\ref{it:storagelist} at $j-1$ has budget $l$, put
+$q=\max\{e,l\}$. With $g$ the exit target of size at most $e$,
+use precisely the direction
+\[
+ U_{j-1}(P)\trianglelefteq_q U_{j-1}(A)
+            \trianglelefteq_q g .
+\]
+Lift under storage and prepend $T_j\steps[U_{j-1}(P)]$.
+The target $[g]$ has size at most $e+1$, so $q+1$ suffices.
+This finishes the exit induction.
+
+\paragraph{Descent.}
+The initial left term has sources at every level through the
+hole depth of $C$, since it is fixed. At a structural application
+keep all available levels for the children by the increasing
+level argument above, now including the highest level. At a
+frame with highest level $j>0$ expose $T_i$ at all levels
+through $j$. The exit assertion just proved gives every needed
+exit. The two observations therefore give the sources of the
+opened $U_i(A)$ at all $i<j$. This costs one level and the
+opened root is structural. Thus each loss is followed by
+descent of at least one edge before another loss.
+
+Explicitly, set $d$ to the hole depth. After $l$ edges
+along its path, keep a bound $q_l$ on all sources through
+level $d-l$, uniform over the endpoints. At $l=0$ take
+the largest size of the $d+1$ source interpretations.
+For $l<d$, take the maximum of the child bounds just
+proved over structural descent and over opening followed
+by structural descent. Use only the current budgets $q_l$,
+the fixed collapsed shapes and the finite alternatives,
+discarding an unused top level in the structural case.
+This gives $q_{l+1}$. No step uses the size of $N_m$,
+since its exit uses only $K$. Thus $q=q_d$ works at
+level zero for every $m$, also when $d=0$. The structural projection there reaches $N_m$ literally.
+Thus $N_m$ has source at $\max\{q,1\}$ and exit at that same
+budget, since $N_m\to K$ and $K$ has size one. Its last
+argument $K^m I$ has bounded source by
+\cref{lem:budgetcompare}. This contradicts the distinct
+ordinary normal forms, since the finite source pool gives
+only finitely many conversion classes. Applied choice is
+included in immediate choice, proving the result for both.
+\end{proof}
+
+The proof uses only finitely many levels for any proposed
+witness, without an a priori bound on its depth. The necessary
+condition is still insufficient. Take the pair $P_F,R$ of
+\cref{thm:twoLists} with dark $F$. Both return and neither
+responds. For any positive length all positions survive on
+the first side and none on the reset side. These answers are
+invariant under conversion by persistence of absence and
+confluence, as in \cref{lem:goodcuts}. Thus there is no
+agreement at any positive length or, by application, at zero.
+Yet generation fails.
 
 \section{Verification and the remaining degree question}
 
