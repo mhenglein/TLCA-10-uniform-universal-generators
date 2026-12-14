@@ -5710,11 +5710,12 @@ A template has primitive atoms and two kinds of formal
 variables, input slots and auxiliary names. Say it has
 bound $b$ at level $p$ if, after any sequence of ordinary
 steps, fresh appends and selections with at most $p$
-paid, at most $b$ input slots are freely readable together.
-Include the empty sequence. Treat all variables as clear
-until the separate free readings. New variables are auxiliary
-and do not count. This is a condition on the \emph{unfilled}
-template, even when two fillings will be equal.
+paid, the resulting term $t$ has $|V(t)|\le b$.
+Count the distinct input slots passing $L_0$ separately
+from this same $t$. Include the empty sequence. Use clear
+variables until these readings. The bound holds for every
+allowed path on the \emph{unfilled} template. Keep slots
+distinct even for equal fillings. Auxiliary names do not count.
 
 For $q\ge1$ call an expression \emph{ready} at $(p,q)$
 if it has a finite construction as follows.
@@ -5823,8 +5824,9 @@ and application to the fixed primitive gives the assertion.
 
 \begin{proof}[Proof of \cref{thm:jointneed}]
 Take the branch and shape of \cref{thm:manyinputs}.
-We may use the shapes in its proof, with no change to
-the literal $R$. Assume the conclusion false and use \cref{cor:joint}.
+Every head change in these shapes replaces the literal
+$R$ by a branch, since the projection uses $R$ at every
+switch. Assume the conclusion false and use \cref{cor:joint}.
 We show that a uniformly bounded number of positions suffices
 to preserve the test, contradicting that theorem.
 
