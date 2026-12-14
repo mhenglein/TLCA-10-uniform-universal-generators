@@ -350,6 +350,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test the converse of the sufficient block for arbitrary F.
 
+- [A087: Test necessity of erasing a state on the second list](../research/approaches/A087.md) (completed)
+  - Owner: mhenglein
+  - Next: Test whether a second returning alternative is necessary without responses.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -639,6 +643,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C086: Bound the whole paired application in Lean](../research/claims/C086.md) (established)
   - Owner: mhenglein
   - Next: Test the converse of the sufficient block for arbitrary F.
+
+- [C087: A one-letter criterion for every paired parameter](../research/claims/C087.md) (established)
+  - Owner: mhenglein
+  - Next: Test whether a second returning alternative is necessary without responses.
 
 ## Experiments
 
