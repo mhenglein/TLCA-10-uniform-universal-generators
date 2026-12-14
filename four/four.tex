@@ -7669,9 +7669,40 @@ $T_j$ for the resulting image of the switch at level $j$.
 Use the two inductions of \cref{thm:tworeturn}. The unchosen
 switch has a fixed image. Structural applications work as before.
 
-Here is the exit induction for an $F_i$ frame of any length,
-including when $F_i$ does not return. At level zero the
-exposed left side reduces to $b$. For the exit at level $j+1$
+All exit and source assertions quantify over derivations
+of subtrees of the prescribed endpoints, with the marker
+counted as one leaf. In particular one cannot supply
+arbitrary lists to an opened program without the derivation
+of that same concrete subtree. We make the length restriction
+for a nonreturning $F_i$ explicit. The finite set
+$\bigcup_{t\in H}\mathcal D(t)$ of \cref{thm:tworeturn}
+applies unchanged. Collapse the distinguished marker to $K$
+in a separate copy, retaining the outer $F_i$ frame with
+its length $k$. Set all formal inputs to $R$ and erase every
+marked call to $R$. This gives
+\[
+              F_i\cdot R^k\steps u\in
+                  \bigcup_{t\in H}\mathcal D(t).
+\]
+Here $H$ consists of the subtrees of $C[K]$.
+If the lengths were unbounded, one fixed $u$ would witness
+return. Take the maximum of the resulting bounds over the
+finitely many nonreturning $F_i$. For example, a dark
+$\Omega$ followed by arbitrarily many untouched operands
+cannot occur this way in a fixed collapsed tree.
+
+Here is the exit induction for an $F_i$ frame. At zero
+the exposed left side reduces to $b$. For a nonreturning
+$F_i$ at level $j+1$, expose the application at level $j$.
+It has a source by hypothesis and an exit by lower induction.
+Thus \cref{lem:budgetcompare} bounds its operand sources.
+The length bound just proved gives a source for $F_{i,j}$
+applied to them. Absorb the operands at level $j+1$ and
+use the short-frame exchange in \cref{thm:tworeturn} to
+obtain an exit for the stored result.
+
+For a returning $F_i$ we must allow unbounded length.
+For the exit at level $j+1$
 we have sources through level $j$. At each level $l+1\le j$
 the exposed left side has a bounded source and absorbs its
 entire saved list, reaching
@@ -7686,10 +7717,11 @@ level $j$ therefore gives a bounded exit for
 $F_{i,j}\,a_{1,j}\cdots a_{k,j}$, also for $j=0$ when there
 are no premises. Lift that exit under storage and prepend
 the absorptions at level $j+1$. This proves the exit with
-one extra unit for the stored target. No bound on $k$ is
-needed. In \cref{thm:tworeturn} a short list was needed for
-a nonreturning alternative because its projected program
-could differ from the actual one. Here the programs coincide.
+one extra unit for the stored target. All bounds here are uniform over the derivations of
+the given collapsed shape. Absorption produces a single
+atom and the induction at $j$ ranges over all such opened
+derivations together. Neither estimate multiplies a bound
+by the length of a returning list.
 
 Consider now a $B$ frame of arity $k\le m_B$.
 
