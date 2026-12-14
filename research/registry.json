@@ -4786,6 +4786,55 @@
       "reviews": [
         "reviews/gates104.md"
       ]
+    },
+    {
+      "id": "A107",
+      "title": "Cost of a public call with arguments already supplied",
+      "status": "completed",
+      "path": "research/approaches/A107.md",
+      "owner": "mhenglein",
+      "next_step": "Which already supplied calls in a nonerasing competitor preserve enough information to obstruct generation?",
+      "depends_on": [
+        "A091",
+        "A104",
+        "C079",
+        "C089",
+        "C098",
+        "C105"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-closures.md",
+        "experiments/records/E104.md",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
+    },
+    {
+      "id": "C107",
+      "title": "The short eraser problem has the halting degree for arbitrary A",
+      "status": "established",
+      "path": "research/claims/C107.md",
+      "owner": "mhenglein",
+      "next_step": "Which already supplied calls in a nonerasing competitor preserve enough information to obstruct generation?",
+      "depends_on": [
+        "A107",
+        "C029",
+        "C030",
+        "C033",
+        "C054",
+        "C057",
+        "C106"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-closures.md",
+        "experiments/records/E104.md",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
     }
   ]
 }

@@ -422,6 +422,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Find a criterion that distinguishes silent payloads even when the responding heads agree.
 
+- [A107: Cost of a public call with arguments already supplied](../research/approaches/A107.md) (completed)
+  - Owner: mhenglein
+  - Next: Which already supplied calls in a nonerasing competitor preserve enough information to obstruct generation?
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -783,6 +787,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C106: Necessary disagreement on every fresh list](../research/claims/C106.md) (established)
   - Owner: mhenglein
   - Next: Find a criterion that distinguishes silent payloads even when the responding heads agree.
+
+- [C107: The short eraser problem has the halting degree for arbitrary A](../research/claims/C107.md) (established)
+  - Owner: mhenglein
+  - Next: Which already supplied calls in a nonerasing competitor preserve enough information to obstruct generation?
 
 ## Experiments
 
