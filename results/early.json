@@ -1,1 +1,1 @@
-{"nested_answers": 76045, "operand_pairs": 171904, "positive_counts": 146729, "prior_steps": 15108, "root_answers": 35682, "status": "PASS", "trees": 15764}
+{"nested_answers": 76045, "operand_pairs": 171904, "positive_counts": 146729, "prior_steps": 15108, "root_answers": 35682, "status": "PASS", "summary": "Literal future counts and the worked examples matched.", "trees": 15764}

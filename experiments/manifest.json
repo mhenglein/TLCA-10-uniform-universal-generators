@@ -117,6 +117,15 @@
       ],
       "timeout_seconds": 30,
       "mode": "acceptance"
+    },
+    {
+      "id": "E098",
+      "command": [
+        "{python}",
+        "experiments/check_early.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "acceptance"
     }
   ]
 }

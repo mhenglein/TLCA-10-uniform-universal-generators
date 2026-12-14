@@ -86,7 +86,8 @@ def check():
                 for fresh in ("z", "zw", "zwf"):
                     compare(x, y, fresh, fresh, counts)
     assert min(counts[k] for k in ("root_answers", "nested_answers", "positive_counts")) > 0
-    return {"status": "PASS", **counts}
+    return {"status": "PASS", **counts,
+            "summary": "Literal future counts and the worked examples matched."}
 
 
 if __name__ == "__main__":

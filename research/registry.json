@@ -4418,6 +4418,76 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A098",
+      "title": "Track early arguments in the deterministic head answer",
+      "status": "completed",
+      "path": "research/approaches/A098.md",
+      "owner": "mhenglein",
+      "next_step": "Treat infinite paths with recurring arguments or distinguish them by a counterexample.",
+      "depends_on": [
+        "C052",
+        "C075",
+        "C089",
+        "C092",
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "results/early.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C098",
+      "title": "Finite response trees classify the fixed eraser even when new arguments arrive before an earlier input answers",
+      "status": "supported",
+      "path": "research/claims/C098.md",
+      "owner": "mhenglein",
+      "next_step": "Treat infinite paths with recurring arguments or distinguish them by a counterexample.",
+      "depends_on": [
+        "A098",
+        "C052",
+        "C075",
+        "C089",
+        "C092",
+        "C095",
+        "C097"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "results/early.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "E098",
+      "title": "Future name counts under prior reduction and two successive head readings",
+      "status": "completed",
+      "path": "experiments/records/E098.md",
+      "owner": "mhenglein",
+      "next_step": "Replay after changes to the old-step or stage definitions.",
+      "depends_on": [
+        "A098"
+      ],
+      "evidence": [
+        "experiments/check_early.py",
+        "experiments/check_spines.py",
+        "results/early.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

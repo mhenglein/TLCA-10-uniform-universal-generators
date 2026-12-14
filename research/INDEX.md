@@ -394,6 +394,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Allow a response that reuses an earlier caller after a new variable has arrived.
 
+- [A098: Track early arguments in the deterministic head answer](../research/approaches/A098.md) (completed)
+  - Owner: mhenglein
+  - Next: Treat infinite paths with recurring arguments or distinguish them by a counterexample.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -728,6 +732,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Allow a response that reuses an earlier caller after a new variable has arrived.
 
+- [C098: Finite response trees classify the fixed eraser even when new arguments arrive before an earlier input answers](../research/claims/C098.md) (supported)
+  - Owner: mhenglein
+  - Next: Treat infinite paths with recurring arguments or distinguish them by a counterexample.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -781,6 +789,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E097: Repeated selections, literal outputs and visits through a copied mark](../experiments/records/E097.md) (completed)
   - Owner: mhenglein
   - Next: Replay after changes to the selector or visit definitions.
+
+- [E098: Future name counts under prior reduction and two successive head readings](../experiments/records/E098.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay after changes to the old-step or stage definitions.
 
 ## Questions
 

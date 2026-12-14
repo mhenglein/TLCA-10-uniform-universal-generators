@@ -97,3 +97,5 @@
 95. A095 checks the prefix direction, the existence of a stable label and the negative controls in Lean. Keep the construction of concrete frames separate.
 96. A096 iterates the witness through a finite tree of strictly later responses. Check a growing family with every closed subprogram responding. A091 still asks for all programs against the short eraser, including immediate reuse and infinite branches.
 97. A097 permits immediate reuse of the same last input by tracking all visits in a finite tree. For a fixed eraser, distinguish a read of a private input from a later public response. Test copied labels, premature contractions and independent selectors on the same tuple. The case of a genuinely earlier caller after an intervening argument and infinite branches remain open.
+
+98. A098 tracks actual operands, including those already delivered before the final input was available. Test disappearance of a later name under prior reductions, a function mark on a K link, a dormant public call under a future variable and unlimited repeating visits. Keep the criterion for finite trees separate from the unrestricted question.
