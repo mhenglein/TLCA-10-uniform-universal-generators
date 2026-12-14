@@ -10096,6 +10096,380 @@ on halting. This also gives an ordinary many-one completeness
 result for the set of successful machine descriptions.
 \end{proof}
 
+\paragraph{Draft checkpoint for issues 102 and 103.}
+The next two sections are provisional. The argument for
+the switch is incomplete and has outstanding review objections.
+The published PDF and source archive cover the earlier edition.
+
+\section{Bounding arguments in rational trees}\label{sec:rational}
+
+Suppose an answer may call itself again on the very same
+inputs, as in
+\[
+                     A\,v\,y\steps y\,(A\,v\,y).
+\]
+The argument of \cref{sec:cycles} cannot start a short
+exit in the child. We will unfold such loops in the
+comparison calculus alone. All terms, contexts and paths
+in the switches remain finite. The point of this section is
+that the simultaneous bound of \cref{lem:budgetcompare}
+survives that change.
+
+\begin{definition}\label{def:roundtree}
+Use a finite alphabet, including any inert names. A tree is
+\emph{rational} if it has only finitely many distinct subtrees.
+We use rational application trees in which every subtree
+has a finite left spine. Equality is literal equality of
+unfoldings. Each active letter has a single rule
+\[
+                 f\,x_1\cdots x_d\longrightarrow T_f
+                 \qquad(d\ge0)
+\]
+at its fixed arity. Its template $T_f$ is such a tree with
+possible leaves among the distinct placeholders $x_i$.
+A \emph{round} marks disjoint occurrences of exact redexes
+and contracts them simultaneously. Require that the tree
+with a bit at each node indicating the marks is rational.
+Allow zero or infinitely many marks. Write $\Rightarrow^*$
+for finitely many rounds.
+\end{definition}
+
+The marked-tree condition is the rationality criterion of
+Corradini and Drewes~\cite[Definition 19]{paralleltrees}.
+They also discuss confluence for parallel reduction. We
+give the disjoint case here to specify the residuals needed
+for the estimates. A finite graph presents a tree by one
+node per distinct subtree. It need not prescribe any
+sharing of reductions. Two occurrences of the same subtree
+can receive different marks.
+
+\begin{lemma}\label{lem:rationaldiamond}
+Rounds preserve the class of trees and have the diamond
+property. In particular, retaining ordinary SKI and adding
+only fresh active heads keeps distinct ordinary normal
+forms in distinct conversion classes.
+\end{lemma}
+\begin{proof}
+Substitution into a fixed template uses a finite presentation
+obtained by redirecting placeholder leaves to their values.
+A left path enters a value at most once. In a round there
+are only finitely many marked subtree types to replace.
+Each left path enters at most one replacement, giving the
+same conclusions.
+
+For two rounds take the product of their presentations,
+keeping both bits. Select the first mark of their union on
+each branch that has one. A single further bit recording
+whether a mark has already occurred suffices. At a common
+mark the results agree. At a mark of just one round every
+inner mark of the other lies in an operand, since the proper
+function prefixes are partial. After the inner changes,
+do the outer contraction. After the outer contraction,
+carry the inner marks to every leaf for the corresponding
+operand. This includes infinitely many copies or none.
+The copies are disjoint and give identical outcomes by
+substitution. The annotations are rational, since we used
+only finitely many annotated operand types in fixed
+templates. Combining at the disjoint first marks gives
+one further round on each side. Finite paths are therefore
+confluent, proving the last assertion.
+\end{proof}
+
+\paragraph{Comparison.}
+Use the pool of trees with at most $p$ different subtrees.
+It is finite by counting labelled graphs on at most $p$
+nodes. Write $s\preceq_p t$ for a finite sequence of forward
+rounds and permitted reverse rounds. A reverse round requires
+$p>0$ and source at most $p-1$ for every operand consumed
+at every mark on the redex side. Source $c(t)$ is the least
+$p$ with $s\preceq_p t$ for some pool member $s$ at $p$.
+Exit reverses the comparison to the pool. As in
+\cref{def:compare}, define the predicates at successive
+budgets. They are monotone by induction and every tree
+has finite cost by reflexivity. Thus
+\[
+               s\preceq_p t\quad\Longrightarrow\quad
+               c(t)\le\max\{p,c(s)\}.
+\]
+Any one move can be reversed at a sufficiently large
+budget, since the marked redex types form a finite set.
+
+For a fixed template on inputs of bounded source, fill
+it first with their pool witnesses. The graph size is at
+most the size of the template plus the sum of the witness
+sizes, counting each placeholder once. Lift each move to
+all occurrences of its placeholder at once by regular
+substitution. This gives bounded source. Starting with
+the given inputs gives the analogous exit assertion.
+In particular any fixed finite ordinary conversion on
+such inputs is admissible in both directions at a common
+raised budget, by bounding its finitely many expressions
+for consumed operands.
+
+\begin{theorem}\label{thm:rationalbound}
+For fixed $p$, every argument and every left prefix of
+every tree of source and exit at most $p$ has bounded
+source, uniformly in the spine length.
+\end{theorem}
+\begin{proof}
+Contract the deterministic head redex with trailing
+operands left in place. Label a contraction by the
+maximum source of its consumed operands, or zero if
+there are none. We check the two steps in the proof
+of \cref{lem:budgetcompare} that could fail with an
+infinite set of marks.
+
+\emph{Alignment.} Carry the disjoint marks of one round
+through each finite part of the head run. If the head
+redex itself is marked, skip that contraction on the other
+run. All other marks are in trailing operands. The
+contractum at the function prefix has no marks, so
+\emph{two consecutive skips are impossible}. A paired
+head contraction must intervene before any trailing mark
+can reach the head. Otherwise both sides stop together or
+contract the same head. Carry the annotated operands
+through the template. Until removed, each surviving
+marked redex still has exactly its original operands.
+At a pair or a joint stop the corresponding prefixes
+and arguments compare by restricting the current round.
+
+For a move at $p$, a contraction inserted on the later
+run costs at most $p$ by the reverse-round condition.
+Thus the later labels above $p$ inject in order into
+earlier labels at least as large. Raise the budget to
+cover every marked operand type and permit the reverse
+move. Skips and insertions now cost at most this budget,
+and corresponding operands compare in both directions.
+The high labels therefore match exactly in both directions.
+Both conclusions compose over a finite path.
+
+The fixed-endpoint argument of \cref{lem:cutoffcompare}
+now applies. To recall it, choose one path with exact
+matching above $a\ge p$. If the initial labels are bounded
+raise $a$ to cover them. Otherwise follow the inverse
+matching by the injection for any other path. This is
+an increasing self-map of the initial positions above
+$a$. Above some larger cutoff both paths match exactly,
+so the map is an increasing bijection there. It fixes
+that cofinal subset and hence every finite initial
+segment ending there. Thus the new matching is exact
+already above $a$. Splitting at any intermediate run,
+the values between equal matched labels must agree and
+any extra high label would collide at the initial end.
+
+\emph{Measurements.} Measure the sources of all prefixes
+and arguments up to and including the state just before
+the first label above $a$, or throughout the run if there
+is none. For a fixed start all its subtrees have bounded
+source by rationality. Enlarge that bound once for all
+subtrees of the finitely many rule templates instantiated
+on operands of source at most $a$. These templates have
+only finitely many different subtrees. After a cheap
+step each new subtree is old, a reduct of an old prefix
+or one of these instances.
+
+At each pair or joint stop pass the measurements forward
+by taking the maximum with $p$. Before an insertion use
+the very next pair or joint stop, which exists by isolation
+of skips. The inserted redex has operands of source at most
+$p$. With $D$ the maximum arity, or zero, its partial
+prefixes cost at most $1+D(1+p)$ by combining their pool
+witnesses. Every longer prefix containing the redex
+compares back from its reduct at $p$. Trailing arguments
+are unchanged. Thus transfer takes a maximum with one
+fixed constant. No state used lies beyond the first high
+contraction by exact matching.
+
+Concatenate a source and an exit path. Take the maximum
+of the bounds for the finitely many possible pool endpoint
+pairs and apply it at the intermediate tree.
+\end{proof}
+
+\section{Recursive answers with no intervening input}\label{sec:immediatecycles}
+
+We can now remove the positive-delay requirement on all
+internal states of \cref{def:equations}. The graph may branch
+inside a cycle, even if no branch asks for a new input.
+Two finiteness facts will replace induction on the response
+tree. Only finitely many different prefix witnesses are
+needed at a frame. For an exit we can then make one choice
+of prefix per reached state, at every depth simultaneously.
+
+\begin{definition}\label{def:zerograph}
+Keep the finite equations of \cref{def:equations}, with
+positive root delay. Also allow \emph{immediate} states
+of delay zero. At such a state designate the first parameter
+as the most recent input and require a path
+\[
+                       F_i\steps x\,B_1\cdots B_l
+\]
+with $x$ that parameter. On every edge to an immediate
+state supply the current most recent variable as its
+first parameter. This is $x_d$ at a positive delay and $x$
+at delay zero. All other selections are as before. All
+equations are finite paths of ordinary weak SKI on formal
+variables.
+\end{definition}
+
+\begin{theorem}[Proposed, proof incomplete]\label{thm:zerograph}
+Suppose $A$ has such a graph. Against any nonempty finite
+list of closed ordinary competitors, each dark at some
+positive length strictly below the root delay, no generator
+exists. This includes open sources and fixed siblings,
+both arities, all positive hole counts and both selector
+implementations of a pair.
+\end{theorem}
+
+\begin{example}\label{ex:binarycycle}
+Put $L=[r,v,y]\,y\,(r\,r\,v\,y)\,(r\,r\,v\,y)$ and
+$A=L\,L$. Then
+\[
+                   A\,v\,y\steps y\,(A\,v\,y)\,(A\,v\,y).
+\]
+Use the root of delay two and the immediate state with
+parameters $(y,v)$ and term $A\,v\,y$. Both successors
+of both states are that immediate state. This gives a
+full infinite binary tree against $K\,\Omega$.
+\end{example}
+
+\subsection{The actual terms and the auxiliary trees}
+
+At a vertex keep the term $W$ obtained by taking the raw
+argument of the preceding deterministic head answer, as
+in \cref{lem:cyclesraw}. Keep the list $\alpha$ of all past
+variables. Start at $A$ with the empty list. The actual
+calculation is still on finite terms. Use the costs of
+\cref{sec:rational} for substitutions.
+
+\begin{lemma}\label{lem:zeroraw}
+Each $W$ reaches the stated instance of $F_i$. After
+substituting inputs of source at most $b$ the path is
+cheap at a common $p(b)$ and the substituted $W$ has
+bounded source, independently of the vertex.
+\end{lemma}
+\begin{proof}
+Induct on the number of edges, counting also edges on
+which the list is unchanged. At a vertex append the
+$d_i$ new names, possibly none. Project the path to
+$F_i$ past the head calculation, before substitution,
+as in \cref{lem:cyclesraw}. Every residual copy in one
+disjoint round retains its original operands. Thus the
+paths to the raw arguments of $F_i$ retain their bounds
+under the enlarged substitution. The head and number
+of operands agree by head factorization. Use the fixed
+component paths from those arguments to the $B_a$.
+They have a common bound under substitution by the
+template estimate of \cref{sec:rational}, also for a
+repeated parameter. Choose $p(b)$ for those finitely many
+paths once. Concatenation preserves the maximum. The
+empty path starts the induction. Reverse at $p(b)+1$
+from the bounded instance of the state to conclude.
+\end{proof}
+
+Let $R=H_0\,H_0$ with $H_0=[r,z]\,r\,r$, so $R\,u\steps R$.
+Write $h=R\,V_1\cdots V_n$ for the projected history.
+For a positive delay use a fresh starting letter $P_i$.
+For any nonempty completed history $H$ with last input
+$y$ put
+\begin{equation}\label{eq:zerotree}
+ U_i(H,y)=
+ \begin{cases}
+ P_i\,H & d_i>0,\\
+ K\,y\,H\,U_{j_1}(H,y)\cdots U_{j_l}(H,y)&d_i=0 ,
+ \end{cases}
+\end{equation}
+where $j_1,\ldots,j_l$ are the successors of $i$.
+Every recursive reference is a right operand. The
+equations therefore give rational templates with finite
+left spines. The prefix $K\,y\,H$ makes the history a
+literal operand even if every successor is immediate.
+
+For $d=d_i>0$ and $l>0$ use fresh binary letters $P_{i,k}$
+for $0\le k<d$, with $P_i=P_{i,0}$ and rules
+\begin{align*}
+ P_{i,k}\,h\,z&\longrightarrow P_{i,k+1}\,(h\,z)
+                                      &&(k+1<d),\\
+ P_{i,d-1}\,h\,z&\longrightarrow
+          z\,U_{j_1}(h\,z,z)\cdots U_{j_l}(h\,z,z).
+\end{align*}
+For $d>0$ and $l=0$ instead use the unary rule
+$P_i\,h\longrightarrow K^{d-1}I$. Thus a positive state
+after $k<d$ arguments has a fixed exit by reducing the
+extended history to $R$, or by the bare chain. At full
+length, including delay zero, the image reaches
+\begin{equation}\label{eq:zeroanswer}
+                      y\,U_{j_1}(H,y)\cdots U_{j_l}(H,y).
+\end{equation}
+Only the comparison side has these new rules.
+
+\subsection{Finite derivations for infinitely many visits}
+
+Use \cref{def:frame} with leading paths $\Rightarrow^*$
+on the left. Project $Z$ to $P_{\mathrm{root}}\,R$ and
+give the competitors that image with their respective
+thresholds. For a responding state the exposed left side
+$D$ and symbolic path are
+\[
+ D=\begin{cases}
+ P_i\,h\,u_1\cdots u_k& d_i>0,\quad 0\le k\le d_i,\\
+ U_i(h,y)&d_i=0,
+ \end{cases}
+ \qquad W\,x_1\cdots x_k\steps Q .
+\]
+At delay zero $k=0$ and $y$ is the last saved input.
+Mark disjoint calls covering all variables, inherited
+and new. Keep all ordinary mark derivations from the
+substituted calls. Retain frames only at a primitive
+symbolic head.
+
+At $k=d_i$ write $H=h\,u_1\cdots u_k$, with last input
+$y$ corresponding to the last formal name $x$. Abbreviate
+each mark of $Q$ by its own label to obtain $q$, with
+expansion $e$ as in \cref{def:visits}. Start at this
+vertex with $p=q$. At each visit to a state $i$ with
+expression $p$, take the head run
+\[
+          p\to_h^* c\,p_{a+1}\cdots p_l,\qquad
+          e(c)=x\,T_1\cdots T_a .
+\]
+The raw arguments $W_s$ reach $T_s$ for $s\le a$ and
+$e(p_s)$ for $s>a$. Indeed expansion of a label to a
+variable call preserves and reflects head steps, and
+head factorization gives the component paths. For each
+$s>a$ with immediate successor visit it with $p_s$.
+These assertions hold by induction along each finite
+address, even on an infinite branch.
+
+For each pair $(i,c)$ encountered, require a derivation
+for the concrete filling of $c$ from
+\begin{equation}\label{eq:zeroprefix}
+                    y\,U_{j_1}(H,y)\cdots U_{j_a}(H,y).
+\end{equation}
+The history and $y$ stay fixed during these visits,
+$a$ is determined by the expansion of $c$, and the
+successor list depends only on $i$. Neither endpoint
+depends on the path or the raw term at the visit.
+Thus one premise per pair suffices, and there are only
+finitely many. This is an existence condition. We need
+no algorithm deciding which pairs occur.
+
+\begin{example}\label{ex:zeroprefix}
+Take $D_0=[r,w]\,w\,(r\,r\,w)$,
+$B(y,v)=D_0\,D_0\,(y\,(S\,K\,v))$ and $A=[v,y]\,B(y,v)$.
+The immediate state $B$ answers
+$y\,(S\,K\,v)\,B(y,v)$. Its first child has delay one
+since $S\,K\,v\,z\steps z$. Mark the call $y\,(S\,K\,v)$
+by $c$. The abbreviated expression $D_0\,D_0\,c$ returns
+$c\,(D_0\,D_0\,c)$ at each visit. Here $a=1$ and $l=2$.
+The first child is already included in the prefix. One
+premise for $(B,c)$ works at every depth.
+\end{example}
+
+\paragraph{End of unfinished argument.}
+The visit construction, its stability and the uniform exit
+estimate still need proof. The verification section below
+concerns the earlier results only.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
