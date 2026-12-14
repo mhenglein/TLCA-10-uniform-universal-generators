@@ -19,6 +19,7 @@ import DirectedChecks
 import DirectedTable
 import SelectorChecks
 import SelectedControls
+import OldSteps
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -589,3 +590,14 @@ import SelectedControls
 #print axioms Selected.Controls.noReverse
 #print axioms Selected.Controls.wrongMark
 #print axioms Selected.Controls.copied
+#print axioms OldSteps.project
+#print axioms OldSteps.projectPath
+#print axioms OldSteps.ordinary
+#print axioms OldSteps.app
+#print axioms OldSteps.round_avoid
+#print axioms OldSteps.future_iff
+#print axioms OldSteps.projectOld
+#print axioms OldSteps.Controls.prior
+#print axioms OldSteps.Controls.copied
+#print axioms OldSteps.Controls.erasure
+#print axioms OldSteps.Controls.not_old
