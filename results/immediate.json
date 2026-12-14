@@ -1,0 +1,1 @@
+{"status": "PASS", "binary_paths": 62, "literal_outputs": 248, "padded_outputs": 4, "visits_before": 4, "visits_after": 2, "summary": "Repeated selectors, retained variable and duplicate visits matched."}
