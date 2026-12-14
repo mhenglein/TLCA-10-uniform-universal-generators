@@ -59,3 +59,5 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 [Lean proof of the cut](../weak/ReadPositions.lean#L106-L113) · [Propagation from two loops](../weak/ReadPositions.lean#L118-L125) · [Exact hypotheses](../research/claims/C084.md) · [Replay](../results/read-cut.log). The paper supplies the two loops. The degree of each full switch problem remains open.
 
 [Theorem 31.1](four.pdf#page=77) gives both answers even when all input positions survive and the rival resets. The same first argument processes two lists. [Proposition 31.4](four.pdf#page=78) gives the obstruction and [Proposition 31.5](four.pdf#page=79) gives a sufficient test. [Scope](../research/claims/C085.md) · [Finite checks](../experiments/records/E085.md) · [Verification](four.pdf#page=82)
+
+[Lean proof of Proposition 31.4](../weak/ListRecover.lean#L94-L108) · [Exact hypotheses](../research/claims/C086.md) · [Controls](../weak/ListChecks.lean) · [Replay](../results/list-transfer.log). The switch induction and the halting reduction in §31 are on paper.

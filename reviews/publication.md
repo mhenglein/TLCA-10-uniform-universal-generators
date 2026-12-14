@@ -329,3 +329,15 @@ At [the paper revision](https://github.com/mhenglein/TLCA-10-uniform-universal-g
 | [LaTeX](../four/four.tex) | `a8da582e477c97d7138218c5779830bfdd52c9581d747db7bd19c874596b4544` |
 | [PDF](../four/four.pdf) | `4be633928b12b009b09f3371ca63565a7323279c2908db181ea880ad4e79bcf4` |
 | [Archive](../papers/tlca-10-sources.zip) | `58a005c97be8808d0018e4bfa25a326d1c37de6de615282b0eaf3d49ece5733d` |
+
+## The formal paired application, 14 December 2026
+
+[The verification paragraph](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/c7a34fc3d269f8730752cf04c123c283a3df47b9) adds ten direct links, including the hypothesis, extraction and controls. Only pp. 82–83 changed in the 83-page paper. Compared every page and visually inspected both changed pages. No earlier proof or link was removed. Across ten papers, 138 A4 pages passed the text, metadata and link checks with 316 destinations, 154 pinned paths and 151 line checks.
+
+A clean public checkout and the standalone extraction both reproduced the PDF with `papers/build.sh four/four` under Tectonic 0.17.0, without significant warnings. Python 3.12.5 regenerated the ZIP. Only four/four.tex changed inside the archive.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `dab24efcae63f15848b4bb8f40748b5419c78f5491215940f11ee5300dfae178` |
+| [PDF](../four/four.pdf) | `70c1f71b9679b737c6e975cf18a47e8aa212e493e63e015b475ac7664ec3e895` |
+| [Archive](../papers/tlca-10-sources.zip) | `5d61f32d0c9ff15f84b657c6f162f401b493d5767dc8eeb1e5d83548ce720350` |

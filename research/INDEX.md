@@ -346,6 +346,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Determine whether a finite block that can erase its state on the second list is necessary in this family.
 
+- [A086: Carry an exit bound over all input words](../research/approaches/A086.md) (completed)
+  - Owner: mhenglein
+  - Next: Test the converse of the sufficient block for arbitrary F.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -631,6 +635,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C085: Even complete survival of inputs is insufficient opposite the reset](../research/claims/C085.md) (established)
   - Owner: mhenglein
   - Next: Determine whether a finite block that can erase its state on the second list is necessary in this family.
+
+- [C086: Bound the whole paired application in Lean](../research/claims/C086.md) (established)
+  - Owner: mhenglein
+  - Next: Test the converse of the sufficient block for arbitrary F.
 
 ## Experiments
 

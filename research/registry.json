@@ -3815,6 +3815,65 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A086",
+      "title": "Carry an exit bound over all input words",
+      "status": "completed",
+      "path": "research/approaches/A086.md",
+      "owner": "mhenglein",
+      "next_step": "Test the converse of the sufficient block for arbitrary F.",
+      "depends_on": [
+        "C067",
+        "C071",
+        "C085"
+      ],
+      "evidence": [
+        "weak/ListRetention.lean",
+        "weak/ListLift.lean",
+        "weak/ListClasses.lean",
+        "weak/ListPrefix.lean",
+        "weak/ListDisplay.lean",
+        "weak/ListRecover.lean",
+        "weak/ListChecks.lean",
+        "four/four.tex",
+        "four/four.pdf",
+        "results/list-transfer.log"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "Bound the whole paired application in Lean",
+      "status": "established",
+      "path": "research/claims/C086.md",
+      "owner": "mhenglein",
+      "next_step": "Test the converse of the sufficient block for arbitrary F.",
+      "depends_on": [
+        "A086",
+        "C067",
+        "C071",
+        "C085"
+      ],
+      "evidence": [
+        "weak/ListRetention.lean",
+        "weak/ListLift.lean",
+        "weak/ListClasses.lean",
+        "weak/ListPrefix.lean",
+        "weak/ListDisplay.lean",
+        "weak/ListRecover.lean",
+        "weak/ListChecks.lean",
+        "four/four.tex",
+        "four/four.pdf",
+        "results/list-transfer.log"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }
