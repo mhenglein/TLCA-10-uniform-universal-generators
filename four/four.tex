@@ -7180,8 +7180,32 @@ The application to arbitrary generators, the input
 assertions, the positive construction and the degree
 calculation in \cref{sec:twoLists} remain on paper.
 
-The equivalence and degree in \cref{sec:block} are paper
-proofs. They require the paired program. The counterexample
+\paragraph{Survival after a cut.}
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/dc19fab874a9b707b021a196c3c159309e9586af/weak/MaskShift.lean\#L10-L20}{matching displays}
+of \cref{lem:goodcuts} allow different calls at a blank
+if both heads are variables and each call avoids the
+future names on its side. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/dc19fab874a9b707b021a196c3c159309e9586af/weak/Mask.lean\#L88-L139}{simulation}
+preserves and reflects possible absence. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/dc19fab874a9b707b021a196c3c159309e9586af/weak/MaskShift.lean\#L63-L81}{shift}
+allows displays convertible to the two prefixes. Thus
+the successful representatives can differ. Given such
+a pair at $a,a+d$ for one program, $d>0$, and counts
+at most $k$ at unbounded lengths, the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/dc19fab874a9b707b021a196c3c159309e9586af/weak/MaskCount.lean\#L94-L109}{count bound}
+is $a+k+d-1$ at every length. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/dc19fab874a9b707b021a196c3c159309e9586af/weak/MaskChecks.lean\#L21-L78}{controls}
+include unequal arities and expansion by $I$.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/dc19fab874a9b707b021a196c3c159309e9586af/weak/FourAudit.lean\#L496-L529}{34 additional roots}
+bring the count to 725. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/052414c9d39cfc40e7c58e4a18ec06c5912108ec/results/mask-shift.log}{replay}
+checked 6,013 declarations with the same three axioms.
+
+The construction of the displays, the passage to open
+prefixes, the substitution and change arguments, and the
+equivalence and degree in \cref{sec:block} are on paper.
+The classification in that section requires the paired program. The counterexample
 to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
