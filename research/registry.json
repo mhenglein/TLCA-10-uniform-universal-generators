@@ -4765,6 +4765,27 @@
       "reviews": [
         "reviews/gates104.md"
       ]
+    },
+    {
+      "id": "E104",
+      "title": "Uniform gates and public calls",
+      "status": "completed",
+      "path": "experiments/records/E104.md",
+      "owner": "mhenglein",
+      "next_step": "Replay after changes to the witnesses or the comparison syntax.",
+      "depends_on": [
+        "A104",
+        "A105",
+        "A106"
+      ],
+      "evidence": [
+        "experiments/gates104.py",
+        "tests/test_gates104.py",
+        "results/gates104.log"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
     }
   ]
 }

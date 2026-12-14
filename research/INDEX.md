@@ -842,6 +842,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Replay after changes to the old-step or stage definitions.
 
+- [E104: Uniform gates and public calls](../experiments/records/E104.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay after changes to the witnesses or the comparison syntax.
+
 ## Questions
 
 No records yet.

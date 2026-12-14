@@ -1,0 +1,1 @@
+{"calls_arity_0": 36, "calls_arity_1": 36, "comparisons": 94584, "selected": 54726, "selected_with_copy": 28112, "single_occurrence_duplicated": 794, "status": "PASS", "summary": "Fixed-pattern paths, private read, partial heads and served prefixes matched.", "targets_arity_0": 72, "targets_arity_1": 72}
