@@ -4215,6 +4215,145 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A094",
+      "title": "Following a call on the last input before it reaches the head",
+      "status": "completed",
+      "path": "research/approaches/A094.md",
+      "owner": "mhenglein",
+      "next_step": "Allow the returned operands to respond at a greater length, as in C096.",
+      "depends_on": [
+        "C052",
+        "C055",
+        "C061",
+        "C089",
+        "C092"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "Generation fails if the last fresh input receives only nonresponding arguments against a shorter dark rival",
+      "status": "supported",
+      "path": "research/claims/C094.md",
+      "owner": "mhenglein",
+      "next_step": "Allow the returned operands to respond at a greater length, as in C096.",
+      "depends_on": [
+        "A094",
+        "C052",
+        "C055",
+        "C061",
+        "C089",
+        "C092"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A095",
+      "title": "Verify the prefix selected by the ordinary head path",
+      "status": "completed",
+      "path": "research/approaches/A095.md",
+      "owner": "mhenglein",
+      "next_step": "Verify the construction of a new label when a mark is extended.",
+      "depends_on": [
+        "C084",
+        "C094"
+      ],
+      "evidence": [
+        "weak/SelectedLabel.lean",
+        "weak/SelectedPrefix.lean",
+        "weak/SelectedControls.lean",
+        "weak/FourAudit.lean",
+        "results/selected.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "A stable label and componentwise reduction from the initial head prefix in Lean",
+      "status": "established",
+      "path": "research/claims/C095.md",
+      "owner": "mhenglein",
+      "next_step": "Verify the construction of a new label when a mark is extended.",
+      "depends_on": [
+        "A095",
+        "C084",
+        "C094"
+      ],
+      "evidence": [
+        "weak/SelectedLabel.lean",
+        "weak/SelectedPrefix.lean",
+        "weak/SelectedControls.lean",
+        "weak/FourAudit.lean",
+        "results/selected.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A096",
+      "title": "Iteration through a finite tree of later responses",
+      "status": "completed",
+      "path": "research/approaches/A096.md",
+      "owner": "mhenglein",
+      "next_step": "Treat a caller that immediately invokes the same variable again.",
+      "depends_on": [
+        "C089",
+        "C091",
+        "C092",
+        "C094",
+        "C095"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C096",
+      "title": "Finite response trees exclude generation against short dark competitors and give a halting-degree promise",
+      "status": "supported",
+      "path": "research/claims/C096.md",
+      "owner": "mhenglein",
+      "next_step": "Treat a caller that immediately invokes the same variable again.",
+      "depends_on": [
+        "A096",
+        "C089",
+        "C091",
+        "C092",
+        "C094",
+        "C095"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }
