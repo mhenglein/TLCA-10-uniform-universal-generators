@@ -12,6 +12,7 @@ import ClockResult
 import Period
 import SparseChecks
 import ReadChecks
+import ReadPositions
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -424,3 +425,17 @@ import ReadChecks
 #print axioms Reading.Checks.noPair
 #print axioms Reading.Checks.early
 #print axioms Reading.Checks.resupply
+#print axioms Reading.fresh_iff
+#print axioms Reading.v_iff
+#print axioms Reading.visible_iff
+#print axioms Reading.g_iff
+#print axioms Reading.View.select
+#print axioms Reading.View.inspect
+#print axioms Reading.word_avoid
+#print axioms Reading.word_suffix
+#print axioms Reading.atCut
+#print axioms Reading.progression
+#print axioms Reading.Indexed.identityWord
+#print axioms Reading.Indexed.identityAll
+#print axioms Reading.Indexed.erased
+#print axioms Reading.Indexed.erasedPair
