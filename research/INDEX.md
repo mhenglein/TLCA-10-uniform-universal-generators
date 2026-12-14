@@ -418,6 +418,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Handle a public head that selects an earlier input, possibly with no new argument.
 
+- [A106: A common reduct after fresh inputs](../research/approaches/A106.md) (completed)
+  - Owner: mhenglein
+  - Next: Find a criterion that distinguishes silent payloads even when the responding heads agree.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -775,6 +779,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C105: The halting degree with arbitrary delays, branching and silent leaves](../research/claims/C105.md) (established)
   - Owner: mhenglein
   - Next: Handle a public head that selects an earlier input, possibly with no new argument.
+
+- [C106: Necessary disagreement on every fresh list](../research/claims/C106.md) (established)
+  - Owner: mhenglein
+  - Next: Find a criterion that distinguishes silent payloads even when the responding heads agree.
 
 ## Experiments
 

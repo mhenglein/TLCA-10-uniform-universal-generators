@@ -14,6 +14,8 @@ For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each pro
 
 [Testing a supplied source](research/claims/C104.md) is Π⁰₂-complete even with one fixed M and one fixed proper pattern for each positive hole count. That M always admits a generator. [Lean checks the ordinary reduction bound](weak/RightSlot.lean).
 
+[One obstruction applies to every input](research/claims/C106.md). Give both branches the same list of distinct fresh variables. If they can reach a common term for even one list length, generation fails. Passing this test is insufficient.
+
 **What if a branch returns an input?** Suppose it returns exactly the qth input on a list of r fresh variables. If the other branch also responds or can never reach a partial head on that list, [Theorem 35.2](four/four.pdf#page=101) gives an exact test. Two projections generate exactly when their positions or list lengths differ. For each fixed projection the promised problem has the halting degree. [Proof and limits](research/claims/C092.md) · [Parts checked in Lean](research/claims/C093.md)
 
 **What if the other branch erases m inputs and then loops?** Supply fresh variables until a variable answers. Repeat on its arguments, stopping at a head among the first m root inputs. On [finite trees](four/four.pdf#page=115), generation holds exactly when such a head occurs. The promised problem has the halting degree. [Some infinite trees](four/four.pdf#page=120) have a finite proof of failure, including the recursive answer `A v y →* y (A v)` for m = 1. These are paper proofs. [Lean checks one key lemma](weak/OldSteps.lean#L95-L104).

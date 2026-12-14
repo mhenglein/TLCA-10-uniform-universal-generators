@@ -4721,6 +4721,50 @@
       "reviews": [
         "reviews/gates104.md"
       ]
+    },
+    {
+      "id": "A106",
+      "title": "A common reduct after fresh inputs",
+      "status": "completed",
+      "path": "research/approaches/A106.md",
+      "owner": "mhenglein",
+      "next_step": "Find a criterion that distinguishes silent payloads even when the responding heads agree.",
+      "depends_on": [
+        "A104",
+        "C042",
+        "C089",
+        "C092"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-agreement.md",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "Necessary disagreement on every fresh list",
+      "status": "established",
+      "path": "research/claims/C106.md",
+      "owner": "mhenglein",
+      "next_step": "Find a criterion that distinguishes silent payloads even when the responding heads agree.",
+      "depends_on": [
+        "A106",
+        "C030",
+        "C040",
+        "C057",
+        "C067",
+        "C085"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-agreement.md",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
     }
   ]
 }
