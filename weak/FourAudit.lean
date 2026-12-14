@@ -11,6 +11,7 @@ import SavedResult
 import ClockResult
 import Period
 import SparseChecks
+import ReadChecks
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -392,3 +393,34 @@ import SparseChecks
 #print axioms Interval.Sparse.Counter.twoReads
 #print axioms Interval.Sparse.Counter.active
 #print axioms Interval.Sparse.noExit
+
+-- Free readings and the cut lemma.
+#print axioms Reading.Avoid.step
+#print axioms Reading.Avoid.red
+#print axioms Reading.Avoid.operand
+#print axioms Reading.Avoid.tip_ne
+#print axioms Reading.Avoid.unread
+#print axioms Reading.spineOfIdle
+#print axioms Reading.Call.idle
+#print axioms Reading.sameTip
+#print axioms Reading.Call.red
+#print axioms Reading.Operand.along
+#print axioms Reading.Reads.red
+#print axioms Reading.Covered.ofAvoid
+#print axioms Reading.Covered.split
+#print axioms Reading.Covered.step
+#print axioms Reading.Covered.red
+#print axioms Reading.Covered.unread
+#print axioms Reading.covered_iff
+#print axioms Reading.Hidden.app
+#print axioms Reading.Hidden.red
+#print axioms Reading.Hidden.unread
+#print axioms Reading.Hidden.split
+#print axioms Reading.cut
+#print axioms Reading.Checks.both
+#print axioms Reading.Checks.afterSupply
+#print axioms Reading.Checks.copied
+#print axioms Reading.Checks.alone
+#print axioms Reading.Checks.noPair
+#print axioms Reading.Checks.early
+#print axioms Reading.Checks.resupply
