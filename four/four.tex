@@ -8985,11 +8985,437 @@ later responses would already fail at the first child of
 either program.
 \end{example}
 
-The promise still requires a finite tree. It can also miss
-a response to a longer list which calls an earlier, nonprivate
-input. In that case the witness at the last crossing need
-not start with a singleton. Neither restriction is part of
-the original switch degree question.
+This promise misses responses which call an earlier public
+input after a later one has arrived. The witness at the last
+crossing need not then start with a singleton. We next
+remove this restriction while keeping the tree finite.
+
+\section{Returning to an earlier input}\label{sec:early}
+
+Suppose a call takes three arguments and returns the second
+with operands. It may already have begun to use that second
+argument before the third arrived. We can tell which operands
+could have arrived early by inspecting the \emph{unreduced}
+arguments of the head answer. This removes the last-input
+restriction from the preceding degree result.
+
+\begin{definition}\label{def:early}
+Fix $m\ge1$. Start with a closed ordinary $A$. At a vertex
+with term $D$ in the variables already available, append
+the shortest list of new, distinct variables on which $D$
+can reach a variable head. Allow the empty list. If no such
+list exists, make a leaf. Otherwise take the answer at the end
+of deterministic head reduction, with no further steps.
+Call the first $m$ variables supplied at the root private,
+or all of them if fewer are supplied. All other variables
+are public. If the head is private, stop with success.
+At a public head take its operands as children and repeat,
+retaining the names of the inherited variables.
+\end{definition}
+
+\begin{theorem}\label{thm:early}
+Against $B=K^m\Omega$, on the promise that this tree is finite,
+generation is equivalent to a private head somewhere in it.
+The promise problem has the halting degree for each switch
+and every positive hole count, for literal alternatives and
+for $M=E\,(E\,I\,A)\,B$. The negative assertion allows open
+sources and fixed parts. More generally, if the root responds
+and there is no private head, a nonempty finite list of
+competitors dark at positive lengths at most $m$ cannot give
+generation either.
+\end{theorem}
+
+The success test uses only a finite path. Recognizing a leaf
+without a response is not part of the test. We give details
+of the negative direction, including the treatment of an
+earlier variable that has already received arguments.
+
+\begin{example}\label{ex:early}
+Take $m=1$, $J=[v,y]\,K\,(y\,(S\,K\,v))$ and
+$J'=[v,y]\,K\,(y\,v)$. On $v,y$ the selected call can
+already receive its operand under the partial $K$. On the
+next input $z$ the answer has head $y$ in both cases. The
+operand in the first case reduces to $S\,K\,v$, which
+answers on the next fresh input with that input alone.
+In the second it reduces to $v$. Thus only $J'$ generates
+against $K\,\Omega$. The actual head operands suffice:
+ordinary confluence transfers both variable answers, and
+their bare heads preclude extra children.
+\end{example}
+
+\subsection{Looking past a partial computation}
+
+Fix a set $F$ of future names. Call a step \emph{old} if
+the redex itself contains no occurrence from $F$. The
+surrounding term may contain such names.
+
+\begin{lemma}\label{lem:old}
+Suppose $X\steps Q$ by old steps, and the deterministic
+head run from $X$ ends at $y\,W_1\cdots W_l$ for a variable
+$y$. The corresponding run from $Q$ ends at $y\,T_1\cdots T_l$
+with $W_i\steps T_i$ by old steps for each $i$.
+In particular the names from $F$ occurring in the corresponding
+operands agree exactly.
+\end{lemma}
+\begin{proof}
+For one step mark its redex and project the head run past it.
+Keep disjoint residual marks, contracting all of them to
+read the projected term. A mark on the head redex gives a
+skip and disappears. Otherwise the marks are in operands
+of the spine. The same head step carries them, copies them
+at $S$ or drops them at $K$. In particular a surviving
+redex is copied as a whole, so it still contains no future
+name. At a variable head all marks are in individual
+arguments. Contracting them gives precisely the head answer
+of the projected run, since no head step remains. Repeat for
+the steps to $Q$. Each old step leaves every occurrence of
+a future name outside the redex untouched.
+\end{proof}
+
+For instance one may take $X=U\,z$ and $Q=U'\,z$ for
+$U\steps U'$ before the fresh $z$ arrives. Merely knowing
+$W_i\steps T_i$ would not suffice: $K\,I\,z\to I$ loses $z$.
+The lemma can be used again in a selected argument, adding
+fresh names to $F$ when appending new inputs. The existing
+steps are still old for that larger set.
+
+\subsection{A projection which delivers arguments in order}
+
+Assume now that the tree is finite, the root responds and
+no head is private. At a vertex $D$ retain the initial
+segment $x_1,\ldots,x_s$ up to the greatest index occurring
+in $D$, taking $s=0$ if none occurs. New names are local
+to the vertex, distinct from all earlier names, even when
+we reuse numerical indices after shortening the list.
+The private or public designation follows the name.
+At the root $D=A$ and $s=0$. Write the head answer as
+\begin{equation}\label{eq:early}
+ D\,x_{s+1}\cdots x_t\ \to_h^*\ x_q\,W_1\cdots W_l .
+\end{equation}
+Thus $t\ge s$, $1\le q\le t$, and $t$ is least subject
+to $t\ge s$. Each child $W_i$ retains precisely the list
+through its last occurring index $s_i\le t$.
+Write $\vec V_k=(V_1,\ldots,V_k)$ for a list of projected
+inputs and use the dot for application to a list.
+
+We construct a closed image $P_D$ at each vertex, working
+from the leaves up. For a nonresponding leaf take the
+storage letter of \cref{sec:resptree} for the closed
+program $[x_1,\ldots,x_s]D$, using $D$ itself for $s=0$.
+It never responds, since a variable answer would persist
+upon extending the list through $s$. For $l=0$ in
+\cref{eq:early} use the projection of \cref{eq:selectprefix}
+with $r=t$, including its special literal $K$. In this
+case the prefix notation below means simply $H_0=V_q$.
+
+For $l>0$ put $P_i=P_{W_i}$ and define
+\[
+ U_i(k)=P_i\cdot\vec V_{\min(k,s_i)},\qquad
+ U_i=U_i(t).
+\]
+When $q\le k\le t$ let $a(k)$ be the largest $a\le l$
+with $s_i\le k$ for every $i\le a$. Put $a(k)=0$ for
+$k<q$. When the head is available form the prefix
+\[
+             H_b=V_q\,U_1\cdots U_b\qquad(0\le b\le a(k)).
+\]
+At stage $k$ keep $H_{a(k)}$ if $q\le k$, and keep
+$U_i(k)$ for all $i>a(k)$, even if a later slot is ready
+before an earlier one. These terms are separate arguments
+of a fixed expression. In particular we need no copy of
+$V_q$ on its own once a prefix has been assembled.
+
+Here are precise instructions for realizing the stages by
+brackets. If the head is available and $a(k)=l$, return
+\begin{equation}\label{eq:earlyend}
+                        K^{t-k}H_l .
+\end{equation}
+Otherwise abstract over the listed entries and one new
+input $z$. Apply each remaining entry $U_i(k)$ with $k<s_i$
+to $z$, retaining the others. Use $z$ as the new head
+when $k+1=q$. Extend the prefix, if now present, through
+$a(k+1)$ by application. Insert the resulting entries
+in the expression for stage $k+1$. This backwards recursion
+defines a fixed combinator at each unfinished stage, applied
+to its listed entries. Take stage zero for $P_D$. By bracket
+substitution $P_D\cdot\vec V_k$ reaches the prescribed
+stage for each $k$, including \cref{eq:earlyend} when
+applicable. That final form consumes each remaining input
+by $K$. In particular at $t$ we get the whole answer $H_l$.
+
+\subsection{Visits before the answer}
+
+As in \cref{def:frame}, a responding frame at $D$ has a
+primitive symbolic head. Its length $k$ satisfies $s\le k\le t$.
+The two paths are now
+\[
+  P\steps P_D\cdot\vec V_k,\qquad
+  D\,x_{s+1}\cdots x_k\steps Q .
+\]
+Use the ordinary disjoint marks and their filling derivations
+for all $k$ variables. For a nonresponding vertex take the
+same rule with no upper bound, using the program of its
+storage letter for opening. Use $P_A$ for the unchosen
+switch and the short competitors, keeping their original
+thresholds and rules. The following requirements apply only
+to responding vertices.
+
+Abbreviate the marks in $Q$ by distinct labels as in
+\cref{def:visits}. Start a visit by appending the missing
+$x_{k+1},\ldots,x_t$ to this abbreviated term. We describe
+a visit at a responding vertex with $b$ available inputs,
+starting with $b=k$. At descendants $b$ may be less than
+$s$. The visited expression $p$ has only labels and
+future names as variables. On expanding the labels by $e$,
+the left side of \cref{eq:early} reaches $e(p)$ by steps
+old for the names after $b$. Labels expand to calls on
+available variables using only available variables. These
+assertions hold initially by appending the missing inputs
+to the symbolic path.
+
+Run $p$ by head steps. There are two possibilities.
+\begin{enumerate}
+\item For $q>b$ the head is the future variable $x_q$.
+Set $h=0$. No prefix witness is required.
+\item For $q\le b$ the head is a label $c$, with
+$e(c)=x_q\,T_1\cdots T_h$. Require a derivation for its
+concrete filling from $H_h$, using the saved inputs at this
+visit. At $h=0$ the ordinary witness suffices.
+\end{enumerate}
+In either case write the trailing arguments as
+$p_{h+1},\ldots,p_l$. Indeed expanding labels preserves
+and reflects head steps. By \cref{lem:old},
+\[
+  W_i\steps T_i\quad(i\le h),\qquad
+  W_i\steps e(p_i)\quad(i>h)
+\]
+by old steps. For $i\le h$, $T_i$ has no future name,
+so neither does $W_i$. Thus $s_i\le b$ and $h\le a(b)$.
+This is what makes $H_h$ available even before length $t$.
+
+For every $i>h$ with responding child, visit that child
+with $b_i=\min(b,s_i)$ available inputs. Use $p_i$ with
+the child's own new variables appended through its answer
+length. All names in $e(p_i)$ already occur in $W_i$.
+Consequently each label there expands using only the first
+$b_i$ variables. The old steps just obtained, extended by
+the child's fresh list, prove the invariant at this visit.
+Recursion terminates by tree height. One occurrence of a
+label can again require different witnesses on different
+visits. In particular a future head does not end the search
+for calls on earlier variables.
+
+\subsection{Construction and stability}
+
+\begin{lemma}\label{lem:earlykeep}
+These derivations are stable under concrete reduction.
+Every retained frame opens with a structural root.
+\end{lemma}
+\begin{proof}
+We check the changes to \cref{lem:visitsbuild,lem:visitstransport}.
+First, given symbolic data for an actual length $k\ge s$
+with all required witnesses, we can build a derivation from
+$P_D\cdot\vec V_k$ even if the symbolic head is a variable.
+For a primitive take the frame. At a variable, minimality
+forces $k=t$. Use its prefix witness. For each remaining
+argument $p_i$ we have $W_i\steps e(p_i)$. This argument
+uses no future variables. Its marks supply the ordinary
+data for a child at $s_i$, and its visits give precisely
+the additional data at that length, with the child's own
+fresh list appended for the visits. Apply the construction
+recursively, or take the storage frame for a nonresponding
+child. Combine by application and prepend the stage path.
+There is at most one new frame above the supplied witnesses
+on each path, since a variable answer adds none.
+
+At a symbolic step carry the labels through the step.
+With their names temporarily unchanged the head labels
+or future heads are preserved by confluence, and trailing
+arguments reduce componentwise by head factorization.
+Apply this argument recursively to the visits, appending
+the same fresh lists. Separate copied labels again by the
+map to their old names as in \cref{lem:visitstransport}.
+This copies the required witnesses. The new visits satisfy
+the old-step invariant directly from the new symbolic path.
+
+To enlarge a mark inside $Q$, substitute the old label with
+the absorbed abbreviated arguments for the new label.
+As in \cref{lem:visitstransport}, this takes the new head
+paths to the old ones. It fixes future names. At each visit
+selecting the new label, the old visit provides the additional
+arguments first and the matching visits underneath them.
+For each such argument $u$ in position $i$ we have
+$W_i\steps e(u)$ by old steps. Since $u$ was taken from
+the actual $Q$ with its marks abbreviated, it contains no
+future name. Thus $s_i\le b$ by \cref{lem:old}. As above
+we have the complete data for a child at $s_i$.
+Build its derivation from $U_i$ and use structural application
+to extend the old prefix witness. The other trailing
+arguments still correspond, including at a future head.
+For the ordinary witness assemble the old ordinary data.
+This construction adds at most one frame on each path above
+the prior witnesses, always at a proper descendant.
+
+For an external crossing append only the operands needed
+by the partial primitive. Their number is at most $t-k$
+by the variable answer at $t$. Before contracting, the full
+expression for the initial visit is unchanged except that
+the newly supplied names are now singleton labels. This
+identification persists down the visits, since a child
+inherits exactly the names through $s_i$ and adds only
+fresh ones. A formerly future head now available therefore
+has an ordinary singleton witness. Every old prefix witness
+uses only the formerly available inputs, so remains valid
+without any change to its source.
+
+Use the induction of \cref{lem:treekeep} on maximum frame
+weight sum and then size. A choice starts at zero with no
+available inputs and no prefix requirements. A contraction
+inside a mark uses induction simultaneously on its ordinary
+and additional witnesses. After an enlargement each new
+frame in those witnesses is strictly lighter than the
+enclosing one. Hence induction applies to the contraction
+inside the enlarged mark. Symbolic steps and external
+crossings use the preceding constructions, with no recursive
+invocation on an answering frame. The other cases are
+unchanged. For opening use the ordinary witnesses, starting
+at $([x_1,\ldots,x_s]D)\cdot\vec V_k$ with the empty
+abstraction omitted. The primitive head gives a structural
+root. Competitors open at their actual programs as before.
+\end{proof}
+
+\subsection{Exits and literal recovery}
+
+\begin{lemma}\label{lem:earlyexit}
+At any level, for a fixed concrete tree, the projected
+sources have a bounded exit given bounded sources at
+every lower level.
+\end{lemma}
+\begin{proof}
+As in \cref{sec:resptree} use induction on the level and
+then on the concrete tree. The structural argument and
+the derivation of lower source bounds for every saved input
+use only exposure with a reflexive left path and
+\cref{lem:budgetcompare}. Nonresponding frames use the
+same storage argument there, with their closed program.
+
+At a responding frame, work upwards through all visits.
+We claim an exit for the image of each visited vertex on
+its $b$ available inputs. If the head is available,
+$H_h$ has bounded sources at the lower levels as a fixed
+expression on the saved inputs. Its witness ends at a proper
+subtree of the original concrete frame, so tree induction
+gives an exit at the current level. For each $i>h$ the
+entry $U_i(b)$ has an exit by the child visit or by storage
+on a bounded list. In the latter case at level zero erase
+the list. At a positive level absorb the list and exchange
+its contents for a small ancestor by part~3 of
+\cref{def:compare}. Thus for an available head extend
+through $a(b)$ and combine with the remaining entries.
+For a future head combine just the entries. The stage
+expression is fixed. A bare projection uses
+\cref{eq:selectprefix} instead. This proves the claim.
+
+At a competitor $k\le m$ use the same argument for $P_A$
+without any mark data. Indeed no head in the tree can
+use one of the first $k$ inputs. The available list at
+each child is a prefix of its parent's available list.
+Thus all responding heads are future and one needs only
+child exits and bounded storage. This supplies the
+remaining case.
+\end{proof}
+
+\begin{lemma}\label{lem:earlychain}
+Every left side for $K$ or $K^n I$ reaches that term
+literally.
+\end{lemma}
+\begin{proof}
+Induct on concrete size. Structural cases follow at once.
+No competitor or nonresponding frame fits by the argument
+after \cref{lem:keep} and by \cref{lem:unbounded}. In
+a retained responding frame the head is partial, so
+$k<t$. For the literal $K$, the symbolic term is $K$
+itself. Minimality gives $t=k+2$, $q=k+1$, $l=0$.
+The special case in \cref{eq:selectprefix} gives $K$.
+
+Follow the actual chain in $Q$ down the right children.
+At each literal unmarked $K$ link, one new input is
+necessary and sufficient to discard that input and proceed.
+Stop at the first mark on this path or on the function
+child of the next link, or at the unmarked terminal $I$.
+If no mark occurs, exactly $n+1$ inputs are needed and
+the bare answer uses the last. The image gives $K^n I$.
+
+Otherwise after $d$ discarded inputs the abbreviated head
+is a label. Its call may have a further argument, precisely
+when it fills the function child of a link. The requisite
+number of inputs is exactly $d=t-k$. Indeed a response
+from $Q$ at a shorter length would be a response from $D$
+there, and a response from $D$ at a shorter length would
+also occur from $Q$ by confluence. Thus $d>0$. The selected
+variable is old. Every argument, including that possible
+extra right child, is free of the $d$ future names in the
+expanded head answer from $Q$. By \cref{lem:old} all
+$s_i\le k$.
+
+Consequently the stage at $k$ reaches $K^d H_l$, using
+\cref{eq:selectprefix} when $l=0$. Its prefix through
+$h$ has a derivation for the actual marked filling.
+If there is a further argument, its child data and visits
+build a derivation from $U_l$ for the actual right child,
+as in \cref{lem:earlykeep}. The filling is a shorter chain
+or the literal function $K$. The extra right child, if
+present, is a shorter chain. Apply induction to these
+proper subtrees, leaving the $d$ links untouched.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:early}]
+If the root does not respond, the eraser does not return
+and \cref{thm:tworeturn} applies. With a responding root
+and no private head, use \cref{lem:earlykeep,lem:earlyexit}
+for the descent of \cref{sec:resptree}. In detail, collapse
+$N_n=K\,I\,(K^n I)$ to $I$ on a separate path for the
+uniform exits at every subcontext. At a responding or
+competitor frame the exposed source and exit bound every
+input by \cref{lem:budgetcompare}. The list length and
+the cost of the actual closed program are bounded across
+the finite tree. Open at the same level. At a storage frame
+use \cref{lem:storedsource} and lose one level. Each opening
+gives a structural root. At an application above the marker
+use the two child exits in increasing level order to bound
+their sources. Starting with the fixed image at levels
+through the hole depth plus one suffices. At the marker
+open once if necessary. Its two children recover $K\,I$
+and $K^n I$ by \cref{lem:earlychain}, the former being
+a chain of length one. Thus the whole marker has bounded
+source and exit $I$, contradicting \cref{lem:budgetcompare} on its
+distinct normal last arguments. The transfers to applied
+choice and to the two selectors are as in \cref{thm:resptree}.
+
+For a private head follow its finite path by the tuple
+construction of \cref{cor:visithalt}. Give every public
+input the same tuple constructor and supply the appropriate
+padding and selector from outside at each visit. This works
+regardless of which earlier input supplies the head. For a
+private answer with $h$ arguments give that input $K^h v$
+and use $I$ for the other private inputs. If the root
+responds before $m$, use only those private inputs through
+its answer. The competing $K^m\Omega$ erases them already
+on that shorter list. Thus \cref{thm:applied} applies with
+either arity and after either selector.
+
+Enumerate finite successful reads as in \cref{cor:treehalt}.
+Use the same machine family for the lower bound.
+\[
+                  A_e=[x_1,\ldots,x_m,y]\,y\,(T_e\,x_1).
+\]
+The first answer is at $m+1$ since any earlier head would
+persist. Its sole argument reduces to $T_e\,x_1$ by head
+factorization.
+On halting it reaches $x_1$ without arguments. On divergence
+it never responds, by confluence on every extension.
+Thus the reduction stays within the promise.
+\end{proof}
 
 \section{Verification and the remaining degree question}
 
@@ -9401,6 +9827,14 @@ binary selection paths through length five with four
 literal payloads. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d3310b6f273b6e00ba51328705b3578231d7eec7/results/immediate.json}{recorded run}
 gives no completeness conclusion from those finite lengths.
+
+\paragraph{Earlier inputs.}
+The projection, visits and degree result in
+\cref{sec:early} are on paper. The argument about
+future variables in \cref{lem:old} uses only ordinary
+head reduction. The tree must be finite. The argument
+does not give a bound on the number of different stages
+along an infinite branch.
 
 The counterexample
 to necessity of \cref{eq:applied} rules out
