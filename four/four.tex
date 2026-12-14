@@ -33,10 +33,10 @@ a necessary condition on prefixes without responses and prove
 halting hardness even when that condition holds.
 With one reset and simultaneous filtered updates, generation
 is equivalent to a directed cycle. With a live call and a separate
-filtered slot we give an exact readability test. For filters chosen by the current iterate, both
-switches express literal recurrence even against a fixed primitive.
-The full degrees remain
-between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
+filtered slot we give an exact readability test. A finite bound
+on hits makes ordinary recurrence $\Sigma^0_1$-complete, hence
+also the families with filters chosen by the current iterate.
+The full problems are $\Sigma^0_1$-hard and in $\Sigma^0_3$.
 \end{abstract}
 
 \section{The two switches}\label{sec:switch}\label{orig:1}
@@ -3295,7 +3295,7 @@ switches at $M$ generate exactly under \cref{eq:iter}.
 Fix a successful $e$. Dovetail the finite paths from all
 $W_n$ to $e$. Choose a first successful $n_0\ge2$, then
 a successful $n_1>n_0$, and so on. This gives a computable
-strictly increasing sequence even if the gaps are unbounded.
+strictly increasing sequence without using a bound on gaps.
 For any $k$ compute the least $i$ with $n_i\ge k+2$. In
 particular the answer at $k=n_i-2$ is $i$. Only the source
 needs to know $e$. The parameter in \cref{eq:clock} uses
@@ -3426,9 +3426,9 @@ The iteration problem is itself at least as hard as halting.
 Take $D=T_e$ of \cref{lem:machine} and $t=I$. On halting
 all iterates reach $I$. Otherwise no copy of the dark $D$
 can contract with its argument, so every reduct retains
-at least $n$ applications. The exact degree of
-\cref{eq:iter} remains open. Hardness at the third level
-would settle both switch questions by \cref{thm:iter}.
+at least $n$ applications. A finite bound on successful
+indices in \cref{thm:period} will give the matching upper
+bound for \cref{eq:iter}.
 
 \section{One fixed iteration and a necessary condition}\label{sec:return}
 
@@ -3602,8 +3602,8 @@ $\operatorname{Fix}$ and $\operatorname{Rec}$ have the same
 Turing degree. One is computably enumerable if and only if the
 other is. Both lie in $\Sigma^0_3$. Under computable many-one
 reductions, $\operatorname{Fix}$ is $\Sigma^0_3$-hard if and
-only if $\operatorname{Rec}$ is. Whether either is hard at
-this level remains open. In the lower bounds for
+only if $\operatorname{Rec}$ is. In fact \cref{thm:period}
+rules out both such hardness claims. In the lower bounds for
 $\operatorname{Fix}$ the certificate can always be valid and
 the seed $Y$ can be required never to respond.
 \end{theorem}
@@ -3672,7 +3672,8 @@ enumerable, simply run the partial search followed by its
 semidecision procedure.
 
 \paragraph{Many-one hardness.}
-Suppose $\operatorname{Rec}$ is $\Sigma^0_3$-hard. Fix any
+For the direct implication suppose $\operatorname{Rec}$ is
+$\Sigma^0_3$-hard. Fix any
 $\Sigma^0_3$ set $A$. In an effective numbering of two-input
 programs the predicate
 \[
@@ -3765,9 +3766,9 @@ Survival alone gives no cycle.
 It remains open here whether recurrence always yields a literal
 cycle, or even a cycle with $W_i\simeq y$ in place of
 $W_i\steps y$. The latter still suffices by
-\cref{prop:parameters}. Either converse would give the halting
-degree for recurrence. An upper bound for the general switches
-would require another argument.
+\cref{prop:parameters}. The finite test in \cref{sec:period}
+will give the halting degree for recurrence without resolving
+either converse.
 
 \section{A filter chosen by the current iterate}\label{sec:timed}
 
@@ -4032,6 +4033,182 @@ applications survive, so recurrence fails.
 Conversely take $G=K\,I$ for the constant readable filter.
 \end{proof}
 
+\section{A finite test for recurrence}\label{sec:period}
+
+Call $n$ a \emph{hit} if $W_n\steps v$. To force repetition,
+count the ways terms already reaching $v$ can behave in a context.
+
+Write $\mathcal S(v)$ for the set of distinct syntactic subterms
+of $v$, including $v$. Let $\ell(v)$ count atom occurrences
+with multiplicity. Define
+\[
+                  B(v)=2^{|\mathcal S(v)|\,\ell(v)} .
+\]
+
+\begin{theorem}\label{thm:period}
+For ordinary weak SKI, a fixed $v$ is hit infinitely often
+if and only if it is hit at more than $B(v)$ distinct indices.
+In that case there exist hits $i<j$ with
+\[
+         W_{i+m}\steps v\quad\Longleftrightarrow\quad
+         W_{j+m}\steps v\qquad(m\ge0).
+\]
+In particular the set of hits is ultimately periodic.
+For closed inputs $\operatorname{Rec}$ is $\Sigma^0_1$-complete.
+\end{theorem}
+
+\begin{example}
+For $v=K$ the bound is two. The alternating clock of
+\cref{ex:phases} hits $K$ at indices $0,2,4$, which already
+certifies recurrence. The odd indices reduce to $K\,I$ and
+cannot hit $K$. On the other hand, in \cref{ex:iter} all the
+iterates are convertible, but every fixed output has only
+finitely many hits.
+\end{example}
+
+\subsection{Which tests distinguish two terms?}
+
+Write $X\sqsubseteq_v Y$ if, for every ordinary one-hole
+context $C$ including the bare hole,
+\[
+                   C[X]\steps v\ \Longrightarrow\ C[Y]\steps v .
+\]
+This preorder is compatible with application by composing
+contexts and replacing one occurrence at a time.
+If $Y\steps X$ then $X\sqsubseteq_v Y$.
+
+\begin{lemma}\label{lem:discharge}
+Suppose $X\to_h^* H$, $H\sqsubseteq_v Y$ and
+\[
+          b\in\mathcal S(v),\quad X\steps b
+          \quad\Longrightarrow\quad Y\steps b .
+\]
+Then $X\sqsubseteq_v Y$.
+\end{lemma}
+\begin{proof}
+First, given $s\to_h^* w$ and one step $s\to s'$, there is
+a head path $s'\to_h^* w'$ with $w\steps w'$. Mark the one
+redex contracted in $s$. Follow the given head path, keeping
+disjoint residuals. If the head redex is marked, remove the mark and skip its
+contraction on the side where the marks have been contracted.
+Otherwise all marks lie in arguments, possibly trailing ones.
+Take the same head step there, copying or erasing residuals
+as prescribed. At the end $w'$ is obtained from $w$ by a
+disjoint round. Its spine may have changed. For instance in
+$I\,(I\,K)\to_h I\,K$ the inner mark becomes the root redex.
+
+In a path from $C[X]$ to $v$, mark disjoint copies of $s$ with
+\[
+                 X\steps s,\qquad s\to_h^+ w,\qquad H\steps w
+\]
+for some $w$. Read a marked term by replacing these whole
+copies by $Y$. If the chosen head path from $X$ is empty
+the result is immediate. Otherwise mark the initial $X$.
+We show that after each step the new reading is below the
+old one in $\sqsubseteq_v$.
+
+A step outside all marks can be taken on the reading.
+Indeed, a mark has a head step, whereas a proper function
+prefix of an SKI redex has none. Hence a mark can only move,
+be copied or disappear as a whole at such a step.
+For example, in $(I\,(I\,K))\,r$ the first $I$ contracts
+inside the marked function $I\,(I\,K)$, leaving $r$ untouched.
+For a step $s\to s'$ inside a mark, use the preceding
+projection. If its head path is nonempty, keep the mark,
+since $H\steps w\steps w'$. The reading is unchanged.
+If the path is empty, then $H\steps s'$. Remove this mark.
+Now $s'\sqsubseteq_v H\sqsubseteq_v Y$, as required.
+
+At the end, each remaining mark is a subterm $b$ of $v$
+reached from $X$. The final reading reaches $v$ by reducing
+the corresponding copies of $Y$ to $b$. By transitivity the
+initial reading $C[Y]$ reaches $v$.
+\end{proof}
+
+\begin{lemma}\label{lem:profiles}
+On the class of terms $X$ with $X\steps u$ there are at most
+$2^{|\mathcal S(v)|\,\ell(u)}$ distinct sets of ordinary
+contexts $C$ for which $C[X]\steps v$.
+\end{lemma}
+\begin{proof}
+Write $u=a\,u_1\cdots u_k$ with $a$ an atom. By the head
+factorization of \cref{sec:filterdepth} choose
+\[
+ X\to_h^* a\,A_1\cdots A_k,\qquad A_i\steps u_i .
+\]
+This head path need not end in a head normal form.
+At the occurrence of $a$ record the subset of $\mathcal S(v)$
+reached from $X$. Record the same data recursively for
+$A_i\steps u_i$ at the positions in $u_i$. There is one such
+subset per atom occurrence of $u$.
+
+Suppose $Y$ has the same record with chosen head endpoint
+$a\,B_1\cdots B_k$. By induction $A_i\sqsubseteq_v B_i$.
+Thus $a\,A_1\cdots A_k\sqsubseteq_v a\,B_1\cdots B_k
+\sqsubseteq_v Y$. The subset at $a$ supplies the other
+hypothesis of \cref{lem:discharge}, giving $X\sqsubseteq_v Y$.
+This includes $k=0$. Interchange $X,Y$ for the reverse
+inclusion. Counting records proves the bound.
+\end{proof}
+
+The qualification $X\steps u$ matters. For $X_r=K^r I$
+with nested partial $K$'s, applying $j$ copies of $I$ reaches
+$I$ exactly when $j\ge r$. Without a common output there
+can be infinitely many different sets of contexts even for
+$v=I$. Nor may a copy always be expanded to its chosen head
+endpoint. With $X=I\,K$, the application $S\,X\,X$ reaches
+$S\,(I\,K)\,K$ by leaving the first copy untouched.
+
+\begin{proof}[Proof of \cref{thm:period}]
+Use \cref{lem:profiles} with $u=v$. Among more than $B(v)$
+hits some $i<j$ have identical sets of successful contexts.
+Take the context $D^m\hole$ for each $m$. This proves the
+equivalence, and all indices $i+r(j-i)$ are hits. Conversely
+infinitely many hits exceed the bound.
+
+The certificate consists of a finite $v$, a list of
+$B(v)+1$ distinct indices and paths to $v$ at all those
+indices. Enumerate these finite objects. No decision about
+a missing exit, nor the identification of a matching pair
+of records, is needed. This proves computable enumerability.
+Use the halting reduction at the end of \cref{sec:iter}.
+\end{proof}
+
+\begin{corollary}\label{cor:period}
+Return on reset words, $\operatorname{Rec}$ for the fixed $L$
+and $\operatorname{Fix}$ all have the many-one degree of
+halting. So do the families of \cref{thm:iter,thm:timed},
+including each fixed primitive in the latter theorem, for
+both switches and every positive hole count.
+\end{corollary}
+\begin{proof}
+Apply \cref{prop:return,thm:certified} and the halting
+instances with valid certificates there. The constructions
+in \cref{thm:iter,thm:timed} are equivalences on the indicated
+parameters. In particular the latter uses only a computable
+search in addition to the recurrence test.
+\end{proof}
+
+\subsection{What repeats}
+
+The same counting proof works for iteration of any fixed
+ordinary applicative context, even with several copies of
+its input. In the proof use its $m$-fold composition and
+replace one occurrence at a time. The period concerns literal reachability
+of $v$. It gives no path $D^p y\steps y$ for a specified $y$.
+In particular, the finite certificate resolves the degree
+question for $\operatorname{Rec}$ while leaving the cycle
+question of \cref{sec:certified} open.
+
+The proof has two limits for arbitrary switches. First, a
+choice inside a marked copy can conflict with a chosen head
+path. For instance, with $Z\to K\mid I$, the path $Z\to K$
+cannot be projected across $Z\to I$. Second, the bound depends
+on the target. Replacing $K\,K\,(K^r I)$ by its common reduct
+$K$ loses the literal data $K^r I$ at the very position where
+a generator would have to supply arbitrarily many terms.
+A test for a single fixed output need not see that distinction.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -4049,7 +4226,7 @@ adds 39 roots including the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/weak/SpineSource.lean\#L227-L245}{simultaneous bound}.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a8d7e408305eb844dd85add3fa10e909b8f96a68/results/clock.log}{replay for \cref{lem:clock}}
 adds \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/056ffabacf9c068f69064cd0b107e9f456aab35d/weak/FourAudit.lean\#L306-L343}{38 roots},
-giving 551 in total and 5,427 checked declarations. The axiom union is
+giving 551 roots and 5,427 declarations at that stage. The axiom union is
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/Choice.lean\#L25-L54}{pattern definitions} and \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/PlugOnce.lean}{hole-count proof}
@@ -4186,6 +4363,27 @@ For \cref{thm:timed}, also on paper, run
 \texttt{python3 experiments/check\_live\_clock.py} to check
 the five head paths, the clock address and \cref{ex:phases}
 on two sample payloads.
+
+\paragraph{Finite test.}
+The formal proof of \cref{lem:discharge} uses
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/Pending.lean\#L29-L40}{projection} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/Pending.lean\#L60-L172}{contextual transfer}.
+For \cref{lem:profiles} see the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/Profiles.lean\#L13-L45}{subterms and exit bits} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/Profiles.lean\#L75-L124}{size and agreement proofs}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/Period.lean\#L13-L18}{bound and hit list} are
+independent of the noncomputable choice of a record.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/Period.lean\#L52-L127}{period and finite certificate}
+use ordinary \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/ClockResult.lean\#L13-L18}{iteration}
+and allow open terms. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/Period.lean\#L129-L144}{controls} include three hits,
+the expanding seed and the inner contraction of $I\,(I\,K)$.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/e1af9f331af9c7ed7638c97b6924cf4dd0a4723c/results/period.log}{clean replay}
+with the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/1d93985c576fe03b12d08350ac3364836f014784/weak/FourAudit.lean\#L347-L367}{21 further roots}
+checks 572 roots and 5,548 declarations with the same three
+axioms. The enumeration, the degree conclusions of
+\cref{thm:period,cor:period} and the extension to an arbitrary
+iterated context are on paper.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
