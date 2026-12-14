@@ -330,6 +330,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Determine what replaces sparsity when unboundedly many positions may execute commands.
 
+- [A082: Observe a marked position after the spine becomes short](../research/approaches/A082.md) (completed)
+  - Owner: mhenglein
+  - Next: Test simultaneous readings in one term by counting pairs with the later position fixed.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -600,6 +604,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Determine what replaces sparsity when unboundedly many positions may execute commands.
 
+- [C082: Regular tests of access and a necessary condition for nonresponding branches](../research/claims/C082.md) (established)
+  - Owner: mhenglein
+  - Next: Test simultaneous readings in one term by counting pairs with the later position fixed.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -641,6 +649,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E080: Check delayed steps and command readers on literal inputs](../experiments/records/E080.md) (completed)
   - Owner: mhenglein
   - Next: Replay when the command brackets or toy stream change.
+
+- [E082: Read distinct literal payloads with a shared encoding](../experiments/records/E082.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay when the tuple construction or displayed address changes.
 
 ## Questions
 
