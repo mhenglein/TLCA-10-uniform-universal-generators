@@ -8280,11 +8280,20 @@ subtree has the form
 \]
 \end{lemma}
 \begin{proof}
-Carry the old distinct labels through the step, allowing
-copies to have the same label. By confluence this labelled
-reduct still reaches the same head label, since a variable
-head persists. Distinguishing copies again does not affect
-the head computation. This proves descent.
+Write $Q^\sharp$ for the separately labelled tree and let
+$a$ be the label reached on its head run. A step on $Q$
+at any specified redex lifts at that address to a step
+$Q^\sharp\to R$. Indeed the left sides inspect only
+primitives, never the names. In particular at $S$ both
+copies of an operand carry the same old labels in $R$.
+Join $R$ with the head answer of $Q^\sharp$ by ordinary
+confluence on open terms. The join still has head $a$.
+Thus the head run of $R$ ends on $a$ by head factorization.
+Now give the variable leaves of $R$ distinct new labels.
+Sending them back to the old labels preserves and reflects
+each head step. The new winning label therefore maps to
+$a$. This identifies its ancestor without identifying
+the two copies with each other.
 
 On the head run from $Q$, no head step can enter a variable
 call. Such a call may be copied, dropped, transported or given
@@ -8378,8 +8387,12 @@ $t$. Its symbolic computation is
 \[
                    D_i\cdot\vec x\steps W_i\steps T_i .
 \]
-The ordinary witnesses at the disjoint marks inside $T_i$
-are exactly the witnesses needed. This child either never
+This is an \emph{additional} operand, outside the existing
+mark. Thus every variable in it is covered by a mark
+wholly inside $T_i$, possibly the entire $T_i$. A larger
+intersecting mark would contain the existing mark as well.
+Use the ordinary witnesses at precisely these disjoint
+marks. Nothing is extracted from the already marked call. This child either never
 responds or has a strictly greater length than $t$, so
 its head is primitive and no second witness is required
 there. Combine by structural application with
@@ -8393,7 +8406,13 @@ $x_t$. Extend its mark to the whole call. It has exactly
 $l$ operands by head factorization. The second derivation,
 with the left path from \cref{eq:treestage} prepended,
 gives the required result. For a bare answer use the path
-to $V_t$. No removal is a node of the relation.
+to $V_t$. No removal is a node of the relation. More
+explicitly, every rule in \cref{def:frame} begins with a
+left reduction. Compose the extra path with that reduction
+in the root rule of the derivation just obtained. Keep all
+its children, and any additional witness, unchanged. The
+root is now a structural rule or an actual primitive-headed
+frame, irrespective of how many earlier calls answered.
 \end{proof}
 
 \begin{lemma}\label{lem:treekeep}
@@ -8471,8 +8490,10 @@ child is still short of its response length.
 For every fixed concrete tree the interpreted left sides
 of all its derivations have bounded exit at $j$ given
 bounded sources at every lower level. Induct first on $j$,
-then on the size of the concrete tree. Structural leaves
-have fixed images. At an application expose the application
+then on the size of the concrete tree. This induction
+examines only the final derivation. A removed frame
+requires no case and no inference about the sizes of
+its former inputs. Structural leaves have fixed images. At an application expose the application
 of the two child images. Working up through $i<j$, lower
 induction gives child exits using their previously obtained
 sources at levels below $i$. Combine the exits. The exposed
@@ -8556,6 +8577,8 @@ one level is lost per edge.
 
 At the marker itself open once more if needed. Its two
 structural children recover $K\,K$ and $K^n I$ literally.
+We stop here, without descending into the right child or
+assuming an exit bound for the varying terms $K^n I$.
 Thus at level zero $N_n$ has a uniform source bound and
 exit $K$. A final use of \cref{lem:budgetcompare} bounds
 the sources of $K^n I$, impossible for infinitely many
@@ -8564,6 +8587,18 @@ conversion and finiteness of the pool. Use unary inclusion
 for applied choice and \cref{lem:replace} on the two
 selector wrappers for the encoded pair.
 \end{proof}
+
+\begin{remark}
+For example take $A=[x,y]\,y\,\Omega$ and
+$V_2=K\,(K^n I)$. The image at full length reaches
+$V_2\,(P_1\,V_1\,V_2)\steps K^n I$, by erasing the
+entire supplied operand. This illustrates literal recovery
+after removal. It gives no uniform source bound for these
+varying starting applications. In the descent the source
+bound comes from the single initial tree and the exit
+bound from collapsing $N_n$ to $K$. Only at the whole
+$N_n$ do we apply the final argument estimate.
+\end{remark}
 
 \subsection{The fixed eraser}
 
@@ -8619,6 +8654,304 @@ contains the machine family above. In contrast, an operand
 which immediately calls $x_{m+1}$ itself need not meet
 either hypothesis. The proof also makes no assertion
 for an infinite branch of successively later responses.
+
+\section{Repeated calls on the same input}\label{sec:sameinput}
+
+The last variable may itself occur at the head of one or
+more of the arguments passed to it. In this case the
+preliminary bound in \cref{sec:resptree} no longer pays
+for every remaining operand. For instance, having an exit
+for $V\,u$ gives no general exit bound for $V$ alone.
+We shall follow all the calls that still need an exit.
+
+\begin{theorem}\label{thm:sameinput}
+In \cref{def:resptree} permit $t=s$ when $s\ge1$, still
+requiring head $x_t$ and a finite tree. Then
+\cref{thm:resptree} holds with this enlarged hypothesis.
+In particular the root length is still strictly greater
+than the darkness thresholds of all competing programs.
+\end{theorem}
+
+Refer to the vertices by their actual programs as in
+\cref{sec:resptree}, keeping distinct indices for equal
+programs. A responding child is \emph{immediate} if its
+length equals its parent's. Both now have the same last
+variable. Use the same images, including the bare answer
+image $K^{t-1}I$. At a short prefix every responding child
+is still short. Only a full frame requires a change.
+
+\subsection{Following the outstanding arguments}
+
+Consider a full symbolic frame for $D$ at length $t$ with
+ordinary marks as before. Abbreviate each disjoint marked
+call in $Q$ by its own fresh label, a variable. Let $q$
+be the result and $e$ the simultaneous substitution
+expanding each label to the original symbolic call.
+Thus $e(q)=Q$. The expansion does not insert the concrete
+fillings.
+
+\begin{definition}\label{def:visits}
+Start with a visit $(D,q)$. At every visit $(G,p)$ we have
+a vertex of length $t$ and
+\[
+                     G\,x_1\cdots x_t\steps e(p).
+\]
+Let $x_t\,W_1\cdots W_l$ be the deterministic head answer
+of $G$ on this list. Run $p$ to its head label $a$, writing
+\begin{equation}\label{eq:visit}
+ \begin{aligned}
+ p&\to_h^* a\,p_{h+1}\cdots p_l,\\
+ e(a)&=x_t\,T_1\cdots T_h .
+ \end{aligned}
+\end{equation}
+For each $i>h$ with immediate child $G_i$, visit
+$(G_i,p_i)$. There is no visit for an operand already
+included in the mark, nor for a nonresponding or later child.
+\end{definition}
+
+Here $\to_h^*$ denotes a run of head steps. To justify the
+definition, each expansion is a variable call, so expanding
+labels preserves and reflects those steps. In particular a
+step in the expanded tree can use no primitive hidden
+inside the expansion. All variables of $p$ are labels.
+Confluence and head factorization give the finite head
+run in \cref{eq:visit}, as well as
+\[
+             W_i\steps T_i\quad(i\le h),\qquad
+             W_i\steps e(p_i)\quad(i>h).
+\]
+The latter paths give the invariant at the next visits by
+the definition of $G_i$. The recursion terminates by tree
+height. Every label encountered is from the initial $q$.
+
+For each visit require a derivation for the concrete filling
+of its $a$ from
+\begin{equation}\label{eq:visitprefix}
+                 V_t\,(P_{G_1}\cdot\vec V)\cdots
+                         (P_{G_h}\cdot\vec V).
+\end{equation}
+Keep all the ordinary mark witnesses too. One mark can need
+several different additional derivations, one per visit. At
+$h=0$ use the ordinary witness. At the first extension to
+length $t$, before the crossing contraction, all visits
+select the only occurrence of $x_t$, a new singleton.
+Thus all these witnesses are available.
+
+\begin{example}\label{ex:visits}
+Consider the abbreviated expression
+\[
+                  S\,I\,I\,(K\,(a\,b)\,c)
+\]
+with singleton labels for occurrences of the same last input,
+and follow every immediate call. The head run copies the
+argument and discards $c$ in each computation of $K$.
+The first $a$ supplies a call with two operands. The first
+operand gives $b$, the second leads to $a$ with one operand
+giving $b$ again. Replace $a\,b$ by a single label $d$
+that has already received one operand. Now the two visits
+are to $d$, once with a total of two operands and once with
+one. A single witness chosen merely by label would miss
+the distinction between the two vertices.
+\end{example}
+
+\subsection{Transport through a change of marks}
+
+\begin{lemma}\label{lem:visitsbuild}
+Given the ordinary mark data and the additional witnesses
+for all visits at a vertex $G$ of length $t$, we can
+construct a derivation from $P_G\cdot\vec V$ for the
+concrete tree. Here the initial symbolic head may be a
+variable. Each path above the supplied subderivations adds
+at most one new frame, at $G$ or below it in the tree.
+\end{lemma}
+\begin{proof}
+Induct on the height at $G$. At a primitive head take the
+frame, with exactly the data supplied. At a variable head
+the abbreviated term is already $a\,p_{h+1}\cdots p_l$.
+Use the witness at $a$. For each $i>h$ the child program
+on the list reaches $W_i$ and hence $e(p_i)$. Its ordinary
+mark data are those in that operand. For a later or
+nonresponding child take the corresponding frame. For
+an immediate child apply induction with the visits under
+$(G_i,p_i)$. Combine these derivations by structural
+application and prepend the image path. For a bare answer
+only the singleton witness and the path to $V_t$ are needed.
+The construction at a variable head puts no enclosing frame
+around its child constructions. This proves the path bound.
+\end{proof}
+
+\begin{lemma}\label{lem:visitstransport}
+At a full frame the extra witnesses can be carried through
+a symbolic contraction. They can also be constructed when
+a marked function prefix is enlarged to include further
+operands. In the latter construction every new frame on
+a path above the old witnesses is at a proper descendant
+of the initial vertex, with at most one per path.
+\end{lemma}
+\begin{proof}
+A symbolic contraction outside the marks contracts in $q$
+too. Temporarily keep the same labels on copies. At each
+visit, reducing $p$ leaves the head label and its number
+of trailing arguments unchanged by confluence. Each new
+trailing argument of the head run is a reduct of its old
+counterpart by head factorization. Induct on the visits to
+get the same labels at every vertex. When copies are given
+distinct labels again, the head paths are unchanged up to
+names. Copy the witness for that vertex to the selected
+surviving mark.
+
+For an enlargement let $b$ be the new label and $a$ the
+old one. The substitution $\sigma$ with
+\[
+                       b\longmapsto a\,u_1\cdots u_d
+\]
+and all other names fixed recovers the old abbreviated
+expression exactly. The $u_i$ are the abbreviated operands
+included in the enlarged mark. The name $b$ is fresh.
+At a new visit with expression $p'$ the corresponding old
+visit has expression $\sigma(p')$, starting at the root.
+The substitution takes the new head run literally to the
+old one because it replaces a variable by a variable call.
+
+If the new head label is different from $b$, keep the old
+witness. The same substitution relates all trailing
+arguments. If it is $b$, the old head is $a$ with the
+$d$ extra arguments $u_1,\ldots,u_d$ first, followed by
+the substituted trailing arguments. If $a$ already
+represented $h$ operands, the new call therefore includes
+$h+d\le l$ operands. For each $u_j$ the old visit supplies
+the path from $W_{h+j}$ to its expansion. For an immediate
+child the old visits under that argument supply all data
+for \cref{lem:visitsbuild}. For any other child take its
+frame directly. Use the resulting child derivations to
+extend the old witness by $d$ structural applications.
+For the ordinary witness use just the ordinary mark
+derivations and structure.
+
+The remaining immediate visits correspond at the very same
+indices, since the enlarged mark now accounts for the first
+$h+d$ operands. This proves the asserted correspondence
+recursively, even if a head run copies $b$. All added
+frames are at children of a visited vertex or farther
+down, with the stated path bound by \cref{lem:visitsbuild}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sameinput}]
+Use the weight sum and secondary size induction of
+\cref{lem:treekeep}, including every additional witness
+as a separate branch. Within a mark apply induction for
+the same concrete step to all its witnesses. At a crossing
+inside the frame first enlarge the mark by
+\cref{lem:visitstransport}. Each path in the witnesses
+for the resulting redex has strictly smaller weight sum
+than at the original frame. Indeed it adds at most one
+frame strictly lighter than that enclosing frame. Thus
+induction applies to the contraction. At a symbolic step
+use the same lemma for transport. When a variable answer
+appears, apply \cref{lem:visitsbuild} without a call to
+stability. Introduction at the last argument was checked
+above. The other stability cases and structural opening
+are unchanged.
+
+In the fixed-tree exit induction, at a full frame all
+saved inputs have sources at the lower levels. For each
+visit, \cref{eq:visitprefix} therefore has these sources
+too. Its associated concrete filling is a proper subtree
+of the \emph{original} concrete frame, since every label
+is from $q$ and the retained frame has primitive head.
+Thus tree induction gives the exit for every visited
+prefix at the current level. Work upwards through the
+finite visit tree. At a visit the outstanding immediate
+children now have exits by this upwards induction.
+The remaining operands have exits by the preliminary
+bound of \cref{sec:resptree}. Combine them with the prefix
+exit to get the exit of $P_G\cdot\vec V$. This needs no
+exit of $V_t$ alone at the same level.
+
+The test terms, opening and final descent are unchanged.
+In particular a retained responding frame on $K$ or
+$K^n I$ must be short since its head is partial.
+The chain argument uses the last variable and the bare
+answer image, independently of the parent length. Thus
+the same contradiction and arity transfers apply.
+\end{proof}
+
+\subsection{Which input can be recovered?}
+
+\begin{corollary}\label{cor:visithalt}
+Fix $m\ge1$ and $B=K^m\Omega$. Call the first $m$ inputs
+private. Begin with $(A\,x_1\cdots x_m,m)$ for a closed
+ordinary $A$. Promise a finite tree in which each $(U,s)$
+uses one of these clauses.
+\begin{enumerate}
+\item No extension by fresh variables, including the empty
+one, exposes a variable head.
+\item Some such extension exposes $x_i$ with $i\le m$.
+Stop here.
+\item An extension to length $t\ge s$, $t>m$, exposes
+$x_t$ with trees for all its operands at $t$.
+\end{enumerate}
+Generation holds exactly when a private head occurs in
+the tree. For each arity and positive hole count this
+promise has the halting degree, for the literal pair and
+both encodings.
+\end{corollary}
+\begin{proof}
+Without a private head the first root response, if any,
+uses a length greater than $m$. Start the same computation
+at $A$ on the empty list and apply \cref{thm:sameinput}.
+With no root response $A$ never responds by persistence,
+so \cref{thm:tworeturn} gives the exclusion.
+
+Take a path to a private head. Along this path choose
+$L\ge1$ at least the largest argument count in clause~3.
+Give every input after the first $m$ the same tuple
+constructor from \cref{sec:support},
+\[
+                 [a_1,\ldots,a_L,z]\,z\,a_1\cdots a_L .
+\]
+At a clause~3 answer with $k$ arguments supply $L-k$
+copies of $I$ and the $L$-place selector of the desired
+operand. This gives precisely that operand with the same
+substitution. Append the next fresh inputs, if any, as
+copies of the tuple. Each selector is supplied from outside
+at the required time. Thus repeated calls on the same
+input can take different selections. At a private answer
+with $h$ operands take the corresponding original input to
+be $K^h v$ and the other private inputs $I$. The path
+now reaches $v$. Opposite this path $B$ erases all the
+private inputs. Apply \cref{thm:applied} as in
+\cref{cor:treehalt}. In particular two promised trees
+cannot give conflicting answers.
+
+Enumerate finite positive reads without testing the
+nonresponse clause. The machine family of
+\cref{cor:treehalt} lies in this promise. Its root answers
+at $m+1$ and its only child satisfies clause~1 on divergence
+and clause~2 on halting. This proves the degree claim.
+\end{proof}
+
+\begin{example}
+Against $K\,\Omega$ consider
+\begin{align*}
+ A_-&=[v,y]\,y\,(y\,(S\,K\,v))\,y,\\
+ A_+&=[v,y]\,y\,(y\,(S\,K\,v))\,(y\,v).
+\end{align*}
+In $A_-$ both children immediately answer on $y$.
+The operand $S\,K\,v$ gives the next fresh variable $z$ on
+receiving it. There is no private answer. In $A_+$ take
+a two-place tuple for $y$, select the second argument,
+then pad with $I$ and select the first. The result is $v$.
+The competing path erases $v$. A requirement of strictly
+later responses would already fail at the first child of
+either program.
+\end{example}
+
+The promise still requires a finite tree. It can also miss
+a response to a longer list which calls an earlier, nonprivate
+input. In that case the witness at the last crossing need
+not start with a singleton. Neither restriction is part of
+the original switch degree question.
 
 \section{Verification and the remaining degree question}
 
@@ -9018,6 +9351,18 @@ checked 6,195 declarations with the same three axioms.
 Changing marks during a concrete step, the two derivations
 for one filling, recursive images, exit bounds and degree
 in \cref{sec:resptree} are paper arguments.
+
+\paragraph{Repeated calls.}
+The visit construction and degree proof in \cref{sec:sameinput}
+are on paper. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d3310b6f273b6e00ba51328705b3578231d7eec7/experiments/check_immediate.py}{finite controls}
+run with \texttt{python3 experiments/check\_immediate.py}.
+They check the four visits and two visits of
+\cref{ex:visits}, the padded example and 62 nonempty
+binary selection paths through length five with four
+literal payloads. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d3310b6f273b6e00ba51328705b3578231d7eec7/results/immediate.json}{recorded run}
+gives no completeness conclusion from those finite lengths.
 
 The counterexample
 to necessity of \cref{eq:applied} rules out
