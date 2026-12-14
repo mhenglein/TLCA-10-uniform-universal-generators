@@ -358,6 +358,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Check the exit argument for a rival with bounded input lists.
 
+- [A089: Test whether a second returning alternative is necessary](../research/approaches/A089.md) (completed)
+  - Owner: mhenglein
+  - Next: Test the projection through a response after a fixed initial list.
+
+- [A090: Control every intermediate comparison between finite endpoints](../research/approaches/A090.md) (completed)
+  - Owner: mhenglein
+  - Next: Instantiate the residual alignment for the stratified term calculus.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -655,6 +663,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C088: Shift and count after two convertible displays](../research/claims/C088.md) (established)
   - Owner: mhenglein
   - Next: Check the exit argument for a rival with bounded input lists.
+
+- [C089: Two returning choices must disagree at every arity](../research/claims/C089.md) (established)
+  - Owner: mhenglein
+  - Next: Test the projection through a response after a fixed initial list.
+
+- [C090: Uniform path and prefix estimates given edge bounds and representatives](../research/claims/C090.md) (established)
+  - Owner: mhenglein
+  - Next: Instantiate the residual alignment for the stratified term calculus.
 
 ## Experiments
 

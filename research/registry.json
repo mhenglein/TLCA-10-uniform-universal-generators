@@ -3976,6 +3976,104 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A089",
+      "title": "Test whether a second returning alternative is necessary",
+      "status": "completed",
+      "path": "research/approaches/A089.md",
+      "owner": "mhenglein",
+      "next_step": "Test the projection through a response after a fixed initial list.",
+      "depends_on": [
+        "C057",
+        "C067",
+        "C072",
+        "C085"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "trace/Rigidity.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "Two returning choices must disagree at every arity",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "mhenglein",
+      "next_step": "Test the projection through a response after a fixed initial list.",
+      "depends_on": [
+        "A089",
+        "C057",
+        "C067",
+        "C072",
+        "C085"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "trace/Rigidity.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A090",
+      "title": "Control every intermediate comparison between finite endpoints",
+      "status": "completed",
+      "path": "research/approaches/A090.md",
+      "owner": "mhenglein",
+      "next_step": "Instantiate the residual alignment for the stratified term calculus.",
+      "depends_on": [
+        "A003",
+        "C067",
+        "C089"
+      ],
+      "evidence": [
+        "weak/Directed.lean",
+        "weak/DirectedPath.lean",
+        "weak/DirectedTable.lean",
+        "weak/DirectedChecks.lean",
+        "weak/FourAudit.lean",
+        "results/directed.log"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "Uniform path and prefix estimates given edge bounds and representatives",
+      "status": "established",
+      "path": "research/claims/C090.md",
+      "owner": "mhenglein",
+      "next_step": "Instantiate the residual alignment for the stratified term calculus.",
+      "depends_on": [
+        "A090",
+        "A003",
+        "C067",
+        "C089"
+      ],
+      "evidence": [
+        "weak/Directed.lean",
+        "weak/DirectedPath.lean",
+        "weak/DirectedTable.lean",
+        "weak/DirectedChecks.lean",
+        "weak/FourAudit.lean",
+        "results/directed.log"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

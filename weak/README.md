@@ -156,3 +156,7 @@ For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../resea
 ### Two matching displays
 
 [The display relation](MaskShift.lean#L10-L20) permits different variable calls avoiding the future names. [The shift](MaskShift.lean#L75-L81) allows prefixes convertible to the displayed trees. [The bound](MaskCount.lean#L94-L109) uses small counts at arbitrarily large lengths. [C088](../research/claims/C088.md) explains the hypotheses. Run `./weak/verify.sh` with Lean 4.36.0. [Controls](MaskChecks.lean) · [Replay](../results/mask-shift.log). Lean and Nanoda checked 6,013 declarations, with 725 audited roots and 191 upstream names.
+
+### Directed comparisons and the finite prefix table
+
+[Directed](Directed.lean#L30-L73) recovers an exact high match and splits it. [DirectedPath](DirectedPath.lean#L97-L102) bounds every state of a path between members of a finite pool given the [edge hypothesis](DirectedPath.lean#L21-L29). [DirectedTable](DirectedTable.lean#L44-L66) assumes the representatives and proves the common budget. [Controls](DirectedChecks.lean) test loss, insertion and failure without an exact match. The [20 new roots](FourAudit.lean#L532-L551) bring the [audit](../results/directed.log) to 745 with 191 upstream names, the same three axioms and 6,115 declarations checked in both kernels. [Scope](../research/claims/C090.md) · [Verification](../four/four.pdf#page=100).

@@ -24,7 +24,7 @@ for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled
     SharpStop SharpMachine Sharp Splice SpliceStrict PlugOnce Mixed Pack Shadow HeadChoice Delay Alphabet CarrierStream Carrier Silent Register Filtered SavedImage SavedStore SavedWalk SavedResult ClockColors ClockBox ClockResult Pending Profiles Period \
     SparseReset SparseOrbit SparseWord SparseChecks ReadPath ReadCover ReadCut ReadChecks ReadFresh ReadPositions \
     ListRetention ListLift ListClasses ListPrefix ListDisplay ListRecover ListChecks \
-    Mask MaskShift MaskCount MaskChecks FourAudit; do
+    Mask MaskShift MaskCount MaskChecks Directed DirectedPath DirectedChecks DirectedTable FourAudit; do
   lean -DwarningAsError=true -o "build/$m.olean" "$m.lean" > "build/$m.log" || { cat "build/$m.log"; exit 1; }
 done
 cat build/Rigidity.log build/Lift.log

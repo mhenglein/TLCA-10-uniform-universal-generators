@@ -15,6 +15,8 @@ import ReadChecks
 import ReadPositions
 import ListChecks
 import MaskChecks
+import DirectedChecks
+import DirectedTable
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -527,3 +529,23 @@ import MaskChecks
 #print axioms Reading.MaskChecks.resetWord
 #print axioms Reading.MaskChecks.empty
 #print axioms Reading.MaskChecks.squares
+#print axioms Directed.Link.refl
+#print axioms Directed.Link.comp
+#print axioms Directed.Link.exactAt
+#print axioms Directed.Link.split
+#print axioms Directed.Walk.trans
+#print axioms Directed.Estimate.chain
+#print axioms Directed.Estimate.cutoff
+#print axioms Directed.Estimate.pair
+#print axioms Directed.Estimate.finiteMax
+#print axioms Directed.Estimate.uniform
+#print axioms Directed.Controls.insert
+#print axioms Directed.Controls.remove
+#print axioms Directed.Controls.linkOfMatch
+#print axioms Directed.Controls.middle
+#print axioms Directed.Controls.loss
+#print axioms Directed.Controls.strictShift
+#print axioms Directed.Algebra.table
+#print axioms Directed.Algebra.prefixes
+#print axioms Directed.Controls.allLengths
+#print axioms Directed.Controls.commonBudget
