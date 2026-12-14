@@ -9411,9 +9411,16 @@ choice and to the two selectors are as in \cref{thm:resptree}.
 
 For a private head follow its finite path by the tuple
 construction of \cref{cor:visithalt}. Give every public
-input the same tuple constructor and supply the appropriate
-padding and selector from outside at each visit. This works
-regardless of which earlier input supplies the head. For a
+input the same tuple constructor of width $L\ge1$ at
+least the maximum public arity on the path. Even when
+$q<t$, first perform \cref{eq:early} under the substitution,
+leaving the constructor itself untouched. It has received
+exactly the $l$ displayed arguments, including those already
+present before input $t$. Now append $L-l$ copies of $I$
+and the $L$-place selector for the desired child. This
+consumes the entire tuple and gives that very $W_i$ under
+the same substitution. Supply any new variables of the
+child as constructors only after this selection. For a
 private answer with $h$ arguments give that input $K^h v$
 and use $I$ for the other private inputs. If the root
 responds before $m$, use only those private inputs through
@@ -9519,16 +9526,24 @@ its equation. Hence $W$ on the extended list responds as
 claimed. No shorter list suffices by persistence of its
 earlier head. Now project just the path to the state past
 the head run on the extended list. The proof of
-\cref{lem:old} carries whole redexes. Thus each residual
-step in a raw argument is a copy of a step with its very
-same operands. The projection is on formal variables,
-before substituting the terms of bounded source. It
-does not assume that a substituted variable remains a
-variable. Consequently $W_a$ reaches the corresponding
-raw argument of the instantiated state by a path still
-cheap at $p(b)$. Append the fixed component path. Taking
-the maximum preserves the same bound, regardless of how
-often a state has been visited.
+\cref{lem:old} carries whole redexes. More explicitly, fix any
+substitution $\sigma$ of source at most $b$ per name on
+the extended list. On formal redexes use the predicate
+that every consumed operand has source at most $p(b)$
+after $\sigma$. The old path satisfies it by restriction
+of $\sigma$ to $\alpha$. Project one step at a time,
+contracting its disjoint residuals before projecting the
+next step. Each of these copies has its original operands.
+Contracting one copy cannot change any other in that round.
+The next round uses the predicate for the next redex
+of the given path, even if earlier copies have changed.
+All head runs here are on variables, before applying $\sigma$.
+
+Thus $W_a$ reaches the matching raw argument of the state
+by a path cheap at $p(b)$ after every such substitution.
+Append the fixed component path. The number of steps may
+grow without bound. Concatenation takes the maximum of
+the costs, so the same $p(b)$ works at every depth.
 
 The instantiated state itself has bounded source by its
 fixed syntax in bounded inputs. Reverse the cheap path
@@ -9608,16 +9623,26 @@ of the supplied derivations.
 Trace the proper function prefixes, which are partial.
 If structural down to the primitive, expose it, contract
 on the left and carry, copy or drop the operand derivations.
-If a frame intervenes, it is partial. Append the remaining
-operands with singleton marks. The threshold cannot be
-exceeded: otherwise at that threshold the head would
-still be partial, contradicting darkness or the answer
-on the last variable. For a responding frame just reaching
-full length, the last formal variable is a new singleton
-and supplies its second witness. Perform the symbolic
-head step. Transport the marks and remove a variable
-answer as above. The new arguments were used only as
-supplied derivations.
+If a frame intervenes, it too is partial. Write $t$
+for its threshold, $k$ for its current length and $a>0$
+for the number of operands still to attach. If $k+a>t$,
+at length $t$ the same primitive would still be partial.
+This contradicts darkness for a competitor or the variable
+answer for a responding state. Thus append the $a$ operands
+with singleton marks. For $k+a<t$ only the ordinary
+witnesses are needed. At equality a responding state
+also needs the second witness. The last input is a new
+singleton, giving that witness with empty prefix.
+
+Contract the symbolic redex once. At $S$ copy both
+witnesses with the selected mark as needed and retain
+the extra one on the surviving occurrence selected by
+\cref{lem:selectedcall}. A variable used as a function
+may now have trailing operands. If it heads the whole
+answer, extend through those operands and remove the
+frame by \cref{lem:treeextend}. If the head is still
+primitive, keep the frame even at full length.
+No contraction inside a newly supplied witness is required.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:cycles}]
@@ -9639,9 +9664,17 @@ structural root.
 For a fixed concrete tree, induction on its size gives
 a finite set of exits. At a short frame use the stage
 path and $h\,u_1\cdots u_k\steps R$. This includes every
-competitor. At full length the selected prefix has an
-exit by induction on its proper concrete filling. Each
-remaining child is at local length zero, so has the
+competitor. At full length a \emph{retained} responding frame
+still has a primitive symbolic head. Its selected mark
+must therefore be strictly inside the tree. Replacing
+that mark by the concrete filling retains every edge
+above it. Hence the second witness has a proper concrete
+subtree as endpoint and induction gives its exit.
+For example, when $K\,I\,x_1\,x_2$ has returned $x_2$
+the filling may be the entire endpoint. There is then
+no such frame: construction already used the witness
+itself, prepending the path to $u_2$. Each remaining child
+of a retained frame is at local length zero, so has the
 short exit. Combine by \cref{eq:cycleimage}.
 Structural cases are immediate.
 
@@ -9658,11 +9691,18 @@ chain recovery by structural induction.
 
 Descend from the fixed projected source as in
 \cref{sec:resptree}, collapsing the marker separately
-for uniform exits. At a responding frame expose
-$P_i\,h\,u_1\cdots u_k$ with a reflexive left path.
-Its source and exit bound $h$ and every $u_a$ by
-\cref{lem:budgetcompare}. Apply the same lemma to $h$
-itself with its unconditional exit $R$. This bounds every
+for uniform exits. At a responding frame put
+$D=P_i\,h\,u_1\cdots u_k$. The left path $P\steps D$
+bounds its source. Replace that path in the root rule
+by $D\steps D$, keeping all witnesses. From this
+derivation use stability on a separate path collapsing
+the marker to $I$. The left side remains the literal $D$,
+even if the collapse drops some arguments on the right.
+The fixed-tree assertion now gives an exit for $D$.
+By \cref{lem:budgetcompare} this bounds the sources of
+$h$ and every $u_a$ in the original derivation.
+Apply the same lemma to $h$ itself with its unconditional
+exit $R$. This bounds every
 $V_a$ independently of the length of the history.
 By \cref{lem:cyclesraw} the substituted $W$ now has
 bounded source. Append the boundedly many local inputs
