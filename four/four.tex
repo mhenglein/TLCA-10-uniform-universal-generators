@@ -6274,25 +6274,40 @@ its colour to $t$. Here $V$ counts just the distinguished
 variables. Other variables are clear.
 \end{lemma}
 \begin{proof}
-Use the ordinary transport of colours, copying and discarding
-them with their leaves. Suppose colour $i$ disappears. Then
-the same result after forgetting colours can be obtained with an arbitrary
-term instead of the $i$th replacement.
+Transport colours by copying and dropping leaves with
+their subterms. We first show that if colour $i$ is absent
+from the result, then we can replace the corresponding
+copies of $F$ by any single term and still reach exactly
+the same result.
 
-To see this, enclose just the occurrences of that replacement
-in frames as in \cref{lem:unbounded}. A frame contains a
-symbolic reduct of $F$ on its saved arguments, the arguments
-represented by marks. Its symbolic head is a primitive of
-colour $i$ by nonresponse. On crossing its boundary extend
-the frame by all the new operands. Steps inside marks and
-duplication or erasure of marks are handled by
-\cref{lem:keep}. On the other side keep the proposed
-replacement applied to the saved sources. No contraction
-of this replacement is required. The initial frames here
-are on specified subterms of the starting tree, so no
-switch rule is used. Every surviving frame would have a
-head of colour $i$. Thus the final tree is wholly structural,
-proving the assertion.
+Use the head factorization of \cref{sec:filterdepth}.
+It applies with colours on primitive leaves. Indeed the
+contractions never inspect a colour, and moving an argument
+step past a head contraction simply repeats it in every
+surviving copy with the same colours. In particular, if
+all leaves of a head program $F$ have colour $i$, every
+reduct of $F\,u_1\cdots u_k$ has head of colour $i$.
+Follow the head steps with fresh variables in place of
+the $u_j$. A first step requiring a head from one of the
+$u_j$ would already give a variable head on this symbolic
+path, contrary to nonresponse. The same exclusion holds
+at the end of the head steps. Reductions in the final
+operands leave this head unchanged.
+
+Now substitute all distinguished positions except $i$
+and leave that one as a variable. Induct on the size of
+the colour-free result, where only colour $i$ is forbidden.
+Follow the factored head path symbolically. If the remaining
+variable is ever the head, the concrete state has the
+form $F\,u_1\cdots u_k$ just considered, which cannot
+lead to this result. Otherwise all head steps work without
+the replacement. At the end the head and arity agree
+with the result, including when the head is an unrelated
+variable. Each corresponding argument has a reduction to
+its required smaller subtree with colour $i$ absent. Apply
+induction to these reductions separately, with the same
+chosen replacement everywhere. This reproduces the entire
+tree, including the case of no arguments.
 
 If $i\in V(T)$, choose the tuple encoding and the finite
 list of additional arguments for this reading as in
@@ -6326,42 +6341,74 @@ on one side of a conversion transfers to a common reduct.
 It also persists at later lengths for that old position,
 since we can append the new variables to a covered reduct.
 
-At a good length take a successful representative with
-exit $t$. Factor the path as in \cref{lem:smallLift} and
-follow it on distinct variables. Stop each part as soon
-as its head is a variable, including a free name of $y$.
-Otherwise follow the head steps to the matching primitive
-and recurse on its separate arguments. This gives a symbolic
-reduct $U$. Each maximal variable call, after the replacements
-by $F$, reduces to its own subterm of $t$. Those subterms
-are disjoint. By \cref{lem:lostcolour},
+Reserve the input names apart from all original free
+names, for instance by using two disjoint copies of the
+variable alphabet. At a good length take a successful
+representative with exit $t$. The following calculation
+needs no assumption that $F$ preserves its operands.
+
+For any ordinary $Y$ and substitution $\sigma$ of $F$
+for the distinguished variables, suppose $Y\sigma\steps t$.
+Induct on the size of $t$. Factor this path into head
+steps and separate operand reductions by
+\cref{sec:filterdepth}. Follow the head steps on $Y$
+until a variable is at the head, counting also the initial
+and final states. If this happens, leave the \emph{whole}
+variable call untouched. After substitution it still has
+the remaining path to $t$. This case stops the induction,
+even if the call has many arguments. Otherwise the symbolic
+head steps agree throughout and end at the same primitive
+with the same number of operands as in $t$. Apply induction
+to the operand paths, each with its own smaller output.
+Reassemble the symbolic reduct by reducing the operands
+independently. This also works for a bare primitive.
+
+Apply the calculation to $Y=y\,x_1\cdots x_n$. In the
+resulting symbolic reduct $U$ the stopped calls are exactly
+the maximal variable calls. After substitution each reduces
+to its own subterm of $t$. These subterms are disjoint,
+so by \cref{lem:lostcolour},
 \[
                   |E_n|\le |G(U)|\le \ell(t).
 \]
-Replacing the maximal calls by a single blank symbol
-gives a tree obtained by collapsing disjoint subtrees of
-$t$. There are only finitely many such trees.
+Replacing every maximal call by a blank gives the same
+tree as collapsing the corresponding subtrees of $t$.
+There are only finitely many such trees.
 
-Two equal trees after this collapse have identical survival
-sets for \emph{new} variables after any number of further
-inputs, matching those inputs in order. Here is the
-justification. Fill each blank on either side by its old
-variable call. These calls contain no new variable. Under
-a reduction retain boxes around the calls. An internal
-step leaves a variable call and can be omitted on the other
-side. Every other step can be matched, copying and dropping
-boxes, since no box can supply a primitive head. Thus the
-trees with boxes agree after matching the reductions.
-Their maximal calls correspond, including a box with
-additional trailing operands. Free readings of a new name
-agree as well. At a boxed head, selecting an internal
-operand loses every new name, whereas selecting a trailing
-operand works on both sides, irrespective of the two
-internal arities. Other selections and fresh appends
-match directly. Hence absence of a new position from $G$
-is possible on one side exactly when it is possible on the
-other. Passing to $E$ is legitimate since each displayed
-reduct has the same survival sets as its source.
+We claim that two equal trees after collapse have identical
+survival sets for \emph{new} positions after any number
+of further inputs, matched in order. Fix one such position.
+Relate the two names for it. Relate like primitives and
+allow any two variable calls omitting their respective
+observed names to match as a pair of boxes. Close these
+clauses under application. In particular other newly supplied
+names match as single-leaf boxes.
+
+This relation matches every step on either side by zero
+or one on the other. An internal step leaves a box with
+a variable head, still omitting the observed name. Every
+other contraction matches since no box can supply a
+primitive prefix. Thus it matches every finite reduction.
+It also preserves and reflects having a variable head,
+and having the observed variable at the head. To match
+a free reading, match reductions as above and fresh appends
+by single-leaf boxes. At a variable head, selecting an
+operand inside a box would lose the observed name. A
+trailing operand outside the box can be selected on either
+side, counting from the right regardless of the internal
+arities.
+
+Consequently membership in $G$ agrees. If the root is
+a variable call use the reading equivalence. Otherwise
+descend in the matching children, with the bare primitive
+case empty. Thus a reduct missing the observed position
+from $G$ exists on one side exactly when one exists on
+the other. Apply this to the two collapsed displays with
+the extra variables appended. They match, and each is a
+reduct of its own extended source. The conversion argument
+at the start of the proof transfers possible absence back
+and forth between each source and its display. This proves
+the claim about the intersections $E$.
 
 Fix a class with unbounded good lengths. Choose good
 $a<b$ with equal collapsed trees and put $d=b-a$.
@@ -6408,8 +6455,14 @@ The cut proof allows arbitrary subtree descent, appends
 and ordinary steps from the outset. For an open prefix
 one may first abstract its free names and supply them
 as earlier, distinct inputs. At each cut the bracket
-reduces to the given prefix, so the survival test is
-unchanged. This also deals with the empty observation.
+reduces to the given prefix. If there are $l$ free names,
+position $i$ now has index $l+i$. Absence of $l+i$ in a
+reduct at the old cut gives absence at the extended cut
+by prepending this bracket reduction. Conversely, an
+absence at the extended cut persists to a common reduct
+with that prefix by coverage. Thus the bound on the new
+positions is unchanged. This also deals with the empty
+observation.
 \end{proof}
 
 \subsection{Keeping one observation under substitution}
