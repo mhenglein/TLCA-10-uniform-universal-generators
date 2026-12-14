@@ -4209,6 +4209,190 @@ $K$ loses the literal data $K^r I$ at the very position where
 a generator would have to supply arbitrarily many terms.
 A test for a single fixed output need not see that distinction.
 
+\section{Finite observations of the inputs}\label{sec:tags}
+
+Which inputs can survive in a fixed part of a symbolic
+calculation? We can mark several positions, count arguments
+up to a threshold or modulo a fixed integer, and ask for a
+specified combination of these observations. The resulting
+tests always define regular word languages. The key is to
+bound the possible effects of \emph{all} prefixes, including
+those at which the desired result cannot yet be reached.
+
+\begin{definition}
+Fix a closed ordinary program $P$, a finite nonempty alphabet
+$A$ and a map $\delta\colon A\to A$. For a word $w=a_1\cdots a_n$,
+take any symbolic reduct of $P\,x_1\cdots x_n$ on distinct
+fresh variables. Make a \emph{record} by replacing each maximal
+call $x_i\,t_1\cdots t_k$ of \cref{sec:late} by the new atom
+$\delta^k(a_i)$. Keep every other node. For a fixed tree $v$
+over $S,K,I$ and the new atoms, let $L_v$ consist of the words
+admitting record $v$. No new atom can be a function child in
+a record. We allow the empty word and reducible trees.
+\end{definition}
+
+\begin{theorem}\label{thm:tags}
+Each $L_v$ is regular. Given the data and a deterministic finite
+automaton for a language $G$, infinitude of $G\cap L_v$ is
+$\Sigma^0_1$-complete. Hardness already holds for a singleton
+alphabet, a fixed target and all words allowed.
+\end{theorem}
+
+\begin{example}
+For $P=S$ one possible path on three inputs gives
+$x_1\,x_3\,(x_2\,x_3)$. Its record is the single atom
+$\delta^2(a_1)$. Neither copy of $x_3$ is visible.
+Stopping before the step gives $S\,a_1\,a_2\,a_3$ instead.
+In particular the record depends on where we stop.
+\end{example}
+
+\subsection{From symbolic paths to words}
+
+Adjoin the rules $a\,z\to\delta(a)$ for $a\in A$. Write
+$P\cdot w=P\,a_1\cdots a_n$ in this enlarged system. For
+a target with no tag in function position,
+\begin{equation}\label{eq:tags}
+                w\in L_v\quad\Longleftrightarrow\quad
+                P\cdot w\steps v .
+\end{equation}
+Indeed, substitute tags into the symbolic path, then consume
+the arguments of each maximal call. Conversely, represent
+each current tag by a marked call of its indicated value
+in an ordinary symbolic reduct. Initially mark the single
+variables. An ordinary step acts outside the marks and can
+copy or discard them. A tag step merely extends its marked
+call by the whole next argument, forgetting any marks in that
+argument. It takes no symbolic step. Every variable remains
+covered. At the end the marked calls are maximal, since no
+tag is in function position.
+
+The bounds of \cref{lem:profiles,thm:period} apply to this
+enlargement. To check this, the only new head step drops
+one argument and changes the atom. A disjoint contraction
+inside that argument disappears, and one in a trailing
+argument is unchanged. The head step is unique when present.
+Thus the head factorization of \cref{sec:filterdepth} and
+the projection in \cref{lem:discharge} still hold. A proper
+function prefix of a tag redex is an idle atom, so the
+argument with pending copies is unchanged. Count tag
+occurrences just like ordinary atoms.
+
+\begin{proof}[Proof of \cref{thm:tags}]
+Identify all tags with one atom $b$ satisfying $b\,z\to b$.
+Let $v_0$ be the result of this erasure on $v$. A path
+projects to a path after erasure. Conversely any erased
+path lifts from every initial colouring of its tags, since
+each redex is available irrespective of the colour. Its
+endpoint need only be \emph{some} colouring of the erased
+endpoint.
+
+Consider the lengths $n$ at which $P\cdot b^n\steps v_0$.
+If there are at most $B(v_0)$, then $L_v$ is finite.
+Otherwise take $B(v_0)+1$ such lengths, with maximum $M$.
+The context $\hole\,b$ in \cref{thm:period} gives two of
+these lengths $i<j$ with all $i+s(j-i)$ successful for
+$s\ge0$. Hence every word term $P\cdot w$ reduces to
+a member of the finite set $\mathcal U$ of all colourings of
+\[
+                P\cdot b^r,\quad v_0\cdot b^r
+                      \qquad(0\le r\le M).
+\]
+For $|w|<i$ take the term itself. Otherwise lift the path
+on the last successful prefix in this progression, leaving
+fewer than $j-i$ letters untouched. The resulting tree
+need not be a record.
+
+For each $u\in\mathcal U$ apply \cref{lem:profiles} with
+target $v$. The words $w$ have at most
+\[
+               d=\sum_{u\in\mathcal U}
+                        2^{|\mathcal S(v)|\,\ell(u)}
+\]
+distinct sets of successful continuations
+$\{z:wz\in L_v\}$, since appending $z$ is a context.
+These sets form the states of a deterministic automaton.
+Reading $a$ replaces a set $H$ by $\{z:az\in H\}$.
+Start at $L_v$ and accept sets containing the empty word.
+
+For infinitude search for the displayed list of erased hits
+and one accepted word of $G\cap L_v$ of length at least $qd$,
+where $q$ is the given number of states for $G$. All paths
+are finite certificates. A repeated state in the product
+automaton permits pumping a nonempty segment. Conversely
+an infinite intersection supplies both witnesses.
+This search never has to construct the automaton for $L_v$.
+
+For hardness take $P=T\,R$ with $T$ from \cref{lem:machine}.
+Fix as target the partial $S$ obtained by reducing $h\,h$
+by the outer bracket, with $h=[r,x]\,r\,r$. This target is
+$([x](r\,r))[h/r]=S\,(K\,h)\,(K\,h)$. On halting, $P$
+reaches $R$ and absorbs every input. Otherwise $T$ is dark
+and no symbolic application can reach this idle target.
+\end{proof}
+
+\begin{remark}
+Even a supplied return does not give an algorithm for the
+automaton. Take $P=K\,(K\,R)\,T$. It reaches $K\,R$,
+so on every positive number of reset inputs it reaches $R$.
+The empty word admits the fixed record $K\,(K\,R)\,I$
+exactly on halting. Contracting the outer $K$ leaves a
+partial $K$ forever. Without that step the last argument
+must reach $I$.
+\end{remark}
+
+\subsection{Return and the size of records}
+
+\begin{proposition}\label{prop:record-return}
+The following are equivalent for every closed ordinary $P$.
+\begin{enumerate}
+\item $P$ returns on reset inputs as in \cref{sec:return}.
+\item For some fixed $e$ and unboundedly many $n$ there are
+ordinary arguments $u_1,\ldots,u_n$ with
+$P\,u_1\cdots u_n\steps e$. The arguments may be open
+and vary with $n$.
+\item For unboundedly many $n$ some record on $n$ inputs,
+using only the tag $b$, has uniformly bounded size.
+\item The same bound condition holds at every length,
+possibly with a larger bound.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first implication use $R$ in every slot. For the next
+one follow the path to $e$. Mark the $u_i$ and read each marked
+subtree as $b$. Ignore steps inside a mark. Replay ordinary
+steps outside the marks, copying or erasing marks as needed.
+If a mark supplies a proper function prefix of a redex,
+mark the whole contractum. In the reading, absorb the extra
+arguments by $b\,z\to b$, discarding any marks in them.
+For example, a marked partial $S$ can take a further argument.
+This construction only needs a path in the reading.
+At $e$ absorb any remaining arguments of tags. The resulting
+record exists by \cref{eq:tags} and is no larger than $e$.
+
+Under the third condition a single record occurs at
+unboundedly many lengths. Use the prefix argument of
+\cref{thm:tags} with one tag and again absorb all remaining
+tag arguments. The finite pool bounds the size at every
+length. Finally a fixed record recurs by finiteness. In the
+corresponding symbolic paths substitute $R$ for each $x_i$.
+Every maximal call reduces to $R$, giving a fixed ordinary
+endpoint at unboundedly many lengths. This endpoint need
+not be the original $e$.
+\end{proof}
+
+In particular a returning $B$ opposite a response
+$A\,x_1\cdots x_r\steps x_i\,t_1\cdots t_d$ admits a family
+of uniformly bounded records, one at each length $n$.
+Let $c$ bound the number of tags. If \cref{eq:applied}
+fails, every symbolic path with at most $c$ maximal calls
+at $n>r+c$ has an $x_i$ call of length at least
+$d+n-r-c$. Apply \cref{lem:late} to the last $c+1$ inputs.
+Thus bounded records can conceal arbitrarily long calls.
+Even short calls can conceal essential data. In
+\cref{thm:readable} the update $x\,(F\,s)$ always gives
+the same tag for a given $x$, yet whether $F$ transmits
+the previous state determines generation.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -4383,7 +4567,8 @@ with the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators
 checks 572 roots and 5,548 declarations with the same three
 axioms. The enumeration, the degree conclusions of
 \cref{thm:period,cor:period} and the extension to an arbitrary
-iterated context are on paper.
+iterated context are on paper. The extension by unary tag
+rules and all results of \cref{sec:tags} are also paper proofs.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
