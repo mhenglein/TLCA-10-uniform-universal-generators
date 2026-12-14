@@ -365,3 +365,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `59b4594a208412940f61736f89d589c13c583aa9cdc8dc0ae6d1cb2d96f5f726` |
 | [PDF](../four/four.pdf) | `dd8515ae2cf2eaf2bb9e7d7226d4617b9ffb223a76022bdf369b546d5186b17b` |
 | [Archive](../papers/tlca-10-sources.zip) | `c81c90026f3c9d51b27790e12e4dbc2c7b53fb7bcdb4173872a535a3ad30491b` |
+
+## Two returning alternatives, 14 December 2026
+
+[Issue 89](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/89) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/0972aeba29bcf7dd00b926c3d38d1398fe4abd08). The 100-page article adds §33 and moves verification to §34. Read back the theorem and examples, the residual induction, the terminal cases and the uniform descent after review. Pages 2–87 matched the previous edition at the comparison resolution. Inspected p. 1 and pp. 88–100 including all new notation and page transitions. Checked links to pp. 97, 99 and 100. All ten manuscripts, 155 A4 pages, 323 destinations, 160 pinned paths and 157 line checks passed.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `4a4295691953c53ab5dbab8b24c6d4d2458fd0ee0fb35333b330a5cb2afeedd2` |
+| [PDF](../four/four.pdf) | `c86022b1577a13e69d4c341a0340e93642baf02c3f769519e9b89cca1354e60f` |
+| [Archive](../papers/tlca-10-sources.zip) | `5798cd35497b1a949cd1b031cbb5e4acbf023a74d75d0d4f911e8a20e978fae9` |

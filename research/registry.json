@@ -3976,6 +3976,53 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A089",
+      "title": "Test whether a second returning alternative is necessary",
+      "status": "completed",
+      "path": "research/approaches/A089.md",
+      "owner": "mhenglein",
+      "next_step": "Test the projection through a response after a fixed initial list.",
+      "depends_on": [
+        "C057",
+        "C067",
+        "C072",
+        "C085"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "trace/Rigidity.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "Two returning choices must disagree at every arity",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "mhenglein",
+      "next_step": "Test the projection through a response after a fixed initial list.",
+      "depends_on": [
+        "A089",
+        "C057",
+        "C067",
+        "C072",
+        "C085"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "trace/Rigidity.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }
