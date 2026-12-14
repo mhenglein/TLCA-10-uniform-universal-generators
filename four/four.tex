@@ -5162,30 +5162,31 @@ The unbounded row omits the arity constraint. A table
 entry already accounts for all internal arguments, however
 many there are.
 
-\begin{proof}[Proof of \cref{thm:markreg}]
 Compare two terms by inclusion of their attainable tree states,
 table bits and $L_j$ successes for $0\le j\le d$, in every
 one-hole context. This is a compatible preorder. Each reduct
 compares to its source by prepending the reduction. Mutual
 comparison in particular preserves $L_0$ in every context.
 
-Use the records of \cref{lem:treeprofile}, adding the table
-at each leaf of the chosen skeleton. We show by induction
-that equal records imply mutual comparison. At a primitive
-head, factor both paths as in that lemma. The head endpoints
-compare both ways by induction on the arguments. Thus the
-first endpoint compares to the second source. At a blank,
-each source reaches a variable head. We give the details of
-discharge since they differ for the two tests.
-
-In the first source $X$ mark a pending copy as in
+\begin{lemma}[Discharge with selections]\label{lem:table}
+Suppose $X$ and $Y$ have equal tables and equal sets of
+attainable tree states. Suppose also that either both
+reach variable heads or both admit head paths to endpoints
+which compare in both directions. Then $X$ and $Y$
+compare in both directions.
+\end{lemma}
+\begin{proof}
+Call the variable-head case a blank. In the other case
+the first head endpoint compares to the second source,
+by transitivity. In an arbitrary context around $X$
+mark the occurrence of $X$ as in
 \cref{lem:discharge}. At a blank keep the mark on every
 reduct as in \cref{lem:treeprofile}. Read each marked copy
 as the other source $Y$. No mark supplies a proper function
 prefix of an outside redex. At an internal step keep the
 mark or discharge it as before. In the latter case the
 exposed term compares to $Y$ through the first head endpoint.
-If the chosen head path at a primitive is empty the endpoint
+If a chosen head path is empty in this direction, the endpoint
 comparison already suffices.
 
 First transfer paths for $L_j$ and table bits. A table path
@@ -5194,8 +5195,10 @@ selects an argument and continues with the requested $L_j$.
 A path for $L_j$ can append fresh variables, select at the
 stated costs and stop at a red head. Induct on the remaining
 path, counting the selection in a table query as one operation.
-Ordinary steps work by the preceding paragraph, using the
-comparison on discharge for the remaining query. Appending
+At an ordinary step, induction gives the remaining query
+on the new reading. It holds on the old reading since
+the new one compares to it, including upon discharge.
+This argument lets different copies finish at different times. Appending
 a fresh variable works on both sides. Away from marks the
 same stop or selection works, continuing in the selected
 argument with its induced marks.
@@ -5232,8 +5235,17 @@ Consequently $L_0$ agrees at every ancestor of the replaced
 copies, by replacing one at a time and using conversion
 invariance. Below each replacement its root state already
 summarizes the whole computation. This gives the same tree
-state. Interchange the sources to finish the induction.
+state. Interchange the sources to finish the proof.
+\end{proof}
 
+\begin{proof}[Proof of \cref{thm:markreg}]
+Use the records of \cref{lem:treeprofile}, adding the table
+at each leaf of the chosen skeleton. Equal records give
+mutual comparison by induction. At a blank apply
+\cref{lem:table} directly. At a primitive factor both
+paths as in \cref{lem:treeprofile}. The head endpoints
+compare both ways by induction on their arguments.
+Apply \cref{lem:table} again.
 For the prefix pool $\mathcal U$ of \cref{thm:treetests}
 a bound on the number of continuation languages is therefore
 \[
@@ -5297,7 +5309,8 @@ display of the given address at that length.
 For a common encoding, fix one display and a free reading
 path for each successful position. Choose $M$ bounding the
 arities at every selection and every terminal red head,
-over all these paths. For arbitrary payloads $b_i$ use
+over all these paths. This $M$ is for the chosen display
+and length only. For arbitrary payloads $b_i$ use
 \[
      x_i\ :=\ [a_1,\ldots,a_M,z]\,z\,a_1\cdots a_M\,b_i ,
 \]
@@ -5356,15 +5369,23 @@ model a caller whose behaviour is not known in advance.
 \begin{lemma}\label{lem:price}
 Let $G$ be built from primitives, one red input and clear
 environment variables.
-If $L_j(G)$ fails, then after any filling of the environment
-avoiding the red name, changing the red input arbitrarily
-preserves success in every test of \cref{prop:support}
-of cost at most $j$.
+If $L_j(G)$ fails, then for every simultaneous substitution
+$\sigma$ of ordinary terms avoiding the red name $v$ for
+the environment, $L_j(G\sigma)$ fails as well. Moreover for
+every test of \cref{prop:support} of cost at most $j$ and
+any two ordinary terms $a,b$, success on $G\sigma[a/v]$
+implies success on $G\sigma[b/v]$. All occurrences are
+changed together. Substitution does not act inside an
+inserted term.
 \end{lemma}
 \begin{proof}
 Use the built expressions of \cref{sec:support} with a
 single varying input. At level $j$ require each block
-template to fail $L_j$ for that input. Keep all fixed free names in ordinary fillings.
+template to fail $L_j$ for that input. Keep fixed free
+names in ordinary fillings. Use fresh local names for
+the formal slots at each block, outside the test and both
+assignments. These slots indicate positions, even if a
+payload itself contains the name $v$.
 An expression at level $j$ also qualifies at lower levels.
 
 Repeat the head exposure of \cref{lem:expose}.
@@ -5382,15 +5403,36 @@ only primitive and coloured atoms.
 At an empty spine the same atom is reproduced at every
 level.
 
-Now induct on the test. At cost zero the atom and chain
+First give every private slot the value $v$ itself and
+keep $v$ out of all fixed parts. We claim that no expression
+built at level $j$ can reach a $v$ head at cost at most $j$.
+Factor the ordinary steps to the first selection or final
+head. Appends before it may be done first since reductions
+lift under application. The new variables are fixed atoms.
+At a variable head the exposure just described ends at
+an ordinary atom outside the blocks, after following
+any environment fillings. It cannot be $v$ and all
+operands are still built at level $j$. At a paid selection
+$j>0$ and all operands are built at level $j-1$.
+Continue on the chosen operand, prepending its remaining
+ordinary reductions. Induction on the number of selections
+proves the claim, including the case of no selection.
+Taking a single block gives the assertion about $\sigma$.
+
+For the second assertion use $a,b$ as the values of the
+private slot and induct on the test for all expressions
+built at level $j$. At cost zero the atom and chain
 arguments of \cref{prop:support} apply since every block
 is safe. For a split expose the spine after factoring the
 path, retaining level $j-1$ for the two children, including
-the reconstructed function prefix. Each child test costs
-at most $j-1$. For a change of head apply the literal test
-to the indicated prefix and pass the trailing arguments
-to the new head, all at level $j-1$. Both tests again fit
-that level. As before the remaining argument reductions
+the reconstructed function prefix. The child costs
+$p,q$ satisfy $1+p+q\le j$, so each fits that level.
+For a change of head apply the literal test to the prefix
+and pass the trailing arguments to the new head, all
+at level $j-1$. The costs satisfy $1+|W|+p\le j$ for
+prefix $W$ and remaining cost $p$. Use first the induction
+without changes of head for the literal test and then
+induct on the number of changes for the remaining test. As before the remaining argument reductions
 at the original assignment can be prepended to the tests.
 Taking $G$ as a single block with the stated environment
 fillings proves the assertion.
@@ -5408,18 +5450,25 @@ so substitution affects only arguments. Write the symbolic
 endpoint as $a\,u_1\cdots u_k$ with $1\le k\le c$.
 
 If marking $x_i$ fails $J_{c,d}$ then $L_d$ fails in
-\emph{every} $u_h$. Fill all other inputs by their current
-ordinary values. By \cref{lem:price} and its proof we can
-change $x_i$ to $R$ throughout the displayed application
-and retain success in the whole test. Each $u_h$ is a block
-at level $d$ and the outer application is built from them.
+\emph{every} $u_h$. In each $u_h$ use $x_i$ as the sole
+private slot, even when absent, and use every other input
+name as an environment variable. There are no other free
+names because $B$ is closed. Fill these environment slots
+with the current ordinary values, which are fixed expressions
+built from atoms and application. Thus each filled $u_h$
+is one block at level $d$. The outer application is built
+from these blocks and the primitive $a$. As in the proof
+of \cref{lem:price}, change the one common input $x_i$ to
+$R$ throughout, preserving the entire test.
 The head path still works by substitution. Repeat for each
 failing position, using the same symbolic endpoint and the
 new fillings. The minimum in \cref{thm:manyinputs} is
 therefore bounded by the number of passing positions.
-That minimum is unbounded. Applied choices are included
-in nullary ones, and \cref{prop:counts} treats repeated
-holes.
+That minimum is unbounded. Each applied step can be
+performed by a nullary choice in function position.
+Thus applied generation implies nullary generation on
+the same branches, which suffices for necessity.
+Use \cref{prop:counts} for repeated holes.
 
 Enumerate $c,d$ and use \cref{thm:markreg,lem:margins}.
 For hardness take $T\,D$ with $T$ as in \cref{lem:machine}
@@ -5635,12 +5684,136 @@ inputs. Paying for every one of them would lose the bound.
 Instead we keep them separate until we know which of them
 the next branch can actually use.
 
+\subsection{How many fillings must be fixed?}
+
+Fix a number $b\ge1$ and an assignment of ordinary values
+to the original input positions. Some positions have been
+fixed to those values. A representation must work under
+\emph{every} assignment of the rest. To fix an additional
+set means to specialize all its occurrences simultaneously
+to their original values. Use fresh names for all formal
+slots, disjoint from the values under discussion.
+
+A template has primitive atoms and two kinds of formal
+variables, input slots and auxiliary names. Say it has
+bound $b$ at level $p$ if, after any sequence of ordinary
+steps, fresh appends and selections with at most $p$
+paid, at most $b$ input slots are freely readable together.
+Include the empty sequence. Treat all variables as clear
+until the separate free readings. New variables are auxiliary
+and do not count. This is a condition on the \emph{unfilled}
+template, even when two fillings will be equal.
+
+For $q\ge1$ call an expression \emph{ready} at $(p,q)$
+if it has a finite construction as follows.
+\begin{enumerate}
+\item Fixed atoms are ready. Application preserves readiness.
+\item Use a template of bound $b$ at level $p$.
+Supply ready fillings for every auxiliary name and every
+input slot freely readable in the template itself.
+For each other input slot supply a filling which becomes
+ready at $(p,q)$ after fixing at most $q$ more original
+positions. These sets can differ between slots.
+\end{enumerate}
+Each required filling has a smaller construction, possibly
+under the indicated extra fixings. The expression before
+those fixings still contains the original slots. Readiness
+persists on fixing any further positions, decreasing $p$
+or increasing $q$, by induction on the construction.
+In particular a union of sufficient sets works for all
+their uses at once. Copies of a fixed position retain its
+one assigned value.
+
+\begin{lemma}[Composition of fillings]\label{lem:composefill}
+Under these conventions the following hold.
+\begin{enumerate}
+\item In any fixed surrounding term, success at an atom
+or chain $K^m I$ is preserved under all remaining changes
+of a ready expression.
+\item For a ready expression at $(p,q)$ with $p>0$, a head
+path at the given assignment can be reproduced to the same
+head and arity under all remaining changes. Each resulting
+argument becomes ready at $(p-1,q)$ after fixing at most
+$bq$ positions of its own.
+\item Let $B$ be a closed nonresponding branch applied
+to $k$ operands. Suppose each operand can be made ready at
+$(p,q)$ after fixing at most $q$ positions of its own.
+Suppose all observations with bounds $c,p$ on $k$ formal
+inputs to $B$ have at most $b$ freely readable positions.
+For a path to a split at arity at most $c$, its head part
+can be reproduced under all remaining changes. Its endpoint
+becomes ready at $(p,q)$ after fixing at most $cbq$ positions
+in total, regardless of $k$.
+\end{enumerate}
+\end{lemma}
 \begin{proof}
+For the first assertion induct on the ready construction.
+At an application change the two children in turn.
+At a template consider any input slot not freely readable
+in the template. This means failure of $L_0$ with
+\emph{all} other slots and auxiliary names as environment.
+By \cref{lem:price} the failure persists for every filling
+of those names, even after any earlier changes. Consequently
+the level-zero argument of \cref{prop:support} permits changing
+this filling everywhere in the surrounding term. Indeed
+give it a fresh private name and keep the current values
+of all other fillings fixed during this change. The resulting
+single block is safe. Do this separately for every such slot.
+For the ready fillings use induction in the resulting fixed
+contexts. This sequence of replacements may temporarily
+separate copies at different slots. Its final effect is
+precisely simultaneous substitution at all original positions.
+No bound on the number of unreadable slots was used.
+
+For the second assertion follow the focus calculation of
+\cref{lem:expose}. At a variable head of a template move into
+its filling. This is ready, since an input at the head can
+be read immediately. Each internal argument moved onto the
+stack is ready at the same parameters. Selecting it was free,
+so all input slots freely readable there were already freely
+readable in the parent. At a primitive step supply the trailing
+operands as fresh auxiliary names with ready fillings and
+take the step symbolically. No paid selection was used, so
+the bound and readiness requirements persist. Between
+contractions the focus descends through the finite construction,
+as before. All these moves are identities or ordinary head
+steps for every assignment. An ordinary atom outside the
+templates uses the ordinary stack rule.
+
+At a primitive stop each internal argument is reachable
+by one paid selection. It has bound $b$ at level $p-1$,
+since all its subsequent observations fit the original
+allowance. At most $b$ input slots are now freely readable
+in it. For each such slot take the at most $q$ additional
+fixings of its filling, using the empty set if already ready.
+After taking their union, every other input filling still
+has its own promised construction. Thus this argument
+becomes ready at $(p-1,q)$. Outside trailing arguments
+are already ready. The bound is per argument.
+
+For the third assertion factor the path as in
+\cref{thm:readnecessary}. Run its head part on $k$
+distinct formal inputs, one per passed operand. The head
+cannot become a variable at any intermediate state, by
+nonresponse. Thus the path has the same primitive steps
+and spine lengths under \emph{every} substitution for
+these inputs. Each of the at most $c$ symbolic arguments
+at the endpoint is itself a possible initial selection.
+It therefore has bound $b$ at level $p$ on these $k$
+input slots. No property of the substituted terms is
+needed for this inference. Take the union of the fixing
+sets for the freely readable slots of these arguments.
+There are at most $cb$ such slots, each costing at most
+$q$. All other fillings retain their separate bounds.
+The second construction rule now applies to each argument,
+and application to the fixed primitive gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:jointneed}]
 Take the branch and shape of \cref{thm:manyinputs}.
 We may use the shapes in its proof, with no change to
 the literal $R$. Assume the conclusion false and use \cref{cor:joint}.
-We show
-that a uniformly bounded number of positions suffices
+We show that a uniformly bounded number of positions suffices
 to preserve the test, contradicting that theorem.
 
 \paragraph{Organizing the tests.}
@@ -5678,122 +5851,75 @@ The grouping preserves success and the prescribed lengths.
 Only finitely many instructions remain, independently of
 $k,m$ and the original word length.
 
-Choose $D$ greater than the number of these exposures,
-including those in all the fixed literal tests. Let $c$
-bound the first split for each branch. At every entry into
-a returning branch, all observations up to $c,D$ have
-at most $b$ readable positions for one common $b\ge1$,
-by the supposition and finiteness. For a nonreturning
-branch, the number of operands at a successful entry is
-bounded. Indeed the remaining test supplies a finite set
-of direct exits by \cref{thm:manyinputs}, so otherwise
-\cref{prop:record-return} gives return. Enlarge $b$ by
-these length bounds. Thus for every entry actually used
-we have the same observation bound on its formal inputs.
+Let $D$ be one plus the total cost of the shape
+from \cref{prop:support}, including every literal test
+and the charge $1+|R|$ at every change. Each group requiring
+an exposure contains a charged split or change. Thus there
+are fewer than $D$ exposures and at most $D$ branch entries,
+counting the initial one. Let $c$ bound the prescribed first
+split at every entry. Our supposition bounds $|V|$ on all
+observations of bounds $c,D$ of all returning branches
+used here. Take their common bound at least one.
 
-\paragraph{Which fillings must be fixed?}
-We count original positions fixed to their actual values.
-A term depending on the other positions will be represented
-by an expression in those inputs, with simultaneous substitution.
-The following finite constructions specify what it means for
-such an expression to be ready at level $p$, with bound $q\ge1$.
-\begin{enumerate}
-\item Fixed atoms are ready and application preserves readiness.
-\item Use a template $T$ of primitives and formal variables.
-Partition its variables into inputs and auxiliary names.
-Auxiliary names always have ready fillings. Require that in $T$ and every term obtainable by the operations
-defining observations \emph{after} the first selection,
-with at most $p$ paid selections, at most $b$ of its input
-variables are freely readable together. Every input variable
-freely readable in $T$ itself must have a ready filling.
-Each other filling need only become ready after fixing
-at most $q$ further positions, independently for each filling. The fixed positions may differ.
-The resulting filled template is ready.
-\end{enumerate}
-These are finite derivations. Each filling used in the second
-clause comes with a smaller derivation, possibly after making
-its indicated fixings. More positions may always be fixed,
-$p$ lowered and $q$ increased, by induction on the derivation.
-Count newly appended variables as auxiliary names.
-Only input variables enter the bound $b$.
+For each nonreturning branch consider only \emph{successful}
+entries and the exact suffix shape following that entry.
+If $B\,u_1\cdots u_k$ passes this suffix, this very term
+has a direct exit in the finite list for the suffix in
+\cref{thm:manyinputs}. This remains true with any reductions
+of the $u_i$ prepended. With $k$ unbounded one exit would
+be reached on words of unbounded lengths, which gives
+return by \cref{prop:record-return}. Hence $k$ is bounded
+over such entries. There are only finitely many suffixes.
+Increase the common bound to $b$ covering these lengths.
+Then the observation hypothesis of \cref{lem:composefill}
+holds at every entry at its original assignment, including
+for each smaller remaining allowance.
 
-At level zero and above every ready expression preserves
-each atom and chain test with no further fixings. Indeed
-in a template of the second kind vary one presently unreadable
-filling at a time, the others fixed to arbitrary terms. The
-free test fails, so \cref{lem:price} at level zero applies,
-also in a surrounding expression as in \cref{prop:support}.
-For the ready fillings use induction, with all their
-occurrences in that surrounding expression. We use this
-argument in the strengthened form allowing an arbitrary
-fixed context at each node. This gives
-the claim in arbitrary contexts, including at applications.
+\paragraph{Counting the original positions.}
+Initially use $(p,q)=(D,1)$. Fixing just one original
+position makes its value a fixed term. Hence part 3 of
+\cref{lem:composefill} makes the first capped endpoint
+ready at cost at most $cbq$. The same split test still
+succeeds there, by prepending the remaining argument
+reductions. Process the test from this point. At each
+bounded exposure use part 2 to make its arguments ready
+together. Continue at level $p-1$ on the required pieces.
+A split's function prefix is an application of the fixed
+head to some of those arguments. Atom and chain tests
+use part 1 without any extra fixings.
 
-\paragraph{Exposing a head.}
-For a ready expression at level $p>0$ a prescribed head
-path at the original assignment can be reproduced to the
-same head and arity under all remaining changes.
-Each resulting argument can be made ready at level $p-1$
-with bound $q$ by fixing at most $bq$ positions
-\emph{per argument}. No simultaneous bound on the cost of
-the whole list is asserted.
+At the displayed change with $k$ passed operands, make
+ready only the arguments in the prefix for $R$ and the
+$l$ trailing siblings. Test those pieces at level $p-1$.
+The intervening $k$ arguments are disjoint from those
+pieces. Part 2 gives each of them a separate bound $bq$.
+Use part 3 on the next branch with parameters
+\[
+                        (p-1,bq).
+\]
+Its cost is at most $cb^2q$ positions, independently
+of $k$. Apply the induction to the remaining shape from
+its now ready endpoint. In particular we never take a
+union over the $k$ separate sets. The prefix, siblings
+and the new branch all work under every change outside
+their own sets, so the union of the sets actually used
+suffices.
 
-To prove this follow the exposure in \cref{lem:expose}.
-At a variable head of a template move into its filling,
-which is ready. Each internal argument moved onto the
-stack is itself ready. A free selection led to it, so all
-input variables freely readable there were already freely
-readable in the parent. At a primitive step supply any
-trailing operands as fresh variables with ready fillings
-and take the step symbolically. This too uses no paid
-selection. The same bounds therefore persist. At a primitive
-stop each internal argument is obtained by one paid selection.
-At most $b$ of its input variables are freely readable.
-Fix the at most $q$ positions for each corresponding filling
-that was not already ready. The argument now qualifies
-at level $p-1$, since every later observation also fits
-the original allowance. Outside the template the trailing
-arguments are already ready. The finite descent between
-contractions is the same as in \cref{lem:expose}.
-
-\paragraph{Entry and induction.}
-Suppose each operand at an entry can be made ready at level
-$p$ with bound $q$ by fixing at most $q$ positions of its
-own. Initially take $p=D,q=1$, since fixing any single
-original position makes its value fixed. Lift the head
-path to the first prescribed split to the formal word,
-as in \cref{thm:readnecessary}. Each of its at most $c$
-arguments is now a template of the second kind, before
-filling. Indeed it is an initial selection, so the observation
-bound applies throughout the remaining allowance. To make
-all those arguments ready fix at most $cbq$ positions,
-using the given operand derivations on the freely readable
-variables. The entire displayed term is then ready. The
-path to it works by substitution. The test still succeeds
-there at the original assignment.
-
-Process a bounded exposure by making all its arguments
-ready together. If its length is at most $a$ this costs
-at most $abq$ positions. Continue on the required pieces
-at level $p-1$. At the displayed change with $k$ passed
-operands, make ready only the arguments inside the fixed
-prefix and the $l$ trailing siblings. Their number is
-bounded independently of $k$. Test the prefix and siblings
-at level $p-1$. Obtaining the literal prefix uses reductions
-inside its own arguments. The passed operands can reduce
-independently for the next test. For the next entry each passed operand
-separately has the required derivation at level $p-1$
-with new bound $bq$. Use the entry argument again, without
-fixing the union over $k$. This is exactly where a prescribed
-short split immediately after a change is used.
-
-Thus the level never runs out. The bound $q$ increases by
-at most a factor $b$ per exposure. There are boundedly many
-pieces with fixed length bounds, so the union of all positions
-actually fixed has bounded size. All tests persist when the
-remaining positions are changed to $R$, as required for the
-contradiction. The switch and hole-count conclusions follow
-as in \cref{thm:readnecessary}.
+For an explicit bound let $a$ bound the number of
+arguments made ready together at an exposure, counting
+only the prefix and siblings at a change. This is fixed
+by the groups. Throughout, $q\le b^D$, since $q$ increases
+by at most a factor $b$ per exposure along any path.
+The at most $D$ exposures and $D$ entries therefore
+fix at most
+\[
+                         D(a+c)b^{D+1}
+\]
+positions in total. The level cannot run out. Replacing
+every other original position by $R$ preserves the shape,
+contradicting \cref{thm:manyinputs}. Applied generation
+implies nullary generation, and \cref{prop:counts}
+gives the repeated-hole statement.
 \end{proof}
 
 \subsection{What the joint condition distinguishes}

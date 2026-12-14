@@ -16,6 +16,8 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 [Corollary 24.5](four/four.pdf#page=54) settles two families of switches at the halting degree. One has [no responding branch](four/four.pdf#page=43). The other [saves a live call and changes its filter at each step](four/four.pdf#page=50), even opposite a fixed `K`, `S` or `I`. In both families this holds for either arity and every positive hole count. The proof for ordinary iteration fixes a single output. A generator must handle all closed outputs.
 
+**Reading stored inputs.** If neither alternative returns an input at the head, generation forces a [finite test on one branch](four/four.pdf#page=69). Arbitrarily many positions must remain accessible after the program reaches a short argument list. The test permits a bounded number of extra inspections. [Why it is insufficient](research/claims/C082.md) · [Finite checks](experiments/records/E082.md)
+
 [Theorem 25.2](four/four.pdf#page=55) limits what input positions and argument counts can encode. For a fixed output shape, finite tests of these data give a regular language. When the program [returns on reset inputs](research/claims/C077.md), [Theorem 26.1](four/four.pdf#page=57) extends this to finite tests of the whole symbolic tree. [Executable inputs](four/four.pdf#page=59) can already recognize any computably enumerable set of lengths on a prescribed sequence of instructions. The generator may choose its own inputs.
 
 **Exact subfamilies.** The [two-path test](four/four.pdf#page=15) lets a variable survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test across the two switches. The new [paper proof](four/four.pdf#page=17) shows necessity when one choice is a fixed letter and the other cannot reach an idle head after one fresh argument. [With that guarantee](four/four.pdf#page=21) the problem has the degree of halting. A [second promise](four/four.pdf#page=25) gives the same degree when one program resets and the other either exposes a variable, goes dark after finitely many inputs, or satisfies a finiteness condition on its prefixes.
@@ -73,6 +75,7 @@ python3 -B experiments/check_live.py
 python3 -B experiments/check_live_clock.py
 python3 -B experiments/check_tree_tests.py
 python3 -B experiments/check_commands.py
+python3 -B experiments/check_readings.py
 papers/build.sh
 ```
 

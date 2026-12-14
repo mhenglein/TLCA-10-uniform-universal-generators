@@ -281,3 +281,15 @@ Clean public clone and fresh extraction of the standalone archive both reproduce
 | [LaTeX](../four/four.tex) | `bba7f175c9da6eeab74cb02ed5fc139a03cdfb58438cc7ff42e7c2e27ff2decf` |
 | [PDF](../four/four.pdf) | `35ef1e9a829617a86dc7674617f6304e45294ce27dccce0be47c8465a81f8f54` |
 | [Source archive](../papers/tlca-10-sources.zip) | `51a8801a487ce6c92d876021283baedb214f0391a49fd632caed69fd5487f14f` |
+
+## Reading a marked input, 14 December 2026
+
+[Issue 82](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/82) adds §29 to [the previous article](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/3355f53fa5447fca7368a386e3c4e76944b3ee4a). The verification section is now §30 on p. 71. Added the formal coverage boundary and the finite control command. A long typewriter path initially overflowed by 102.26 pt. Allowing the path to break and putting the remaining question in its own paragraph removed the warning. [Clean revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/969b0cf6ec44704cd7113455af32655352d3eb04) rebuilt with `papers/build.sh four/four` under Tectonic 0.17.0 in a fresh Git checkout and a fresh extraction of the standalone ZIP. Both copies matched the published tree. Python 3.12.5 regenerated the same archive. Its only changed member was four/four.tex.
+
+Inspected the 73 rendered pages. Pages 1–64 match the previous article pixel for pixel at the comparison scale. The end of §28 still precedes the new section. No earlier theorem or evidence link was removed. All ten PDFs passed the page, reference and attribution checks, with 128 A4 pages, 294 destinations counted per article, 138 pinned files and 131 line bounds. The other nine articles retain their clean builds.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `0d0e083a348ac10104582ae1180d914271489ff80c5f9af169e65316b5ee588e` |
+| [PDF](../four/four.pdf) | `e295632e133dd7cc481ae6a0f74da29d17579620a6f4f474cbb5692c204d7168` |
+| [Source archive](../papers/tlca-10-sources.zip) | `4983aebc541e42035f179b82c9a8af92f4c9a5819f6166f6249c009755140250` |

@@ -3571,6 +3571,76 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A082",
+      "title": "Observe a marked position after the spine becomes short",
+      "status": "completed",
+      "path": "research/approaches/A082.md",
+      "owner": "mhenglein",
+      "next_step": "Test simultaneous readings in one term by counting pairs with the later position fixed.",
+      "depends_on": [
+        "C075",
+        "C077",
+        "C078",
+        "C079",
+        "C080"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "results/readings.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "Regular tests of access and a necessary condition for nonresponding branches",
+      "status": "established",
+      "path": "research/claims/C082.md",
+      "owner": "mhenglein",
+      "next_step": "Test simultaneous readings in one term by counting pairs with the later position fixed.",
+      "depends_on": [
+        "A082",
+        "C061",
+        "C075",
+        "C077",
+        "C078",
+        "C079",
+        "C080"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "results/readings.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "E082",
+      "title": "Read distinct literal payloads with a shared encoding",
+      "status": "completed",
+      "path": "experiments/records/E082.md",
+      "owner": "mhenglein",
+      "next_step": "Replay when the tuple construction or displayed address changes.",
+      "depends_on": [
+        "A082"
+      ],
+      "evidence": [
+        "experiments/check_readings.py",
+        "experiments/check_commands.py",
+        "experiments/check_spines.py",
+        "results/readings.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }
