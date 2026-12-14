@@ -6109,9 +6109,10 @@ $P_F\,y\cdot w$ reaching one of finitely many literal exits,
 the entire applications have a common source budget.
 \end{proposition}
 \begin{proof}
-We first obtain a second finite pool, possibly different
-from the given exits. Each $y\cdot F^n$ reduces to a member
-of this pool. Colour the leaves of $y$ and the parameter
+From the given exits we construct a second finite pool
+by colouring. For each successful $P_F\,y\cdot w$ with
+$n=|w|$, the term $y\cdot F^n$ reduces to a member of this
+pool. Colour the leaves of $y$ and the parameter
 $F$ black, all others white. The path of \cref{eq:bothLists}
 and expansion to the partial head above use only white
 contractions. At this point all $n$ letters have been
@@ -6159,7 +6160,7 @@ $R$ to itself. At $R\cdot u$ all arguments have a common
 source budget by the same estimate, using its exit $R$.
 At the opening, $u$ contains the entire saved list.
 Each application across the frame boundary has appended its
-operand, as in \cref{lem:unbounded}. The remaining test thus
+operand, as in \cref{lem:keep,lem:unbounded}. The remaining test thus
 starts on $P_F\cdot u$ itself. Its first split is a split
 of that whole application. There is no outside continuation
 that can discard it. Before any further change the test has
