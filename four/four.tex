@@ -7854,6 +7854,327 @@ The proof needed designated closed nonresponding components
 of the syntax. It does not supply them for every unreadable
 first input.
 
+\section{Exact projections}\label{sec:projection}
+
+A program that eventually returns a specified input can
+retain earlier data until the last step. For example,
+$S\,K\,x\,y\to K\,y\,(x\,y)\to y$. The first input
+is still visible in the penultimate tree. We can handle
+every implementation of a projection, without marking
+closed subprograms in advance.
+
+\begin{definition}
+A closed ordinary $A$ is a projection at $(q,r)$ if
+$1\le q\le r$ and $A\,x_1\cdots x_r\steps x_q$ on
+distinct fresh variables. The result is the bare variable.
+A maximal call in a symbolic reduct is an occurrence of
+$x_i\,u_1\cdots u_l$, $l\ge0$, outside every larger
+variable-headed subtree. It is a singleton if $l=0$.
+\end{definition}
+
+\begin{theorem}\label{thm:projection}
+Take a finite list of closed ordinary alternatives containing
+a projection at $(q,r)$. Suppose each alternative on the same
+$r$ inputs has a variable response or is dark.
+Generation holds if and only if at least one of these tests succeeds.
+\begin{enumerate}
+\item A response on that list has a different head from $x_q$
+or has at least one operand.
+\item Some ordinary reduct of an alternative on that list has
+no maximal singleton $x_q$.
+\end{enumerate}
+This holds for either arity of choice, every positive hole
+count and, for a pair $A,B$, both switches at $M=E\,(E\,I\,A)\,B$.
+A positive answer has closed witnesses. The negative result
+allows open sources and fixed siblings.
+\end{theorem}
+
+For a competitor dark on the list, only the second test matters.
+If the competitor is dark before receiving input $q$, all
+later inputs stay untouched. In particular $S\,K$ opposite
+$K\,\Omega$ fails. Against $K^2\Omega$ it succeeds, since
+now both inputs can be erased.
+
+\begin{proof}[Positive direction]
+Different responses give direct generation by
+\cref{thm:tests}. Otherwise, in the second test take a fresh
+$v$ as input $q$ and $K^h I$ at all other positions, with
+$h$ larger than the longest maximal call in the witness.
+The projection gives $v$. Follow the other path and reduce
+in the disjoint maximal calls. A call headed by another
+variable can erase all its operands. A call headed by $v$
+already has an operand. Thus the result is covered as in
+\cref{thm:applied}. This includes the possibility that
+$v$ disappears entirely. Both constructions apply the
+switch to an input and permit the selector steps first.
+\end{proof}
+
+\subsection{Keeping a projection until it answers}
+
+Assume neither test succeeds. Each alternative is now a
+projection at $(q,r)$ or is dark on the list of length $r$.
+We call the latter a dark alternative here, even when it
+is idle on fewer arguments.
+
+\begin{lemma}\label{lem:singleproj}
+For every alternative $D$, every $q\le k\le r$ and every
+$D\,x_1\cdots x_k\steps Q$, there is a maximal singleton
+$x_q$ in $Q$.
+\end{lemma}
+\begin{proof}
+Otherwise append the remaining variables without contracting
+anything. No new occurrence of $x_q$ is supplied, and an old
+occurrence inside an applied variable call stays inside one.
+This gives the second test. For a projection the conclusion
+also follows directly from confluence. The extended reduct
+must reach $x_q$. A variable call with an operand may be
+copied, erased, extended or changed in its arguments. Neither
+its bare head nor any part of its arguments can escape.
+\end{proof}
+
+Write $K^a t$ for a tower around $t$, in particular $K^0t=t$.
+Use the ordinary image
+\[
+ P=K^{q-1}J,\qquad
+ J=\begin{cases}
+        K & r-q=1,\\
+        [z]\,K^{r-q}z & \text{otherwise}.
+    \end{cases}
+\]
+The special choice $J=K$ will preserve a literal $K$.
+Direct reduction gives
+\begin{equation}\label{eq:selectprefix}
+ P\,V_1\cdots V_k\steps
+  \begin{cases}
+    K^{q-1-k}J & k<q,\\
+    K^{r-k}V_q & q\le k\le r.
+  \end{cases}
+\end{equation}
+
+Use \cref{def:frame} with $W=P$, all alternatives designated
+and all thresholds $r$. Require the head of the symbolic $Q$
+to be a primitive. This last restriction is automatic for
+a dark alternative. For a projection, confluence gives
+\begin{equation}\label{eq:projanswer}
+                  Q\,x_{k+1}\cdots x_r\steps x_q .
+\end{equation}
+Hence a variable head is possible only for $k=r$ and
+$Q=x_q$. In that case the whole occurrence is a single
+mark with a derivation from $V_q$. Remove the frame and
+prepend the left path through \cref{eq:selectprefix} to
+$V_q$. Use this removal whenever a symbolic update would
+produce a variable head. This is a prescription for building
+a derivation, not a rule of the relation. Every actual frame
+node in a derivation has primitive symbolic head. In the
+exceptional construction we return the already constructed
+mark derivation with a longer left path. There is no call
+to stability on that result, even when its root is another
+frame.
+
+\begin{lemma}\label{lem:selstable}
+The resulting relation is stable under concrete reduction.
+A frame can be opened to a structural derivation on the same
+tree from $D\,V_1\cdots V_k$. A frame for a dark alternative
+can always be retained and does not respond.
+\end{lemma}
+\begin{proof}
+Induct on frame height and derivation size as in
+\cref{lem:keep}. A choice starts a frame of length zero.
+Structural steps descend to a child or copy, carry or discard
+whole derivations at a primitive. At an external crossing
+of a frame, an idle primitive needs at most $r-k$ new
+operands. Otherwise extending to length $r$ would leave
+an idle primitive there, impossible by darkness or
+\cref{eq:projanswer}. Append the new variables with singleton
+marks, contract symbolically and remove the frame if it
+answers. Within a frame, use induction inside a mark. At
+a symbolic step transport the marks, again using removal
+if needed. At a marked function prefix enlarge the mark to
+cover the redex and apply induction to its derivation of
+strictly lower frame height. Removal needs no induction call.
+Marks still lie inside arguments of every retained frame.
+Substitution in the symbolic path therefore opens it. This
+can now give a structural leaf as well as an application.
+For a dark alternative no removal is possible and the
+threshold argument after \cref{lem:keep} excludes response.
+\end{proof}
+
+\begin{lemma}\label{lem:selexit}
+For fixed $t$ the ordinary left sides of all derivations for
+$t$ reach members of a fixed finite set.
+\end{lemma}
+\begin{proof}
+Induct on the size of the concrete tree $t$, for all
+derivations ending there. No removal is performed in this
+induction. Structural leaves have fixed images,
+and a structural application combines two finite sets.
+At a frame use \cref{eq:selectprefix}. For $k<q$ the result
+is fixed by $k$. Otherwise a maximal singleton $x_q$ exists
+by \cref{lem:singleproj}. It is itself a mark. At a variable leaf
+the only possible covering mark is that leaf or a larger
+call, and maximality excludes the latter. Its filling is a proper subtree
+of $t$, as the whole frame has primitive head. Thus $V_q$
+reaches a member of the finite set for that subtree. Put
+$r-k$ copies of $K$ around this result. There are only
+finitely many lengths and subtrees.
+\end{proof}
+
+\subsection{Recovering a chain without charging its length}
+
+\begin{lemma}\label{lem:selchain}
+For $t=K$ or $t=K^n S$ every ordinary left side for $t$
+reaches $t$ literally.
+\end{lemma}
+\begin{proof}
+Induct on the size of $t$. Structural cases follow directly.
+All these terms respond, so no dark frame fits. A projection
+frame for the bare $K$ has $Q=K$. To return a bare variable
+it requires exactly two remaining inputs and selects the
+first. Thus $q=k+1$, $r=k+2$, and the first line of
+\cref{eq:selectprefix} gives $K$. The bare $S$ cannot
+return a bare variable on any list of variables. It either
+remains partial or puts at least two arguments on the first
+variable.
+
+For $K^n S$ follow the successive right children in $Q$
+up to the first mark. At an unmarked link the left child
+is the literal $K$ unless that child itself is a mark.
+Such a mark would put a variable call in function position
+with at least one operand, preventing \cref{eq:projanswer}.
+Each literal $K$ must have one remaining input to discard.
+It takes us to the next link. These head contractions may
+be performed first by confluence with the bare variable.
+The chain cannot end without a mark since $S$ cannot give
+the required answer. A mark may have an applied symbolic
+head even when its filling is a single primitive. In that
+case it still cannot return a bare variable on any remaining
+list. We are using the symbolic computation in
+\cref{eq:projanswer}, before any fillings are substituted. At the first mark reached the variable
+call must be exactly $x_q$ and no supplied operands may
+remain. Hence
+\[
+        Q=K^{r-k}x_q,\qquad
+        0<r-k\le n,\qquad
+        \text{filling at }x_q=K^{n-(r-k)}S .
+\]
+In particular $q\le k$. Apply induction to the strictly
+shorter filling, whose left side is $V_q$.
+The second line of \cref{eq:selectprefix} reconstructs
+every missing link.
+\end{proof}
+
+\begin{proof}[Negative direction of \cref{thm:projection}]
+Work with immediate choice and use \cref{prop:counts} to
+keep one hole. Ask for
+$N_n=K\,S\,(K^n S)$ there. By stability the fixed ordinary
+image of the source is related to every $C[N_n]$. For each
+subcontext $C'$ on the path, all left sides for $C'[N_n]$
+have a common finite set of exits. Indeed $N_n\to S$,
+so stability and \cref{lem:selexit} at $C'[S]$ suffice.
+This separate calculation does not require retention of
+a projection frame.
+
+Use the budgets of \cref{def:compare} at level zero. From
+the fixed initial source keep a uniform source bound down
+the hole path. At a frame the exposed application of $P$
+has a source by reduction and a finite exit by the preceding
+argument, since that application itself serves as a left
+side. Indeed retain the symbolic path, all marks and their
+derivations and use the reflexive left path instead of the
+path to the exposed application. This is a derivation for
+the same concrete tree. By \cref{lem:budgetcompare} all its operands have
+bounded sources. Applying the actual $D$ to at most $r$
+of them gives a bounded source for the opened derivation.
+At a structural application above the marker the application
+of the two left children likewise has a source and an exit.
+Use the reflexive left path in the structural rule and the
+same child derivations. Equivalently combine the exit for
+the child on the path with that for its fixed sibling.
+In both cases \cref{lem:budgetcompare} is applied at the
+root of the exposed application, not under any ambient
+context. The function prefix and the last argument give
+both child bounds. One opening followed
+by one structural descent suffices per edge, so only the
+fixed context depth affects the number of bounds.
+
+At $N_n$ itself open once more if necessary. Its two
+structural children reach $K\,S$ and $K^n S$ literally
+by \cref{lem:selchain}. Thus $N_n$ has a uniform source
+bound and the fixed exit $S$. A final application of
+\cref{lem:budgetcompare} bounds the sources of the distinct
+normal forms $K^n S$, impossible by finiteness of the pool
+and reflection of ordinary conversion. Applied choice is
+included in immediate choice. For the encodings apply
+\cref{lem:replace} to both selectors as in \cref{sec:letters},
+then use unary inclusion.
+\end{proof}
+
+\subsection{Degrees on the promised classes}
+
+\begin{corollary}\label{cor:projdegree}
+For each fixed projection $A$ at $(q,r)$, generation against
+$B$ has the halting degree under the promise that $B$ responds
+or is dark on $r$ fresh inputs. If both respond on that list,
+the answer is decidable under the promise. For two projections
+of arbitrary arities, generation holds exactly when their
+pairs of indices differ.
+\end{corollary}
+\begin{proof}
+Enumerate the two finite tests. No test of darkness is needed.
+For hardness take
+\[
+          B=T_e\,([x_1,\ldots,x_r]\,x_q\,I)
+\]
+with the machine program $T_e$ of \cref{lem:machine}.
+A halt gives a response on $x_q$ with one operand.
+On divergence $B$ is dark before receiving any input,
+so the singleton $x_q$ persists. This gives a family on
+machine descriptions of exactly the halting degree.
+
+If both respond, find both answers by search. A different
+head or count suffices, and if both give the bare $x_q$
+there can be no loss of its singleton by confluence.
+For two projections find their witnessing lists by search.
+On the longer list of length $l$, a projection at $(q,r)$
+gives head $x_q$ with $l-r$ arguments. Thus different pairs
+give different responses, also proving uniqueness of the
+indices for any one projection. Equal pairs give the
+negative case just proved.
+\end{proof}
+
+\begin{corollary}\label{cor:fixedkiller}
+Fix $m\ge1$ and $B=K^m\Omega$. For an arbitrary projection
+$A$ at $(q,r)$, generation holds exactly when $q\le m$.
+This is decidable under the projection promise.
+If the promise also permits any nonresponding $A$, the
+problem has the halting degree.
+\end{corollary}
+\begin{proof}
+When $q>m$, $B$ goes dark before the selected input, and
+\cref{thm:projection} applies. For $q\le m$ we need no darkness hypothesis at $r$. Supply $v$
+at position $q$ and $I$ at the other positions through $r$.
+The projection returns $v$. The competitor erases it even
+when $r<m$. Use \cref{thm:applied}. A nonresponding $A$
+cannot generate with $B$ by \cref{thm:tworeturn}. Indeed
+$B$ cannot return. On a list longer than $m$ it cannot
+consume any operand beyond position $m$. Before the
+initial $K$ contractions finish, these operands remain
+on the spine. Afterwards $\Omega$ is dark. Thus its
+output size on reset lists grows without bound.
+
+Enumerating projections selecting a position at most $m$
+gives a computably enumerable extension. Take $A=T_e\,I$.
+On a halt it projects at $(1,1)$, and on divergence it
+is dark. This gives the lower bound and again an exact
+degree on machine descriptions.
+\end{proof}
+
+The hypothesis of \cref{thm:projection} excludes a competitor
+that on $r$ fresh inputs can reach a partial primitive
+but cannot yet expose a variable. It may take more inputs
+later. In particular, the existence of a bare response in
+one alternative need not impose a bound on calls to the other.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -8204,6 +8525,32 @@ The term languages, the proof of the local estimate, the
 finite prefix classes at a stop and the switch obstruction
 in \cref{thm:tworeturn} are on paper. The mixed frame proof
 and the delayed responses of \cref{sec:later} are also paper results.
+
+\paragraph{Exact projections.}
+For \cref{lem:singleproj} the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/72c953919c5f23a961cf00ce08f642470feea1fb/weak/SelectorSingle.lean\#L25-L72}{singleton proof}
+uses maximal calls. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/72c953919c5f23a961cf00ce08f642470feea1fb/weak/SelectorRestore.lean\#L9-L31}{response lemmas}
+allow reduction of a prefix before supplying the remaining
+variables and identify the exceptional bare $K$. In
+\cref{lem:selchain} the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/72c953919c5f23a961cf00ce08f642470feea1fb/weak/SelectorChain.lean\#L12-L19}{mark relation}
+allows arbitrary fillings for variable calls. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/72c953919c5f23a961cf00ce08f642470feea1fb/weak/SelectorChain.lean\#L82-L102}{inverse theorem}
+recovers the exact missing length, the symbolic prefix
+and its marked suffix. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/72c953919c5f23a961cf00ce08f642470feea1fb/weak/SelectorRestore.lean\#L33-L60}{restoration}
+uses literal recovery on strictly shorter suffixes and the
+projected path to the missing tower. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/72c953919c5f23a961cf00ce08f642470feea1fb/weak/SelectorChecks.lean\#L7-L53}{controls}
+include arbitrary lengths and a failure with terminal $K$.
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/72c953919c5f23a961cf00ce08f642470feea1fb/weak/FourAudit.lean\#L553-L575}{23 new roots}
+bring the total to 768. Both kernels checked
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/02df248ac025f25e2642cc1c25d6e91b9827ec69/results/selector.log}{6,165 declarations}
+with the same three axioms. The complete frame simulation,
+uniform bound for switch endpoints and degree claims in
+\cref{sec:projection} are on paper.
 
 The counterexample
 to necessity of \cref{eq:applied} rules out
