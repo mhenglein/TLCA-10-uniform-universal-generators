@@ -712,7 +712,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Study responses with one operand where a singleton can be delayed.
 
-- [C094: Generation fails if the last fresh input receives only nonresponding arguments against a shorter dark rival](../research/claims/C094.md) (supported)
+- [C094: Generation fails if the last fresh input receives only nonresponding arguments against a shorter dark rival](../research/claims/C094.md) (established)
   - Owner: mhenglein
   - Next: Allow the returned operands to respond at a greater length, as in C096.
 
@@ -720,11 +720,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Verify the construction of a new label when a mark is extended.
 
-- [C096: Finite response trees exclude generation against short dark competitors and give a halting-degree promise](../research/claims/C096.md) (supported)
+- [C096: Finite response trees exclude generation against short dark competitors and give a halting-degree promise](../research/claims/C096.md) (established)
   - Owner: mhenglein
   - Next: Treat a caller that immediately invokes the same variable again.
 
-- [C097: Finite response trees allowing immediate reuse classify generation against a short eraser under promise](../research/claims/C097.md) (supported)
+- [C097: Finite response trees allowing immediate reuse classify generation against a short eraser under promise](../research/claims/C097.md) (established)
   - Owner: mhenglein
   - Next: Allow a response that reuses an earlier caller after a new variable has arrived.
 

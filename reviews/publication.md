@@ -437,3 +437,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `c4a7637a5afbbe482717d8ec3b65a5d5f6a12bbb27234430701c7660a811a8be` |
 | [PDF](../four/four.pdf) | `7f0920fe08a66e62406a531e2b06a1e3bdbe2c624b3de24414e6725e5130ef78` |
 | [Archive](../papers/tlca-10-sources.zip) | `f1a41a0be2c088f851a01d8df2f03bf657db3e4f25bdb0a3fbbe6b4143185d37` |
+
+## Review of the response tree arguments, 14 December 2026
+
+[Issue 97](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/97) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/7a6037744417f1778d59391fcfd9032609d3ab14). The revised proof distinguishes strict and immediate trees, a fixed exit from literal recovery, and an existing full frame from the first introduction of a singleton. Render comparison for pages 1–104 matched the preceding proof draft. Pages 105–118 were read in that revision. In the final edit pages 1–110 matched it pixel for pixel, and pages 111–119 were rendered and inspected again. Across ten papers the checks found 174 A4 pages, 347 link destinations, 179 pinned paths and 176 line references. These hashes replace the two drafts above.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `984128b528876624aebc0e36e441b69b7d8f5b9dfc672fcc7e29ee92b8bef45c` |
+| [PDF](../four/four.pdf) | `f4f2f9b64276af33d5f810c3b61e113b45f9ce7e20a66941c1e79eaf88036b8c` |
+| [Archive](../papers/tlca-10-sources.zip) | `962018d2a1bf5daf68b96382cff871345424fd43ea0e1ef5dc9b8c2ab4d68e72` |

@@ -4242,7 +4242,7 @@
     {
       "id": "C094",
       "title": "Generation fails if the last fresh input receives only nonresponding arguments against a shorter dark rival",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C094.md",
       "owner": "mhenglein",
       "next_step": "Allow the returned operands to respond at a greater length, as in C096.",
@@ -4334,7 +4334,7 @@
     {
       "id": "C096",
       "title": "Finite response trees exclude generation against short dark competitors and give a halting-degree promise",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C096.md",
       "owner": "mhenglein",
       "next_step": "Treat a caller that immediately invokes the same variable again.",
@@ -4380,7 +4380,7 @@
     {
       "id": "C097",
       "title": "Finite response trees allowing immediate reuse classify generation against a short eraser under promise",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C097.md",
       "owner": "mhenglein",
       "next_step": "Allow a response that reuses an earlier caller after a new variable has arrived.",
