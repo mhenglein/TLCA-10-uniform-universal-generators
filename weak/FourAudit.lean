@@ -17,6 +17,7 @@ import ListChecks
 import MaskChecks
 import DirectedChecks
 import DirectedTable
+import SelectorChecks
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -549,3 +550,26 @@ import DirectedTable
 #print axioms Directed.Algebra.prefixes
 #print axioms Directed.Controls.allLengths
 #print axioms Directed.Controls.commonBudget
+#print axioms Selector.pullStep
+#print axioms Selector.pull
+#print axioms Selector.ofAnswer
+#print axioms Selector.beforeSupply
+#print axioms Selector.singleton
+#print axioms Selector.supplyRed
+#print axioms Selector.answerRed
+#print axioms Selector.called
+#print axioms Selector.noS
+#print axioms Selector.recover
+#print axioms Selector.survives
+#print axioms Selector.bareK
+#print axioms Selector.lower
+#print axioms Selector.underTower
+#print axioms Selector.combine
+#print axioms Selector.restore
+#print axioms Selector.Controls.peeled
+#print axioms Selector.Controls.colored
+#print axioms Selector.Controls.rebuild
+#print axioms Selector.Controls.badHead
+#print axioms Selector.Controls.wrongEnd
+#print axioms Selector.Controls.singletonPresent
+#print axioms Selector.Controls.singletonHidden
