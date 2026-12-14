@@ -4426,8 +4426,11 @@ If $P$ returns, $L$ is regular. The conjunction of return and
 infinitude of $L$ is $\Sigma^0_1$-complete. Infinitude has
 the same degree on the promise of return, even with a
 certificate supplied. Without that promise infinitude is
-$\Pi^0_2$-complete. All three degree statements still hold
-if a regular word constraint is part of the input.
+$\Pi^0_2$-complete. Here a return certificate supplies a
+one-tag record $v_0$ and symbolic paths giving that record
+at more than $B(v_0)$ distinct lengths. All three degree
+statements still hold with a regular word constraint as
+part of the input.
 \end{theorem}
 
 \subsection{A state for a call of arbitrary size}
@@ -4437,12 +4440,17 @@ the roots of its reducts. Compare $X$ to $Y$ when
 \[
                E(C[X])\subseteq E(C[Y])
 \]
-for every one-hole context over our alphabet with $S,K,I$.
-This is a compatible preorder and a reduct compares to its
-source. The discharge argument of \cref{lem:discharge} applies
-with $E(X)\subseteq E(Y)$ in place of the subterm condition.
-Indeed, carry the pending copies along the chosen path exactly
-as there. At the end reduce each replacement independently to
+for every one-hole context over $S,K,I$ and the inert input
+letters. Write $X\preceq Y$ for this compatible preorder.
+A reduct compares to its source. In this notation the
+discharge argument of \cref{lem:discharge} gives
+\[
+ X\to_h^* H,\quad H\preceq Y,\quad E(X)\subseteq E(Y)
+                  \quad\Longrightarrow\quad X\preceq Y .
+\]
+Indeed, use $H\preceq Y$ when removing a completed mark
+along the chosen head path, exactly as there. At the end
+reduce each replacement independently to
 a tree attaining the state of the corresponding marked copy.
 The bottom-up calculation yields the same state at the root.
 
@@ -4450,8 +4458,8 @@ The bottom-up calculation yields the same state at the root.
 Replace every maximal call in a reduct of $X$ by a blank to
 give a tree $u$. Among all such $X$ for one fixed $u$, there
 are at most $2^{q\,\ell(u)}$ behaviours up to mutual comparison,
-where $q$ is the number of states and each blank counts as
-one leaf.
+where $q$ is the number of states and $\ell(u)$ counts
+primitive and blank leaves with multiplicity.
 \end{lemma}
 \begin{proof}
 For a single blank, $X$ reaches a variable-headed tree.
@@ -4469,9 +4477,14 @@ Otherwise $u=a\,u_1\cdots u_k$ with $a$ a primitive. Factor
 the chosen path into a head path to $a\,X_1\cdots X_k$ and
 reductions of its arguments to the given realizations of
 $u_i$. Record $E(X)$ at $a$ and recurse on the $X_i$.
-As in \cref{lem:profiles}, equal records compare the head
-endpoint of one term to the other term. Discharge and reverse
-the roles. There is one subset of the $q$ states per leaf.
+If $Y$ has the same record with head endpoint
+$a\,Y_1\cdots Y_k$, then by induction
+\[
+ a\,X_1\cdots X_k\preceq a\,Y_1\cdots Y_k\preceq Y .
+\]
+Together with $E(X)=E(Y)$ this gives $X\preceq Y$ by
+discharge. Reverse the roles. There is one subset of the
+$q$ states per leaf.
 \end{proof}
 
 \begin{proof}[Proof of the upper bounds in \cref{thm:treetests}]
@@ -4510,8 +4523,9 @@ a fixed halting probe $T$ from \cref{lem:machine} and put
 \[
             d'=[r,p,x]\,K\,(r\,r\,p)\,p,\qquad P'=d'\,d'\,T.
 \]
-Then $P'\,x\steps P'$. This supplies a return independently
-of the outcome. At every length $P'$ applied to the inputs
+Then $P'\,x\steps P'$. Repeat this calculation at each length
+from zero to $B(P')$ to supply the full certificate with no
+test of $T$. At every length $P'$ applied to the inputs
 reaches a partial $S$ with last argument $K\,T$, by taking
 the first two brackets of $d'$ after consuming all inputs.
 Joining with any successful result forces $T\steps I$ since
@@ -4520,15 +4534,30 @@ $T\steps I$ suffices. Thus every length succeeds or none does.
 
 For the unrestricted case let $W$ be any computably enumerable
 set of natural numbers. Use the empty stack $N_0$, unary push
-$U$ and $N_{n+1}=U\,N_n$. By \cref{lem:machine} take a
-closed $H$ such that $H\,N_n$ reaches $I$ for $n\in W$ and
-is dark otherwise. For uniformity, abstract the input stack
-from the initial configuration of the
+$U$ and $N_{n+1}=U\,N_n$. Repeated pops distinguish two
+different lengths by distinct normal forms. Thus the stacks
+are pairwise inconvertible.
+
+For clarity, one probe works at all lengths. Choose a machine
+halting on the unary inputs in $W$ and only on those.
+In the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/choice/choice.pdf\#page=4}{two-stack simulation}~\cite{project}
-with both terminal selectors applied to $I$. A dark reduct
-excludes any idle reduct by confluence. The stacks are pairwise
-inconvertible since repeated pops distinguish their lengths
-by two different normal forms. Put
+let $J$ be its dispatcher and $j$ its initial state. Put
+\[
+ T(s)=J\,J\,j\,N_0\,s\,I\,I,\qquad H=[s]\,T(s).
+\]
+Take $U$ to be the stack constructor applied to the fixed
+input letter. Thus for every $n$, $T(N_n)$ is literally
+the closed initial term of \cref{lem:machine} on that input,
+with the two possible halting bits both selecting $I$.
+The transition argument there gives a path to $I$ for
+$n\in W$ and darkness otherwise. By the bracket identity
+$H\,N_n\steps T(N_n)$. On divergence an idle reduct of
+$H\,N_n$ would join $T(N_n)$ at a further idle reduct,
+contradicting darkness. The bracket calculation itself
+requires no assumption on the machine.
+
+Now put
 \[
 \begin{aligned}
  d&=[r,s,p,x]\,K\,\bigl(r\,r\,(U\,s)\,(H\,(U\,s))\bigr)\,p,\\
@@ -4757,7 +4786,12 @@ iterated context are on paper. The extension by unary tag
 rules and all results of \cref{sec:tags,sec:treetests} are
 also paper proofs. Run \texttt{python3 experiments/check\_tree\_tests.py}
 for finite replays of the two protected addresses, the reset
-and \cref{ex:activeletters} on an alternating example.
+and \cref{ex:activeletters} on an alternating example. The
+first counter is $K$, so the guard $K\,K$ has the same
+shape as a protected counter. The replay follows the two
+specific addresses in $l_n$. Counting equal subtrees would
+include the guard. The proof for arbitrary machines uses
+confluence and the stack simulation above.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
