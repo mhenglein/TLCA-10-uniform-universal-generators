@@ -15,10 +15,10 @@
 \maketitle
 
 \begin{abstract}
-We add one switch to weak SKI, choosing before or after
-it receives an argument. For each convention all positive
-hole counts agree.
-Both problems are $\Sigma^0_1$-hard and in $\Sigma^0_3$.
+We add a switch to weak SKI, choosing before or after a first
+argument. For either arity and every positive hole count, existence
+is $\Sigma^0_3$-complete and testing a pair is $\Pi^0_2$-complete
+(\cref{sec:terminal}).
 Direct generation and a weaker erasure test are
 $\Sigma^0_1$-complete. Generation is still halting-hard when
 both tests fail. One closed source works in both conventions
@@ -7848,11 +7848,10 @@ On divergence $F$ is dark and hence never responds. This
 gives both degree assertions.
 \end{proof}
 
-Even with $m=1$ the test leaves open the case where $F$
-can respond through a later argument but $F\,v$ is unreadable.
-The proof needed designated closed nonresponding components
-of the syntax. It does not supply them for every unreadable
-first input.
+For $m=1$ this test alone misses the case where $F$ responds
+through a later argument but $F\,v$ is unreadable. The proof
+needed designated closed nonresponding components. A
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C107.md}{later private-head test} handles arbitrary $A$ opposite $K^m\Omega$.
 
 \section{Exact projections}\label{sec:projection}
 
@@ -10096,7 +10095,7 @@ on halting. This also gives an ordinary many-one completeness
 result for the set of successful machine descriptions.
 \end{proof}
 
-\section{Verification and the remaining degree question}
+\section{Verification of the preceding results}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
 Lean 4.36.0. It fetches Peng's library~\cite{upstream}, audits dependencies
@@ -10532,11 +10531,94 @@ The argument of \cref{sec:indexvisits}, including the
 stack computation and the finiteness tests, is also an
 ordinary proof.
 
-The counterexample
-to necessity of \cref{eq:applied} rules out
-one route to an enumeration. Other finite tests may still exist.
-The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
-$\Sigma^0_3$ remains open for each switch.
+\section{Exact degrees of the two switches}\label{sec:terminal}
+
+\begin{theorem}\label{thm:terminal}
+For either switch and each prescribed positive hole count,
+existence of a uniform generator in context is $\Sigma^0_3$-complete
+under computable many-one reductions. The same holds if the
+pattern chooses the count, or if we fix one particular closed
+source and search only for a pattern. Testing a supplied source
+and pattern is $\Pi^0_2$-complete, even for a particular fixed
+closed source and a fixed proper pattern with closed fixed parts.
+In each case the closed ordinary input $M$ varies.
+\end{theorem}
+
+For existence the order of choices is
+\[
+  \exists X,C\quad \forall\text{ closed }t\quad
+  \exists\text{ a finite path }X\steps C[t].
+\]
+Checking a path to the literal tree is decidable. Testing a given
+pair drops the first quantifier. This proves both upper bounds.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/notes/2026-12-14-gates-terminal.md}{full lower-bound proof}
+controls unfinished calls as well as successful ones. We outline
+the reduction here.
+
+\paragraph{One row determines the pattern.}
+Start with $\exists j\,\forall k\,\exists s\,R(e,j,k,s)$ for decidable $R$.
+Code $(j,k,a)$ by $n$. Put $g_e(n)=j$ if $a$ is the least bound
+with $\forall i\le k\,\exists s\le a\,R(e,j,i,s)$, and put $g_e(n)=n$
+otherwise. Each successful row $j$ gives one valid code per column
+$k$. A failed row gives finitely many, and the fallback adds at
+most one preimage per value.
+
+Choose $M=E\,(E\,I\,A)\,B$ so that the selectors reach $A$ and $B$.
+Both branches answer two inputs $x,c$ by applying $c$ to two children.
+The reset $B$ offers $B$ twice. The other branch stores $x$ applied
+to its previous data and appends a binary command to a separate
+calculation. Command zero counts and the first one evaluates $g_e$
+at the count. For the word $0^n1$ the calculation reaches
+$\Omega\,(K^{g_e(n)} S)$. On a successful row this is independent
+of $k$. A fixed reader recovers target number $k$ from the other
+slot. One closed source can continue for $n$ rounds and then choose
+the reset and the calculation independently in two copies. Both
+choices have operands, so either arity works. The row fixes the
+pattern before the target is known. Use \cref{prop:counts} for copies.
+
+\paragraph{Why no other source succeeds.}
+If all fibres are finite, the ordinary calculations in any one
+conversion class have bounded word lengths. This requires checking
+every suffix after the first one, since it can remain unevaluated.
+Project completed calls to the reset. For an interrupted call a
+protected calculation bounds the command length at a fixed exit.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C067.md}{simultaneous source bound}
+then controls the saved arguments independently of the number of
+completed calls. Expanding an interrupted call leaves finitely many
+templates. Applying the bound again controls both children.
+Descending one fixed pattern to its marker would give a bounded
+source for infinitely many distinct normal forms $K^n S$.
+This contradiction covers even open sources and fixed parts.
+
+For testing, take decidable $Q$ and let $R(e,j,k,s)$ hold iff
+$j=0$ and $Q(e,k,s)$.
+Only row zero can succeed, so its pattern is fixed independently
+of $e$. This reduces $\forall k\,\exists s\,Q(e,k,s)$ with only
+$M$ varying. A \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C104.md}{separate argument}
+fixes $M$ and the pattern and varies the source alone.
+
+\paragraph{Proof boundary.}
+Lean takes two finite machine output specifications as hypotheses.
+It checks
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalResult.lean\#L83}{both equivalences},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalResult.lean\#L94}{each positive count},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalCandidate.lean\#L49}{the fixed source} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalCandidate.lean\#L61}{testing}.
+From the repository root run \texttt{./weak/verify-terminal.sh}
+for the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{separate replay} in Lean and Nanoda.
+The effective choice of machines and the hierarchy arguments are
+ordinary mathematics. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/experiments/records/E109.md}{finite examples} illustrate
+literal paths.
+
+By strictness of the hierarchy, no computably enumerable test
+can characterize existence for all $M$.
+A separate \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C108.md}{obstruction} rules out
+both arities if the two branches have $\beta\eta$-convertible lambda
+interpretations. Every unary success is a nullary success. Equality
+of degrees leaves one question open. Is there an $M$ with $N(M)$
+but not $U(M)$?
 
 Codex assisted with research, writing and review.
 

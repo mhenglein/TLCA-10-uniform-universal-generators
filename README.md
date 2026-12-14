@@ -14,7 +14,7 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 The new proof uses two commands. One counts. The other checks the count. A successful row of the arithmetic problem supplies one fixed pattern. If every row fails, a bound on unfinished calls rules out every source and pattern.
 
-[Proof](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean) · [Review](reviews/gates109.md) · [Kernel replay](results/terminal.log). Lean takes two finite machine specifications as inputs. The computability and hierarchy arguments are on paper. The working paper predates this result.
+[Proof](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean) · [Review](reviews/gates109.md) · [Kernel replay](results/terminal.log). Lean takes two finite machine specifications as inputs. The computability and hierarchy arguments are on paper. See [the theorem and reduction outline](four/four.pdf#page=132).
 
 [Varying the source alone](research/claims/C104.md) also gives Π⁰₂-completeness at one fixed M and one fixed proper pattern for each count. [Lean checks the ordinary reduction bound](weak/RightSlot.lean).
 
@@ -47,7 +47,7 @@ With **one rule per symbol**, a nonempty finite system works exactly when its ru
 | Degree of uniform generation | [LaTeX](degree/degree.tex) | [PDF](degree/degree.pdf) |
 | Full degree proof and compiler | [LaTeX](degree/details.tex) | [PDF](degree/details.pdf) |
 | Four symbols suffice for the third jump | [LaTeX](packing/packing.tex) | [PDF](packing/packing.pdf) |
-| SKI with a choice, working paper | [LaTeX](four/four.tex) | [PDF](four/four.pdf) |
+| SKI with a choice, including the exact degrees | [LaTeX](four/four.tex) | [PDF](four/four.pdf) |
 
 ## Reproduce
 
