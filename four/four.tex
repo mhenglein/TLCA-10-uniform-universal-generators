@@ -8740,10 +8740,16 @@ of its $a$ from
 \end{equation}
 Keep all the ordinary mark witnesses too. One mark can need
 several different additional derivations, one per visit. At
-$h=0$ use the ordinary witness. At the first extension to
-length $t$, before the crossing contraction, all visits
-select the only occurrence of $x_t$, a new singleton.
-Thus all these witnesses are available.
+$h=0$ use the ordinary witness. These are premises of the
+full frame rule. For a given frame with applied marks we
+use the supplied witnesses and never split those marks.
+The initial relation on the source is entirely structural.
+A choice starts at length zero. When an external crossing
+first extends the list to $t$, we append singleton marks,
+as in \cref{lem:keep}. Before the contraction every visit
+selects the unique new $x_t$, so its ordinary witness
+suffices. Frames built at descendants instead inherit all
+required witnesses from the visits, as shown below.
 
 \begin{example}\label{ex:visits}
 Consider the abbreviated expression
@@ -8861,8 +8867,8 @@ particular a child with $i\le h$, even an immediate one,
 is already accounted for in the derivation for the
 \emph{whole} prefix. We never try to recover a derivation
 for that child separately after its operand has been
-consumed. At initialization no such child is present.
-An operand first enters a prefix at enlargement, when
+consumed. At a singleton introduction $h=0$. An operand
+can enter an existing prefix at enlargement, when
 its visit witnesses are still available to
 \cref{lem:visitsbuild}. Copying carries the entire prefix
 witness. Within a mark apply induction for the same
@@ -8876,7 +8882,7 @@ induction applies to the contraction. At a symbolic step
 use the same lemma for transport. When a variable answer
 appears, apply \cref{lem:visitsbuild} without a call to
 stability. For an external crossing use
-\cref{lem:treekeep}. append only the variables needed by
+\cref{lem:treekeep}. Append only the variables needed by
 the partial primitive, initialize the witnesses if the
 length is now full, then contract. Further external
 operands stay outside this redex. The other stability
