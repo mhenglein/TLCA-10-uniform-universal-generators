@@ -5532,9 +5532,14 @@ have arbitrarily many freely readable positions as $n$ varies.
 \item The number of partners of $j$ at length $n$ is
 unbounded as $n,j$ vary.
 \end{enumerate}
-When these hold, $|E_n|$ grows at least linearly along
-some arithmetic progression. Return together with the
-first condition is $\Sigma^0_1$-complete. Hardness holds
+In fact they are equivalent to the existence of $i,p\ge1$
+such that
+\[
+             i+hp\in E_r\qquad(h\ge0,\ r\ge i+hp).
+\]
+In particular $|E_n|$ grows at least linearly for all
+sufficiently large $n$. Return together with the first
+condition is $\Sigma^0_1$-complete. Hardness holds
 even for nonresponding programs with a supplied return
 certificate.
 \end{theorem}
@@ -5638,9 +5643,16 @@ For a state bound $N$ and fixed $n,j$, at most $2N$
 partners have fewer than $N$ letters before $i$ or between
 $i$ and $j$. A success with neither defect gives the two
 loops of \cref{lem:margins} in exactly these intervals.
-At each pumped length the last mark is fixed across all
-choices of the first. With loop lengths $p,q$, we obtain
-$|E_{j-1+mpq}|\ge m+1$ for every $m\ge0$.
+Let their lengths be $p,q$. Repeat them independently.
+For every $h,k\ge0$ we have the pair
+\[
+          (i+hp,\ j+hp+kq)\quad\text{at length } n+hp+kq.
+\]
+Fix $h$. For any $r\ge i+hp$ choose $k$ so large that
+the second mark lies beyond $r$. Apply \cref{lem:cut}
+at $r$. This proves the displayed progression, which in
+turn gives $|E_n|\ge 1+\lfloor(n-i)/p\rfloor$ for $n\ge i$.
+The witnesses for different cuts need not be compatible.
 Search for a certificate and one such pair. For hardness
 use $D$ of \cref{prop:address}. With readable $F$ the
 single maximal call $s_n$ in $D\,s_n$ gives the second
