@@ -401,3 +401,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `d8fa55405f204ff4bc1495c4de7388e37aafb1eafe6a8ed05acbe2cf37137b1d` |
 | [PDF](../four/four.pdf) | `39a919af7c46d6916a5f0881d20d9cc80a12e73ab513cdef53906db9213083d9` |
 | [Archive](../papers/tlca-10-sources.zip) | `06c62507e8d44ee3c2c387b49d7f587cc85ad6335c963762f917f6ac2790d3f8` |
+
+## Exact projections and the marked chain, 14 December 2026
+
+[Issue 92](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/92) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/36d83b0c9e17dcc286175953ffda73e2fdb8b72a). Added §35 and the formal mapping for issue 93. Pages 1–99 matched the previous rendering at comparison resolution. Inspected pp. 100–108, including the chain displays, transitions and bibliography. Updated page references to the verification section. Checks across all ten papers covered 163 A4 pages, 339 destinations, 172 pinned paths and 171 line references.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `2647619eb3caedf6e0c8ba163aa2fc2060ea57b0da7b2e937fc1dfc991a144b3` |
+| [PDF](../four/four.pdf) | `2f2bbf166e03b6b152f0a26d53c5608c2770a2f5c9d722e681a1010b6fba8092` |
+| [Archive](../papers/tlca-10-sources.zip) | `f4954c4441275fca59e891ea47baa519285256dbe03570f982b67b7779ab077b` |

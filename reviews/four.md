@@ -400,3 +400,21 @@ The [intermediate paper](https://github.com/mhenglein/TLCA-10-uniform-universal-
 To remove any reliance on an implicit length restriction, [the revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/1738ddc9b48bee2ad9d462532d4e776848622960) proves the bound for nonreturning frames first. Use retention while reducing the marker to K, then feed R and erase each mark. The finitely many possible resulting trees force a repeated output at unbounded lengths if no bound exists. Returning frames instead use whole-call storage one level down, with no change of program. The reader accepted the dichotomy, direct disjointness, partial-head argument and selector transfer, with no remaining mathematical objection.
 
 Scope. Paper theorem and a halting-degree promise, plus the decision on machine descriptions. A response after the prescribed inputs alone does not identify a readable input. The proof does not give an upper bound for arbitrary closed M. The earlier nonresponse theorem is unchanged.
+
+## Exact projections, 14 December 2026
+
+[Issue 92](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/92) · [Initial argument](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/caad023927fab839fdaba072a789aa637314f3ee/research/claims/C092.md) · [Revised paper](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/36d83b0c9e17dcc286175953ffda73e2fdb8b72a/four/four.pdf#page=101) · [Statement](../research/claims/C092.md).
+
+An independent AI-assisted mathematical reader accepted the positive construction but withheld the negative conclusion at first. Removing an answering frame within the fixed-tree induction would not lower the size. Also a bound before exposing a prefix did not give the needed exit for the exposed prefix itself.
+
+The revised relation requires a primitive symbolic head. At construction time the exceptional answer gives an existing derivation with a longer left path. No such removal occurs in the induction. A maximal singleton is marked and its filling is a proper subtree. For each exposed application, use the reflexive left path with the same witnesses. Stability after reducing the marker gives the finite exit at that root, where Lemma 33.8 bounds every operand. The reader withdrew both objections on rereading the LaTeX. The same review accepted the cases of a mark at the function child, an applied call with a primitive filling, the special literal K, the longer common list for two projections, and q ≤ m even if r < m.
+
+The remaining editorial points are explicit in C092. Confluence refers to ordinary SKI alone. The whole bare answer x_q at k < r would become applied upon extension and would give the second positive test. This case cannot survive in the negative argument. Verdict on the revised §35 was a conditional pass with no outstanding mathematical objection. This review used no Lean build.
+
+## Formal review of the marked chain, 14 December 2026
+
+[Issue 93](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/93) · [Lean revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/tree/72c953919c5f23a961cf00ce08f642470feea1fb/weak) · [Audit](../results/selector.log) · [Statement](../research/claims/C093.md).
+
+A second independent AI-assisted reader checked the four Selector modules, their definitions and controls. The reader accepted maximal-singleton pullback, supply persistence, the inversion for Kⁿ S, and forward restoration. An applied mark can fill a function, hidden singletons do not qualify, and K as terminal admits a counterexample. The mark relation L is arbitrary. Its instantiation and the non-call and shorter-suffix hypotheses in restore must be provided. These are accounted for in the paper using the primitive head, disjoint marks and induction on the concrete chain.
+
+This review read the audit without rerunning it. The separate fresh public checkout at the Lean revision passed Lean 4.36.0 and Nanoda for 6,165 declarations. The old export failed the new inventory on the 23 additions. The review certifies no switch theorem in Lean. Darkness, closedness, the simulation, bounds, selector transfer and global argument remain on paper.

@@ -370,6 +370,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Remove the marked syntax assumption for a branch returning a later input.
 
+- [A092: Exact projection against finitely many alternatives](../research/approaches/A092.md) (completed)
+  - Owner: mhenglein
+  - Next: Remove the restriction on a competitor still waiting for more inputs at the projection length.
+
+- [A093: A bare answer through an arbitrary marked chain](../research/approaches/A093.md) (completed)
+  - Owner: mhenglein
+  - Next: Study responses with one operand where a singleton can be delayed.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -679,6 +687,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C091: Short prefix erasure excludes generation even with a later response](../research/claims/C091.md) (established)
   - Owner: mhenglein
   - Next: Remove the marked syntax assumption for a branch returning a later input.
+
+- [C092: Singleton loss or a different response decides generation for a projection with a response or darkness promise](../research/claims/C092.md) (established)
+  - Owner: mhenglein
+  - Next: Remove the restriction on a competitor still waiting for more inputs at the projection length.
+
+- [C093: Pullback of singletons and exact marked prefix reconstruction in Lean](../research/claims/C093.md) (established)
+  - Owner: mhenglein
+  - Next: Study responses with one operand where a singleton can be delayed.
 
 ## Experiments
 

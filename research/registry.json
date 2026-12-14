@@ -4119,6 +4119,102 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A092",
+      "title": "Exact projection against finitely many alternatives",
+      "status": "completed",
+      "path": "research/approaches/A092.md",
+      "owner": "mhenglein",
+      "next_step": "Remove the restriction on a competitor still waiting for more inputs at the projection length.",
+      "depends_on": [
+        "C039",
+        "C042",
+        "C052",
+        "C055",
+        "C067",
+        "C089"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C092",
+      "title": "Singleton loss or a different response decides generation for a projection with a response or darkness promise",
+      "status": "established",
+      "path": "research/claims/C092.md",
+      "owner": "mhenglein",
+      "next_step": "Remove the restriction on a competitor still waiting for more inputs at the projection length.",
+      "depends_on": [
+        "A092",
+        "C039",
+        "C042",
+        "C052",
+        "C055",
+        "C067",
+        "C089"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A093",
+      "title": "A bare answer through an arbitrary marked chain",
+      "status": "completed",
+      "path": "research/approaches/A093.md",
+      "owner": "mhenglein",
+      "next_step": "Study responses with one operand where a singleton can be delayed.",
+      "depends_on": [
+        "C084",
+        "C092"
+      ],
+      "evidence": [
+        "weak/SelectorSingle.lean",
+        "weak/SelectorChain.lean",
+        "weak/SelectorRestore.lean",
+        "weak/SelectorChecks.lean",
+        "weak/FourAudit.lean",
+        "results/selector.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "Pullback of singletons and exact marked prefix reconstruction in Lean",
+      "status": "established",
+      "path": "research/claims/C093.md",
+      "owner": "mhenglein",
+      "next_step": "Study responses with one operand where a singleton can be delayed.",
+      "depends_on": [
+        "A093",
+        "C084",
+        "C092"
+      ],
+      "evidence": [
+        "weak/SelectorSingle.lean",
+        "weak/SelectorChain.lean",
+        "weak/SelectorRestore.lean",
+        "weak/SelectorChecks.lean",
+        "weak/FourAudit.lean",
+        "results/selector.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }
