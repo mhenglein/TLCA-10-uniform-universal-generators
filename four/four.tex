@@ -5094,7 +5094,7 @@ following operations on the current term.
 head and every other argument.
 \item At a primitive head make the same selection at cost one.
 \end{enumerate}
-All other operations are free. Write $L_j(X)$ for the existence
+Only the third operation costs anything. Write $L_j(X)$ for the existence
 of such a path to a red head at total cost at most $j$.
 A red head itself succeeds with no operations. For a single
 red input $v$, $L_0$ is precisely failure of safety in
@@ -5108,7 +5108,9 @@ under ordinary conversion, by confluence and persistence of
 a variable head. For several red inputs one may identify them
 with $v$. Identifications within either colour lift along any
 path, since each operation uses only the head type and an
-argument position. The same applies to later fresh variables.
+argument position. The same applies to later fresh variables. In a tree test
+the labels of the input letters are retained. The identifications
+here serve only to evaluate the access bits.
 
 Consider two tests on the reducts of $P\cdot w$ as in
 \cref{sec:treetests}, with colours included in the alphabet.
@@ -5215,7 +5217,9 @@ plain head bit and select the same trailing position after
 the new internal arguments. Continue by induction in $t_i$.
 The head type preserves the price whenever a price is due.
 It would be unsafe simply to record $L_j(X)$ and apply
-its witness with extra arguments already present.
+its witness with extra arguments already present. For
+example $S\,I\,(K\,v)$ can read $v$ by appending a clear
+variable, but on the argument $K\,I$ it reduces to $I$.
 
 For the tree test, $X$ and $Y$ agree on $L_0$ in every
 context. Indeed at a primitive this follows by conversion
@@ -5257,7 +5261,8 @@ with both margins at least $N$. In that case some arithmetic
 progression of lengths has linearly many successful positions.
 \end{lemma}
 \begin{proof}
-At most $2N$ positions have a short margin. Otherwise find
+At most $2N$ positions have a short margin. Given one
+success with both margins at least $N$, find
 a loop of length $p>0$ before the mark and one of length
 $q>0$ after it, in the same accepting run. Let $l=pq$.
 For each $m\ge0$ add $hl$ clear letters before the mark
@@ -5419,7 +5424,7 @@ holes.
 Enumerate $c,d$ and use \cref{thm:markreg,lem:margins}.
 For hardness take $T\,D$ with $T$ as in \cref{lem:machine}
 and $F=I$ in $D$. On halting use $D\,s_n$ as above, with
-$c=4,d=0$. Indeed $d$ in the definition of $D$ is a partial
+$c=4$ and zero further cost. The bracket defining $D$ is a partial
 $S$ with two arguments, so $D\,s_n$ has four arguments
 on its spine. On divergence $T$ is dark, so all $n$ trailing
 inputs persist in every ordinary reduct. No fixed cap
@@ -5644,9 +5649,15 @@ negative direction.
 
 \paragraph{Marked inputs.}
 The results in \cref{sec:readmarks} are paper proofs.
+Running \path{experiments/check_readings.py} with Python~3
+checks ten displays at the protected address, thirty literal
+readings and ten instances of erasure. These finite paths check neither
+regularity nor the negative implication.
 The cap and the budget measure two different restrictions.
 Even together they only give a necessary condition on the
-nonresponding branches. The counterexample to necessity of \cref{eq:applied} rules out
+nonresponding branches.
+
+The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
 $\Sigma^0_3$ remains open for each switch.
