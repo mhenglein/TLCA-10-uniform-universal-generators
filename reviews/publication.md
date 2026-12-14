@@ -227,3 +227,17 @@ A fresh public clone at 64460c0 with Python 3.12.5 and Tectonic 0.17.0 ran `pyth
 | [LaTeX](../four/four.tex) | `4ad6ca2ae49d13464f169326726d333ce8f5e7e07d06c9335ee644d86c958c95` |
 | [PDF](../four/four.pdf) | `b2c7b7ddc11f81e39af99be06f4efaaf0a22025f140e38a5c4158666c3996b8e` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `0ed4609edbc39d06ba5642fb9f0a7df339df7fcd81de99619daed74a036512a7` |
+
+## Finite observations, 14 December 2026
+
+The [article revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/a2e58e679666286b14bb5ca1c08c269a61732c7f) adds §25 to [the previous edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/f3844537d4ee092dcebac7d77107918205e264eb). Earlier statements, references, verification links, credit and disclosure remain. Section 26 starts on p. 57. [Mathematical review](four.md).
+
+Rendered and inspected the 59 pages. The first 54 match the earlier edition pixel for pixel at long side 560. Checked the new definitions, displays, transitions to the verification section and bibliography on pp. 55–59 at long side 1100. Across all ten manuscripts the checks found 114 numbered A4 pages, 283 outgoing destinations counted by article, no lost links, 132 pinned paths and 122 line ranges. No broken references, unresolved citations or build warnings.
+
+The only new archive member content is four/four.tex. In clean public clones of 82592bb and a2e58e6, Python 3.12.5 rebuilt the archive and Tectonic 0.17.0 rebuilt the changed PDF with `papers/build.sh four/four`. No Git differences. The same build from the extracted archive matched the PDF byte for byte. The other nine sources and PDFs retain the previous clean build.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `d3b4ddd2cd919774de10118ea019dd0e4f156ec5b4c9d2d771c3734790d14caf` |
+| [PDF](../four/four.pdf) | `18f0f2862ae21cd3e53946c0540cb12dbc5867e16221ad6d7ac572ed7b3cdd05` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `a1915797744a2ca63725b33ca162ef0636405f1472cafdbaa5196949e45e5f74` |

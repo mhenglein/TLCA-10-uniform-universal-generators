@@ -3287,6 +3287,52 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A077",
+      "title": "Test finite observations of origin and arity",
+      "status": "completed",
+      "path": "research/approaches/A077.md",
+      "owner": "mhenglein",
+      "next_step": "Determine what a caller can carry inside the arguments hidden by a record.",
+      "depends_on": [
+        "C055",
+        "C064",
+        "C072",
+        "C075"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "Symbolic records are regular and characterize return",
+      "status": "established",
+      "path": "research/claims/C077.md",
+      "owner": "mhenglein",
+      "next_step": "Determine what a caller can carry inside the arguments hidden by a record.",
+      "depends_on": [
+        "A077",
+        "C030",
+        "C061",
+        "C064",
+        "C072",
+        "C075"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

@@ -310,6 +310,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Keep enumeration, general context iteration and the degree consequences separate from the ordinary Lean theorem.
 
+- [A077: Test finite observations of origin and arity](../research/approaches/A077.md) (completed)
+  - Owner: mhenglein
+  - Next: Determine what a caller can carry inside the arguments hidden by a record.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -559,6 +563,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C076: Lean verifies the finite threshold and eventual periodicity](../research/claims/C076.md) (established)
   - Owner: mhenglein
   - Next: Keep enumeration, general context iteration and the degree consequences separate from the ordinary Lean theorem.
+
+- [C077: Symbolic records are regular and characterize return](../research/claims/C077.md) (established)
+  - Owner: mhenglein
+  - Next: Determine what a caller can carry inside the arguments hidden by a record.
 
 ## Experiments
 
