@@ -350,3 +350,13 @@ The question in this extension is about one fixed source and one fixed positive 
 * A fresh paper-first reader reconstructed Lemmas 32.6–32.7 and Corollary 32.8, including the tuple arity and induction on the shorter prefix. They identified two remaining exposition gaps. The final text on pp. 85–87 gives the direct suffix induction starting at the entry itself and the level shift from p+1 to p, including zero. No change in the hypotheses or conclusion.
 
 The final comparison checked the amended paragraphs against the objections. The result is an ordinary proof. The [separate check](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/88) concerns the comparison and count inside Lemma 32.3. No external refereeing or complete formal proof of §32 is claimed.
+
+## Survival of later positions, 14 December 2026
+
+[Issue 88](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/88) · [Scope](../research/claims/C088.md) · [Final revision of the proof](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/dc19fab874a9b707b021a196c3c159309e9586af) · [Audit](../results/mask-shift.log).
+
+The first derivation used an actual path to the display. A common conversion class of inputs does not imply such paths from a single fixed representative. In particular K cannot expand to I K. The revised result accepts conversion from each prefix and applies confluence only to possible absence, which persists under reduction. No requirement that the original display survive the join remains.
+
+An independent reader compared all four modules with the mathematical statement. Their readback accepted the transfer and count given the displays and the good lengths. The two programs can differ in the shift theorem. The numerical bound requires the same program and a positive difference between cuts. A blank can hide different numbers of arguments on the two sides. It cannot hide the distinguished future name. The controls include a counterexample to omitting this restriction and a concrete use of an expansion. The count uses no effective decision procedure for absence. The reader did not certify extraction of the displays or the full equivalence in §32.
+
+The stale 691-root and 723-root dependency audits both failed on the new roots as intended. The [new log](../results/mask-shift.log) covers 725 roots, exactly 191 upstream names and the same three axioms. Fresh Lean and Nanoda checks accepted 6,013 declarations. All proof and verification files match this replay. Only the weak README changed in that directory. The separate paper-first objections and repairs under #87 still apply.

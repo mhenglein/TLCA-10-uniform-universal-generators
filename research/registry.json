@@ -3923,6 +3923,59 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A088",
+      "title": "Test a shift across matched variable calls",
+      "status": "completed",
+      "path": "research/approaches/A088.md",
+      "owner": "mhenglein",
+      "next_step": "Check the exit argument for a rival with bounded input lists.",
+      "depends_on": [
+        "C084",
+        "C087"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "weak/Mask.lean",
+        "weak/MaskShift.lean",
+        "weak/MaskCount.lean",
+        "weak/MaskChecks.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/mask-shift.log"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "Shift and count after two convertible displays",
+      "status": "established",
+      "path": "research/claims/C088.md",
+      "owner": "mhenglein",
+      "next_step": "Check the exit argument for a rival with bounded input lists.",
+      "depends_on": [
+        "A088",
+        "C084",
+        "C087"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "weak/Mask.lean",
+        "weak/MaskShift.lean",
+        "weak/MaskCount.lean",
+        "weak/MaskChecks.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/mask-shift.log"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

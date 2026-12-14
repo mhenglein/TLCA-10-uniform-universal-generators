@@ -63,3 +63,5 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 [Lean proof of Proposition 31.4](../weak/ListRecover.lean#L94-L108) · [Exact hypotheses](../research/claims/C086.md) · [Controls](../weak/ListChecks.lean) · [Replay](../results/list-transfer.log). The switch induction and the halting reduction in §31 are on paper.
 
 [Theorem 32.1](four.pdf#page=80) treats every closed F in the paired program. [Lemma 32.3](four.pdf#page=81) bounds earlier lengths using a repeated tree of calls. [Lemma 32.5](four.pdf#page=83) controls substitutions and [Lemma 32.6](four.pdf#page=84) recovers a second exit. [Lemma 32.7](four.pdf#page=85) controls successive changes. [Corollary 32.8](four.pdf#page=87) reduces the test to one letter. [Proof and scope](../research/claims/C087.md)
+
+[Lean comparison for different representatives](../weak/MaskShift.lean#L75-L81) · [Count bound](../weak/MaskCount.lean#L94-L109) · [Statement and controls](../research/claims/C088.md) · [Verification](four.pdf#page=91) · [Replay](../results/mask-shift.log). Finding the two displays and deriving small counts at unbounded lengths are paper arguments.
