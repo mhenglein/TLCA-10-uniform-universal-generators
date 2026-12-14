@@ -7248,8 +7248,17 @@ at most $p$. Thus later labels above $p$ inject in order into
 earlier ones at least as large. On raising the cutoff sufficiently
 the same alignment is exact in both directions. Indeed, raise
 the budget until the original change and its reverse are allowed.
-Matched arguments then compare in both directions at that
-budget, and both skips and insertions have bounded labels.
+Call this budget $b$, raising it also to cover the original
+consumed operands. Each residual copy has exactly those
+operands until it is removed. Thus every skip or insertion
+has label at most $b$, even among infinitely many pairs.
+An erased mark contributes no contraction. At a pair the
+disjoint residuals compare each argument in both directions
+at $b$. Its two source costs $c,c'$ therefore satisfy
+$c'\le\max\{b,c\}$ and $c\le\max\{b,c'\}$. Taking maxima
+over the consumed arguments preserves these inequalities.
+Every label above $b$ consequently occurs on a pair with
+that very label on the other side.
 Composition gives both assertions for a finite comparison,
 taking the maximum of its raised budgets.
 
@@ -7350,6 +7359,18 @@ has bound at most $\max\{b,4p+7\}$. With $b=B'$ the result
 is exactly $B'$. Induction on the number of insertions back
 from the match proves this for the entire segment. Skipped
 states of the earlier word require no estimate on the later side.
+
+In particular, suppose both runs are infinite and all labels
+are at most $a$. Fix any position $n$ of the later run.
+If it is paired, its bound is $B'$ directly from its partner.
+Otherwise, on the redex side count the marks at that position.
+Within at most that many additional insertions there is a
+pair, since only a pair can copy a mark. Apply the preceding
+backwards induction from this pair to $n$. Its bound is again
+$B'$, independently of $n$ and the number of marks. Thus a
+single maximum bounds all states, even with infinitely many
+inserted segments. This argument never inducts backwards
+from the end of an infinite run.
 
 Finally take a source witness and an exit witness, giving
 $s\trianglelefteq_p u\trianglelefteq_p t$ with $s,t$ in the finite pool.
