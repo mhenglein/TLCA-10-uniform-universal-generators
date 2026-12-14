@@ -5960,6 +5960,258 @@ branch passes, but \cref{lem:mixed} excludes generation.
 A test for the interaction of distinct alternatives is
 still needed.
 
+\section{Two lists presented to the same input}\label{sec:twoLists}
+
+Even opposite the literal reset $R$, retaining \emph{all}
+the inputs in one call does not suffice. The same program
+may have to process a second list in a different part of
+the output. That second calculation can prevent the first
+from carrying unbounded information.
+
+Let $F$ be any closed ordinary term. Use the brackets of
+\cref{sec:cert} and put
+\[
+\begin{aligned}
+ d&=[r,f,a,b,x]\,r\,r\,f\,(a\,x)\,(b\,f),&
+ D_F&=d\,d\,F,\\
+ P_F&=S\,D_F\,I,& M_F&=E\,(E\,I\,P_F)\,R .
+\end{aligned}
+\]
+These names are local to this section. For a list $w$ of length
+$n$ write $y\cdot F^n$ for application to $n$ copies of $F$.
+By induction using $D_F\,a\,b\,x\steps D_F\,(a\,x)\,(b\,F)$,
+\begin{equation}\label{eq:bothLists}
+ P_F\,y\cdot w\steps D_F\,(y\cdot w)\,(y\cdot F^n).
+\end{equation}
+
+\begin{theorem}\label{thm:twoLists}
+For the alternatives $P_F,R$, neither responds. The first
+returns and has $E_m=\{1,\ldots,m\}$ for every $m\ge1$.
+Nevertheless, if $F$ is dark, there is no generator.
+If $F\steps I$, there is a closed generator.
+
+All statements hold also for the alternatives
+$M_F\,K,M_F\,(K\,I)$. The generation conclusions hold for
+both arities and every positive hole count. On input a
+machine and configuration with $F$ constructed by
+\cref{lem:machine}, each generation problem is
+$\Sigma^0_1$-complete.
+\end{theorem}
+
+\begin{proof}[Proof of the input assertions]
+On formal inputs the first slot in \cref{eq:bothLists}
+reads the entire list, including $y$, by free selection.
+It is a maximal call. Both slots are calls with head $y$.
+Thus the same record on one tag occurs at every positive
+length, giving return by \cref{prop:record-return}.
+For $i\le m$ take $m+1$ inputs and read $i,m+1$ in the
+first slot. Apply \cref{lem:cut} at $m$.
+
+Expand $D_F\,a\,b$ to the last abstraction. Its form is
+\[
+       S\,L(a)\,\bigl(S\,(K\,b)\,(K\,F)\bigr),
+       \qquad
+       L(a)=([x]\,r\,r\,f\,(a'\,x))[d/r,F/f,a/a'] .
+\]
+Here $a'$ is a formal slot. Both the root and all ancestors
+of the displayed $b$ are partial primitives. At length
+zero $P_F$ itself is partial. The reset can consume all
+its inputs and reach a partial primitive as well.
+Confluence at each length excludes any variable response.
+The selector alternatives reach the corresponding ordinary
+programs, so these paths and the same argument apply to them.
+\end{proof}
+
+\subsection{An obstruction from the second list}
+
+We prove a stronger negative assertion. Assume the following
+property of $F$. For every $k\ge1$, ordinary arguments
+$u_1,\ldots,u_k$ and reduct
+\[
+                         F\,u_1\cdots u_k\steps t,
+\]
+there are pairwise disjoint proper subtrees $t_i$ of $t$
+with $u_i\steps t_i$ for all $i$. Arguments may be open.
+A dark $F$ has this property since no head contraction can
+consume the first external argument.
+
+\begin{lemma}\label{lem:smallLift}
+Under this property, let $Y$ be ordinary with distinguished
+variables $z_1,\ldots,z_n$. Write $\sigma$ for replacing
+them all by $F$. If $Y\sigma\steps t$, then $Y$ has a
+reduct with at most $2\ell(t)-1$ leaves, where $\ell$ counts
+leaves. Every leaf of that reduct is a distinguished variable
+or an atom of $t$.
+\end{lemma}
+\begin{proof}
+Induct on $\ell(t)$. Factor the given reduction into a head
+path and reductions in the arguments. Follow the head path
+symbolically from $Y$ as long as a distinguished variable
+has not reached the head. Every such step is the same
+primitive contraction before substitution.
+
+If a distinguished head is encountered, even at the last
+head state, write the symbolic term there as $z_j\,V_1\cdots V_k$.
+For $k=0$ stop. Otherwise $F\,(V_1\sigma)\cdots(V_k\sigma)$
+reduces to $t$. Take the disjoint proper subtrees in the
+hypothesis. Induct on $V_i\sigma\steps t_i$ and reduce each
+$V_i$ independently under $z_j$. For $k=1$ the proper
+subtree has strictly fewer leaves. For $k\ge2$ use
+\[
+        1+\sum_{i=1}^k(2\ell(t_i)-1)
+            \le 1+2\ell(t)-k\le 2\ell(t)-1 .
+\]
+If no distinguished head is encountered, the symbolic
+head and arity at the end agree with those of $t$.
+Induct on its arguments using the remaining paths. With
+$k$ arguments the sum including the head is at most
+$1+2(\ell(t)-1)-k$. The case of an atom is immediate.
+In both cases the only leaf outside the inductive
+constructions is the head just described.
+\end{proof}
+
+\begin{lemma}\label{lem:allWords}
+Under the same property fix a finite alphabet $\mathcal A$
+of ordinary terms and a finite set of exits. Let $y$ range
+over terms in finitely many conversion classes. For all
+$(y,n)$ such that $y\cdot F^n$ reaches one of the exits,
+the terms
+\[
+                  y\cdot w,\qquad
+                  w\in\mathcal A^r,\quad 0\le r\le n ,
+\]
+occupy only finitely many conversion classes in total.
+\end{lemma}
+\begin{proof}
+For a successful pair apply \cref{lem:smallLift} to
+$y\,z_1\cdots z_n$ on distinct fresh variables.
+The resulting tree has uniformly bounded size. Every
+leaf other than a distinguished variable occurs in the
+fixed finite set of exits.
+Substitute any word of length $n$ over $\mathcal A$.
+The resulting bounded trees belong to a fixed finite set.
+
+For each initial class $[y]$, let $S_r$ be the set of
+classes $[y\cdot w]$ for all words of length $r$. The next set
+is determined by the current set, by applying every letter
+to every member. At successful lengths $S_n$ is a subset
+of one fixed finite set. If such lengths are unbounded,
+two entire sets agree and the sequence is ultimately periodic.
+If they are bounded only finitely many prefix lengths matter.
+Each $S_r$ is finite. Take the union over the finitely many
+initial classes. This argument gives no effective bound.
+\end{proof}
+
+\begin{proposition}\label{prop:twoSource}
+Under the same property, suppose $y$ and all entries of $w$
+have a common source budget. Among applications
+$P_F\,y\cdot w$ reaching one of finitely many literal exits,
+the entire applications have a common source budget.
+\end{proposition}
+\begin{proof}
+First the second slots $y\cdot F^n$ themselves reach a finite
+set of literal exits. Colour the leaves of $y$ and the
+parameter $F$ black, all others white. The path
+\cref{eq:bothLists} and expansion to the partial head above
+use only white contractions. The second slot is entirely
+black. For every mixed path to one of the original exits,
+commute this white calculation past it by the disjoint
+squares of \cref{lem:clock}. From the coloured exit there is
+a white path to a mixed reduct of the display, still showing
+a black reduct of the second slot at its fixed address.
+Two such results from the same coloured exit join by white
+steps. The address persists and a white step cannot change
+the black subtree. Hence one literal term suffices per
+coloured exit. There are finitely many colourings.
+
+Choose a finite pool representing the argument classes
+and include $F$. By \cref{lem:allWords} both slots in
+\cref{eq:bothLists} lie in finitely many classes at every
+prefix. Indeed we can replace each letter of $w$ by its
+representative for this calculation. Thus all prefixes
+of the original applications occupy finitely many classes,
+including the fixed prefixes inside $P_F$. The converse
+to the simultaneous estimate~\cite{project} now gives
+a common source budget, as in \cref{lem:sparse}.
+\end{proof}
+
+\begin{proof}[Negative part of \cref{thm:twoLists}]
+Project with ordinary image $R$ as in \cref{thm:manyinputs}.
+A generator would allow the markers $K\,K\,(K^m I)$ for
+unbounded $m$ from a fixed source in finitely many shapes.
+We bound $m$ for any common source budget by induction on
+the number of remaining changes. With no change the ordinary
+simultaneous estimate bounds the sources of $K^m I$ using
+the exit $K$ of the marker and the fixed sibling exits.
+These normal forms are pairwise distinct.
+
+Otherwise stop at the first change. Discard changes from
+$R$ to itself. At $R\cdot u$ all arguments have a common
+source budget by the same estimate, using its exit $R$.
+The replacement $P_F\cdot u$ passes the remaining shape
+and therefore reaches one of its finitely many direct exits.
+For a nonempty $u$ apply \cref{prop:twoSource} to obtain
+a common source budget for this replacement. The empty list
+gives a fixed term. Induction now applies with one fewer
+change. This excludes generation even with open sources
+and siblings. Use \cref{lem:replace} twice for the selector
+alternatives as in \cref{thm:queries}, then inclusion of
+applied steps and \cref{prop:counts}.
+\end{proof}
+
+\subsection{Making the second list forget}
+
+\begin{proposition}\label{prop:forgetBlock}
+Suppose an ordinary expression $H(v,z_1,\ldots,z_s)$
+with no other variables and closed ordinary terms
+$c_1,\ldots,c_s,e$ satisfy
+\[
+             H(v,\vec c)\steps v,\qquad
+             H(v,F,\ldots,F)\steps e .
+\]
+Then all four choices in \cref{thm:twoLists} generate.
+\end{proposition}
+\begin{proof}
+Build an ordinary program $A$ with
+\[
+       A\,q\,\vec z\,u\steps A\,(H(u\,q,\vec z))
+\]
+by taking $A=a\,a$ for
+$a=[r,q,\vec z,u]\,r\,r\,(H(u\,q,\vec z))$.
+Use first input $y=A\,q_0$, with stream $q_0$,
+successor $P$ and reader $G$ of \cref{thm:register}.
+One block $\vec c,P$ advances the first slot from $A\,q$
+to $A\,(P\,q)$. The last block $\vec c,G$ gives
+$A\,(G\,q)$. In the second slot every block, including the
+last one, gives $A\,e$ independently of the old state.
+
+Write $V$ for the advance block and $W$ for the last block.
+Use $T=[r,b]\,K\,(r\,r\,(b\cdot V))\,(b\cdot W)$
+and start at $T\,T\,(Z\,y)$. After $n$ advances retain
+the next $K$. Choose $R$ in the first copy and $P_F$ in
+the second. When $G\,(P^n q_0)\steps t$ we obtain literally
+\[
+                K\,(T\,T\,R)\,(D_F\,(A\,t)\,(A\,e)).
+\]
+This includes $t=Z$. Each choice already has an argument,
+so the same source works with the selectors and either
+arity. Apply \cref{prop:counts}.
+\end{proof}
+
+\begin{proof}[Conclusion of \cref{thm:twoLists}]
+If $F\steps I$ use $H(v,z)=z\,(K\,I)\,v$ and $c_1=K\,I$.
+The second path gives $I$ and the first gives $v$.
+Thus the computable family of \cref{lem:machine} gives
+generation precisely on halting inputs. This proves both
+bounds on machine descriptions, without an upper bound
+of this degree for arbitrary $F$.
+\end{proof}
+
+For example $F=K\,\Omega$ works by $H(v,z)=z\,v$ and
+$c_1=I$, with $e=\Omega$. In contrast $F=\Omega$ fails.
+The calls exposing all positions have the same form in
+both examples. Their second slots differ.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -6213,6 +6465,16 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 bring the count to 639. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/c3433041c88eed46f7bc7b69866685323ae9aa87/results/read-cut.log}{fresh replay}
 checked 5,777 declarations with the same three axioms.
+
+\paragraph{Two lists.}
+The proofs in \cref{sec:twoLists} are on paper.
+The first slot has the same readings in the positive
+and negative examples. The obstruction uses the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SpineSource.lean\#L271-L276}{converse for spine prefixes}
+after bounding whole sets of possible classes. It is
+the shared input to the two slots that matters.
+Run \path{experiments/check_parallel_inputs.py} with
+Python~3 for finite paths through both slots.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
