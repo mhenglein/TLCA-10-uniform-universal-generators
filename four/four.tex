@@ -4812,9 +4812,9 @@ Fix ordinary $P,R$, a finite set of ordinary trees $E$ and
 bounds $b,j$. Assume $R\,u\steps R$ for all $u$. Consider
 the prefixes $P\,a_1\cdots a_n$ such that
 \[
-                 P\,a_1\cdots a_n\cdot w\steps e\in E
+                 P\,a_1\cdots a_n\cdot w\steps e
 \]
-for some word $w$ of ordinary terms. Suppose each $a_i$ has
+for some $e\in E$ and word $w$ of ordinary terms. Suppose each $a_i$ has
 source budget at most $b$ and at most $j$ of them are
 inconvertible to $R$. These prefixes have a common source
 budget. The positions, the length $n$ and the continuation
@@ -4831,12 +4831,13 @@ copy or drop marks. At a crossing where a mark supplies a
 proper function prefix of the redex, mark the entire
 contractum. In the reading $R$ absorbs the extra arguments.
 As in \cref{prop:record-return}, the resulting output is
-obtained by replacing disjoint subtrees of $e$ by $R$.
+obtained by replacing disjoint subtrees of $e$ by $R$. Thus
+$E'$ depends only on $E$ and $R$.
 
 From any finite set of starting classes consider the orbits
 of the map $[u]\mapsto[u\,R]$ up to \emph{any} visit to a class
 in $E'$. Only finitely many classes occur on these initial
-segments. For one start and one exit either there is at most
+segments. We use only orbits with a future visit. For one start and one exit either there is at most
 one visit or two visits give an ultimately periodic orbit.
 This argument concerns conversion classes only.
 
@@ -4856,11 +4857,12 @@ and pass to the common joins as in the proof of \cref{thm:prefix}.
 
 Both restrictions matter. Without an exit, a free variable
 applied to $n$ resets has $n$ operands in every reduct.
-Without the bound on exceptions use \cref{ex:activeletters}
-with initial state $S$ and update $s\mapsto K\,s$. After $n$
-uses of $[r,s]\,r\,r\,(K\,s)$ a fixed stop instruction $[r,s]\,I$ gives $I$. A second
-fixed instruction $[r,s]\,s$ gives the distinct
-normal forms $K^n S$. A uniform source budget on the prefixes
+Without the bound on exceptions use the state $Y\,Y\,S$
+with $Y=[r,s,x]\,x\,r\,s$ as in \cref{ex:activeletters}.
+After $n$ uses of $[r,s]\,r\,r\,(K\,s)$ the state reaches
+$Y\,Y\,(K^n S)$. A fixed stop instruction $[r,s]\,I$ gives $I$.
+A second instruction $[r,s]\,s$ gives the distinct normal forms
+$K^n S$. A uniform source budget on the prefixes
 would persist after applying this one reader and reducing,
 which is impossible.
 
