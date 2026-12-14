@@ -495,3 +495,23 @@
 'Reading.MaskChecks.resetWord' depends on axioms: [propext]
 'Reading.MaskChecks.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Link.refl' does not depend on any axioms
+'Directed.Link.comp' depends on axioms: [propext]
+'Directed.Link.exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Link.split' depends on axioms: [propext, Quot.sound]
+'Directed.Walk.trans' does not depend on any axioms
+'Directed.Estimate.chain' depends on axioms: [propext, Quot.sound]
+'Directed.Estimate.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Estimate.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Estimate.finiteMax' depends on axioms: [propext, Quot.sound]
+'Directed.Estimate.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Controls.insert' depends on axioms: [propext, Quot.sound]
+'Directed.Controls.remove' depends on axioms: [propext, Quot.sound]
+'Directed.Controls.linkOfMatch' does not depend on any axioms
+'Directed.Controls.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Controls.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Controls.strictShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Algebra.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Algebra.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directed.Controls.allLengths' depends on axioms: [propext, Quot.sound]
+'Directed.Controls.commonBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
