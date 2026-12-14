@@ -18,6 +18,8 @@ For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each pro
 
 **What if the other branch erases m inputs and then loops?** Supply fresh variables until a variable answers. Repeat on its arguments, stopping at a head among the first m root inputs. On [finite trees](four/four.pdf#page=115), generation holds exactly when such a head occurs. The promised problem has the halting degree. [Some infinite trees](four/four.pdf#page=120) have a finite proof of failure, including the recursive answer `A v y →* y (A v)` for m = 1. These are paper proofs. [Lean checks one key lemma](weak/OldSteps.lean#L95-L104).
 
+**The schedule can vary freely** if every public answer needs at least one new input and calls the last new one. [C105](research/claims/C105.md) gives the same test and the halting degree, allowing infinite branches and calls that never answer. [Ordinary proof](notes/2026-12-14-gates-fresh.md)
+
 **Even a fixed schedule can encode halting.** With the same eraser, suppose every call on the other branch answers with one argument. At depth n it needs exactly m+1+n new inputs. The first answer uses the last new input. Each later one uses either the last new input or the very first input. Generation holds exactly when the very first input ever answers. [Theorem 40.6](four/four.pdf#page=127) proves the halting degree on this promise. [Proof and example](research/claims/C101.md)
 
 The [guide to the switch results](four/README.md) covers [later responses](research/claims/C091.md), [necessary conditions when neither branch responds](research/claims/C089.md) and [an exact test for two lists](research/claims/C087.md). These results leave arbitrary closed M open.

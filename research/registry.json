@@ -4675,6 +4675,52 @@
       "reviews": [
         "reviews/gates104.md"
       ]
+    },
+    {
+      "id": "A105",
+      "title": "Arbitrary trees of last fresh answers",
+      "status": "completed",
+      "path": "research/approaches/A105.md",
+      "owner": "mhenglein",
+      "next_step": "Handle a public head that selects an earlier input, possibly with no new argument.",
+      "depends_on": [
+        "A104",
+        "C089",
+        "C098",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-fresh.md",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "The halting degree with arbitrary delays, branching and silent leaves",
+      "status": "established",
+      "path": "research/claims/C105.md",
+      "owner": "mhenglein",
+      "next_step": "Handle a public head that selects an earlier input, possibly with no new argument.",
+      "depends_on": [
+        "A105",
+        "C029",
+        "C030",
+        "C033",
+        "C042",
+        "C095",
+        "C099"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-fresh.md",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
     }
   ]
 }

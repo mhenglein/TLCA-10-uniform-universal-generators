@@ -21,3 +21,13 @@ Run the following in the dedicated checkout, with Lean 4.36.0 on PATH.
 ## Previous work
 
 Rechecked [Statman's question](https://tlca.di.unito.it/opltlca/problem10.pdf), the [RTA version](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/54.html), [Peng's preprint listing](https://hexagonmath.org/search?per_page=100&subject=cs.LO) and the pinned [formal development](https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators/blob/075d307f1acc50eb6585c66221867a56ddab7cd6/WeakCL/Development.lean). Direct web access to Peng's PDF failed on this check. See the [source record](../sources/README.md) for its earlier verification. Peng settled the historical problem. C023 and C034 let other rows vary. C032 supplies the particular switch here. A limited web search for uniform generators, weak SKI, Statman, Peng, candidate testing and arithmetical complexity did not locate this fixed-program statement. No priority inference follows.
+
+## Last fresh answers
+
+Three readers examined the [complete proof](../notes/2026-12-14-gates-fresh.md) for [issue 105](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/105), including two who did not devise the comparison calculus. All passed the ordinary obstruction within its stated hypotheses. The proof uses §§33 and 38–40 of the main edition. It does not use a proof from either paused branch.
+
+* The first independent review checked lower comparisons and reversals, canonical inputs, legal residuals, the finite pool and the bound for the new atoms of an unbounded answer. The measurement was clarified to end at the pre-contraction state of the first high step.
+* The second independent review checked silent leaves, the root contraction, rebasing, the source of each mark, selection and the marker. It caught an incomplete description of the final separating argument. Use K raised m−n times around K at position n+1 throughout when distinguishing n < m. This absorbs all trailing arguments.
+* The third reader helped develop canonical inputs and independently checked the written argument for circularity. The exit for the completed answer is needed separately, before the prefix estimate. Rebasing enlarges the permitted frame vertices only, keeping the actual initial switch and competitor thresholds. This is now explicit.
+
+The criterion and computability deductions use the finite positive read in C098, C029 and the machine lower bound. The read needs no proof that the whole tree is finite. The promise still constrains negative instances. The level comparison, assignment of codes to shapes and choice of representatives are mathematical devices. They provide no algorithm for recognizing a strict tree.

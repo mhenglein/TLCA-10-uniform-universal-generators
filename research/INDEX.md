@@ -414,6 +414,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Separate the fixed candidate argument from the two existential predicates.
 
+- [A105: Arbitrary trees of last fresh answers](../research/approaches/A105.md) (completed)
+  - Owner: mhenglein
+  - Next: Handle a public head that selects an earlier input, possibly with no new argument.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -767,6 +771,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C104: Testing a supplied source is Π⁰₂-complete even for a fixed switch and pattern](../research/claims/C104.md) (established)
   - Owner: mhenglein
   - Next: Use the fixed source test only for candidate testing. The same switch admits a generator on every machine input.
+
+- [C105: The halting degree with arbitrary delays, branching and silent leaves](../research/claims/C105.md) (established)
+  - Owner: mhenglein
+  - Next: Handle a public head that selects an earlier input, possibly with no new argument.
 
 ## Experiments
 
