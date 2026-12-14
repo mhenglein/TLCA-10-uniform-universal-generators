@@ -9168,10 +9168,12 @@ starting with $b=k$. At descendants $b$ may be less than
 $s$. The visited expression $p$ has only labels and
 future names as variables. On expanding the labels by $e$,
 the left side of \cref{eq:early} reaches $e(p)$ by steps
-old for the names after $b$. Labels expand to calls on
-available variables using only available variables. These
-assertions hold initially by appending the missing inputs
-to the symbolic path.
+old for \emph{all} the names after $b$, including inherited
+names not yet available. Every label is inherited from
+the actual frame. Its expansion is a call using only
+available variables. We do not create arbitrary new marks
+in a hypothetical visit. These assertions hold initially
+by appending the missing inputs to the symbolic path.
 
 Run $p$ by head steps. There are two possibilities.
 \begin{enumerate}
@@ -9198,12 +9200,25 @@ with $b_i=\min(b,s_i)$ available inputs. Use $p_i$ with
 the child's own new variables appended through its answer
 length. All names in $e(p_i)$ already occur in $W_i$.
 Consequently each label there expands using only the first
-$b_i$ variables. The old steps just obtained, extended by
-the child's fresh list, prove the invariant at this visit.
+$b_i$ variables. Indeed it used only the first $b$ and
+each name in its expansion occurs in $e(p_i)$, hence in
+$W_i$. The steps on $W_i$ avoid the inherited names after
+$b_i$: they either avoid all names after $b$ or there is
+no inherited name after $b_i$. Appending the child's fresh
+list preserves that restriction and introduces no redex
+into the chosen path.
 Recursion terminates by tree height. One occurrence of a
 label can again require different witnesses on different
 visits. In particular a future head does not end the search
 for calls on earlier variables.
+
+For example, if $y\,U$ appears during a hypothetical
+visit with an as yet unavailable $z$ in $U$, it cannot
+be a single labelled call. If $y$ alone was marked, $U$
+remains a trailing operand. The ordinary contraction
+$K\,I\,z\to I$ inside that operand is not an old step
+until $z$ is available, even after further inputs arrive
+in the hypothetical computation.
 
 \subsection{Construction and stability}
 
@@ -9245,9 +9260,11 @@ paths to the old ones. It fixes future names. At each visit
 selecting the new label, the old visit provides the additional
 arguments first and the matching visits underneath them.
 For each such argument $u$ in position $i$ we have
-$W_i\steps e(u)$ by old steps. Since $u$ was taken from
-the actual $Q$ with its marks abbreviated, it contains no
-future name. Thus $s_i\le b$ by \cref{lem:old}. As above
+$W_i\steps e(u)$ by old steps. The enlargement is in the actual $Q$. Its abbreviated
+operand $u$ contains no hypothetical variable. Every label
+in it occurs in this old visit and therefore expands using
+only available variables. Hence $e(u)$ contains no future
+name at this visit. Thus $s_i\le b$ by \cref{lem:old}. As above
 we have the complete data for a child at $s_i$.
 Build its derivation from $U_i$ and use structural application
 to extend the old prefix witness. The other trailing
@@ -9416,6 +9433,272 @@ On halting it reaches $x_1$ without arguments. On divergence
 it never responds, by confluence on every extension.
 Thus the reduction stays within the promise.
 \end{proof}
+
+\section{Infinite branches given by finite equations}\label{sec:cycles}
+
+An infinite branch can have a finite description. For
+example, put $L=[r,v,y]\,y\,(r\,r\,v)$ and $A=L\,L$.
+Then
+\[
+                       A\,v\,y\steps y\,(A\,v).
+\]
+The first input remains in the recursive argument. Each
+successive answer can use a new variable, with no last
+vertex at which to start an induction. We shall carry
+the entire input list in a term with a fixed exit, and
+bound the cost of reversing the unfinished calculations
+without counting their number.
+
+\begin{definition}\label{def:equations}
+Take finitely many states. State $i$ is an ordinary term
+$F_i$ in a fixed finite list of parameters, with delay
+$d_i\ge1$ and a specified ordinary path, for $d=d_i$,
+\begin{equation}\label{eq:equations}
+              F_i\,x_1\cdots x_d\steps x_d\,B_1\cdots B_l .
+\end{equation}
+The $x$'s are fresh and distinct. Each $B_a$ is a state
+$F_{j_a}$ with its parameters replaced by a selection from
+the parameters of $F_i$ and the $x$'s. Repetitions and
+omissions are allowed. The path is given on variables,
+before making any further substitutions. Allow $l=0$ and
+cycles. The root state $A$ has no parameters.
+\end{definition}
+
+\begin{theorem}\label{thm:cycles}
+Suppose $A$ has such equations. Take any nonempty finite
+list of closed ordinary competitors dark on positive
+lengths strictly smaller than the root delay. There is
+no generator, even with open sources and fixed siblings.
+Both arities, all positive hole counts and both selector
+encodings of a pair are covered.
+\end{theorem}
+
+The opening example uses two states. The root has delay
+two and its successor $A\,v$ has parameter $v$ and delay
+one. That successor repeats. The theorem excludes generation
+against $K\,\Omega$. In contrast, $[v,y]\,y\,v$ allows
+a private read by supplying $I$ as the second input.
+
+\subsection{A bound independent of the unfolding depth}
+
+Use level zero of \cref{def:compare}. Call an ordinary path
+cheap at $p$ if at every step each argument consumed at the
+contracted redex has source at most $p$. Its reverse is then
+a comparison at $p+1$. After substituting arbitrary terms
+of source at most $b$ for variables, a fixed path is cheap
+at a bound depending only on the path and $b$. Each consumed
+argument is a fixed expression on the substituted terms.
+
+At each vertex of the unfolding keep the list $\alpha$ of
+\emph{all} earlier formal inputs and the state with its
+particular selection of parameters from $\alpha$. Also
+keep the actual term $W$ in those variables. Start at $A$.
+Append $d$ fresh variables to $W$, take the deterministic
+head answer and use its uncontracted arguments $W_a$ as
+the actual terms at the next vertices.
+
+\begin{lemma}\label{lem:cyclesraw}
+This construction has the heads and arities of
+\cref{eq:equations}. At every vertex $W$ reduces to the
+specified instance of $F_i$. After any substitution
+of terms of source at most $b$ for $\alpha$, the path
+is cheap at a common $p(b)$ and the substituted $W$ has
+uniformly bounded source.
+\end{lemma}
+\begin{proof}
+For each of the finite equations take the component paths
+from the raw head arguments to the $B_a$ by head
+factorization. Choose $p(b)$ for these finitely many
+paths. Replacing parameters by possibly repeated formal
+variables preserves the head run through its variable
+answer and the same bounds apply.
+
+Induct on the depth, starting with the empty path at $A$.
+For the current $W$ use the path to the state followed by
+its equation. Hence $W$ on the extended list responds as
+claimed. No shorter list suffices by persistence of its
+earlier head. Now project just the path to the state past
+the head run on the extended list. The proof of
+\cref{lem:old} carries whole redexes. Thus each residual
+step in a raw argument is a copy of a step with its very
+same operands. The projection is on formal variables,
+before substituting the terms of bounded source. It
+does not assume that a substituted variable remains a
+variable. Consequently $W_a$ reaches the corresponding
+raw argument of the instantiated state by a path still
+cheap at $p(b)$. Append the fixed component path. Taking
+the maximum preserves the same bound, regardless of how
+often a state has been visited.
+
+The instantiated state itself has bounded source by its
+fixed syntax in bounded inputs. Reverse the cheap path
+to bound the source of $W$ by the maximum of that bound
+and $p(b)+1$.
+\end{proof}
+
+\subsection{Keeping the entire list}
+
+Write $R$ for the reset with $R\,u\steps R$. Keep the
+projected inputs to date as the literal expression
+\[
+                    h=R\,V_1\cdots V_n ,
+                    \qquad n=|\alpha|.
+\]
+Do not shorten it at a transition. We construct fixed
+programs $P_i$ such that, with $\vec u=(u_1,\ldots,u_d)$,
+\begin{equation}\label{eq:cycleimage}
+ P_i\,h\cdot\vec u\steps
+       u_d\,(P_{j_1}(h\cdot\vec u))\cdots(P_{j_l}(h\cdot\vec u)).
+\end{equation}
+For a shorter list of length $k$ there is a path to a fixed
+expression on the single argument $h\,u_1\cdots u_k$.
+For $l=0$ use the literal path $P_i\,h\steps K^{d-1}I$.
+
+Indeed for $N$ states take $c_i=[w_1,\ldots,w_N]\,w_i$
+and put
+\[
+  g=[r,c]\,c\,(E_1(r))\cdots(E_N(r)),\qquad P_i=g\,g\,c_i .
+\]
+For $l>0$, $E_i(r)$ is the first of $d$ stages, the
+last being
+\[
+        [h,z]\,z\,(r\,r\,c_{j_1}(h\,z))\cdots
+                            (r\,r\,c_{j_l}(h\,z)).
+\]
+Given the following stage $T$, take $[h,z]\,T\,(h\,z)$
+as its predecessor, with fresh bound names. For $l=0$ take
+$E_i(r)=[h]\,K^{d-1}I$. Bracket substitution proves all
+the paths, including the exact occurrences of $g\,g$.
+Use $P_{\mathrm{root}}\,R$ for the switch image.
+
+\subsection{A root contraction with new arguments}
+
+Use the responding frames of \cref{sec:resptree} with
+\[
+ P\steps P_i\,h\,u_1\cdots u_k,\qquad
+ W\,x_1\cdots x_k\steps Q,\qquad 0\le k\le d_i .
+\]
+Mark calls covering both the inherited and new variables.
+Use only primitive symbolic heads. At $k=d_i$, require
+the second derivation for the selected mark, starting at
+$u_d$ applied to the already received prefix of children
+in \cref{eq:cycleimage}. Competitors use their usual
+thresholds with the switch image.
+
+At an extension of the selected mark each additional
+operand is a reduct of its actual $W_a$ by
+\cref{lem:selectedcall}. Make a child frame at local length
+zero with history $h\cdot\vec u$. Its head must be primitive,
+since a further variable is needed. The ordinary marks
+inside the additional operand cover exactly what is
+required there. Thus \cref{lem:treeextend} still applies
+with the new image path, including its removal of a
+variable answer. This construction requires no induction
+through the graph.
+
+\begin{lemma}\label{lem:cycroot}
+Given a derivation for a concrete function and any derivations
+for one or more extra arguments, suppose their application
+is an ordinary primitive redex at the root. From the
+corresponding application of left sides we can derive
+the contractum, without appealing to stability of any
+of the supplied derivations.
+\end{lemma}
+\begin{proof}
+Trace the proper function prefixes, which are partial.
+If structural down to the primitive, expose it, contract
+on the left and carry, copy or drop the operand derivations.
+If a frame intervenes, it is partial. Append the remaining
+operands with singleton marks. The threshold cannot be
+exceeded: otherwise at that threshold the head would
+still be partial, contradicting darkness or the answer
+on the last variable. For a responding frame just reaching
+full length, the last formal variable is a new singleton
+and supplies its second witness. Perform the symbolic
+head step. Transport the marks and remove a variable
+answer as above. The new arguments were used only as
+supplied derivations.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cycles}]
+For stability induct on derivation size, including both
+witnesses. At an application use induction inside either
+child and \cref{lem:cycroot} for a root contraction.
+Within a mark, apply induction to the existing witnesses.
+At a symbolic step use the transport of
+\cref{lem:selectedcall}, removing an answer at construction
+time. At enlargement over a redex each new witness is an
+old function witness applied to one or more additional
+argument derivations. Its contraction is at the root.
+Apply \cref{lem:cycroot} to each such witness. In particular
+the new child frames need no smaller weight. A choice
+starts at zero. Opening a retained frame uses ordinary
+substitution in $W\,x_1\cdots x_k\steps Q$ and has a
+structural root.
+
+For a fixed concrete tree, induction on its size gives
+a finite set of exits. At a short frame use the stage
+path and $h\,u_1\cdots u_k\steps R$. This includes every
+competitor. At full length the selected prefix has an
+exit by induction on its proper concrete filling. Each
+remaining child is at local length zero, so has the
+short exit. Combine by \cref{eq:cycleimage}.
+Structural cases are immediate.
+
+Use $K\,I\,(K^n I)$ with exit $I$. As in
+\cref{sec:resptree}, no competitor fits either chain.
+In a retained responding frame on a chain the head is
+partial, so another input is required. A mark met on
+the chain or at a function child would answer with an
+earlier variable. Hence the chain is unmarked and the
+answer must be bare at exactly the remaining length.
+The bare image recovers it literally. A literal $K$
+alone cannot select the last new variable. This proves
+chain recovery by structural induction.
+
+Descend from the fixed projected source as in
+\cref{sec:resptree}, collapsing the marker separately
+for uniform exits. At a responding frame expose
+$P_i\,h\,u_1\cdots u_k$ with a reflexive left path.
+Its source and exit bound $h$ and every $u_a$ by
+\cref{lem:budgetcompare}. Apply the same lemma to $h$
+itself with its unconditional exit $R$. This bounds every
+$V_a$ independently of the length of the history.
+By \cref{lem:cyclesraw} the substituted $W$ now has
+bounded source. Append the boundedly many local inputs
+to pay for the actual opening. A competitor opens directly
+at bounded cost. Each opening has structural root and the
+structural descent uses the exits of both children.
+At the marker recover the two chains literally. The whole
+application has bounded source and exit $I$, so
+\cref{lem:budgetcompare} would bound the sources of
+infinitely many distinct ordinary normal forms. The arity
+and selector transfers are those of \cref{thm:resptree}.
+\end{proof}
+
+\begin{corollary}\label{cor:cycledegree}
+Against $K^m\Omega$ promise a graph as above with root
+delay greater than $m$, or a successful read of one of
+the first $m$ inputs as in \cref{cor:treehalt}. The problem
+is decidable under this promise. If we also allow any
+wholly nonresponding $A$, the enlarged promise has the
+halting degree. Both assertions hold for either arity,
+both encodings and all positive counts.
+\end{corollary}
+\begin{proof}
+Search in parallel for the two finite certificates.
+The graph excludes generation and the read suffices by
+\cref{thm:applied}, so the searches cannot both succeed.
+With nonresponse allowed, use \cref{thm:tworeturn} to
+exclude that case. The successful reads still give a
+computably enumerable positive extension. Take $A=T_e$
+of \cref{lem:machine}. On halting the answer is $I$ and
+on divergence the program is dark. This proves hardness.
+\end{proof}
+
+The finite equations need positive delays and bounded
+parameter lists with the stated substitutions. An arbitrary
+infinite response tree is not assumed to admit them.
 
 \section{Verification and the remaining degree question}
 
@@ -9828,13 +10111,27 @@ literal payloads. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d3310b6f273b6e00ba51328705b3578231d7eec7/results/immediate.json}{recorded run}
 gives no completeness conclusion from those finite lengths.
 
-\paragraph{Earlier inputs.}
-The projection, visits and degree result in
-\cref{sec:early} are on paper. The argument about
-future variables in \cref{lem:old} uses only ordinary
-head reduction. The tree must be finite. The argument
-does not give a bound on the number of different stages
-along an infinite branch.
+\paragraph{Earlier and recursive calls.}
+For \cref{lem:old}, the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/92c5255af234729eb3a09a02b8289282bb9341b8/weak/OldSteps.lean\#L55-L66}{general projection}
+carries a fixed restriction on disjoint contractions through
+a head computation ending at a variable. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/92c5255af234729eb3a09a02b8289282bb9341b8/weak/OldSteps.lean\#L68-L104}{specialization}
+preserves the absence of every future name in each
+corresponding argument. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/92c5255af234729eb3a09a02b8289282bb9341b8/weak/OldSteps.lean\#L107-L134}{controls}
+include a copied contraction and an erasure that violates
+the restriction. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/049f61cb50f257a39ac6ce44bfda0bd2021a925a/results/old.log}{audit}
+adds 11 roots for 794 in total, with the same three
+axioms overall. Both kernels checked 6,219 declarations.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/aae3f94560267d35ccf616874a7e436645f5e8ec/experiments/check_early.py}{finite checks}
+run with \texttt{python3 experiments/check\_early.py}.
+They compare literal name counts on 171,904 pairs of
+operands. The passage from disjoint rounds to single steps,
+the application to costs in \cref{lem:cyclesraw}, the
+projections of the switches, the exit bounds and the
+degree results in \cref{sec:early,sec:cycles} are on paper.
 
 The counterexample
 to necessity of \cref{eq:applied} rules out
