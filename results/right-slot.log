@@ -1,0 +1,6 @@
+Build completed successfully (19 jobs).
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'RightSlot.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RightSlot.darkTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakCL 075d307f1acc50eb6585c66221867a56ddab7cd6
+PASS: Lean elaboration and axiom inventory for two ordinary SKI results

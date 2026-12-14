@@ -4633,6 +4633,48 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A104",
+      "title": "Unscheduled switches and the test for a supplied pair",
+      "status": "active",
+      "path": "research/approaches/A104.md",
+      "owner": "mhenglein",
+      "next_step": "Separate the fixed candidate argument from the two existential predicates.",
+      "depends_on": [
+        "A028",
+        "C032",
+        "C101"
+      ],
+      "evidence": [
+        "research/claims/C104.md"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "Testing a supplied source is Π⁰₂-complete even for a fixed switch and pattern",
+      "status": "established",
+      "path": "research/claims/C104.md",
+      "owner": "mhenglein",
+      "next_step": "Use the fixed source test only for candidate testing. The same switch admits a generator on every machine input.",
+      "depends_on": [
+        "A104",
+        "C023",
+        "C032",
+        "C057"
+      ],
+      "evidence": [
+        "weak/RightSlot.lean",
+        "weak/verify-right-slot.sh",
+        "results/right-slot.log",
+        "four/four.tex"
+      ],
+      "reviews": [
+        "reviews/gates104.md"
+      ]
     }
   ]
 }

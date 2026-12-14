@@ -410,6 +410,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.
 
+- [A104: Unscheduled switches and the test for a supplied pair](../research/approaches/A104.md) (active)
+  - Owner: mhenglein
+  - Next: Separate the fixed candidate argument from the two existential predicates.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -759,6 +763,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C101: The halting degree persists on one infinite chain with fixed increasing delays](../research/claims/C101.md) (established)
   - Owner: mhenglein
   - Next: Handle arbitrary repeated heads with no new input and vertices admitting the same short presentation.
+
+- [C104: Testing a supplied source is Π⁰₂-complete even for a fixed switch and pattern](../research/claims/C104.md) (established)
+  - Owner: mhenglein
+  - Next: Use the fixed source test only for candidate testing. The same switch admits a generator on every machine input.
 
 ## Experiments
 
