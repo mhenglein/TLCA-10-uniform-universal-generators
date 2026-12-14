@@ -99,6 +99,15 @@
       ],
       "timeout_seconds": 30,
       "mode": "acceptance"
+    },
+    {
+      "id": "E085",
+      "command": [
+        "{python}",
+        "experiments/check_parallel_inputs.py"
+      ],
+      "timeout_seconds": 30,
+      "mode": "acceptance"
     }
   ]
 }

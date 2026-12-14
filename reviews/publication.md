@@ -317,3 +317,15 @@ At [the verified source](https://github.com/mhenglein/TLCA-10-uniform-universal-
 | [LaTeX](../four/four.tex) | `5af968d63f1e231122f02ff17cefd0bd0ba71401a7cb370043dae364274dd7a7` |
 | [PDF](../four/four.pdf) | `9aa1a1e67f8a5eecc56ea6cdb7d1e43c0bdaa2d0adf8506bc3b5d92865024d65` |
 | [Archive](../papers/tlca-10-sources.zip) | `03abcaf88965c8bca764d77a8c31a195da1c4401bbb19abc7afabe30f3477b8f` |
+
+## Two lists for one input, 14 December 2026
+
+[Issue 85](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/85) adds §31 to [the earlier article](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/afd27fef894d82a4c5edc716e765ad1652f394c9). No earlier statement or proof was removed. The first 75 pages agree pixel for pixel at the comparison scale. Inspected the eight remaining rendered pages and the typeset equations, proofs and transition to §32 on p. 80. All ten articles passed with 138 A4 pages, 306 destinations counted per article, 146 pinned paths and 142 line checks. No old link lost. After review I compared all 83 pages with 2cb133f, rechecked links and inspected all six reflowed pages, 78–83. A further wording change affected only pp. 78–79, both inspected again. The nine unchanged articles retain their clean builds.
+
+At [the paper revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/23f94c7547760276fd02abcd645414baf56998c4) a clean Git checkout and a fresh extraction of the standalone package both reproduced the same PDF under Tectonic 0.17.0 with `papers/build.sh four/four`. No significant warning. Python 3.12.5 reproduced the archive, whose only changed member is four/four.tex.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `a8da582e477c97d7138218c5779830bfdd52c9581d747db7bd19c874596b4544` |
+| [PDF](../four/four.pdf) | `4be633928b12b009b09f3371ca63565a7323279c2908db181ea880ad4e79bcf4` |
+| [Archive](../papers/tlca-10-sources.zip) | `58a005c97be8808d0018e4bfa25a326d1c37de6de615282b0eaf3d49ece5733d` |
