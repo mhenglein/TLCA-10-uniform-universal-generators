@@ -18,6 +18,7 @@ import MaskChecks
 import DirectedChecks
 import DirectedTable
 import SelectorChecks
+import SelectedControls
 
 #print axioms Sharp.stopMove
 #print axioms Sharp.stopRed
@@ -573,3 +574,18 @@ import SelectorChecks
 #print axioms Selector.Controls.wrongEnd
 #print axioms Selector.Controls.singletonPresent
 #print axioms Selector.Controls.singletonHidden
+#print axioms Selected.reflectStep
+#print axioms Selected.reflectRun
+#print axioms Selected.fromLabel
+#print axioms Selected.fromSpine
+#print axioms Selected.ordinary
+#print axioms Selected.winner
+#print axioms Selected.headUnique
+#print axioms Selected.components
+#print axioms Selected.Part.tip_eq
+#print axioms Selected.selected
+#print axioms Selected.Controls.examplePath
+#print axioms Selected.Controls.picked
+#print axioms Selected.Controls.noReverse
+#print axioms Selected.Controls.wrongMark
+#print axioms Selected.Controls.copied

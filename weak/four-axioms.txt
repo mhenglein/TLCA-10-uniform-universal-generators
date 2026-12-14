@@ -538,3 +538,18 @@
 'Selector.Controls.wrongEnd' depends on axioms: [propext]
 'Selector.Controls.singletonPresent' depends on axioms: [propext, Quot.sound]
 'Selector.Controls.singletonHidden' depends on axioms: [propext]
+'Selected.reflectStep' depends on axioms: [propext]
+'Selected.reflectRun' depends on axioms: [propext]
+'Selected.fromLabel' depends on axioms: [propext]
+'Selected.fromSpine' does not depend on any axioms
+'Selected.ordinary' does not depend on any axioms
+'Selected.winner' depends on axioms: [propext, Quot.sound]
+'Selected.headUnique' depends on axioms: [propext]
+'Selected.components' depends on axioms: [propext, Quot.sound]
+'Selected.Part.tip_eq' depends on axioms: [propext]
+'Selected.selected' depends on axioms: [propext, Quot.sound]
+'Selected.Controls.examplePath' depends on axioms: [propext]
+'Selected.Controls.picked' depends on axioms: [propext, Quot.sound]
+'Selected.Controls.noReverse' depends on axioms: [propext, Quot.sound]
+'Selected.Controls.wrongMark' depends on axioms: [propext]
+'Selected.Controls.copied' depends on axioms: [propext, Quot.sound]
