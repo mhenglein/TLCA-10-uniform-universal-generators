@@ -5441,174 +5441,190 @@ need not implement a common computation.
 \section{Many readings from the same term}\label{sec:shared}
 
 In \cref{thm:readnecessary} the chosen argument and the
-subsequent paid selections can change with the marked
-position. We can require all of them to be the same.
-The key observation is that if a later input is still
-readable, the possible sets of earlier readable inputs can
-be described using only a bounded number of sets, even at
-an arbitrary cut in a long word.
+subsequent inspections can change with the marked position.
+We can require a single term retaining many positions at
+once. In fact, at some input lengths many positions must
+survive \emph{every} ordinary reduction. The reason is
+that entering an earlier computation and selecting one
+of its internal arguments loses all later inputs. A test
+on just two positions detects this obstruction.
 
-For any term $t$ let $V(t)$ be the set of input positions
-whose variables, marked one at a time, pass $L_0(t)$.
-Newly appended variables are never counted.
-Start from $P\,x_1\cdots x_n$ and select an argument from
-an ordinary reduct of outer length at most $c$ as in
-$J_{c,d}$. Then allow ordinary steps, appending fresh
-variables and selections, treating \emph{all} variables
-as clear. Allow at most $d$ selections at primitive heads.
-Stop anywhere and call the result $t$. Call these the
-observations with bounds $c,d$. In particular many
-positions in $V(t)$ means that one fixed observation
-retains them all. As in \cref{prop:address}, one encoding
-suffices to read any of them from $t$.
+Write $X_n=P\,x_1\cdots x_n$ on distinct variables.
+Let $V(t)$ be the set of input positions whose variables,
+marked one at a time, pass $L_0(t)$. Newly appended variables
+are never counted. As in \cref{prop:address}, one encoding
+suffices to read any of these positions from $t$.
+Define
+\[
+ G(u)=\bigcup_{\substack{W\text{ maximal variable}\\
+                         \text{call in }u}}V(W),
+ \qquad
+ E_n=\bigcap_{X_n\steps u}G(u).
+\]
+Calls are maximal under containment as in \cref{sec:late}.
+The entire tree can be a call. The set $E_n$ counts only
+positions still readable inside a maximal call in every
+reduct. The call can change.
+
+For $i<j\le n$ call $i$ a \emph{partner} of $j$ if
+\[
+      X_n\steps u,\qquad t\text{ a subtree of }u,\qquad
+      i,j\in V(t)
+\]
+for some $u,t$. Allow $t=u$. Each partner can have its
+own witnesses.
 
 \begin{theorem}\label{thm:shared}
-For a returning $P$ and fixed $c,d$, the following are
-equivalent.
+For a returning program $P$ the following are equivalent.
 \begin{enumerate}
-\item The sizes $|V(t)|$ are unbounded over observations
-and input lengths.
-\item For fixed $n,j$ count the $i<j$ such that some
-observation on $n$ inputs has $i,j\in V(t)$. These
-counts are unbounded as $n,j$ vary.
+\item The sizes $|E_n|$ are unbounded.
+\item A single maximal call in a reduct of $X_n$ can
+have arbitrarily many freely readable positions as $n$ varies.
+\item The number of partners of $j$ at length $n$ is
+unbounded as $n,j$ vary.
 \end{enumerate}
-In that case some arithmetic progression of lengths admits
-observations with linearly many readable positions.
-Return together with the first condition for some $c,d$
-is $\Sigma^0_1$-complete.
+When these hold, $|E_n|$ grows at least linearly along
+some arithmetic progression. Return together with the
+first condition is $\Sigma^0_1$-complete. Hardness holds
+even for nonresponding programs with a supplied return
+certificate.
 \end{theorem}
 
-\subsection{A cut before the last position}
+\subsection{A cut before the later position}
+
+Allow observations as in $J_{c,d}$. First take one argument
+from an ordinary reduct of outer length at most $c$. Then
+allow ordinary steps, appending fresh variables and
+selections, treating \emph{all} variables as clear. Permit
+at most $d$ selections at primitive heads. Stop anywhere,
+before any individual reading.
 
 \begin{lemma}\label{lem:cut}
-Fix $P$ returning and $1\le j\le n$. There is a list of
-at most $s$ subsets of $\{1,\ldots,j-1\}$, for $s$ independent
-of $n,j$, such that every $V(t)$ containing $j$ is a union
-of list members on those earlier positions. The list is
-chosen before the observation.
+Suppose $i<j$ and $i,j\in V(t)$, where $t$ is a subtree of
+a reduct of $X_n$ or the result of an observation.
+Then $i\in E_r$ for every $i\le r<j$. No return hypothesis
+is needed.
 \end{lemma}
 \begin{proof}
-Take $X=P\,x_1\cdots x_{j-1}$. Use the prefix pool of
-\cref{thm:treetests} to choose a reduction
-$X\steps U$ with bounded skeleton $u$. Keep the actual
-variable calls filling its blanks. Take as the list
-the sets $V(W)$ of these calls $W$, one per blank.
-We may take $s$ to be the maximum number of leaves
-in the pool, increased to at least one.
+Fix a cut $r$ and suppose some $X_r\steps U$ has
+$i\notin G(U)$. Call a term covered if it can be built
+by application from primitives and variable-headed calls
+from which $x_i$ is not freely readable. In particular $U$ is covered
+by taking its maximal calls.
 
-Here are details ensuring that the chosen path need not
-be taken by the observation. At each nonblank node with
-primitive head, factor its path as
-\[
-       A\to_h^* a\,A_1\cdots A_k=H,\qquad
-       A_i\steps U_i .
-\]
-Here $U_i$ are the corresponding argument subtrees of
-the chosen realization. Recurse on the $A_i$. At a blank
-keep the path from $A$ to its call $W$.
+Coverage is preserved by ordinary steps. A step inside a
+call preserves its head and cannot create a free reading,
+and no such call can supply a proper function prefix of
+a redex. All other steps just rearrange, copy or erase
+covered pieces. A covered term cannot freely read $x_i$.
+Otherwise take a shortest successful path from any covered
+term. Neither an ordinary step nor appending a fresh
+variable can start it, since both preserve coverage.
+At a variable head we have a covered call followed by zero
+or more covered arguments. Its head cannot be $x_i$.
+A free selection of an internal argument would already
+work in the call. Selection of a trailing argument gives
+a shorter successful path from a covered term.
+This proves the assertion.
 
-Allow expressions built by application from primitives,
-later variables, newly appended variables and the following
-marked terms, with no mark strictly inside another.
-At a blank mark any reduct of $A$. At a primitive node
-mark a term $z$ only if
-\[
-                A\steps z,\qquad z\to_h^+ w,\qquad H\steps w .
-\]
-Every marked term uses only earlier variables. Neither kind
-of mark can be a proper function prefix of a redex, as in
-\cref{lem:treeprofile,lem:discharge}.
+Call a term hidden if it has a covered reduct. This property
+is closed under application and, by confluence, under
+ordinary reduction. A hidden term cannot freely read $x_i$
+by conversion invariance. Furthermore if it has an idle
+primitive head, all its arguments and function prefixes
+are hidden. The path to a covered reduct must keep this
+head and arity, reducing only the arguments. At a primitive
+head coverage decomposes into coverage of those arguments.
 
-Each node source $A$ has such a representation using its
-own subtree of the factorization, and the representations
-are closed under ordinary steps. To verify both assertions
-induct on that subtree. A blank stays marked. At a
-primitive node the head endpoint $H$ can be built using
-the child representations. If the head path is nonempty
-mark $A$ itself, and otherwise use $H$. An ordinary step
-inside a mark at this node projects the pending head path
-as in \cref{lem:discharge}. Either keep a pending mark or
-obtain a reduct of $H$. In the latter case use closure
-already proved for expressions built with child marks.
-Outside marks ordinary steps only transport, copy or
-erase them. This proves closure without requiring $U$
-to be normal.
+Represent $X_n$ by marking $X_r$ as a whole, leaving
+the later variables outside. More generally build by
+application from primitives, variables other than $x_i$
+and marks on hidden terms containing no $x_j$.
+Every represented term is hidden. Representability persists
+under ordinary steps. An internal step preserves both
+conditions on the mark. A mark supplying a proper function
+prefix of a redex has an idle primitive head. Replace the
+mark by the displayed primitive and separate marks on its
+arguments, which are hidden by the preceding paragraph.
+The redex now acts on represented pieces. In particular
+copying does not require the two copies to take the same
+future path.
 
-In a path to $t$ with $j\in V(t)$, an internal selection
-from a mark on the spine is impossible. It would leave
-only earlier variables, with no way to reintroduce $x_j$.
-Selecting a trailing argument, even one containing other
-marks, keeps a representation. The same holds for a
-selection outside marks, and for adjoining a new variable.
-This includes the initial selection. Thus $t$ has a
-representation of the indicated kind.
-
-Replace each remaining mark by the corresponding chosen
-realization, using conversion. This preserves $V$.
-All earlier inputs now occur inside copies of the fixed
-calls $W$. To see the union assertion, replace those copies
-temporarily by separate fresh variables. Keep a copy if
-its fresh variable is freely readable. Each kept copy
-contributes all of $V(W)$. Indeed, lift a free path to its
-head and then read inside the call, ignoring extra operands
-at the first selection. If the desired head was encountered
-earlier the reading has already succeeded. Conversely, trace
-a free path to an earlier variable. A call with variable
-head stays such a call. Ignore its internal reductions
-until the path stops there or selects an internal argument.
-Selections of trailing arguments can be made on the fresh
-head instead. A stop or an internal selection gives a
-kept copy and a reading from it. No earlier variable is
-available by any other route. This proves the lemma.
+Since $j\in V(t)$, the variable $x_j$ must be present.
+A subtree containing it cannot be inside a mark. In an
+observation, selecting an argument inside a mark on the
+spine would lose $x_j$ altogether, since the selection
+drops all outside arguments and the appended variables
+are fresh. Selecting a trailing argument, even one
+containing other marks, keeps a representation. So do
+the other outside operations. Thus in either case $t$
+is hidden, contradicting $i\in V(t)$.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:shared}]
-For the forward implication take $j=\max V(t)$ in each
-nonempty example. Conversely if there are $m$ partners
-of $j$, at least one list member occurring in a successful
-union has size at least $m/s$. Use an observation realizing
-that union.
+By \cref{prop:record-return} there is a bounded skeleton
+available at every length. Its boundedly many calls must
+cover $E_n$, proving the first implication. For the next
+one take $j$ largest among the readable positions of the
+call. Conversely every partner of $j$ belongs to $E_{j-1}$
+by \cref{lem:cut}. This last inclusion uses the same set
+for all partners, even across different witness lengths.
 
-Mark $i,j$ in two different colours. The language of
-successful pairs is regular with an effective bound $N$
-given a return certificate. To see this, use the table
-proof of \cref{thm:markreg} for the two single-colour
-readings, treating the other colour as clear. Add a table
-for the path that treats both colours as clear and can
-stop at any term where both free readings hold. More
-explicitly its argument bits ask whether that continuation
-succeeds within each remaining budget. Before stopping,
-use the same ordinary steps, appends and selections.
-Retain the two colours and the unmarked variables as
-separate head types. In the transfer of a stop the two
-free bits agree in the entire context by conversion and
-the two single-colour comparisons. In the transfer of a
-selection use the additional table, dropping all outside
-arguments on an internal selection. This proves the same
-finite record bound with the bits of all three tables
-added. The initial selection uses the row at cap $c$.
-All positive entries used in accepting a pair have finite
-witnesses.
+The language of successful pairs is regular with an
+effective state bound given a return certificate. Colour
+$i,j$ separately. Ask for any node of one reduct with
+both free bits true, treating each colour in turn as red
+and all other variables as clear. This is a positive tree
+test of \cref{thm:markreg} with two bits. In that proof use
+one selection table per colouring and one tree state set
+for the automaton consulting both bits. The two selection
+arguments are independent. At a terminal replacement
+both bits agree at every ancestor, by conversion invariance
+for each colouring. Thus the proof applies with the sum
+of the two table sizes. The tree automaton only needs to
+report whether the current node or a descendant meets
+both requests at the same node.
 
-For fixed $n,j$ at most $2N$ partners have fewer than
-$N$ letters before $i$ or between $i$ and $j$. A success
-with neither defect gives the two loops of \cref{lem:margins}
-in exactly these intervals. At each pumped length the last
-mark is fixed across all choices of the first. The number
-of partners grows at least linearly, and so does the
-maximum size of $V(t)$ by \cref{lem:cut}. Search for
-$c,d$, a certificate and one such pair. For hardness the
-same $T\,D$ with $F=I$ as in \cref{thm:readnecessary}
-suffices. When $T$ halts, selecting $s_n$ alone leaves
-every position freely readable.
+For a state bound $N$ and fixed $n,j$, at most $2N$
+partners have fewer than $N$ letters before $i$ or between
+$i$ and $j$. A success with neither defect gives the two
+loops of \cref{lem:margins} in exactly these intervals.
+At each pumped length the last mark is fixed across all
+choices of the first. With loop lengths $p,q$, we obtain
+$|E_{j-1+mpq}|\ge m+1$ for every $m\ge0$.
+Search for a certificate and one such pair. For hardness
+use $D$ of \cref{prop:address}. With readable $F$ the
+single maximal call $s_n$ in $D\,s_n$ gives the second
+condition. Otherwise the very same reduct gives
+$E_n\subseteq\{1\}$ at every positive length.
+\end{proof}
+
+\begin{corollary}\label{cor:joint}
+For a returning nonresponding program the conditions of
+\cref{thm:shared} are equivalent to unbounded $|V(t)|$
+over observations for some fixed $c,d$.
+\end{corollary}
+\begin{proof}
+For one direction use the bounded skeleton in the preceding
+proof. Its root has a primitive head since the program never
+responds. To reach a chosen maximal call select the argument
+containing it and repeat through the intervening primitive
+heads. Both the initial cap and the number of selections
+are uniformly bounded. Conversely choose the largest
+readable $j$ of a nonempty observation. By \cref{lem:cut}
+all its other readable positions belong to $E_{j-1}$.
+The hypothesis on responses matters. For $P=I$ we have
+arbitrarily large calls $x_1\cdots x_n$, but no fixed
+first cap at unbounded lengths.
 \end{proof}
 
 \subsection{Passing an unbounded list to the next branch}
 
 \begin{theorem}\label{thm:jointneed}
 If no alternative responds and the system generates, then
-some returning branch $B\ne R$ has observations with
-unbounded $|V(t)|$ for some fixed $c,d$.
+some returning branch $B\ne R$ satisfies the equivalent
+conditions of \cref{thm:shared}. In particular $|E_n|$
+is unbounded for that branch.
 This holds for either switch and every positive hole count.
 \end{theorem}
 
@@ -5622,7 +5638,8 @@ the next branch can actually use.
 \begin{proof}
 Take the branch and shape of \cref{thm:manyinputs}.
 We may use the shapes in its proof, with no change to
-the literal $R$. Assume the conclusion false. We show
+the literal $R$. Assume the conclusion false and use \cref{cor:joint}.
+We show
 that a uniformly bounded number of positions suffices
 to preserve the test, contradicting that theorem.
 
@@ -5788,37 +5805,12 @@ With $F=K\,I$ the separate test still succeeds at every
 position, but the joint condition fails for every $c,d$.
 \end{example}
 \begin{proof}
-In the erasing case, use the forced boundary in
-\cref{thm:commands}. Before the first observation can
-reach its cap, all but at most $c+2$ inputs are in safe
-one-input blocks of \cref{sec:support}. Shorter words
-already have the required bound. The first exposure and
-selection can open at most one such block by
-\cref{lem:expose}. In counting freely readable positions
-treat the opened variable as an additional ordinary atom.
-It can occur anywhere. The remaining arguments are built
-from the same safe blocks.
-
-For clarity, one can follow the remaining observation by
-head steps, appending variables and selections. A path to
-any selection factors into head steps and reductions in
-the arguments. Prepend the latter just in the selected
-argument. Appends before that selection may be moved to
-the start of this part of the path, since reductions lift
-under application. After the last selection appending fresh variables cannot
-add any freely readable original variable, and ordinary
-conversion preserves all free readings. At a free selection
-the focused variable is outside the blocks or is reached
-by following an environment filling. This opens no new
-block. Newly appended variables are treated as ordinary
-atoms. At a paid selection open at most one more block.
-The templates in the forced boundary use only primitives,
-the private input and environment variables. When opening
-one template, retain the remaining blocks in its fillings.
-Thus at most $c+3+d$ original positions can be freely
-readable together. A position still confined to safe blocks
-cannot be read, by the focus proof with the other inputs
-arbitrary. This bound is independent of the observation.
+In the erasing case the ordinary reduct $D\,s_n$ gives
+$E_n\subseteq\{1\}$ as above. Thus every observation
+has at most two freely readable positions. If it had
+three, \cref{lem:cut} at the largest would give two
+members of the same $E_r$. The bound is independent
+even of the two allowances.
 \end{proof}
 
 The joint condition by itself is still insufficient.
@@ -6052,9 +6044,10 @@ The cut argument and the counting proof in
 \cref{sec:shared} are on paper. They use the first
 split and the finite exits from \cref{thm:manyinputs}.
 The separate observations of \cref{thm:readnecessary}
-can have incompatible witnesses. The new test uses one
-shared term for all positions, with separate free paths
-only after reaching that term.
+can have incompatible witnesses. The new test asks for
+two free readings at a common node. It characterizes
+unboundedly many positions surviving every reduction
+of the same input prefix.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
