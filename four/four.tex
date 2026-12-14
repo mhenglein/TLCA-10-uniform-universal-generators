@@ -6109,23 +6109,33 @@ $P_F\,y\cdot w$ reaching one of finitely many literal exits,
 the entire applications have a common source budget.
 \end{proposition}
 \begin{proof}
-First the second slots $y\cdot F^n$ themselves reach a finite
-set of literal exits. Colour the leaves of $y$ and the
-parameter $F$ black, all others white. The path
-\cref{eq:bothLists} and expansion to the partial head above
-use only white contractions. The second slot is entirely
-black. For every mixed path to one of the original exits,
-commute this white calculation past it by the disjoint
-squares of \cref{lem:clock}. From the coloured exit there is
-a white path to a mixed reduct of the display, still showing
-a black reduct of the second slot at its fixed address.
-Two such results from the same coloured exit join by white
-steps. The address persists and a white step cannot change
-the black subtree. Hence one literal term suffices per
-coloured exit. There are finitely many colourings.
+From the given exits we construct a second finite pool
+by colouring. For each successful $P_F\,y\cdot w$ with
+$n=|w|$, the term $y\cdot F^n$ reduces to a member of this
+pool. Colour the leaves of $y$ and the parameter
+$F$ black, all others white. The path of \cref{eq:bothLists}
+and expansion to the partial head above use only white
+contractions. At this point all $n$ letters have been
+supplied. The second slot $b=y\cdot F^n$ is entirely black.
 
-Choose a finite pool representing the argument classes
-and include $F$. By \cref{lem:allWords} both slots in
+For any mixed path to a given exit, commute the white
+calculation past it by the disjoint squares of
+\cref{lem:clock}. From the coloured exit there is a
+white path to a mixed reduct of the display. Its outer
+$S$ still has two arguments. The right child still has
+head $S$ with two arguments, its first argument still
+$K$ applied to a single term. None of these three partial
+heads contracts, so that term is a black reduct of $b$.
+Two such results from the same coloured exit join by
+white steps. These preserve the address and cannot change
+the black subtree. Hence the two black reducts are
+literally equal. Take one term per coloured exit and
+forget colours. There are only finitely many such exits.
+
+The common source budget gives each argument, including
+$y$, a join with a member of one finite pool. Thus $y$
+ranges over finitely many conversion classes. Take that
+pool as alphabet and include $F$. By \cref{lem:allWords} both slots in
 \cref{eq:bothLists} lie in finitely many classes at every
 prefix. Indeed we can replace each letter of $w$ by its
 representative for this calculation. Thus all prefixes
@@ -6148,8 +6158,18 @@ These normal forms are pairwise distinct.
 Otherwise stop at the first change. Discard changes from
 $R$ to itself. At $R\cdot u$ all arguments have a common
 source budget by the same estimate, using its exit $R$.
-The replacement $P_F\cdot u$ passes the remaining shape
-and therefore reaches one of its finitely many direct exits.
+At the opening, $u$ contains the entire saved list.
+Each application across the frame boundary has appended its
+operand, as in \cref{lem:keep,lem:unbounded}. The remaining test thus
+starts on $P_F\cdot u$ itself. Its first split is a split
+of that whole application. There is no outside continuation
+that can discard it. Before any further change the test has
+a direct ordinary exit. At the next change use the exit $R$
+of its unchanged prefix with all its operands. If there is
+no next change use the exit $K$ of the marker. Reassemble the
+fixed siblings above that site by reducing in both children.
+This yields one finite exit list depending only on the
+suffix shape, independently of $u$, the arities and $m$.
 For a nonempty $u$ apply \cref{prop:twoSource} to obtain
 a common source budget for this replacement. The empty list
 gives a fixed term. Induction now applies with one fewer

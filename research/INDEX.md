@@ -342,6 +342,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use the cut to test how information can cross a fixed ordinary interface. The pair-language and switch results remain paper proofs.
 
+- [A085: Test sufficiency of a permanent progression against the literal reset](../research/approaches/A085.md) (completed)
+  - Owner: mhenglein
+  - Next: Determine whether a finite block that can erase its state on the second list is necessary in this family.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -624,6 +628,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use the cut to test how information can cross a fixed ordinary interface. The pair-language and switch results remain paper proofs.
 
+- [C085: Even complete survival of inputs is insufficient opposite the reset](../research/claims/C085.md) (established)
+  - Owner: mhenglein
+  - Next: Determine whether a finite block that can erase its state on the second list is necessary in this family.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -669,6 +677,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E082: Read distinct literal payloads with a shared encoding](../experiments/records/E082.md) (completed)
   - Owner: mhenglein
   - Next: Replay when the tuple construction or displayed address changes.
+
+- [E085: Two lists, one shared initial argument and two distinct final states](../experiments/records/E085.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay after any change to the brackets or block conditions.
 
 ## Questions
 

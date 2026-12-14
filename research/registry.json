@@ -3744,6 +3744,77 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A085",
+      "title": "Test sufficiency of a permanent progression against the literal reset",
+      "status": "completed",
+      "path": "research/approaches/A085.md",
+      "owner": "mhenglein",
+      "next_step": "Determine whether a finite block that can erase its state on the second list is necessary in this family.",
+      "depends_on": [
+        "C067",
+        "C071",
+        "C080",
+        "C083",
+        "C084"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "results/parallel-inputs.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "Even complete survival of inputs is insufficient opposite the reset",
+      "status": "established",
+      "path": "research/claims/C085.md",
+      "owner": "mhenglein",
+      "next_step": "Determine whether a finite block that can erase its state on the second list is necessary in this family.",
+      "depends_on": [
+        "A085",
+        "C033",
+        "C042",
+        "C057",
+        "C067",
+        "C071",
+        "C080",
+        "C083",
+        "C084"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "results/parallel-inputs.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "E085",
+      "title": "Two lists, one shared initial argument and two distinct final states",
+      "status": "completed",
+      "path": "experiments/records/E085.md",
+      "owner": "mhenglein",
+      "next_step": "Replay after any change to the brackets or block conditions.",
+      "depends_on": [
+        "A085"
+      ],
+      "evidence": [
+        "experiments/check_parallel_inputs.py",
+        "experiments/check_spines.py",
+        "results/parallel-inputs.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }
