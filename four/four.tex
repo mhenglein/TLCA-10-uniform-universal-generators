@@ -4622,7 +4622,9 @@ of applications in $t$.
 
 \begin{theorem}\label{thm:support}
 In an ordinary expression insert terms $G_i[a_i]$, possibly
-several times, where no surrounding expression avoiding the fresh
+several times. Only the indicated private slots vary. All other
+terms, including the templates $G_i$, are fixed. Suppose no
+surrounding expression avoiding the fresh
 $v$ can bring $G_i[v]$ to a $v$ head. Suppose the result reaches
 $C[K^n I]$. There is a set of at most $|C|$ input indices such
 that replacing the $a_i$ at \emph{all other indices} by arbitrary
@@ -4653,7 +4655,9 @@ A template is \emph{safe} if no finite sequence ends at a $v$
 head. Each permitted operation preserves safety.
 \end{definition}
 
-It suffices for safety that after every closed assignment to
+The following sufficient test uses closed assignments only.
+The eventual fillings can be open. It suffices for safety that
+after every closed assignment to
 the environment, no surrounding expression avoiding $v$ can
 expose $v$. Indeed, for a proposed sequence to $v$ choose $M$
 at least as large as every arity at a selection. Substitute the
@@ -4744,9 +4748,12 @@ of the remaining inputs.
 \begin{proof}
 Factor a path to a requested tree into head steps followed
 by reductions in the arguments, as in \cref{sec:filterdepth}.
-For an atom apply \cref{lem:expose} with $k=0$.
+For an atom apply \cref{lem:expose} with $k=0$. Safety excludes
+stopping at a private variable.
 
-For the chain consider one block with its environment fixed.
+For the chain we prove by construction that in every surrounding
+expression, arbitrary changes of the inputs preserve each
+observation $K^n I$. First consider one block with its environment fixed.
 Give its private input a fresh name $v$, taken only at this
 block. No surrounding expression avoiding $v$ can expose it.
 Indeed, follow the head calculation of \cref{lem:expose} up
@@ -4755,9 +4762,8 @@ outside a block. At the stopping point the head is an ordinary
 atom outside the blocks, a primitive or a fixed free name.
 This argument permits arbitrary copies and applications.
 Thus \cref{lem:gain} at level zero allows any change of that
-private input while preserving the exact chain. Apply this
-argument by induction on the construction, in an arbitrary
-surrounding expression. At a block, first vary the private
+private input while preserving the exact chain. For the
+induction step at a block, first vary the private
 input, then vary each filling in the resulting context,
 which may duplicate it. At an application vary the two sides
 in turn. Repeated labels cause no difficulty since independent
