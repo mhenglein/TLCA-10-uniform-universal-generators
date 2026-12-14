@@ -515,3 +515,26 @@
 'Directed.Algebra.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Directed.Controls.allLengths' depends on axioms: [propext, Quot.sound]
 'Directed.Controls.commonBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.pullStep' depends on axioms: [propext, Quot.sound]
+'Selector.pull' depends on axioms: [propext, Quot.sound]
+'Selector.ofAnswer' depends on axioms: [propext, Quot.sound]
+'Selector.beforeSupply' depends on axioms: [propext]
+'Selector.singleton' depends on axioms: [propext, Quot.sound]
+'Selector.supplyRed' does not depend on any axioms
+'Selector.answerRed' does not depend on any axioms
+'Selector.called' depends on axioms: [propext, Quot.sound]
+'Selector.noS' depends on axioms: [propext, Quot.sound]
+'Selector.recover' depends on axioms: [propext, Quot.sound]
+'Selector.survives' depends on axioms: [propext, Quot.sound]
+'Selector.bareK' depends on axioms: [propext, Quot.sound]
+'Selector.lower' depends on axioms: [propext, Quot.sound]
+'Selector.underTower' does not depend on any axioms
+'Selector.combine' does not depend on any axioms
+'Selector.restore' depends on axioms: [propext, Quot.sound]
+'Selector.Controls.peeled' does not depend on any axioms
+'Selector.Controls.colored' depends on axioms: [propext]
+'Selector.Controls.rebuild' depends on axioms: [propext, Quot.sound]
+'Selector.Controls.badHead' depends on axioms: [propext, Quot.sound]
+'Selector.Controls.wrongEnd' depends on axioms: [propext]
+'Selector.Controls.singletonPresent' depends on axioms: [propext, Quot.sound]
+'Selector.Controls.singletonHidden' depends on axioms: [propext]
