@@ -1,4 +1,4 @@
-Proof and verifier revision 678c67aac523ad981b9d959c69efcc38acf45c29
+Proof and verifier revision dc19fab874a9b707b021a196c3c159309e9586af
 Upstream 075d307f1acc50eb6585c66221867a56ddab7cd6
 Fresh public clone of codex/tlca10-mask-shift, nice -n 15 ./weak/verify.sh, exit 0
 Build completed successfully (19 jobs).
@@ -713,7 +713,8 @@ Verified 228 roots, 3 axioms and 191 WeakCL names.
 'Reading.Display.atName' depends on axioms: [propext]
 'Reading.E_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.E.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Reading.along_red' does not depend on any axioms
+'Reading.along_conv' does not depend on any axioms
+'Reading.Hidden.joined' depends on axioms: [propext, Quot.sound]
 'Reading.Display.along' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.Hidden.before' depends on axioms: [propext]
 'Reading.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -729,10 +730,11 @@ Verified 228 roots, 3 axioms and 191 WeakCL names.
 'Reading.MaskChecks.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.internal' depends on axioms: [propext, Quot.sound]
+'Reading.MaskChecks.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.resetWord' depends on axioms: [propext]
 'Reading.MaskChecks.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.MaskChecks.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 723 roots, 3 axioms and 191 WeakCL names.
+Verified 725 roots, 3 axioms and 191 WeakCL names.
 Lean default kernel accepts the solution
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
@@ -740,4 +742,4 @@ axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 6011 declarations with no errors
+Checked 6013 declarations with no errors
