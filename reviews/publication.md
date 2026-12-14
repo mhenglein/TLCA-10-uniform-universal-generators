@@ -425,3 +425,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `29aeea63bc659ecb555b5c47701874194a9d5b367da8b9778ab6a4006ff577d0` |
 | [PDF](../four/four.pdf) | `18fea92c78c63306fe4e89ccffbb0c256d777c523c1ecb9230c1360c35e0e483` |
 | [Archive](../papers/tlca-10-sources.zip) | `5bb19462435dbdfa2c1ccd5d25d0c0968857b06811a1181215a60c480a5215b3` |
+
+## Repeated calls and the revised exit argument, 14 December 2026
+
+[Issue 97](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/97) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/bd17e7394eda86f04229b12b106117e33986b336). Combined publication revision for issues 94–97. Added the clarification after review in §36 and the repeated calls in §37. The earlier 114-page draft above was an intermediate build. Pages 1–104 matched that draft at comparison resolution. Inspected pp. 105–118, including the added remark, the marked-call displays, the degree proof and bibliography. The ten manuscripts total 173 A4 pages with 347 destinations. Checks confirmed 179 pinned paths and 176 line references.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `c4a7637a5afbbe482717d8ec3b65a5d5f6a12bbb27234430701c7660a811a8be` |
+| [PDF](../four/four.pdf) | `7f0920fe08a66e62406a531e2b06a1e3bdbe2c624b3de24414e6725e5130ef78` |
+| [Archive](../papers/tlca-10-sources.zip) | `f1a41a0be2c088f851a01d8df2f03bf657db3e4f25bdb0a3fbbe6b4143185d37` |

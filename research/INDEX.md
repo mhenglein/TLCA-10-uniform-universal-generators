@@ -390,6 +390,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Treat a caller that immediately invokes the same variable again.
 
+- [A097: Tracking repeated calls on the most recent input](../research/approaches/A097.md) (completed)
+  - Owner: mhenglein
+  - Next: Allow a response that reuses an earlier caller after a new variable has arrived.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -720,6 +724,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Treat a caller that immediately invokes the same variable again.
 
+- [C097: Finite response trees allowing immediate reuse classify generation against a short eraser under promise](../research/claims/C097.md) (supported)
+  - Owner: mhenglein
+  - Next: Allow a response that reuses an earlier caller after a new variable has arrived.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -769,6 +777,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E085: Two lists, one shared initial argument and two distinct final states](../experiments/records/E085.md) (completed)
   - Owner: mhenglein
   - Next: Replay after any change to the brackets or block conditions.
+
+- [E097: Repeated selections, literal outputs and visits through a copied mark](../experiments/records/E097.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay after changes to the selector or visit definitions.
 
 ## Questions
 
