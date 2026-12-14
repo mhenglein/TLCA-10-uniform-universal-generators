@@ -6687,9 +6687,10 @@ old slots used at different stages is assumed.
 Consider an entry after $i$ changes, $0\le i\le h$, with
 symbolic operands $Y,U_1,\ldots,U_k$. First preserve
 \cref{eq:secondexit} for $Y$ by boundedly many further
-fixings. Indeed $Y\cdot F^k$ has the required bounds by
-the fixed expression assertion above, even for unbounded
-$k$. Now consider
+fixings. By consequences 1 and 3 of \cref{lem:paidwidth},
+$Y\cdot F^k$ inherits bounds from $Y$ independently of
+$k$. The literal test uses those bounds and the fixed
+exit, independently of $k$. Now consider
 \[
                         T=P_F\,Y\,z_1\cdots z_k .
 \]
@@ -6729,10 +6730,11 @@ entries of $b$ may be arbitrary derived terms.
 Stop immediately before replacing the first $R$. The
 earlier splits and fixed sibling tests give
 \[
- P_F\cdot a^\rho \steps C[R\cdot b]\steps C[R]
+ P_F\cdot a^\rho \steps C[R\cdot b]\steps C[R].
 \]
-for the fixed context $C$ of this initial segment.
-Here $R\cdot b\steps R$ consumes the \emph{whole} list.
+Here $C$ ranges over a finite set determined by the shape
+and the fixed sibling exits. The whole derived list $b$
+occurs at the indicated hole under the consuming $R$.
 Apply \cref{lem:sparse} to $P_F\cdot a^\rho$ with
 empty continuation and this literal exit. Hence the
 initial application has bounded source. Apply the
@@ -6757,13 +6759,14 @@ Discard the comparison assignment $\rho$.
 
 Thus $T$ has bounds on the combined set of names. In
 the original symbolic execution substitute $U_j$ for
-$z_j$, keeping the old slots as identity fillings. The
-inequality of \cref{lem:paidwidth} gives bounds on the
-old slots of the entire entry, independently of $k$.
+$z_j$. Give all slots private names, with each old slot
+filled by its original name. Thus the counted names occur
+only in fillings. The inequality of \cref{lem:paidwidth} bounds the
+width of the entry on all old slots independently of $k$.
 For an empty entry all these bounds hold trivially.
 At the final entry instead fill the old slots with their
 actual values while leaving the $z_j$ untouched. Use the
-same inequality with the $z_j$ as counted names. Reducing
+same inequality with identity fillings for the counted $z_j$. Reducing
 the first operand to the actual $y$ cannot increase this
 bound, since the reduction can precede any observation.
 This gives the asserted conclusion.
