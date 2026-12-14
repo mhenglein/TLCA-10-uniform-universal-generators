@@ -201,3 +201,15 @@ From a fresh public checkout, `python3 -B papers/package.py` and `papers/build.s
 | [LaTeX](../four/four.tex) | `a2467fabfeff2e2a6f900d08207b0388134e32d8bbd649092a8af56c392fc28a` |
 | [PDF](../four/four.pdf) | `fb463ab06986a966b36b80a1c2c7e2147e7c538d576e1596d7a2ef227c2050b8` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `8ecb8e1d824332126b41f0ee536076c5829d76a95941f899916d8d26cd6ae991` |
+
+## Theorem 23.1, 14 December 2026
+
+Compared [the revised manuscript](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/2fdd34682f6569cc6c4ff08c23524ea1730c84db) with [the preceding edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/664d5923cc889bd6c69ffb9d27f9db8f0fc3ef2f). The date and abstract change, §23 is new and the verification section now starts on p. 52. The previous §§1–22, authorship, disclosures, bibliography and declaration links remain intact. Inspected all 54 rendered pages. Pages 2–48 also matched the previous rendering pixel for pixel at the comparison size. Rechecked pp. 49–54 after [the two readings](four.md). The reset examples now precede the theorem, which starts on p. 50. Checked alignment in the head paths, displayed formulas, article references and the page transitions into §§23.3 and 24.
+
+In a fresh public checkout at 2fdd346, ran `python3 -B papers/package.py` and `papers/build.sh four/four` with Python 3.12.5 and Tectonic 0.17.0. Repeated the latter on the extracted archive. The archive and both PDF builds matched byte for byte, with no warnings. Only four/four.tex changed inside the archive. The other nine manuscripts and their clean build evidence are unchanged. Across ten papers checked 109 numbered A4 pages, all old source links, 273 PDF destinations counted by paper, 126 pinned paths and 113 line ranges. No lost links, unresolved references or missing glyphs.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `bfc0286e35d12f473b205452116a57a67693b2ac7dea5c51bbfc7a1240ba6469` |
+| [PDF](../four/four.pdf) | `de00e81360dd12ccd20fcc369bc6ba1a57ac6bbd4ce9381eec881a5eaa91a7b2` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `4de05c70b0fbfe75c7757fbcd8e5bfd491e40d2e9c58587c7b85a34086838cc6` |
