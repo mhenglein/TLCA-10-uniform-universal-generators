@@ -284,7 +284,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A070: Use one ordinary iterator as a clock and a separate slot for the stream](../research/approaches/A070.md) (completed)
   - Owner: mhenglein
-  - Next: Determine the degree of repeated literal reachability under ordinary iteration.
+  - Next: Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.
 
 - [A071: Check an ordinary iterate at a protected address](../research/approaches/A071.md) (completed)
   - Owner: mhenglein
@@ -292,7 +292,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A072: Fix the iterator and test return conditions on one branch](../research/approaches/A072.md) (completed)
   - Owner: mhenglein
-  - Next: Classify recurrence when every open iterate is readable, including the fixed operator.
+  - Next: Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.
 
 - [A073: Test the fixed point search and the first disjoint round](../research/approaches/A073.md) (completed)
   - Owner: mhenglein
@@ -300,7 +300,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A074: Let the current iterate choose the filter beside a live prefix](../research/approaches/A074.md) (completed)
   - Owner: mhenglein
-  - Next: Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.
+  - Next: Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.
+
+- [A075: Count contexts only among terms with a common literal output](../research/approaches/A075.md) (completed)
+  - Owner: mhenglein
+  - Next: Test how much of the replacement argument survives competing head steps and a variable target.
+
+- [A076: Check finite contextual replacement and the hit count in Lean](../research/approaches/A076.md) (completed)
+  - Owner: mhenglein
+  - Next: Keep enumeration, general context iteration and the degree consequences separate from the ordinary Lean theorem.
 
 ## Claims
 
@@ -526,7 +534,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C070: Literal recurrence of ordinary iterates reduces to each switch](../research/claims/C070.md) (established)
   - Owner: mhenglein
-  - Next: Determine the degree of repeated literal reachability under ordinary iteration.
+  - Next: Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.
 
 - [C071: A finite list of reset outputs is equivalent to literal recurrence](../research/claims/C071.md) (established)
   - Owner: mhenglein
@@ -534,7 +542,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C072: Fixed-operator recurrence and the halting degree under an unreadability promise](../research/claims/C072.md) (established)
   - Owner: mhenglein
-  - Next: Classify recurrence when every open iterate is readable, including the fixed operator.
+  - Next: Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.
 
 - [C073: Certified fixed points preserve the degree of literal recurrence](../research/claims/C073.md) (established)
   - Owner: mhenglein
@@ -542,7 +550,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C074: The degree of recurrence at each fixed letter and both arities](../research/claims/C074.md) (established)
   - Owner: mhenglein
-  - Next: Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.
+  - Next: Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.
+
+- [C075: Ordinary recurrence has the halting degree and a finite certificate](../research/claims/C075.md) (established)
+  - Owner: mhenglein
+  - Next: Test how much of the replacement argument survives competing head steps and a variable target.
+
+- [C076: Lean verifies the finite threshold and eventual periodicity](../research/claims/C076.md) (established)
+  - Owner: mhenglein
+  - Next: Keep enumeration, general context iteration and the degree consequences separate from the ordinary Lean theorem.
 
 ## Experiments
 

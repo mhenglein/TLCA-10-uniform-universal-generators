@@ -10,9 +10,9 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). The [exact degrees](research/claims/C028.md) remain open.
 
-**The next question.** Can infinitely many ordinary SKI iterates `Dⁿ t` reach one fixed finite term? [Theorem 23.1](four/four.pdf#page=50) gives exactly this degree for a family of competitors against each fixed `K`, `S` or `I`, in both encodings. The current iterate chooses a filter. [The proof](research/claims/C074.md) shows why one bad phase repeated forever prevents generation. [Examples](experiments/records/E074.md)
+**Ordinary iteration has the halting degree.** Can infinitely many iterates `Dⁿ t` reach the same literal term `v`? [Theorem 24.1](four/four.pdf#page=53) gives a finite certificate. Count the `s` distinct subterms and `l` atom occurrences of `v`. More than `2^(s·l)` successful indices force a repeating pattern of hits. [Lean proof](weak/Period.lean#L76-L127) · [Why counting works](research/claims/C075.md)
 
-[Theorem 20.1](four/four.pdf#page=43) also reduces iteration to each switch without a variable response. [Lean](weak/ClockResult.lean#L122-L157) checks its reset-input calculation. [Theorem 22.2](four/four.pdf#page=47) preserves the Turing degree at a fixed `D` with a supplied proof that `D t` and `t` are convertible. Both degree comparisons are on paper. [Remaining gap](research/claims/C073.md)
+[Corollary 24.5](four/four.pdf#page=54) settles two families of switches at the halting degree. One has [no responding branch](four/four.pdf#page=43). The other [saves a live call and changes its filter at each step](four/four.pdf#page=50), even opposite a fixed `K`, `S` or `I`. In both families this holds for either arity and every positive hole count. The proof for ordinary iteration fixes a single output. A generator must handle all closed outputs.
 
 **Exact subfamilies.** The [two-path test](four/four.pdf#page=15) lets a variable survive if it receives an argument. [Lean](weak/Carrier.lean#L135-L202) checks sufficiency and agreement of the test across the two switches. The new [paper proof](four/four.pdf#page=17) shows necessity when one choice is a fixed letter and the other cannot reach an idle head after one fresh argument. [With that guarantee](four/four.pdf#page=21) the problem has the degree of halting. A [second promise](four/four.pdf#page=25) gives the same degree when one program resets and the other either exposes a variable, goes dark after finitely many inputs, or satisfies a finiteness condition on its prefixes.
 
@@ -70,4 +70,4 @@ python3 -B experiments/check_live_clock.py
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/clock.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/period.log) · [Contributing](CONTRIBUTING.md)

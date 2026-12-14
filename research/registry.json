@@ -2908,7 +2908,7 @@
       "status": "completed",
       "path": "research/approaches/A070.md",
       "owner": "mhenglein",
-      "next_step": "Determine the degree of repeated literal reachability under ordinary iteration.",
+      "next_step": "Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.",
       "depends_on": [
         "C033",
         "C042",
@@ -2934,7 +2934,7 @@
       "status": "established",
       "path": "research/claims/C070.md",
       "owner": "mhenglein",
-      "next_step": "Determine the degree of repeated literal reachability under ordinary iteration.",
+      "next_step": "Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.",
       "depends_on": [
         "A070",
         "C030",
@@ -3018,7 +3018,7 @@
       "status": "completed",
       "path": "research/approaches/A072.md",
       "owner": "mhenglein",
-      "next_step": "Classify recurrence when every open iterate is readable, including the fixed operator.",
+      "next_step": "Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.",
       "depends_on": [
         "C056",
         "C061",
@@ -3041,7 +3041,7 @@
       "status": "established",
       "path": "research/claims/C072.md",
       "owner": "mhenglein",
-      "next_step": "Classify recurrence when every open iterate is readable, including the fixed operator.",
+      "next_step": "Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.",
       "depends_on": [
         "A072",
         "C055",
@@ -3119,7 +3119,7 @@
       "status": "completed",
       "path": "research/approaches/A074.md",
       "owner": "mhenglein",
-      "next_step": "Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.",
+      "next_step": "Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.",
       "depends_on": [
         "C061",
         "C067",
@@ -3144,7 +3144,7 @@
       "status": "established",
       "path": "research/claims/C074.md",
       "owner": "mhenglein",
-      "next_step": "Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.",
+      "next_step": "Use the finite test of C075 on the clock. An upper bound for all switches requires another argument.",
       "depends_on": [
         "A074",
         "C033",
@@ -3182,6 +3182,107 @@
         "experiments/check_live_clock.py",
         "experiments/check_spines.py",
         "results/live-clock.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A075",
+      "title": "Count contexts only among terms with a common literal output",
+      "status": "completed",
+      "path": "research/approaches/A075.md",
+      "owner": "mhenglein",
+      "next_step": "Test how much of the replacement argument survives competing head steps and a variable target.",
+      "depends_on": [
+        "C070",
+        "C071",
+        "C072",
+        "C073"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/HeadBound.lean",
+        "weak/Pending.lean",
+        "weak/Profiles.lean",
+        "weak/Period.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "Ordinary recurrence has the halting degree and a finite certificate",
+      "status": "established",
+      "path": "research/claims/C075.md",
+      "owner": "mhenglein",
+      "next_step": "Test how much of the replacement argument survives competing head steps and a variable target.",
+      "depends_on": [
+        "A075",
+        "C030",
+        "C070",
+        "C072",
+        "C073",
+        "C074"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/HeadBound.lean",
+        "weak/Pending.lean",
+        "weak/Profiles.lean",
+        "weak/Period.lean"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A076",
+      "title": "Check finite contextual replacement and the hit count in Lean",
+      "status": "completed",
+      "path": "research/approaches/A076.md",
+      "owner": "mhenglein",
+      "next_step": "Keep enumeration, general context iteration and the degree consequences separate from the ordinary Lean theorem.",
+      "depends_on": [
+        "C071",
+        "C075"
+      ],
+      "evidence": [
+        "weak/Pending.lean",
+        "weak/Profiles.lean",
+        "weak/Period.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/period.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "Lean verifies the finite threshold and eventual periodicity",
+      "status": "established",
+      "path": "research/claims/C076.md",
+      "owner": "mhenglein",
+      "next_step": "Keep enumeration, general context iteration and the degree consequences separate from the ordinary Lean theorem.",
+      "depends_on": [
+        "A076",
+        "C071",
+        "C075"
+      ],
+      "evidence": [
+        "weak/Pending.lean",
+        "weak/Profiles.lean",
+        "weak/Period.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/period.log"
       ],
       "reviews": [
         "reviews/four.md"

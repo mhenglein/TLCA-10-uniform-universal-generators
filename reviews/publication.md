@@ -213,3 +213,17 @@ In a fresh public checkout at 2fdd346, ran `python3 -B papers/package.py` and `p
 | [LaTeX](../four/four.tex) | `bfc0286e35d12f473b205452116a57a67693b2ac7dea5c51bbfc7a1240ba6469` |
 | [PDF](../four/four.pdf) | `de00e81360dd12ccd20fcc369bc6ba1a57ac6bbd4ce9381eec881a5eaa91a7b2` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `4de05c70b0fbfe75c7757fbcd8e5bfd491e40d2e9c58587c7b85a34086838cc6` |
+
+## Finite threshold, 14 December 2026
+
+Compared the [new manuscript](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/64460c0e43d829db76b6abd3a1fd746bb885529c) with [the last edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/bfeea590f49a3193676bf8d318b5986c26710b23). The abstract and §§20–22 update the status of recurrence. The sparse reader works without knowing a gap bound. Section 24 now proves the threshold and the degree for both clock families. The early lower bound, conditional comparison, diagonal implication, unresolved literal-cycle question, all previous proofs, author credit, disclosures and sources are retained. The verification section moves to p. 55. [Mathematical review](four.md).
+
+Rendered and inspected all 57 pages. Compared the first 51 with the previous edition at long side 560 pixels. Only pp. 1, 43, 45 and 47–49 differed. Checked the statements, formulas, breaks and transitions throughout pp. 52–57 again after clarifying the two limits in §24.2. Across the ten PDFs checked 112 numbered A4 pages and 283 outgoing destinations counted by paper. All prior LaTeX source destinations remain. All 132 pinned paths and 122 line ranges checked. No missing glyphs, unresolved references or warnings.
+
+A fresh public clone at 64460c0 with Python 3.12.5 and Tectonic 0.17.0 ran `python3 -B papers/package.py` and `papers/build.sh` for all ten manuscripts. No Git differences. The only changed archive member was four/four.tex. Built that article again with `papers/build.sh four/four` in the independently extracted archive. The PDF bytes matched.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `4ad6ca2ae49d13464f169326726d333ce8f5e7e07d06c9335ee644d86c958c95` |
+| [PDF](../four/four.pdf) | `b2c7b7ddc11f81e39af99be06f4efaaf0a22025f140e38a5c4158666c3996b8e` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `0ed4609edbc39d06ba5642fb9f0a7df339df7fcd81de99619daed74a036512a7` |
