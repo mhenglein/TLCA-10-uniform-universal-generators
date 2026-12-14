@@ -71,36 +71,19 @@ theorem alignAll (s : Safe f b L) (m : Move b x y) (k : Nat) :
 
 theorem projection (s : Safe f b L) (m : Move b x y) (k : Nat) :
     ∃ p, Trace.Pull (word f k x) (word f k y) p ∧ Trace.Match L (word f k y) (word f k x) p := by
-  obtain ⟨p, d, strict, cov⟩ := alignAll s m k
-  have ord (i j : Nat) (h : i < j) : p i < p j := by
-    induction j with
-    | zero => omega
-    | succ j ih =>
-      rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with rfl|e
-      · exact strict _
-      · exact Nat.lt_trans (ih e) (strict _)
-  have data (i) : word f k y i ≤ word f k x (p i) ∧
-      (L < word f k x (p i) → word f k y i = word f k x (p i)) :=
-    syncVal s (d i)
-  have h : Trace.Match L (word f k y) (word f k x) p := by
-    refine ⟨fun i u => ((data i).2 (Nat.lt_of_lt_of_le u (data i).1)).symm,
-      fun i j _ _ => ord i j, ?_⟩
-    intro j u
-    obtain ⟨i,rfl⟩ := cov j u
-    exact ⟨i,by rwa [(data i).2 u], rfl⟩
-  exact ⟨p, ⟨fun i => (data i).1,fun i j _ _ => ord i j, L,h⟩,h⟩
+  obtain ⟨p,d⟩ := alignment m
+  exact ⟨p,d.project (value f k) (skipLow s) (syncVal s)⟩
+
+/-- One strictly increasing map works for every trailing count on the route. -/
+theorem pathSlots (s : Safe f b L) (r : Route b x y) :
+    ∃ p, (∀ i j, i < j → p i < p j) ∧ ∀ k, Trace.Pull (word f k x) (word f k y) p ∧
+      Trace.Match L (word f k y) (word f k x) p :=
+  SharedExecution.pathProj run (value f) alignment (skipLow s) (syncVal s) r
 
 theorem pathProj (s : Safe f b L) (k : Nat) (r : Route b x y) :
     ∃ p, Trace.Pull (word f k x) (word f k y) p ∧ Trace.Match L (word f k y) (word f k x) p := by
-  induction r with
-  | refl =>
-    have m (w : Trace.Word) : Trace.Match L w w id :=
-      ⟨fun _ _ => rfl, fun _ _ _ _ e => e, fun i h => ⟨i,h,rfl⟩⟩
-    exact ⟨id,⟨fun _ => Nat.le_refl _,fun _ _ _ _ e => e,L,m _⟩,m _⟩
-  | cons d _ ih =>
-    obtain ⟨_,p,r⟩ := projection s d k
-    obtain ⟨_,q,t⟩ := ih
-    exact ⟨_,p.comp q,t.comp r⟩
+  obtain ⟨p,_,h⟩ := pathSlots s r
+  exact ⟨p,h k⟩
 
 theorem path (f : Rank) (k : Nat) (r : Red x y) :
     Trace.Path (word f k x) (word f k y) := by

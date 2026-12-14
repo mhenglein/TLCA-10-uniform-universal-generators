@@ -79,4 +79,41 @@ theorem align (a b : Nat → α) (jump : ∀ {i t}, skip (a i) t → a (i+1) = t
     | succ i ih => exact Nat.succ_le_of_lt (Nat.lt_of_le_of_lt ih (strict i))
   exact cover j (grows j)
 
+/-- Only here do we need bounds on labels. A synchronized label may
+    decrease, but must stay equal above the source cutoff. -/
+theorem Alignment.project {a b : Nat → α} {p : Nat → Nat}
+    (d : Alignment skip sync a b p) (label : α → Nat)
+    (low : ∀ {u v}, skip u v → label u ≤ L)
+    (compare : ∀ {u v}, sync u v → label v ≤ label u ∧ (L < label u → label v = label u)) :
+    Trace.Pull (label ∘ a) (label ∘ b) p ∧ Trace.Match L (label ∘ b) (label ∘ a) p := by
+  have data (i) := compare (d.aligned i)
+  have h : Trace.Match L (label ∘ b) (label ∘ a) p := by
+    refine ⟨fun i u => ((data i).2 (Nat.lt_of_lt_of_le u (data i).1)).symm,
+      fun i j _ _ => d.order i j, ?_⟩
+    intro j high
+    obtain ⟨i,rfl⟩ := d.cover j fun e => Nat.not_lt_of_ge (low e) high
+    exact ⟨i,Nat.lt_of_lt_of_eq high ((data i).2 high).symm,rfl⟩
+  exact ⟨⟨fun i => (data i).1,fun i j _ _ => d.order i j,L,h⟩,h⟩
+
+/-- Compose one time map per move, before selecting an observation k. -/
+theorem pathProj (run : α → Nat → α) (label : Nat → α → Nat)
+    (step : ∀ {u v}, move u v → ∃ p, Alignment skip sync (run u) (run v) p)
+    (low : ∀ {k u v}, skip u v → label k u ≤ L)
+    (compare : ∀ {k u v}, sync u v →
+      label k v ≤ label k u ∧ (L < label k u → label k v = label k u))
+    (r : Star move x y) :
+    ∃ p, (∀ i j, i < j → p i < p j) ∧ ∀ k, Trace.Pull (label k ∘ run x) (label k ∘ run y) p ∧
+      Trace.Match L (label k ∘ run y) (label k ∘ run x) p := by
+  induction r with
+  | refl =>
+    have m (w : Trace.Word) : Trace.Match L w w id :=
+      ⟨fun _ _ => rfl,fun _ _ _ _ e => e,fun i h => ⟨i,h,rfl⟩⟩
+    exact ⟨id,fun _ _ e => e,fun _ => ⟨⟨fun _ => Nat.le_refl _,fun _ _ _ _ e => e,L,m _⟩,m _⟩⟩
+  | cons e _ ih =>
+    obtain ⟨p,d⟩ := step e
+    obtain ⟨q,ord,h⟩ := ih
+    refine ⟨p ∘ q,fun i j l => d.order _ _ (ord i j l),fun k => ?_⟩
+    obtain ⟨left,right⟩ := d.project (label k) low compare
+    exact ⟨left.comp (h k).1,(h k).2.comp right⟩
+
 end SharedExecution

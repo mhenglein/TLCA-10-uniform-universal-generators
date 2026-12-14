@@ -39,25 +39,17 @@ theorem syncCost (s : Safe outside b L) (d : Sync b x y) :
   have := lower (x := y) (i := i) ⟨k,d.hit t (s.keep i (by omega))⟩
   omega
 
-/-- The alignment of Project.lean, recording every skipped event. -/
+theorem skipCost (s : Safe outside b L) (e : Skip b x y) : cost x ≤ L := by
+  apply Nat.le_of_not_gt
+  intro g
+  obtain ⟨_,eq,_,t⟩ := high (Nat.lt_of_le_of_lt (Nat.zero_le _) g)
+  exact e.low s (by omega) t
+
 theorem advance (s : Safe outside b L) (m : Move b (run x n) y) :
     ∃ j, n ≤ j ∧ Sync b (run x j) y ∧ ∀ i, n ≤ i → i < j → events x i ≤ L := by
-  obtain ⟨t,p,q⟩ := expose m
-  clear m
-  generalize h : run x n = u at p
-  induction p generalizing n with
-  | refl => exact ⟨n,Nat.le_refl _,by rwa [h],fun _ l g => (Nat.not_lt_of_ge l g).elim⟩
-  | cons e _ ih =>
-    subst_vars
-    obtain ⟨j,l,v,r⟩ := ih q (jump e.head)
-    refine ⟨j,by omega,v,fun i a c => ?_⟩
-    rcases Nat.eq_or_lt_of_le a with rfl | u
-    · change cost _ ≤ L
-      apply Nat.le_of_not_gt
-      intro g
-      obtain ⟨_,eq,_,t⟩ := high (Nat.lt_of_le_of_lt (Nat.zero_le _) g)
-      exact e.low s (by omega) t
-    · exact r i u c
+  obtain ⟨_,p,q⟩ := expose m
+  obtain ⟨j,l,rfl,h⟩ := SharedExecution.travel (run x) (fun e => jump e.head) p
+  exact ⟨j,l,q,fun i u v => skipCost s (h i u v)⟩
 
 def AlignedAt (x y : T) (p : Nat → Nat) :=
   (∀ i j, i < j → p i < p j) ∧ ∀ i, Spine Red (run x (p i)) (run y i)
@@ -84,56 +76,9 @@ structure MapAt (L : Nat) (x y : T) (p : Nat → Nat) : Prop where
   common : Trace.Match L (events y) (events x) p
 
 theorem move (s : Safe outside b L) (m : Move b x y) : ∃ p, MapAt L x y p := by
-  let OK (n i j : Nat) := i ≤ j ∧ Sync b (run x j) (run y n) ∧
-    ∀ u, i ≤ u → u < j → events x u ≤ L
-  have sel (n i : Nat) : ∃ j, Move b (run x i) (run y n) → OK n i j := by
-    by_cases e : Move b (run x i) (run y n)
-    · obtain ⟨j,h⟩ := advance s e
-      exact ⟨j,fun _ => h⟩
-    exact ⟨0,fun r => (e r).elim⟩
-  let p : Nat → Nat := Nat.rec (choose (sel 0 0))
-    (fun n j => choose (sel (n+1) (j+1)))
-  have start : OK 0 0 (p 0) := choose_spec (sel 0 0) m
-  have step (i) (e : Sync b (run x (p i)) (run y i)) :
-      OK (i+1) (p i+1) (p (i+1)) := choose_spec (sel _ _) (next e)
-  have all (i) : Sync b (run x (p i)) (run y i) := by
-    induction i with
-    | zero => exact start.2.1
-    | succ i ih => exact (step i ih).2.1
-  have strict (i) : p i < p (i+1) := (step i (all i)).1
-  have ord (i j : Nat) (h : i < j) : p i < p j := by
-    induction j with
-    | zero => omega
-    | succ j ih =>
-      rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with rfl|e
-      · exact strict _
-      · exact Nat.lt_trans (ih e) (strict _)
-  have data (i) : events y i ≤ events x (p i) ∧
-      (L < events x (p i) → events y i = events x (p i)) := syncCost s (all i)
-  have highMap : Trace.Match L (events y) (events x) p := by
-    refine ⟨fun i u => ((data i).2 (Nat.lt_of_lt_of_le u (data i).1)).symm,
-      fun i j _ _ => ord i j, ?_⟩
-    intro j highJ
-    have cover (i) (le : j ≤ p i) : ∃ n, p n = j := by
-      induction i with
-      | zero =>
-        rcases Nat.eq_or_lt_of_le le with e|e
-        · exact ⟨0,e.symm⟩
-        exact (Nat.not_lt_of_ge (start.2.2 j (Nat.zero_le _) e) highJ).elim
-      | succ i ih =>
-        rcases Nat.eq_or_lt_of_le le with e|e
-        · exact ⟨i+1,e.symm⟩
-        rcases (show j ≤ p i ∨ p i < j by omega) with l | l
-        · exact ih l
-        exact (Nat.not_lt_of_ge ((step i (all i)).2.2 j (by omega) e) highJ).elim
-    have grows (i) : i ≤ p i := by
-      induction i with
-      | zero => exact Nat.zero_le _
-      | succ i ih => exact Nat.succ_le_of_lt (Nat.lt_of_le_of_lt ih (strict i))
-    obtain ⟨i,rfl⟩ := cover j (grows j)
-    exact ⟨i,by rwa [(data i).2 highJ],rfl⟩
-  exact ⟨p,⟨ord,fun i => forget (all i)⟩,
-    ⟨fun i => (data i).1,fun i j _ _ => ord i j,L,highMap⟩,highMap⟩
+  obtain ⟨p,d⟩ := alignment m
+  obtain ⟨pull,common⟩ := d.project cost (skipCost s) (syncCost s)
+  exact ⟨p,⟨d.order,fun i => forget (d.aligned i)⟩,pull,common⟩
 
 theorem route (s : Safe outside b L) (r : Route b x y) : ∃ p, MapAt L x y p := by
   induction r with
