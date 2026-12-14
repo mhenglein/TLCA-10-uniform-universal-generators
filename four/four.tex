@@ -4262,8 +4262,8 @@ each current tag by a marked call of its indicated value
 in an ordinary symbolic reduct. Initially mark the single
 variables. An ordinary step acts outside the marks and can
 copy or discard them. A tag step merely extends its marked
-call by the whole next argument, forgetting any marks in that
-argument. It takes no symbolic step. Every variable remains
+call by the whole next argument, increasing its length by one
+and forgetting any marks in that argument. It takes no symbolic step. Every variable remains
 covered. At the end the marked calls are maximal, since no
 tag is in function position.
 
@@ -4290,8 +4290,9 @@ endpoint.
 
 Consider the lengths $n$ at which $P\cdot b^n\steps v_0$.
 If there are at most $B(v_0)$, then $L_v$ is finite.
-Otherwise take $B(v_0)+1$ such lengths, with maximum $M$.
-The context $\hole\,b$ in \cref{thm:period} gives two of
+Otherwise take $B(v_0)+1$ distinct such lengths, with maximum $M$.
+Applying the context version of \cref{thm:period} to
+$\hole\,b$ gives two of
 these lengths $i<j$ with all $i+s(j-i)$ successful for
 $s\ge0$. Hence every word term $P\cdot w$ reduces to
 a member of the finite set $\mathcal U$ of all colourings of
@@ -4397,6 +4398,186 @@ Even short calls can conceal essential data. In
 \cref{thm:readable} the update $x\,(F\,s)$ always gives
 the same tag for a given $x$, yet whether $F$ transmits
 the previous state determines generation.
+
+\section{Tests of the whole symbolic tree}\label{sec:treetests}
+
+A finite test can also inspect the arguments inside the calls.
+For a returning program even these tests have regular word
+languages. Without return a fixed test on the right child of
+a partial $S$ can recognize any computably enumerable set of
+lengths.
+
+Use a finite nonempty alphabet of inert letters. There are
+\emph{no} tag rules in this section. On a word $w$, take an
+ordinary reduct of $P\cdot w$, for a closed ordinary $P$.
+Equivalently reduce on fresh variables and label all copies
+of each by the letter at its input position. Identifying names
+lifts step by step since no rule inspects a variable name.
+
+A finite tree automaton~\cite[Section~1.1]{tata} gives each
+atom a state, assigns a state to each application by a fixed
+function of the two child states and accepts specified root
+states. This is the deterministic bottom-up convention.
+Write $L$ for the words for which \emph{some} reduct passes
+the test, including tests of reducible subtrees.
+
+\begin{theorem}\label{thm:treetests}
+If $P$ returns, $L$ is regular. The conjunction of return and
+infinitude of $L$ is $\Sigma^0_1$-complete. Infinitude has
+the same degree on the promise of return, even with a
+certificate supplied. Without that promise infinitude is
+$\Pi^0_2$-complete. All three degree statements still hold
+if a regular word constraint is part of the input.
+\end{theorem}
+
+\subsection{A state for a call of arbitrary size}
+
+For a tree $X$ let $E(X)$ be the set of states attained at
+the roots of its reducts. Compare $X$ to $Y$ when
+\[
+               E(C[X])\subseteq E(C[Y])
+\]
+for every one-hole context over our alphabet with $S,K,I$.
+This is a compatible preorder and a reduct compares to its
+source. The discharge argument of \cref{lem:discharge} applies
+with $E(X)\subseteq E(Y)$ in place of the subterm condition.
+Indeed, carry the pending copies along the chosen path exactly
+as there. At the end reduce each replacement independently to
+a tree attaining the state of the corresponding marked copy.
+The bottom-up calculation yields the same state at the root.
+
+\begin{lemma}\label{lem:treeprofile}
+Replace every maximal call in a reduct of $X$ by a blank to
+give a tree $u$. Among all such $X$ for one fixed $u$, there
+are at most $2^{q\,\ell(u)}$ behaviours up to mutual comparison,
+where $q$ is the number of states and each blank counts as
+one leaf.
+\end{lemma}
+\begin{proof}
+For a single blank, $X$ reaches a variable-headed tree.
+No reduct of $X$ is an idle partial primitive. Otherwise its
+persistent primitive head would contradict confluence with
+the variable head. Thus a copy of $X$ can never supply a
+proper function prefix of an outside redex. Keep the mark
+even on internal steps. Copy or erase it as a whole at
+ordinary steps. At the end match its state independently in
+each copy. Hence $E(X)\subseteq E(Y)$ alone implies comparison
+in this case. In particular the set $E(X)$ suffices as a
+record, regardless of call length or argument size.
+
+Otherwise $u=a\,u_1\cdots u_k$ with $a$ a primitive. Factor
+the chosen path into a head path to $a\,X_1\cdots X_k$ and
+reductions of its arguments to the given realizations of
+$u_i$. Record $E(X)$ at $a$ and recurse on the $X_i$.
+As in \cref{lem:profiles}, equal records compare the head
+endpoint of one term to the other term. Discharge and reverse
+the roles. There is one subset of the $q$ states per leaf.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in \cref{thm:treetests}]
+Return supplies a finite set $\mathcal U$ of trees with
+blanks covering all prefixes by \cref{prop:record-return}.
+To obtain one, search for more than $B(v_0)$ distinct lengths
+admitting the same one-tag record $v_0$, also enumerating
+$v_0$. This terminates on return. Conversely such a list
+certifies return by \cref{thm:tags,prop:record-return}.
+Take the finite prefix pool of \cref{thm:tags} for one tag,
+absorb all residual tag arguments and replace the tags by
+blanks. All labellings of the fresh inputs preserve these
+shapes.
+
+Appending a suffix is a context. Thus by \cref{lem:treeprofile}
+there are at most
+\[
+                     d=\sum_{u\in\mathcal U}2^{q\,\ell(u)}
+\]
+possible continuation languages. As before a word constraint
+with $r$ states requires one successful word of length at
+least $rd$ to certify infinitude. Searching jointly for a
+pool and such a word proves the enumerable upper bound,
+including on the promise. Without return, quantify over
+length thresholds, then over finite words and successful
+paths. This gives the $\Pi^0_2$ bound.
+\end{proof}
+
+\subsection{A fixed test on a protected argument}
+
+\begin{proof}[Proof of the lower bounds in \cref{thm:treetests}]
+Use one inert letter and accept precisely the trees
+$S\,l\,(K\,I)$, with $l$ arbitrary. The test can recognize
+$I$, $K\,I$, $S$ and $S\,l$ by finite states. First take
+a fixed halting probe $T$ from \cref{lem:machine} and put
+\[
+            d'=[r,p,x]\,K\,(r\,r\,p)\,p,\qquad P'=d'\,d'\,T.
+\]
+Then $P'\,x\steps P'$. This supplies a return independently
+of the outcome. At every length $P'$ applied to the inputs
+reaches a partial $S$ with last argument $K\,T$, by taking
+the first two brackets of $d'$ after consuming all inputs.
+Joining with any successful result forces $T\steps I$ since
+both the partial $S$ and the partial $K$ persist. Conversely
+$T\steps I$ suffices. Thus every length succeeds or none does.
+
+For the unrestricted case let $W$ be any computably enumerable
+set of natural numbers. Use the empty stack $N_0$, unary push
+$U$ and $N_{n+1}=U\,N_n$. By \cref{lem:machine} take a
+closed $H$ such that $H\,N_n$ reaches $I$ for $n\in W$ and
+is dark otherwise. For uniformity, abstract the input stack
+from the initial configuration of the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/a48021fe4cddc06ca823c23cfb110a1848863723/choice/choice.pdf\#page=4}{two-stack simulation}~\cite{project}
+with both terminal selectors applied to $I$. A dark reduct
+excludes any idle reduct by confluence. The stacks are pairwise
+inconvertible since repeated pops distinguish their lengths
+by two different normal forms. Put
+\[
+\begin{aligned}
+ d&=[r,s,p,x]\,K\,\bigl(r\,r\,(U\,s)\,(H\,(U\,s))\bigr)\,p,\\
+ P&=d\,d\,N_0\,(H\,N_0).
+\end{aligned}
+\]
+On any $n$ arguments $P$ reaches $d\,d\,N_n\,(H\,N_n)$.
+The first three brackets give
+\[
+                         S\,l_n\,(K\,(H\,N_n)).
+\]
+Indeed in the last abstraction over $x$ each leaf $a$ of
+the body becomes $K\,a$ and each application becomes a
+partial $S$. Substituting $d,N_n,H\,N_n$ for $r,s,p$
+respectively leaves the right arm displayed above and
+two copies of $N_n$ in $l_n$ under partial $S$ and $K$.
+This includes $n=0$. The program never responds. Joining as
+before shows that success is equivalent to $n\in W$.
+
+The program cannot return. If one term were reached at two
+different lengths on reset inputs, join it to the displayed
+partial $S$ at each length. Join the two resulting reducts
+again. The fixed address of the first counter persists,
+giving a common reduct of two different stacks.
+Finally, given a decidable relation $D$ and parameter $i$,
+enumerate $n$ when a witness $k$ to $D(i,j,k)$ has been
+found for each $j<n$. Infinitude is equivalent to
+$\forall j\,\exists k\,D(i,j,k)$. All the constructions are
+effective and the word constraint may accept every word.
+\end{proof}
+
+\begin{example}\label{ex:activeletters}
+Allowing letters to execute code changes the result even
+for the returning program $I$. Using the preceding $H,U$, put
+\[
+\begin{aligned}
+ Y&=[r,s,x]\,x\,r\,s, & a&=Y\,Y\,N_0,\\
+ b&=[r,s]\,r\,r\,(U\,s), & c&=[r,s]\,H\,s .
+\end{aligned}
+\]
+On the regular domain $a b^n c$ the application
+$I\,a\cdot b^n\,c$ reaches $H\,N_n$. Thus the test for the
+single tree $I$ succeeds exactly on $W$. Take, for example,
+the powers of two. The unbounded gaps exclude ultimate
+periodicity. The three executable letters are ordinary
+programs. The example provides no way to force the same
+three instructions on an arbitrary source in the switch
+problem.
+\end{example}
 
 \section{Verification and the remaining degree question}
 
@@ -4573,7 +4754,10 @@ checks 572 roots and 5,548 declarations with the same three
 axioms. The enumeration, the degree conclusions of
 \cref{thm:period,cor:period} and the extension to an arbitrary
 iterated context are on paper. The extension by unary tag
-rules and all results of \cref{sec:tags} are also paper proofs.
+rules and all results of \cref{sec:tags,sec:treetests} are
+also paper proofs. Run \texttt{python3 experiments/check\_tree\_tests.py}
+for finite replays of the two protected addresses, the reset
+and \cref{ex:activeletters} on an alternating example.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
