@@ -6622,12 +6622,16 @@ At each nonempty entry require
 \begin{equation}\label{eq:secondexit}
                  y\cdot F^k\steps e
 \end{equation}
-with $e$ in a fixed finite list. An entire successful
-shape has these exits. Indeed the suffix from each entry
-has a direct exit in a finite list by \cref{thm:manyinputs}.
-At a change the unchanged $R$ consumes all its operands,
-at the marker use $K$, and at each split reassemble the
-fixed sibling. Now apply \cref{lem:directsecond}.
+with $e$ in a fixed finite list. To see this for a successful
+shape, start afresh at each entry. Induct on its ungrouped
+suffix as in \cref{thm:manyinputs}. At the terminal marker
+contract to $K$. At a change stop before changing programs
+and let $R$ consume the entire list. At a split reduce the
+chosen child to an exit supplied by induction and its sibling
+to the prescribed tree, rebuilding their application in the
+given order. Thus the entry itself reduces to a member of a
+finite list with no external continuation. Apply
+\cref{lem:directsecond} to this reduction.
 
 A prefix with $h$ changes consists of the intervening splits
 and their fixed sibling tests, ending immediately upon the
@@ -6789,7 +6793,12 @@ Here $j$ is fixed by the grouped splits. Test the bounded
 prefix for $R$ and the $j$ trailing siblings separately.
 Pass the intervening $l$ symbolic arguments \emph{before}
 their separate reductions. Each has the required bounds
-by part~2. No union of $l$ fixing sets is taken. All
+by part~2. For its bound at level $p$ use the preceding
+bound at $p+1$, including the step from $1$ to $0$.
+Across several selections work backwards, allowing one
+extra level per selection. Their number is fixed by the
+shape, and the preceding assertion holds at every level.
+No union of $l$ fixing sets is taken. All
 groups together require only boundedly many fixings,
 since their number and the literal tests are fixed.
 Take the union of the fixings for all the exposed heads
