@@ -15,7 +15,7 @@ out=build/right-slot
 mkdir -p "$out"
 export LEAN_PATH="$PWD/$out:$PWD/source/.lake/build/lib/lean"
 lean -DwarningAsError=true --root=../trace -o "$out/Rigidity.olean" ../trace/Rigidity.lean > "$out/Rigidity.log"
-for mod in Budget Events Project Opaque RightSlot; do
+for mod in Budget Events SharedExecution Project Opaque RightSlot; do
   lean -DwarningAsError=true -o "$out/$mod.olean" "$mod.lean" > "$out/$mod.log" || { cat "$out/$mod.log"; exit 1; }
 done
 cat "$out/RightSlot.log"
