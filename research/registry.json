@@ -3112,6 +3112,80 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A074",
+      "title": "Let the current iterate choose the filter beside a live prefix",
+      "status": "completed",
+      "path": "research/approaches/A074.md",
+      "owner": "mhenglein",
+      "next_step": "Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.",
+      "depends_on": [
+        "C061",
+        "C067",
+        "C069",
+        "C070",
+        "C072"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_live_clock.py",
+        "results/live-clock.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "The degree of recurrence at each fixed letter and both arities",
+      "status": "established",
+      "path": "research/claims/C074.md",
+      "owner": "mhenglein",
+      "next_step": "Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.",
+      "depends_on": [
+        "A074",
+        "C033",
+        "C042",
+        "C061",
+        "C067",
+        "C069",
+        "C070",
+        "C071",
+        "C072",
+        "C073"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "experiments/check_live_clock.py",
+        "results/live-clock.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "E074",
+      "title": "Replay a changing filter beside a live prefix",
+      "status": "completed",
+      "path": "experiments/records/E074.md",
+      "owner": "mhenglein",
+      "next_step": "Replay if the update or bracket changes.",
+      "depends_on": [
+        "A074"
+      ],
+      "evidence": [
+        "experiments/check_live_clock.py",
+        "experiments/check_spines.py",
+        "results/live-clock.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

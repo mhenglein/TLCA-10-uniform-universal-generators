@@ -298,6 +298,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Decide if recurrence always admits a finite cycle after changing the seed by conversion.
 
+- [A074: Let the current iterate choose the filter beside a live prefix](../research/approaches/A074.md) (completed)
+  - Owner: mhenglein
+  - Next: Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -536,6 +540,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Decide if recurrence always admits a finite cycle after changing the seed by conversion.
 
+- [C074: The degree of recurrence at each fixed letter and both arities](../research/claims/C074.md) (established)
+  - Owner: mhenglein
+  - Next: Determine the degree of ordinary recurrence. A third-level hardness proof would suffice for both switches.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -565,6 +573,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E069: Replay live prefixes through intermediate head states](../experiments/records/E069.md) (completed)
   - Owner: mhenglein
   - Next: Replay if the bracket or the state order changes.
+
+- [E074: Replay a changing filter beside a live prefix](../experiments/records/E074.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay if the update or bracket changes.
 
 ## Questions
 
