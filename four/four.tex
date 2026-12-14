@@ -7572,6 +7572,288 @@ confluence, as in \cref{lem:goodcuts}. Thus there is no
 agreement at any positive length or, by application, at zero.
 Yet generation fails.
 
+\section{A first response after a fixed number of inputs}\label{sec:later}
+
+The obstruction in \cref{thm:tworeturn} assumes no response
+at any length. We now allow a response, even one guaranteed
+at a fixed length. We store only selected nonresponding
+parts of the responding program. An erasing competitor
+can then throw away entire inputs that still occur in the
+other computation.
+
+\begin{theorem}\label{thm:shortguard}
+Let $T$ be a closed applicative expression over ordinary
+atoms and finitely many additional letters $f_i$. Interpret
+$f_i$ as a closed ordinary nonresponding $F_i$ to obtain $A$.
+Instead interpreting each $f_i$ by the erasing atom $b$
+of \cref{sec:tworeturn} gives $T_0$.
+Let the other alternatives $B$ form a nonempty finite list of
+closed ordinary terms, each dark on a list of $m_B\ge1$
+distinct fresh inputs. Suppose that, for each $k$ with
+$1\le k\le\max_B m_B$, there is a path
+\[
+                 T_0\,x_1\cdots x_k\steps e_k
+            \qquad \fv(e_k)=\varnothing
+\]
+in the level zero language, with the inputs distinct fresh
+variables. Then the list with $A$ and all the $B$ admits
+no generator for either arity or any positive hole count.
+The source and the fixed parts may be open.
+\end{theorem}
+
+The hypothesis concerns each prefix separately. An erasure
+after receiving all the inputs gives no automatic erasure
+at a shorter prefix.
+
+\begin{proof}
+Use immediate choice. Take fresh inert letters $z_i$ as
+the ordinary images of the $F_i$ at their indicated occurrences
+in $T$. The ordinary image of $Z$ is $T$ with $z_i$ for $f_i$.
+At a choice of $A$ take the structural derivation of this last
+tree, placing at each such leaf an arity zero frame for $F_i$
+with left term $z_i$. This represents the actual $A$ literally.
+At a choice of $B$ use a frame for $B$ with the entire image of
+$Z$ as its left term. An unchosen $Z$ has that same image.
+
+In \cref{def:frame} use the image of the particular program
+at each frame. Its saved list has any finite length for $F_i$
+and length at most $m_B$ for $B$. To check stability, use the
+same induction as \cref{lem:keep} on frame height and then
+derivation size. The choice at a leaf is as just specified.
+At a structural application use its subderivation for an
+internal step. For a root step with all proper function
+prefixes structural, expose the primitive and the operands
+on the left. At $I$ keep the operand derivation, at $K$ keep
+the first and discard the second, and at $S$ copy the third
+derivation twice, with independent subsequent choices.
+
+If a proper function prefix is a frame, its symbolic head
+is primitive, with all marks in arguments. An idle symbolic
+head lacking $r$ operands at saved length $k$ has
+$k+r\le m_B$ for $B$, since otherwise the appended formal
+inputs through $m_B$ would leave it idle. There is no upper
+restriction for $F_i$, by nonresponse on every fresh list.
+Append the $r$ projected operands to this frame's own image
+and saved list. Mark the new formal variables separately,
+perform the symbolic step and transport the marks. The left
+path needs only application to the appended operands.
+
+Within a frame a step internal to a mark uses its subderivation.
+A wholly symbolic redex copies, carries or discards the
+derivations in its operands. If a mark is a proper function
+prefix of the redex, extend the mark to the entire redex.
+The enlarged symbolic call still has a formal variable head.
+Assemble its derivation structurally from the marks it
+subsumes. Its height is strictly below that of the original
+frame. Apply the induction hypothesis there and retain the
+outer frame. These cases never inspect the left image of
+a different frame.
+
+Neither kind of symbolic tree can be a bare primitive or have
+a formal variable head, by the threshold or nonresponse.
+Thus opening gives a structural application at the root by
+substituting the saved list in the symbolic path. A frame
+cannot respond. For $F_i$ append the proposed list first as
+new singleton marks and apply retention. For $B$ append
+through the threshold first, as in \cref{lem:keep}. Then
+the head must stay saturated, ruling out even a first step
+across that threshold. A shorter response would persist on
+extension. This argument concerns a frame alone, even when
+the surrounding application can respond. Every subtree of
+$N_m$ responds, so it contains no frame.
+
+Write $F_{i,j}$ for $F_i$ in language $j$. Interpret $z_i$ by
+$b$ at zero and by $[F_{i,j}]$ at $j+1$. These images project
+to the preceding ones since $\pi F_{i,j+1}=F_{i,j}$. Write
+$T_j$ for the resulting image of the switch at level $j$.
+Use the two inductions of \cref{thm:tworeturn}. The unchosen
+switch has a fixed image. Structural applications work as before.
+
+All exit and source assertions quantify over derivations
+of subtrees of the prescribed endpoints, with the marker
+counted as one leaf. In particular one cannot supply
+arbitrary lists to an opened program without the derivation
+of that same concrete subtree. We make the length restriction
+for a nonreturning $F_i$ explicit. The finite set
+$\bigcup_{t\in H}\mathcal D(t)$ of \cref{thm:tworeturn}
+applies unchanged. Collapse the distinguished marker to $K$
+in a separate copy, retaining the outer $F_i$ frame with
+its length $k$. Set all formal inputs to $R$ and erase every
+marked call to $R$. This gives
+\[
+              F_i\cdot R^k\steps u\in
+                  \bigcup_{t\in H}\mathcal D(t).
+\]
+Here $H$ consists of the subtrees of $C[K]$.
+If the lengths were unbounded, one fixed $u$ would witness
+return. Take the maximum of the resulting bounds over the
+finitely many nonreturning $F_i$. For example, a dark
+$\Omega$ followed by arbitrarily many untouched operands
+cannot occur this way in a fixed collapsed tree.
+
+Here is the exit induction for an $F_i$ frame. At zero
+the exposed left side reduces to $b$. For a nonreturning
+$F_i$ at level $j+1$, expose the application at level $j$.
+It has a source by hypothesis and an exit by lower induction.
+Thus \cref{lem:budgetcompare} bounds its operand sources.
+The length bound just proved gives a source for $F_{i,j}$
+applied to them. Absorb the operands at level $j+1$ and
+use the short-frame exchange in \cref{thm:tworeturn} to
+obtain an exit for the stored result.
+
+For a returning $F_i$ we must allow unbounded length.
+For the exit at level $j+1$
+we have sources through level $j$. At each level $l+1\le j$
+the exposed left side has a bounded source and absorbs its
+entire saved list, reaching
+\[
+                  [F_{i,l}\,a_{1,l}\cdots a_{k,l}]
+\]
+with $a_{h,l}$ the operands projected to level $l$.
+By \cref{lem:storedsource} the contents have a bounded source
+at $l$. These are exactly the opened left sides for all
+$l<j$. The lower exit induction on the opened derivation at
+level $j$ therefore gives a bounded exit for
+$F_{i,j}\,a_{1,j}\cdots a_{k,j}$, also for $j=0$ when there
+are no premises. Lift that exit under storage and prepend
+the absorptions at level $j+1$. This proves the exit with
+one extra unit for the stored target. All bounds here are uniform over the derivations of
+the given collapsed shape. Absorption produces a single
+atom and the induction at $j$ ranges over all such opened
+derivations together. Neither estimate multiplies a bound
+by the length of a returning list.
+
+Consider now a $B$ frame of arity $k\le m_B$.
+
+At zero the exposed application has an exit by substitution
+in the stated path. With no operands at any level its image
+is fixed. At level $j+1$ with $k>0$ denote the exposed term by
+\[
+              T_{j+1}\,u_1\cdots u_k ,
+              \qquad a_l=\pi u_l.
+\]
+As in the exit induction above, the corresponding exposed
+application at level $j$ has source by the premise and exit
+by induction. Thus \cref{lem:budgetcompare} gives a common
+source bound on the $a_l$.
+
+Lift the chosen path at length $k$. Initially use $u_l$ for
+each $x_l$ and its designated $[F_i]$ for each $b$.
+At each step the tree has the current symbolic form with
+these same $u_l$ and with some $[g]$ at each occurrence of
+$b$, possibly different at different occurrences. All these
+$g$ have bounded lower source. Ordinary steps preserve this
+description by copying, dropping or moving the inserted terms.
+For a step $b\,w\to b$ write the actual redex as $[g]\,w'$.
+Its contractum is $[g\,(\pi w')]$. The term $\pi w'$ has
+bounded source. Indeed, in the given expression $w$ each
+$x_l$ contributes $a_l$, each ordinary atom itself, and each
+$b$ either $b$ at level zero or $[\pi g']$ for a previously
+bounded $g'$. Projection preserves a source bound, storage
+increases it by at most one, and application combines bounds
+by the size sum of \cref{def:compare}. Apply this argument
+at each of the finitely many steps in the fixed path. The
+bounds are independent of all the $u_l$ at level $j+1$.
+
+The final $e_k$ contains no input. Its image consists of
+ordinary atoms and stored atoms with bounded lower sources,
+combined by a fixed tree. Each stored atom therefore has an
+exit by part~3 of \cref{def:compare}, as in the short frame
+case of \cref{thm:tworeturn}. Combine these exits. This
+completes the missing case of the exit induction.
+
+During descent the exposed $B$ frame now has a source and an
+exit at every available level. Its at most $m_B$ operands
+therefore have bounded sources there. Apply the actual $B$
+to those operands and open the frame without loss of level.
+Opening an $F_i$ frame costs one level as before. The same
+marker contradiction follows. Applied choice is included.
+\end{proof}
+
+\begin{corollary}\label{cor:later}
+Fix $m\ge1$. Let $F$ be any closed ordinary input. Put
+\begin{align*}
+ D_0&=[s,y]\,y\,s,&
+ D_{i+1}&=[g,x]\,D_i\,(g\,x),\\
+ A&=D_m\,F,& B&=K^m\Omega,& M&=E\,(E\,I\,A)\,B .
+\end{align*}
+The first response of $A$ is always on input number $m+1$.
+For the literal pair and both switches at $M$ we obtain the following
+properties for all positive hole counts.
+\begin{enumerate}
+\item If $F$ does not respond, generation fails.
+\item Generation holds if, for fresh $v$, there are ordinary
+inputs $t_1(v),\ldots,t_m(v)$ and an ordinary context $H$
+avoiding $v$ such that
+\[
+                   H[F\,t_1\cdots t_m]\steps v\,w_1\cdots w_h .
+\]
+Allow repeated occurrences of the placeholder. The case
+$m=1$ includes readability of $F\,v$.
+\end{enumerate}
+Under the promise of these two cases a computably enumerable
+test suffices and halting reduces into the promise.
+For $F$ given by the machine construction of \cref{lem:machine}
+the decision on machine descriptions has that exact degree
+without a promise.
+\end{corollary}
+\begin{proof}
+For $0\le k\le m$ repeated bracket reduction gives
+\[
+      D_m\,F\,x_1\cdots x_k
+           \steps D_{m-k}\,(F\,x_1\cdots x_k).
+\]
+For each $D_i$ the last bracket abstracts over the argument
+of an application containing that variable. At $i=0$ this
+application is $y\,s$, and at $i>0$ it is
+$D_{i-1}\,(g\,x)$. The unoptimized bracket therefore has
+head $S$ with two operands after supplying $s$ or $g$.
+Each right side thus reaches a partial $S$.
+Its head and number of arguments persist under reduction, so
+confluence excludes any earlier response. One further input
+$y$ at $k=m$ gives $y\,(F\,x_1\cdots x_m)$. The selector
+reaching $A$ has the same first response by confluence.
+The competitor is dark after $m$ inputs since it then reaches
+$\Omega$ and an idle head would persist to a join.
+
+If $F$ never responds, use $T=D_m\,f$ in
+\cref{thm:shortguard}. Each positive prefix on $b$ reaches
+$D_{m-k}\,b$. For the encoded choices use
+\cref{lem:replace} with the selector calculations of
+\cref{sec:letters} and unary inclusion.
+
+For the second assertion close any unrelated variables by $I$.
+Replace $v$ by $K^h v$ in the $t_l$, obtaining $t_l'$.
+Take the expression
+\[
+                   H[Z\,t'_1\cdots t'_m\,I] .
+\]
+On the first branch the final $I$ exposes the application of
+$F$. The witnessing path with the substitution reaches $v$
+after discarding $h$ operands. On the other branch $B$
+erases all $m$ inputs. These paths give \cref{eq:applied,thm:applied}
+and work already with applied choice and with the selectors.
+
+The second condition is computably enumerable. To see
+directly that the cases are disjoint, suppose $F$ does not
+respond. Use \cref{lem:unbounded} for the one choice $Z\to F$
+with image $R$. A reading would give a variable head $v$
+from $H[Z\,t_1\cdots t_m]$. No frame can meet this spine,
+so the structural projection gives a $v$ head from
+$H[R\,t_1\cdots t_m]$. But the latter also reaches $H[R]$,
+free of $v$, contradicting confluence.
+On halting take $F\steps I$ in \cref{lem:machine}. Use $v$
+as the first input, $I$ for the rest and the hole for $H$.
+On divergence $F$ is dark and hence never responds. This
+gives both degree assertions.
+\end{proof}
+
+Even with $m=1$ the test leaves open the case where $F$
+can respond through a later argument but $F\,v$ is unreadable.
+The proof needed designated closed nonresponding components
+of the syntax. It does not supply them for every unreadable
+first input.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -7920,7 +8202,8 @@ bring the count to 745. The
 checked 6,115 declarations with the same three axioms.
 The term languages, the proof of the local estimate, the
 finite prefix classes at a stop and the switch obstruction
-in \cref{thm:tworeturn} are on paper.
+in \cref{thm:tworeturn} are on paper. The mixed frame proof
+and the delayed responses of \cref{sec:later} are also paper results.
 
 The counterexample
 to necessity of \cref{eq:applied} rules out

@@ -389,3 +389,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `ee42fb8573672a21e56d527f6b931f6dcccbcffcafbc104ba4e93bae70addaa7` |
 | [PDF](../four/four.pdf) | `43a98ecf1e85bf36b136fba9a80e3aa1cf2cbb7801228aa3c2bc4c89c8e6eb3e` |
 | [Archive](../papers/tlca-10-sources.zip) | `d25d867771c7d09c02a289b83d8bd2b3307df9336e6c85a42aaf1395a8d196f1` |
+
+## Short erasures with later responses, 14 December 2026
+
+[Issue 91](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/91) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/1738ddc9b48bee2ad9d462532d4e776848622960). Added §34, including the mixed frame proof, the lower exit argument and the specified delay in Corollary 34.2. Pages 1–96 matched the preceding edition at comparison resolution. Inspected pp. 97–104 and updated verification links to pp. 100, 103 and 104. All ten manuscripts, 159 A4 pages, 331 destinations, 166 pinned paths and 164 line checks passed.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `d8fa55405f204ff4bc1495c4de7388e37aafb1eafe6a8ed05acbe2cf37137b1d` |
+| [PDF](../four/four.pdf) | `39a919af7c46d6916a5f0881d20d9cc80a12e73ab513cdef53906db9213083d9` |
+| [Archive](../papers/tlca-10-sources.zip) | `06c62507e8d44ee3c2c387b49d7f587cc85ad6335c963762f917f6ac2790d3f8` |

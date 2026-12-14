@@ -4074,6 +4074,51 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A091",
+      "title": "Protect the receiving program up to a prescribed response",
+      "status": "completed",
+      "path": "research/approaches/A091.md",
+      "owner": "mhenglein",
+      "next_step": "Remove the marked syntax assumption for a branch returning a later input.",
+      "depends_on": [
+        "C042",
+        "C052",
+        "C055",
+        "C089"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "Short prefix erasure excludes generation even with a later response",
+      "status": "established",
+      "path": "research/claims/C091.md",
+      "owner": "mhenglein",
+      "next_step": "Remove the marked syntax assumption for a branch returning a later input.",
+      "depends_on": [
+        "A091",
+        "C042",
+        "C052",
+        "C055",
+        "C089"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }
