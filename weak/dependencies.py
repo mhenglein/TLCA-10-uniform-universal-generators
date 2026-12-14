@@ -50,6 +50,7 @@ if sys.argv[2:] in (["--degree"], ["--four"], ["--degree-only"]):
     if len(roots) != size + 47:
         sys.exit("Expected 47 additional degree roots")
 if sys.argv[2:] == ["--four"]:
+    expected.update(pathlib.Path("four-names.txt").read_text(encoding="utf-8").splitlines())
     four = pathlib.Path("four-axioms.txt").read_text(encoding="utf-8").splitlines()
     roots.update(line.split("'")[1] for line in four)
     if len(roots) != 794:
