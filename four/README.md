@@ -49,3 +49,5 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 [Theorem 27.1](four.pdf#page=60) bounds the number of hidden inputs needed to recover an exact tree. [Proposition 27.4](four.pdf#page=61) includes tests that hand all operands to another program. [Proof and scope](../research/claims/C079.md)
 
 [Theorem 28.2](four.pdf#page=63) shows why a bounded number of exceptions in an arbitrarily long list of resets cannot support generation if none of the alternatives responds. [Theorem 28.4](four.pdf#page=64) gives the exact halting degree for a program running filtered commands, reversing the order in Theorem 17.2. [Proof](../research/claims/C080.md) · [Finite paths](../experiments/records/E080.md) · [Verification scope](four.pdf#page=65)
+
+[The stronger Lemma 28.1](four.pdf#page=62) bounds a prefix even before an arbitrary continuation reaches a fixed finite set. All but a bounded number of prefix inputs need only be convertible to the reset. [Lean](../weak/SparseWord.lean#L95-L101) · [Scope and controls](../research/claims/C081.md) · [Replay](../results/sparse.log)

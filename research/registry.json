@@ -3515,6 +3515,62 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A081",
+      "title": "Verify bounds on sparse prefixes with arbitrary continuations",
+      "status": "completed",
+      "path": "research/approaches/A081.md",
+      "owner": "mhenglein",
+      "next_step": "Determine what replaces sparsity when unboundedly many positions may execute commands.",
+      "depends_on": [
+        "C068",
+        "C077",
+        "C080"
+      ],
+      "evidence": [
+        "weak/SparseReset.lean",
+        "weak/SparseOrbit.lean",
+        "weak/SparseWord.lean",
+        "weak/SparseChecks.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/sparse.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "A bounded number of departures from a reset class suffices for prefix bounds",
+      "status": "established",
+      "path": "research/claims/C081.md",
+      "owner": "mhenglein",
+      "next_step": "Determine what replaces sparsity when unboundedly many positions may execute commands.",
+      "depends_on": [
+        "A081",
+        "C006",
+        "C068"
+      ],
+      "evidence": [
+        "weak/SparseReset.lean",
+        "weak/SparseOrbit.lean",
+        "weak/SparseWord.lean",
+        "weak/SparseChecks.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/sparse.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

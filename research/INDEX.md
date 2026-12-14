@@ -326,6 +326,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Analyze how executable inputs can interact with two distinct nonresponding programs.
 
+- [A081: Verify bounds on sparse prefixes with arbitrary continuations](../research/approaches/A081.md) (completed)
+  - Owner: mhenglein
+  - Next: Determine what replaces sparsity when unboundedly many positions may execute commands.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -591,6 +595,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C080: Sparse reset bound, necessary dependence and exact degree for filtered commands](../research/claims/C080.md) (established)
   - Owner: mhenglein
   - Next: Analyze how executable inputs can interact with two distinct nonresponding programs.
+
+- [C081: A bounded number of departures from a reset class suffices for prefix bounds](../research/claims/C081.md) (established)
+  - Owner: mhenglein
+  - Next: Determine what replaces sparsity when unboundedly many positions may execute commands.
 
 ## Experiments
 

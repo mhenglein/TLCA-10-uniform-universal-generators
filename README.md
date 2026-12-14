@@ -10,7 +10,7 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each problem is [at least as hard as halting and in Σ⁰₃](four/four.pdf). The [exact degrees](research/claims/C028.md) remain open.
 
-**Filtered commands.** With one reset branch, let the other store a program `s` and update it by `s ↦ s (F x)` on command `x`. For [the programs in Theorem 28.4](four/four.pdf#page=64), the exact degree is halting for both switches and every positive hole count. Generation works exactly when a caller can recover a fresh variable at the head from `F v`. The [necessary condition for all nonresponding choices](four/four.pdf#page=63) goes further. Some calls must need arbitrarily many inputs other than the reset. [Paper proof](research/claims/C080.md) · [Finite checks](experiments/records/E080.md)
+**Filtered commands.** With one reset branch, let the other store a program `s` and update it by `s ↦ s (F x)` on command `x`. For [the programs in Theorem 28.4](four/four.pdf#page=64), the exact degree is halting for both switches and every positive hole count. Generation works exactly when a caller can recover a fresh variable at the head from `F v`. The [necessary condition for all nonresponding choices](four/four.pdf#page=63) goes further. Some calls must need arbitrarily many inputs other than the reset. [Paper proof](research/claims/C080.md) · [Finite checks](experiments/records/E080.md) · [Lean prefix bound](weak/SparseWord.lean#L95-L101)
 
 **Ordinary iteration has the halting degree.** Can infinitely many iterates `Dⁿ t` reach the same literal term `v`? [Theorem 24.1](four/four.pdf#page=53) gives a finite certificate. Count the `s` distinct subterms and `l` atom occurrences of `v`. More than `2^(s·l)` successful indices force a repeating pattern of hits. [Lean proof](weak/Period.lean#L76-L127) · [Why counting works](research/claims/C075.md)
 
@@ -71,7 +71,9 @@ python3 -B experiments/check_depth.py
 python3 -B experiments/check_graph.py
 python3 -B experiments/check_live.py
 python3 -B experiments/check_live_clock.py
+python3 -B experiments/check_tree_tests.py
+python3 -B experiments/check_commands.py
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/period.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/sparse.log) · [Contributing](CONTRIBUTING.md)
