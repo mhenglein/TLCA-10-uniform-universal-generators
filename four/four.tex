@@ -5651,7 +5651,7 @@ For every $h,k\ge0$ we have the pair
 Fix $h$. For any $r\ge i+hp$ choose $k$ so large that
 the second mark lies beyond $r$. Apply \cref{lem:cut}
 at $r$. This proves the displayed progression, which in
-turn gives $|E_n|\ge 1+\lfloor(n-i)/p\rfloor$ for $n\ge i$.
+turn gives $|E_r|\ge 1+\lfloor(r-i)/p\rfloor$ for $r\ge i$.
 The witnesses for different cuts need not be compatible.
 Search for a certificate and one such pair. For hardness
 use $D$ of \cref{prop:address}. With readable $F$ the
@@ -5710,9 +5710,9 @@ A template has primitive atoms and two kinds of formal
 variables, input slots and auxiliary names. Say it has
 bound $b$ at level $p$ if, after any sequence of ordinary
 steps, fresh appends and selections with at most $p$
-paid, the resulting term $t$ has $|V(t)|\le b$.
-Count the distinct input slots passing $L_0$ separately
-from this same $t$. Include the empty sequence. Use clear
+paid, the result $t$ has $|V_{\rm slot}(t)|\le b$.
+Here $V_{\rm slot}(t)$ is the set of slots passing
+$L_0$ separately from $t$. Include the empty sequence. Use clear
 variables until these readings. The bound holds for every
 allowed path on the \emph{unfilled} template. Keep slots
 distinct even for equal fillings. Auxiliary names do not count.
@@ -6160,7 +6160,7 @@ uses the concrete reset. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseChecks.lean\#L58-L113}{negative controls}
 check the two lost hypotheses. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/FourAudit.lean\#L371-L394}{24 further roots}
-give 596 roots in all. The
+gave 596 roots at that stage. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/31d2d90eada497ddf499a1c0d603bbecd6d15fa5/results/sparse.log}{replay}
 checks 5,626 declarations with the same three axioms.
 For the filtered commands run
@@ -6180,14 +6180,39 @@ Even together they only give a necessary condition on the
 nonresponding branches.
 
 \paragraph{Joint readings.}
-The cut argument and the counting proof in
-\cref{sec:shared} are on paper. They use the first
-split and the finite exits from \cref{thm:manyinputs}.
 The separate observations of \cref{thm:readnecessary}
-can have incompatible witnesses. The new test asks for
-two free readings at a common node. It characterizes
-unboundedly many positions surviving every reduction
-of the same input prefix.
+can have incompatible witnesses. The test in
+\cref{sec:shared} asks for two free readings at one node.
+For a closed ordinary program, the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadPositions.lean\#L106-L113}{indexed cut theorem}
+proves \cref{lem:cut}. Its
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadPositions.lean\#L9-L33}{definitions}
+use one-based inputs. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadFresh.lean\#L87-L114}{renaming argument}
+permits fresh names above any given ceiling.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadPositions.lean\#L36-L79}{observation lemmas}
+allow every inspection used here, and more. They permit
+arbitrary subtree descent, no cap on length or cost,
+and reuse of names outside the input range. Thus we need
+no formal decision procedure for $J_{c,d}$. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadCover.lean\#L87-L130}{coverage equivalence}
+and the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadCut.lean\#L88-L105}{general cut}
+handle the marked prefix.
+
+Given the two-parameter family of pairs, the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadPositions.lean\#L118-L125}{propagation theorem}
+proves survival at every later cut. It requires only
+$q>0$. The proof on paper supplies both loops and uses
+$p>0$ for linear growth. The regularity and degree claims
+and the necessity proof using the first split and finite
+exits of \cref{thm:manyinputs} remain on paper.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadChecks.lean\#L9-L43}{cut controls} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/ReadPositions.lean\#L130-L163}{indexed examples}
+include copying, erasure and identity.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b7ee48b54011ee02550ee3e6ffaaba82c7a7572b/weak/FourAudit.lean\#L399-L441}{43 further roots}
+bring the count to 639. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/c3433041c88eed46f7bc7b69866685323ae9aa87/results/read-cut.log}{fresh replay}
+checked 5,777 declarations with the same three axioms.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
