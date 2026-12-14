@@ -3398,6 +3398,123 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A079",
+      "title": "How many hidden inputs can an observation need?",
+      "status": "completed",
+      "path": "research/approaches/A079.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether a converse requires joint access to different inputs.",
+      "depends_on": [
+        "C061",
+        "C067",
+        "C077",
+        "C078"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "A bound on the inputs needed for literal observations",
+      "status": "established",
+      "path": "research/claims/C079.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether a converse requires joint access to different inputs.",
+      "depends_on": [
+        "A079",
+        "C061"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "A080",
+      "title": "Count the exceptions to a reset and test filtered commands",
+      "status": "completed",
+      "path": "research/approaches/A080.md",
+      "owner": "mhenglein",
+      "next_step": "Analyze how executable inputs can interact with two distinct nonresponding programs.",
+      "depends_on": [
+        "C056",
+        "C061",
+        "C067",
+        "C077",
+        "C079"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "research/claims/C068.md",
+        "results/commands.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "Sparse reset bound, necessary dependence and exact degree for filtered commands",
+      "status": "established",
+      "path": "research/claims/C080.md",
+      "owner": "mhenglein",
+      "next_step": "Analyze how executable inputs can interact with two distinct nonresponding programs.",
+      "depends_on": [
+        "A080",
+        "C030",
+        "C033",
+        "C042",
+        "C055",
+        "C056",
+        "C057",
+        "C061",
+        "C067",
+        "C077",
+        "C079"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "research/claims/C068.md",
+        "results/commands.json"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "E080",
+      "title": "Check delayed steps and command readers on literal inputs",
+      "status": "completed",
+      "path": "experiments/records/E080.md",
+      "owner": "mhenglein",
+      "next_step": "Replay when the command brackets or toy stream change.",
+      "depends_on": [
+        "A080"
+      ],
+      "evidence": [
+        "experiments/check_commands.py",
+        "experiments/check_spines.py",
+        "results/commands.json"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

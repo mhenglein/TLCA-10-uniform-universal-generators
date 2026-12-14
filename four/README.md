@@ -22,7 +22,7 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 
 [Proposition 16.6](four.pdf#page=27) extracts a [finite necessary test](../research/claims/C060.md). It forces eventual periodicity of the idle head shapes of one choice when neither exposes a variable. Theorem 16.4 refutes sufficiency.
 
-[Theorem 17.2](four.pdf#page=28) removes the restriction on the filter in Theorem 16.4. The [proof](../research/claims/C061.md) uses a comparison that preserves arbitrarily long K chains even at level zero. [Replay of the three fixed head paths](../experiments/records/E061.md). [Lean decoder](../weak/Filtered.lean#L65-L76) · [Generation](../weak/Filtered.lean#L208-L233) · [Verification scope](four.pdf#page=45).
+[Theorem 17.2](four.pdf#page=28) removes the restriction on the filter in Theorem 16.4. The [proof](../research/claims/C061.md) uses a comparison that preserves arbitrarily long K chains even at level zero. [Replay of the three fixed head paths](../experiments/records/E061.md). [Lean decoder](../weak/Filtered.lean#L65-L76) · [Generation](../weak/Filtered.lean#L208-L233) · [Verification scope](four.pdf#page=65).
 
 [Section 17.4](four.pdf#page=32) allows any finite positive number of stored values. Each slot has its own write instruction and sees a filter of the old vector. [Theorem 17.8](four.pdf#page=33) gives an exact cycle test and the halting degree. [Paper proof](../research/claims/C063.md) · [Two-slot example](../experiments/records/E063.md)
 
@@ -34,7 +34,7 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 
 [Theorem 20.1](four.pdf#page=43) reduces the repeated reachability of one finite term from ordinary iterates to each switch. The proof does not need a bound on the gaps between selected successes. [C070](../research/claims/C070.md) explains why conversion does not suffice and what remains open. These two theorems are paper arguments.
 
-[Section 21](four.pdf#page=45) fixes the iterator independently of the input and distinguishes two conditions that must hold on the same nonresponding branch. [Proposition 21.5](four.pdf#page=46) proves a halting-degree classification if some open iterate hides its argument. [C072](../research/claims/C072.md) gives details and counterexamples. The [verification section](four.pdf#page=60) separates these paper arguments from [Lemma 20.3](four.pdf#page=44) and its [checked converse on reset words](../weak/ClockResult.lean#L122-L157). [Audit](../results/clock.log)
+[Section 21](four.pdf#page=45) fixes the iterator independently of the input and distinguishes two conditions that must hold on the same nonresponding branch. [Proposition 21.5](four.pdf#page=46) proves a halting-degree classification if some open iterate hides its argument. [C072](../research/claims/C072.md) gives details and counterexamples. The [verification section](four.pdf#page=65) separates these paper arguments from [Lemma 20.3](four.pdf#page=44) and its [checked converse on reset words](../weak/ClockResult.lean#L122-L157). [Audit](../results/clock.log)
 
 [Theorem 22.2](four.pdf#page=47) restricts recurrence to inputs with a proof that the seed is a fixed point up to conversion. It gives Turing equivalence and a separate transfer of many-one hardness. [Proposition 22.3](four.pdf#page=49) asks what must survive if the recurring outputs avoid literal cycles. [Proof and limits](../research/claims/C073.md)
 
@@ -42,6 +42,10 @@ Working paper. The [exact degree](../research/claims/C028.md) is open for the tw
 
 [Theorem 24.1](four.pdf#page=53) makes ordinary recurrence Σ⁰₁-complete. [Corollary 24.5](four.pdf#page=54) gives the exact halting degree on the parameters of Theorems 20.1 and 23.1. For a fixed target it suffices to count successful indices, without deciding which terms pass the same tests. [Proof](../research/claims/C075.md) · [Lean theorem](../weak/Period.lean#L93-L127) · [Scope](../research/claims/C076.md) · [Kernel replay](../results/period.log)
 
-[Theorem 25.2](four.pdf#page=55) proves regularity when each maximal call records only finite information about its input position and length. [Proposition 25.5](four.pdf#page=56) shows exactly when a program can reach a fixed term on arbitrarily long lists of arbitrary arguments. The repeated reset suffices, possibly with another output. [Proof and limits](../research/claims/C077.md) · [Verification scope](four.pdf#page=60)
+[Theorem 25.2](four.pdf#page=55) proves regularity when each maximal call records only finite information about its input position and length. [Proposition 25.5](four.pdf#page=56) shows exactly when a program can reach a fixed term on arbitrarily long lists of arbitrary arguments. The repeated reset suffices, possibly with another output. [Proof and limits](../research/claims/C077.md) · [Verification scope](four.pdf#page=65)
 
 [Theorem 26.1](four.pdf#page=57) permits any finite tree automaton on the whole symbolic reduct. Infinitude has the halting degree with return and is Π⁰₂-complete without it. [Example 26.3](four.pdf#page=59) shows what changes if the inputs can run programs. [Proof](../research/claims/C078.md) · [Finite replays](../experiments/records/E078.md)
+
+[Theorem 27.1](four.pdf#page=60) bounds the number of hidden inputs needed to recover an exact tree. [Proposition 27.4](four.pdf#page=61) includes tests that hand all operands to another program. [Proof and scope](../research/claims/C079.md)
+
+[Theorem 28.2](four.pdf#page=63) shows why a bounded number of exceptions in an arbitrarily long list of resets cannot support generation if none of the alternatives responds. [Theorem 28.4](four.pdf#page=64) gives the exact halting degree for a program running filtered commands, reversing the order in Theorem 17.2. [Proof](../research/claims/C080.md) · [Finite paths](../experiments/records/E080.md) · [Verification scope](four.pdf#page=65)

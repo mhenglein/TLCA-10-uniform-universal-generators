@@ -318,6 +318,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Account for the difference between inert labels and executable input terms in generation.
 
+- [A079: How many hidden inputs can an observation need?](../research/approaches/A079.md) (completed)
+  - Owner: mhenglein
+  - Next: Test whether a converse requires joint access to different inputs.
+
+- [A080: Count the exceptions to a reset and test filtered commands](../research/approaches/A080.md) (completed)
+  - Owner: mhenglein
+  - Next: Analyze how executable inputs can interact with two distinct nonresponding programs.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -576,6 +584,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Account for the difference between inert labels and executable input terms in generation.
 
+- [C079: A bound on the inputs needed for literal observations](../research/claims/C079.md) (established)
+  - Owner: mhenglein
+  - Next: Test whether a converse requires joint access to different inputs.
+
+- [C080: Sparse reset bound, necessary dependence and exact degree for filtered commands](../research/claims/C080.md) (established)
+  - Owner: mhenglein
+  - Next: Analyze how executable inputs can interact with two distinct nonresponding programs.
+
 ## Experiments
 
 - [E051: Replay 207 literal output visits](../experiments/records/E051.md) (completed)
@@ -613,6 +629,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E078: Check protected probes and executable input programs](../experiments/records/E078.md) (completed)
   - Owner: mhenglein
   - Next: Replay after changes to the brackets or protected addresses.
+
+- [E080: Check delayed steps and command readers on literal inputs](../experiments/records/E080.md) (completed)
+  - Owner: mhenglein
+  - Next: Replay when the command brackets or toy stream change.
 
 ## Questions
 

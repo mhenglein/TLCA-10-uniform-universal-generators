@@ -257,3 +257,15 @@ At 4a31e87 a clean public clone with Python 3.12.5 and Tectonic 0.17.0 ran `pyth
 | [Bibliography](../papers/references.bib) | `b501887db738adbf5f80bc76553e2b47b4367ac4c3dfba8601f9f832fcc9e7a6` |
 | [PDF](../four/four.pdf) | `5196e6ca41f8d8a7ea8ffd07adb240476bf50c917976d713b77b7e1810ec388f` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `0a044d493c7ae279bc9abb0d9fcfd0ce75ab070343ba80e654b7b00f696d4b29` |
+
+## 14 December 2026 · hidden inputs and commands
+
+Compared [the preceding edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/7b36adfc73c46608d84607b599a2cedc1a02a424) to [the combined manuscript](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/3d6ccbc51da11c9d795551cccd87e8df7dc62a59) for issues 79 and 80. Reworded the abstract and added §§27–28 and a verification paragraph. The former verification section is now §29 on p. 65. Source comparison preserves the earlier arguments and all earlier destinations. A first build had a 31.17 pt overfull line in the verification paragraph. Rephrasing removed it. Rendered all 68 pages with Poppler. Checked the title, paragraphs, proof ends, displays, page breaks and references. Pages 2–59 are pixel-identical at the comparison scale. The other nine manuscripts and all supporting inputs are unchanged since their clean builds. Across the ten PDFs the checks covered 123 numbered A4 pages, 285 destinations counted per article, 132 distinct pinned files and 123 line bounds. No lost source URL or unresolved marker.
+
+From clean GitHub clones at the combined revision and [the final clarification](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/89c1db19368beba33307d9690f4169df11bdc087), regenerated the archive with Python 3.12.5 and rebuilt with Tectonic 0.17.0 using `papers/build.sh four/four`. Also rebuilt from a fresh extraction of the source package. Both PDFs matched the committed bytes, without layout or reference warnings. Only four/four.tex changed inside the archive. The hashes below are for the last clarification. Rendered the nine affected pages again. See [the independent readings](four.md).
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `dc76e814bf197e408d45f65f096a6e7035c78877c106fb275482f3d9f80e6627` |
+| [PDF](../four/four.pdf) | `27821a3133b4ad150a33280a14d3085a91ba17d390bb394fd5e1f517765b1757` |
+| [Source archive](../papers/tlca-10-sources.zip) | `8a12bb727a29c3a6999134ab876c517fad9653ebf2a85c2a0b25704e067defc5` |
