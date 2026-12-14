@@ -2,7 +2,7 @@
 
 [Read the PDF](four.pdf) · [Edit the LaTeX](four.tex) · [Build](../papers/README.md)
 
-**Update, 14 December 2026.** Both switches have [Σ⁰₃-complete existence and Π⁰₂-complete testing](../research/claims/C109.md). [Two-command proof](../notes/2026-12-14-gates-terminal.md) · [Lean reduction](../weak/TerminalResult.lean) · [Scope and checks](../reviews/gates109.md). This guide describes the earlier working paper, which leaves [the degree question](../research/claims/C028.md) open. A [separate proof](../packing/packing.pdf) allows the four symbols to have different rules.
+**Update, 14 December 2026.** Both switches have [Σ⁰₃-complete existence and Π⁰₂-complete testing](../research/claims/C109.md). [Two-command proof](../notes/2026-12-14-gates-terminal.md) · [Lean reduction](../weak/TerminalResult.lean) · [Scope and checks](../reviews/gates109.md). [The final section](four.pdf#page=132) resolves [the degree question](../research/claims/C028.md). Whether the two switches agree on every individual input remains open. A [separate proof](../packing/packing.pdf) allows the four symbols to have different rules.
 
 [The unary problem reduces to the immediate one](four.pdf#page=7). The [remaining comparison](four.pdf#page=8) uses three fixed letters. [Requiring complete erasure fails](four.pdf#page=10).
 
@@ -58,7 +58,7 @@
 
 [Theorem 30.1](four.pdf#page=71) turns two readings at one node into an infinite arithmetic progression surviving every later reduction. It uses return and enough pairs of positions. [Lemma 30.2](four.pdf#page=71) needs no return. [Theorem 30.4](four.pdf#page=73) proves necessity for nonresponding switches. [Example 30.6](four.pdf#page=76) separates the tests and explains the limit. [Proof and assumptions](../research/claims/C083.md) · [Verification scope](four.pdf#page=128)
 
-[Lean proof of the cut](../weak/ReadPositions.lean#L106-L113) · [Propagation from two loops](../weak/ReadPositions.lean#L118-L125) · [Exact hypotheses](../research/claims/C084.md) · [Replay](../results/read-cut.log). The paper supplies the two loops. The degree of each full switch problem remains open.
+[Lean proof of the cut](../weak/ReadPositions.lean#L106-L113) · [Propagation from two loops](../weak/ReadPositions.lean#L118-L125) · [Exact hypotheses](../research/claims/C084.md) · [Replay](../results/read-cut.log). The paper supplies the two loops. [The two-command proof](../research/claims/C109.md) determines both degrees.
 
 [Theorem 31.1](four.pdf#page=77) gives both answers even when all input positions survive and the rival resets. The same first argument processes two lists. [Proposition 31.4](four.pdf#page=78) gives the obstruction and [Proposition 31.5](four.pdf#page=79) gives a sufficient test. [Scope](../research/claims/C085.md) · [Finite checks](../experiments/records/E085.md) · [Verification](four.pdf#page=131)
 

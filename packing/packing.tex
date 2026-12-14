@@ -8,7 +8,7 @@
 
 \title{Four symbols suffice for the third jump}
 \author{TLCA 10 research notes}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -38,7 +38,7 @@ The respective Turing degrees are $\mathbf 0'''$ and $\mathbf 0''$.
 
 The lower bounds use arities one, two, two, and five. No rule uses a parameter
 twice, and an empty rule list is allowed. The four rows are chosen freely.
-This leaves open the degree when three specific rows are $S$, $K$, and $I$.
+With $S,K,I$ fixed, a \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C109.md}{separate switch proof} gives the same degrees.
 Statman's question concerns the standard calculi
 \cite{statman}. Peng's Theorem~1.3 settles those standard cases
 \cite{peng}. See also \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{the original statement of that theorem}. The present construction starts from the printer proof with a
@@ -376,8 +376,8 @@ about to be discarded. Reproduce them with
 
 The proof gives an upper bound of four on the alphabet size needed for
 hardness. The minimum remains open. The $K$ and $U$ rows compute without copying. The
-ordinary $S$ rule copies one argument, so these finite histories would need a
-different argument for the SKI switch. The larger-alphabet guard and cost
+ordinary $S$ rule copies one argument. The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/notes/2026-12-14-gates-terminal.md}{SKI switch proof}
+instead bounds unfinished calls. The larger-alphabet guard and cost
 records are linked at
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/weak/RowGuard.lean}{RowGuard.lean},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/27733d1a56b7ea32445c153bcf0d6adaa49098dc/research/approaches/A034.md}{the finite-history approach}, and
