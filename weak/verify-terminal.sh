@@ -19,7 +19,7 @@ mkdir -p "$out"
 export LEAN_PATH="$PWD/$out:$PWD/source/.lake/build/lib/lean"
 lean -DwarningAsError=true --root=../trace -o "$out/Rigidity.olean" ../trace/Rigidity.lean > "$out/Rigidity.log" ||
   { cat "$out/Rigidity.log"; exit 1; }
-for m in Budget Events Project Opaque Prune Observation Align Visits Shield Compiler Detour Lift \
+for m in Budget Events SharedExecution Project Opaque Prune Observation Align Visits Shield Compiler Detour Lift \
     BoundsExt Factors Signatures Nonerasing Ground Closing HeadBound Classification Choice Inert \
     InertTable Gate SpineTrace Boundary Controlled SpineSource Machine MachineRun MachineChecks \
     UnaryChoice Splice CarrierStream SpliceStrict HeadChoice Delay SharpStop SharpMachine Sharp \

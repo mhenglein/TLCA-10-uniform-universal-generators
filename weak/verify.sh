@@ -16,7 +16,7 @@ export PATH="$prefix/bin:$PATH"
 mkdir -p build
 export LEAN_PATH="$PWD/build:$PWD/source/.lake/build/lib/lean"
 lean -DwarningAsError=true --root=../trace -o build/Rigidity.olean ../trace/Rigidity.lean > build/Rigidity.log
-for m in Budget Events Project Detour Lift Controls BoundsExt Factors Controlled Boundary Compiler Signatures Examples SpineTrace SpineSource Audit \
+for m in Budget Events SharedExecution Project Detour Lift Controls BoundsExt Factors Controlled Boundary Compiler Signatures Examples SpineTrace SpineSource Audit \
     Closing Ground HeadBound Opaque Prune Observation Align Visits Shield Nonerasing Classification ClassAudit \
     Choice Inert InertTable Gate Machine MachineRun MachineChecks UnaryChoice \
     ChoiceGround ChoiceGroundProfile ChoiceGroundAction ChoiceGroundChecks ChoiceAudit \

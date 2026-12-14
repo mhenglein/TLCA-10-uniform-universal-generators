@@ -1,4 +1,5 @@
 import Events
+import SharedExecution
 
 namespace RankProof
 open WeakCL T
@@ -52,59 +53,21 @@ theorem next (d : Sync b x y) : Move b (tick x) (tick y) := by
 
 theorem travel (s : Safe f b L) (p : Star (Skip b) (run x n) z) :
     ∃ j, n ≤ j ∧ run x j = z ∧ ∀ i, n ≤ i → i < j → word f k x i ≤ L := by
-  generalize h : run x n = t at p
-  induction p generalizing n with
-  | refl => exact ⟨n, Nat.le_refl _, h, fun _ l g => (Nat.not_lt_of_ge l g).elim⟩
-  | cons e _ ih =>
-    subst_vars
-    obtain ⟨m,l,g,q⟩ := ih (jump e.head)
-    refine ⟨m,by omega,g,fun i a c => ?_⟩
-    rcases Nat.eq_or_lt_of_le a with rfl | u
-    · exact skipLow s e
-    · exact q i u c
+  obtain ⟨j,l,g,q⟩ := SharedExecution.travel (run x) (fun e => jump e.head) p
+  exact ⟨j,l,g,fun i u v => skipLow s (q i u v)⟩
+
+theorem alignment (m : Move b x y) :
+    ∃ p, SharedExecution.Alignment (Skip b) (Sync b) (run x) (run y) p :=
+  SharedExecution.align (run x) (run y) (fun e => jump e.head) expose (fun e => next e) m
 
 /-- Between successive aligned positions every skipped label is small. -/
 theorem alignAll (s : Safe f b L) (m : Move b x y) (k : Nat) :
     ∃ p : Nat → Nat, (∀ i, Sync b (run x (p i)) (run y i)) ∧
       (∀ i, p i < p (i+1)) ∧
       (∀ j, L < word f k x j → ∃ i, p i = j) := by
-  let OK (n i j : Nat) := i ≤ j ∧ Sync b (run x j) (run y n) ∧
-    ∀ u, i ≤ u → u < j → word f k x u ≤ L
-  have sel (n i : Nat) : ∃ j, Move b (run x i) (run y n) → OK n i j := by
-    by_cases e : Move b (run x i) (run y n)
-    · obtain ⟨t, h, q⟩ := expose e
-      obtain ⟨j,g,rfl,u⟩ := travel (k := k) s h
-      exact ⟨j,fun _ => ⟨g,q,u⟩⟩
-    · exact ⟨0,fun r => (e r).elim⟩
-  let p : Nat → Nat := Nat.rec (choose (sel 0 0))
-    (fun n j => choose (sel (n+1) (j+1)))
-  have start : OK 0 0 (p 0) := choose_spec (sel 0 0) m
-  have step (i) (e : Sync b (run x (p i)) (run y i)) :
-      OK (i+1) (p i+1) (p (i+1)) := choose_spec (sel _ _) (next e)
-  have all (i) : Sync b (run x (p i)) (run y i) := by
-    induction i with
-    | zero => exact start.2.1
-    | succ i ih => exact (step i ih).2.1
-  have strict (i) : p i < p (i+1) := (step i (all i)).1
-  refine ⟨p, all, strict, ?_⟩
-  intro j high
-  have cover (i) (le : j ≤ p i) : ∃ n, p n = j := by
-    induction i with
-    | zero =>
-      rcases Nat.eq_or_lt_of_le le with e|e
-      · exact ⟨0,e.symm⟩
-      · exact (Nat.not_lt_of_ge (start.2.2 j (Nat.zero_le _) e) high).elim
-    | succ i ih =>
-      rcases Nat.eq_or_lt_of_le le with e|e
-      · exact ⟨i+1,e.symm⟩
-      rcases (show j ≤ p i ∨ p i < j by omega) with h | h
-      · exact ih h
-      exact (Nat.not_lt_of_ge ((step i (all i)).2.2 j (by omega) e) high).elim
-  have grows (i) : i ≤ p i := by
-    induction i with
-    | zero => exact Nat.zero_le _
-    | succ i ih => exact Nat.succ_le_of_lt (Nat.lt_of_le_of_lt ih (strict i))
-  exact cover j (grows j)
+  obtain ⟨p,d⟩ := alignment m
+  exact ⟨p,d.aligned,fun i => d.order i (i+1) (Nat.lt_succ_self _),
+    fun j h => d.cover j fun e => Nat.not_lt_of_ge (skipLow s e) h⟩
 
 theorem projection (s : Safe f b L) (m : Move b x y) (k : Nat) :
     ∃ p, Trace.Pull (word f k x) (word f k y) p ∧ Trace.Match L (word f k y) (word f k x) p := by
