@@ -449,3 +449,15 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `984128b528876624aebc0e36e441b69b7d8f5b9dfc672fcc7e29ee92b8bef45c` |
 | [PDF](../four/four.pdf) | `f4f2f9b64276af33d5f810c3b61e113b45f9ce7e20a66941c1e79eaf88036b8c` |
 | [Archive](../papers/tlca-10-sources.zip) | `962018d2a1bf5daf68b96382cff871345424fd43ea0e1ef5dc9b8c2ab4d68e72` |
+
+## Earlier inputs and cyclic response equations, 14 December 2026
+
+[Issue 98](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/98) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/ff27bc5e92180052da8591ac86e00db30363103c). The [first typeset proof](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/43f3e2a7b74824090ad8eb2b6b667f224c573daf) preserved the previous pages 1–113 pixel for pixel. Pages 114–124 were rendered and inspected. The [combined revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/8109b0a07c504b17a151a1e5d6ef4dfd2c49e6b0) preserves pages 1–116 of that proof. Inspected the new pages 117–128. The review revision preserves pages 1–118 of the combined version. Inspected pages 119–128 again, including the cyclic example, display alignment, section transitions and the verification appendix. The ten papers now have 183 A4 pages in total. The checks cover 352 destinations, 182 pinned paths and 179 line references. Corrected older page and audit ranges in the guides. The [review](four.md) distinguishes the Lean result about old steps from the ordinary mathematical arguments.
+
+Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh four/four` reproduced the public candidate PDF byte for byte without significant warnings. Python 3.12.5 regenerated the archive. Only four/four.tex changed within it.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `59fb87aae1d4744cc9db0318f02618e40a29254031b25fd10a19e17bfd8da864` |
+| [PDF](../four/four.pdf) | `32688e743b98cb04140306b10090e9a13541c862ce5456a76e8df9fa48a44a4e` |
+| [Archive](../papers/tlca-10-sources.zip) | `f773deac8c43fa379323a41db48b337c85fb59722af95f1fbae8b2f277ef560d` |

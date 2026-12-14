@@ -14,7 +14,7 @@ For both versions [all positive hole counts agree](weak/PlugOnce.lean). Each pro
 
 **What if a branch returns an input?** Suppose it returns exactly the qth input on a list of r fresh variables. If the other branch also responds or can never reach a partial head on that list, [Theorem 35.2](four/four.pdf#page=101) gives an exact test. Two projections generate exactly when their positions or list lengths differ. For each fixed projection the promised problem has the halting degree. [Proof and limits](research/claims/C092.md) · [Parts checked in Lean](research/claims/C093.md)
 
-**What if a caller is used again?** Against a branch that erases its first m inputs and then loops, [Corollary 37.6](four/four.pdf#page=113) gives an exact test for a [class of finite trees](research/claims/C097.md). Generation works exactly when a call reaches one of those m inputs. Other responses must use the latest input, possibly repeatedly. The promised problem has the halting degree. [Worked example](four/four.pdf#page=114) · [Earlier case](research/claims/C096.md) · [Prefix lemma in Lean](weak/SelectedPrefix.lean#L48-L61). The switch theorem is on paper.
+**What if the other branch erases m inputs and then loops?** Supply fresh variables until a variable answers. Repeat on its arguments, stopping at a head among the first m root inputs. On [finite trees](four/four.pdf#page=115), generation holds exactly when such a head occurs. The promised problem has the halting degree. [Some infinite trees](four/four.pdf#page=120) have a finite proof of failure, including the recursive answer `A v y →* y (A v)` for m = 1. These are paper proofs. [Lean checks one key lemma](weak/OldSteps.lean#L95-L104).
 
 The [guide to the switch results](four/README.md) covers [later responses](research/claims/C091.md), [necessary conditions when neither branch responds](research/claims/C089.md) and [an exact test for two lists](research/claims/C087.md). These results leave arbitrary closed M open.
 
@@ -51,4 +51,4 @@ python3 -B scripts/check.py --experiments
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/selected.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/old.log) · [Contributing](CONTRIBUTING.md)

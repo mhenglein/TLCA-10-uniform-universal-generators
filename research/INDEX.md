@@ -396,7 +396,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A098: Track early arguments in the deterministic head answer](../research/approaches/A098.md) (completed)
   - Owner: mhenglein
-  - Next: Treat infinite paths with recurring arguments or distinguish them by a counterexample.
+  - Next: Extend the finite tree argument beyond the cycles covered by C100, or give an unreadable generator.
+
+- [A099: Carry a fixed restriction past head reduction](../research/approaches/A099.md) (completed)
+  - Owner: mhenglein
+  - Next: Separate the application to a cost bound from preservation of the rule restriction.
+
+- [A100: Use finite equations to study infinite response trees](../research/approaches/A100.md) (completed)
+  - Owner: mhenglein
+  - Next: Test unbounded parameter growth and successive responses with no fresh input.
 
 ## Claims
 
@@ -732,9 +740,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Allow a response that reuses an earlier caller after a new variable has arrived.
 
-- [C098: Finite response trees classify the fixed eraser even when new arguments arrive before an earlier input answers](../research/claims/C098.md) (supported)
+- [C098: Finite response trees classify the fixed eraser even when new arguments arrive before an earlier input answers](../research/claims/C098.md) (established)
   - Owner: mhenglein
-  - Next: Treat infinite paths with recurring arguments or distinguish them by a counterexample.
+  - Next: Extend the finite tree argument beyond the cycles covered by C100, or give an unreadable generator.
+
+- [C099: Head arguments preserve absence of each future variable under old steps](../research/claims/C099.md) (established)
+  - Owner: mhenglein
+  - Next: Separate the application to a cost bound from preservation of the rule restriction.
+
+- [C100: A last fresh input at every state of a finite system of response equations excludes generation against short dark competitors](../research/claims/C100.md) (established)
+  - Owner: mhenglein
+  - Next: Test unbounded parameter growth and successive responses with no fresh input.
 
 ## Experiments
 

@@ -448,3 +448,60 @@ On rereading [§36](https://github.com/mhenglein/TLCA-10-uniform-universal-gener
 An independent AI-assisted mathematical reader requested a precise definition of immediate trees, simultaneous witnesses for applied prefixes, provenance when copies are renamed, and separate treatment of internal and external crossings. The reader also asked for the head factorization reference and for an explicit exit argument for the singleton. The revised proof carries the whole received prefix for each visit, even after an immediate child has been consumed. The bound on absorbed operands applies to a merge inside the frame. Only a visit with h = 0 supplies an exit for the last input alone, by induction on its proper concrete filling.
 
 On rereading, the reader questioned whether every full frame had to start with a singleton. The final revision states that existing frames supply their extra witnesses as premises. The source starts structurally, a choice starts at zero and external extension introduces the singleton. Descendant frames inherit the required data from visits. No splitting of an applied mark is assumed. The reader accepted this change and found no remaining failure in the revised argument. This is a mathematical review. The Lean result above covers the selected prefix with fixed labels only.
+
+## Earlier public variables, 14 December 2026
+
+[First draft](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/43f3e2a7b74824090ad8eb2b6b667f224c573daf/four/four.pdf#page=115) · [Revised argument](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/8109b0a07c504b17a151a1e5d6ef4dfd2c49e6b0/four/four.pdf#page=115) · [C098](../research/claims/C098.md) · [E098](../experiments/records/E098.md).
+
+An independent AI-assisted reader questioned the labels at a visit made before its inputs arrive. It is insufficient to compare arbitrary reducts. For example, after the first head answer, y (K I z₁) can become y I before appending z₂. Even the term I z₁ z₂ can supply a new trailing argument. Neither example justifies treating all arguments as available at an earlier visit.
+
+The revision fixes the set of future names at each visit. Use only labels inherited from the actual symbolic frame. Project the prior steps onto the raw arguments before appending a child's fresh variables. If the available list shortens to the last name of the child, the unused inherited names have disappeared from the child itself. If the list does not shorten, the same restriction still holds. Thus a label selected in a hypothetical computation can only contain inputs already available there. A call that has just received a hypothetical argument must still show that argument separately. The [controls](../results/early.json) check counts in 171,904 pairs of raw arguments. They do not prove the simulation or the assertion about all finite trees.
+
+The same reader checked the new invariant in both cases of the shortened list and found the earlier objection resolved. The reader also asked how a tuple handles an earlier caller that has already received arguments. The [revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ff27bc5e92180052da8591ac86e00db30363103c/four/four.pdf#page=120) performs the head path without touching the tuple, pads exactly its remaining slots, then selects before supplying any further variables. The reader checked the change and reported no remaining objection assuming the prior visit, frame and tuple lemmas. A traversed public node necessarily has a child.
+
+## Restricted projection, 14 December 2026
+
+[Formal proof](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/b9606125f5e9f9932ce3cafa7c619d512926a8f4/weak/OldSteps.lean) · [Audit](../results/old.log) · [C099](../research/claims/C099.md).
+
+A separate AI-assisted reader compared the direction of Lemma 38.4 to the definitions of ordinary heads, spines and disjoint rounds in the pinned library. The path from X to Q has the rule restriction. The head run starts at X without that restriction and ends at a variable. Projection preserves its variable, arity and order. The predicate checks the whole left side of the actual redex. The external context may contain future names. The reader verified the copied-redex and forbidden-erasure controls and found no error.
+
+The reader noted four limits. The equivalence of the ordinary single-step presentation and paths of disjoint rounds is by elementary induction on paper. The Lean statement proves presence or absence, without an occurrence count. The general rule predicate does not state a cost bound after substitution. The visit and switch arguments remain ordinary proofs. The [audit change](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/da53fe57bfbbebef14acd24bb3f2ccf5c49718a7) names the left side and matcher used here, after the initial inventory check rejected both. The replay used the same export as the first check.
+
+## Cyclic response equations, 14 December 2026
+
+[Argument](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/8109b0a07c504b17a151a1e5d6ef4dfd2c49e6b0/four/four.pdf#page=120) · [C100](../research/claims/C100.md) · [Earlier finite case](../research/claims/C096.md).
+
+An independent AI-assisted reader challenged four steps. The [revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ff27bc5e92180052da8591ac86e00db30363103c/four/four.pdf#page=121) and the [claim](../research/claims/C100.md) address them as follows.
+
+1. For K I x₁ x₂ the filling of x₂ can be the whole endpoint. The claim of strict decrease applies only to a retained primitive-headed frame. A variable answer is removed during construction as in Lemma 36.5. The proof now gives this example.
+2. At the threshold one contraction may still leave a primitive head. The proof distinguishes falling short, meeting the threshold and exceeding it. At S, only the selected copy needs the additional witness. A whole variable answer is handled by extension and removal.
+3. No bound on path length is used. The projection finishes each disjoint round before the next. For any fixed substitution, the source bound is a predicate on each redex. A copy is unchanged when its disjoint sibling contracts.
+4. Collapse the marker on a separate path starting from the exposed literal application by reflexivity. This gives an exit for exactly the history whose inputs must be bounded, even if they disappear on that path.
+
+On a second reading the reviewer found the four objections addressed in the finite, positive-delay scope. Two comments remained. A full frame cannot be a proper function prefix in a primitive root redex because every such prefix is partial, which the threshold argument excludes. This is a shape constraint, independent of reduction order. The reviewer also suggested a derivation-size tie-break for a bare full answer. We did not add it. By [Lemma 36.5](../four/four.pdf#page=107) the removal is a construction on derivations, never a rule in the resulting tree. The exit induction analyzes the resulting root rule directly. There is no induction call at the same concrete tree. This distinction matters even for the example K I.
+
+One finite check uses the displayed self-call and the literal history from §39. The first attempted check compared the deterministic head endpoints of the history and R. That failed because a partial head can still contain unreduced arguments. A second attempt assumed that H in R = H H was atomic when peeling the application. H is itself an application. The following check instead keeps the literal list and separately contracts one bracket application for each reset. It passed under Python 3.12.5 using `PYTHONPATH=experiments python3 -B` from the repository root. The 32 visits test the example only.
+
+```python
+from check_spines import apply, bracket, fire, idle, peel
+
+L = bracket("rvy", ("y", apply("r", "r", "v")))
+A = (L, L)
+assert fire(fire(fire(L, L), "v"), "y") == ("y", (A, "v"))
+W = (A, "v")
+H = bracket("rx", ("r", "r"))
+R = (H, H)
+history = (R, "v")
+exit_term = fire(fire(H, H), "v")
+for j in range(32):
+    y = "z" + str(j)
+    h, args = peel(idle((W, y)))
+    assert h == y and len(args) == 1
+    W = args[0]
+    history = (history, y)
+    exit_term = fire(fire(*exit_term), y)
+    assert exit_term == R
+    assert history == apply(R, "v", *["z" + str(n) for n in range(j+1)])
+assert fire(fire(bracket("vy", ("y", "v")), "v"), "I") == ("I", "v")
+assert idle(("I", "v")) == "v"
+```

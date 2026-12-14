@@ -4425,7 +4425,7 @@
       "status": "completed",
       "path": "research/approaches/A098.md",
       "owner": "mhenglein",
-      "next_step": "Treat infinite paths with recurring arguments or distinguish them by a counterexample.",
+      "next_step": "Extend the finite tree argument beyond the cycles covered by C100, or give an unreadable generator.",
       "depends_on": [
         "C052",
         "C075",
@@ -4447,10 +4447,10 @@
     {
       "id": "C098",
       "title": "Finite response trees classify the fixed eraser even when new arguments arrive before an earlier input answers",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C098.md",
       "owner": "mhenglein",
-      "next_step": "Treat infinite paths with recurring arguments or distinguish them by a counterexample.",
+      "next_step": "Extend the finite tree argument beyond the cycles covered by C100, or give an unreadable generator.",
       "depends_on": [
         "A098",
         "C052",
@@ -4487,6 +4487,98 @@
       ],
       "reviews": [
         "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A099",
+      "title": "Carry a fixed restriction past head reduction",
+      "status": "completed",
+      "path": "research/approaches/A099.md",
+      "owner": "mhenglein",
+      "next_step": "Separate the application to a cost bound from preservation of the rule restriction.",
+      "depends_on": [
+        "C075",
+        "C095"
+      ],
+      "evidence": [
+        "weak/OldSteps.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/four-names.txt",
+        "results/old.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "Head arguments preserve absence of each future variable under old steps",
+      "status": "established",
+      "path": "research/claims/C099.md",
+      "owner": "mhenglein",
+      "next_step": "Separate the application to a cost bound from preservation of the rule restriction.",
+      "depends_on": [
+        "A099",
+        "C075",
+        "C095"
+      ],
+      "evidence": [
+        "weak/OldSteps.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "weak/four-names.txt",
+        "results/old.log"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "A100",
+      "title": "Use finite equations to study infinite response trees",
+      "status": "completed",
+      "path": "research/approaches/A100.md",
+      "owner": "mhenglein",
+      "next_step": "Test unbounded parameter growth and successive responses with no fresh input.",
+      "depends_on": [
+        "C067",
+        "C089",
+        "C095",
+        "C096",
+        "C099"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "A last fresh input at every state of a finite system of response equations excludes generation against short dark competitors",
+      "status": "established",
+      "path": "research/claims/C100.md",
+      "owner": "mhenglein",
+      "next_step": "Test unbounded parameter growth and successive responses with no fresh input.",
+      "depends_on": [
+        "A100",
+        "C067",
+        "C089",
+        "C095",
+        "C096",
+        "C099"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
       ]
     }
   ]
