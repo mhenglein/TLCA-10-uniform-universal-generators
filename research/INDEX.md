@@ -334,6 +334,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test simultaneous readings in one term by counting pairs with the later position fixed.
 
+- [A083: Read two positions at the same node and cut before the later one](../research/approaches/A083.md) (completed)
+  - Owner: mhenglein
+  - Next: Test whether the positions can transmit executable commands in one fixed output context opposite the reset.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -607,6 +611,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C082: Regular tests of access and a necessary condition for nonresponding branches](../research/claims/C082.md) (established)
   - Owner: mhenglein
   - Next: Test simultaneous readings in one term by counting pairs with the later position fixed.
+
+- [C083: Permanent arithmetic progressions of inputs on a returning branch](../research/claims/C083.md) (established)
+  - Owner: mhenglein
+  - Next: Test whether the positions can transmit executable commands in one fixed output context opposite the reset.
 
 ## Experiments
 

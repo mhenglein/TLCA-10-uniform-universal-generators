@@ -3641,6 +3641,52 @@
       "reviews": [
         "reviews/four.md"
       ]
+    },
+    {
+      "id": "A083",
+      "title": "Read two positions at the same node and cut before the later one",
+      "status": "completed",
+      "path": "research/approaches/A083.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether the positions can transmit executable commands in one fixed output context opposite the reset.",
+      "depends_on": [
+        "C075",
+        "C077",
+        "C079",
+        "C080",
+        "C082"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C083",
+      "title": "Permanent arithmetic progressions of inputs on a returning branch",
+      "status": "established",
+      "path": "research/claims/C083.md",
+      "owner": "mhenglein",
+      "next_step": "Test whether the positions can transmit executable commands in one fixed output context opposite the reset.",
+      "depends_on": [
+        "A083",
+        "C077",
+        "C079",
+        "C080",
+        "C082"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }
