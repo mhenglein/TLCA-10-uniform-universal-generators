@@ -5071,6 +5071,368 @@ uses $r,q$. For $F=K\,I$ no such observation is possible,
 by confluence with $J[I]$.
 \end{example}
 
+\section{Reading a marked input}\label{sec:readmarks}
+
+Suppose a program returns on reset inputs. Which positions
+can still be read when its arguments are variables? We first
+allow a caller to recover a marked variable from a specified
+part of the result. We then allow a bounded number of choices
+of an argument even at a primitive head. The latter test gives
+a necessary condition on the \emph{same} branch as in
+\cref{thm:manyinputs}. Each test has a finite description on
+input words, even though a successful reading can require an
+arbitrarily long computation.
+
+\subsection{Two observations}
+
+Colour each input either red or clear. Keep the variables inert
+in ordinary reductions. Starting from a term $X$, allow the
+following operations on the current term.
+\begin{enumerate}
+\item Take ordinary steps or append a fresh clear variable.
+\item At a clear head select any one argument, discarding the
+head and every other argument.
+\item At a primitive head make the same selection at cost one.
+\end{enumerate}
+All other operations are free. Write $L_j(X)$ for the existence
+of such a path to a red head at total cost at most $j$.
+A red head itself succeeds with no operations. For a single
+red input $v$, $L_0$ is precisely failure of safety in
+\cref{sec:support}, with the other variables as environment.
+It means that some closed assignment to the other inputs and
+some surrounding expression avoiding $v$ expose $v$ at the
+head. One direction uses the tuple constructor there. In the
+other direction the focus argument of \cref{lem:expose} for a
+safe block forbids exposure. In particular $L_0$ is invariant
+under ordinary conversion, by confluence and persistence of
+a variable head. For several red inputs one may identify them
+with $v$. Identifications within either colour lift along any
+path, since each operation uses only the head type and an
+argument position. The same applies to later fresh variables.
+
+Consider two tests on the reducts of $P\cdot w$ as in
+\cref{sec:treetests}, with colours included in the alphabet.
+\begin{enumerate}
+\item A finite tree automaton can also consult $L_0$ of the
+subtree at each node. The word passes if some reduct passes.
+A positive test may request evidence of $L_0$ or ignore it,
+with no test for its absence. This can be implemented by
+nondeterministically omitting true bits before running the
+automaton.
+\item For $c,d\ge0$ write $J_{c,d}(X)$ if
+\[
+  X\steps a\,u_1\cdots u_k,\qquad
+  1\le i\le k\le c,\qquad L_d(u_i)
+\]
+for some head atom $a$ and arguments. Use $X=P\cdot w$.
+Only ordinary steps precede this first selection. Its cost
+is separate from $d$.
+\end{enumerate}
+The cap $c$ matters. Without it we could select any input
+directly from the unreduced application. The extra selections
+in $L_d$ matter as well. We have $L_1(K\,I\,v)$ but
+$L_0(K\,I\,v)$ fails. In particular the positive cost tests
+need not be invariant under conversion.
+
+\begin{theorem}\label{thm:markreg}
+For a returning $P$ both word languages are regular, with
+a computable bound on the number of states given a return
+certificate. For the first test with positive requests and
+for the second, the conjunction of return and infinitude
+is computably enumerable, also with a regular word constraint.
+\end{theorem}
+
+\subsection{A table of possible selections}
+
+Fix $c,d$ and a deterministic tree test with $q$ states,
+using subsets for any nondeterminism. For the second test
+alone use the one-state tree test. Record the set of states
+of all reducts, now with the $L_0$ bits supplied. At $X$ also
+record the following table. For each head type $a$ among
+$S,K,I$, clear and red, and each bound
+$b\in\{0,\ldots,c,\infty\}$, record whether
+\[
+             X\steps a\,u_1\cdots u_k,\qquad k\le b .
+\]
+Use one more bit for each $0\le j\le d$ to ask for such
+a reduct with $L_j(u_i)$ for some $1\le i\le k$.
+The unbounded row omits the arity constraint. A table
+entry already accounts for all internal arguments, however
+many there are.
+
+\begin{proof}[Proof of \cref{thm:markreg}]
+Compare two terms by inclusion of their attainable tree states,
+table bits and $L_j$ successes for $0\le j\le d$, in every
+one-hole context. This is a compatible preorder. Each reduct
+compares to its source by prepending the reduction. Mutual
+comparison in particular preserves $L_0$ in every context.
+
+Use the records of \cref{lem:treeprofile}, adding the table
+at each leaf of the chosen skeleton. We show by induction
+that equal records imply mutual comparison. At a primitive
+head, factor both paths as in that lemma. The head endpoints
+compare both ways by induction on the arguments. Thus the
+first endpoint compares to the second source. At a blank,
+each source reaches a variable head. We give the details of
+discharge since they differ for the two tests.
+
+In the first source $X$ mark a pending copy as in
+\cref{lem:discharge}. At a blank keep the mark on every
+reduct as in \cref{lem:treeprofile}. Read each marked copy
+as the other source $Y$. No mark supplies a proper function
+prefix of an outside redex. At an internal step keep the
+mark or discharge it as before. In the latter case the
+exposed term compares to $Y$ through the first head endpoint.
+If the chosen head path at a primitive is empty the endpoint
+comparison already suffices.
+
+First transfer paths for $L_j$ and table bits. A table path
+runs ordinary steps to the requested head, then stops or
+selects an argument and continues with the requested $L_j$.
+A path for $L_j$ can append fresh variables, select at the
+stated costs and stop at a red head. Induct on the remaining
+path, counting the selection in a table query as one operation.
+Ordinary steps work by the preceding paragraph, using the
+comparison on discharge for the remaining query. Appending
+a fresh variable works on both sides. Away from marks the
+same stop or selection works, continuing in the selected
+argument with its induced marks.
+
+It remains to stop or select when a mark lies on the head
+spine. The actual term is
+\[
+                       s\,t_1\cdots t_h,\qquad X\steps s ,
+\]
+where $s$ is the marked copy. A table query of bound $b$
+leaves bound $b-h$ for $s$, with $\infty-h=\infty$.
+For an $L_j$ path use the unbounded row. A stop uses the
+plain head bit. A selection \emph{inside} $s$ uses the
+corresponding bit with the remaining budget, since it drops
+all $h$ outside arguments. These bits hold at $X$ and hence
+at $Y$. Take their witnessing paths under the trailing
+arguments. For a selection of a trailing $t_i$, use the
+plain head bit and select the same trailing position after
+the new internal arguments. Continue by induction in $t_i$.
+The head type preserves the price whenever a price is due.
+It would be unsafe simply to record $L_j(X)$ and apply
+its witness with extra arguments already present.
+
+For the tree test, $X$ and $Y$ agree on $L_0$ in every
+context. Indeed at a primitive this follows by conversion
+to the two mutually comparing endpoints. At a blank it
+follows from the preceding path argument in both directions.
+Match the terminal states at pending copies independently
+as in \cref{lem:treeprofile}. Each old and new pair of
+subtrees consists of reducts of $X$ and $Y$, respectively.
+Consequently $L_0$ agrees at every ancestor of the replaced
+copies, by replacing one at a time and using conversion
+invariance. Below each replacement its root state already
+summarizes the whole computation. This gives the same tree
+state. Interchange the sources to finish the induction.
+
+For the prefix pool $\mathcal U$ of \cref{thm:treetests}
+a bound on the number of continuation languages is therefore
+\[
+       N=\sum_{u\in\mathcal U}
+                2^{(q+5(c+2)(d+2))\,\ell(u)} .
+\]
+The first test alone may use $c=d=0$. For the second test
+take the disjunction of the appropriate table bits at bound
+$c$. As in \cref{thm:treetests} a regular constraint with
+$r$ states needs just one success of length at least $rN$.
+Positive requests and the table entries have finite witnesses.
+Search for these and the return certificate together.
+\end{proof}
+
+\subsection{Many positions in one word}
+
+Mark just position $i$ in a word of length $n$, using the
+same clear letter elsewhere. Count the positions which pass
+a specified test. A position has margins $i-1$ and $n-i$.
+
+\begin{lemma}\label{lem:margins}
+For any test recognized with at most $N$ deterministic states,
+the counts are unbounded if and only if there is a success
+with both margins at least $N$. In that case some arithmetic
+progression of lengths has linearly many successful positions.
+\end{lemma}
+\begin{proof}
+At most $2N$ positions have a short margin. Otherwise find
+a loop of length $p>0$ before the mark and one of length
+$q>0$ after it, in the same accepting run. Let $l=pq$.
+For each $m\ge0$ add $hl$ clear letters before the mark
+and $(m-h)l$ after it for $0\le h\le m$. Repeating the
+respective loops gives at least $m+1$ positions at length
+$n+ml$.
+\end{proof}
+
+An address specifies a finite sequence of choices of an
+argument, prescribing an idle primitive head and its exact
+arity at each step. The empty address refers to the root.
+Test whether a reduct displays this address and $L_0$
+holds at its end. This is a positive tree test since all
+the specified spines have bounded length.
+
+\begin{proposition}\label{prop:address}
+At a fixed address all successful positions can be read
+from one and the same symbolic subtree, even using one
+common encoding of the inputs. Return together with
+unboundedly many such positions is $\Sigma^0_1$-complete.
+Hardness holds even for a particular address on nonresponding
+programs with a supplied return certificate.
+\end{proposition}
+\begin{proof}
+Work with distinct names. Any two reducts displaying the
+address join, and every ancestor specified there persists.
+The two selected subtrees are therefore convertible.
+Thus each successful position is readable in either subtree,
+by conversion invariance. This holds for \emph{every}
+display of the given address at that length.
+
+For a common encoding, fix one display and a free reading
+path for each successful position. Choose $M$ bounding the
+arities at every selection and every terminal red head,
+over all these paths. For arbitrary payloads $b_i$ use
+\[
+     x_i\ :=\ [a_1,\ldots,a_M,z]\,z\,a_1\cdots a_M\,b_i ,
+\]
+with fresh bound names. For a newly appended variable use
+the same constructor with last entry $I$. As in
+\cref{sec:support}, pad to $M$ arguments and supply a
+selector of arity $M+1$. Select the requested old argument
+on intermediate calls and the last entry on reaching the
+desired head. This returns the literal $b_i$. It also works
+for $M=0$. The encoding is shared. The list of supplied
+arguments may depend on the desired position. This gives
+access to the subtree once supplied, without assuming that
+a caller can detach it from the whole term.
+
+Use \cref{thm:markreg,lem:margins} for enumeration. For
+hardness take $P=D$ from \cref{thm:commands}. After $n\ge1$
+inputs it reaches
+\[
+     D\,s_n,\qquad s_n=x_1\,(F\,x_2)\cdots(F\,x_n).
+\]
+On one tag this gives a constant record, $D$ applied to
+one blank. Thus a certificate can be supplied effectively
+by repeating the construction at sufficiently many lengths.
+The last abstraction over $x$ in $d$ displays
+\[
+                S\,l\,\bigl(S\,(K\,s_n)\,l'\bigr)
+\]
+for some $l,l'$. Choose the second argument, then the first,
+then the first again, at the displayed partial $S,S,K$.
+The first input is always readable from $s_n$. For $i>1$
+the only way to reach $x_i$ is through $F\,x_i$ by selection
+at $x_1$. This succeeds precisely for readable $F$.
+Indeed reductions in the arguments can be prepended,
+and a newly appended clear variable on its own cannot
+reach red. Now use $F=T$ from \cref{lem:machine} as in
+\cref{thm:readable}.
+\end{proof}
+
+\subsection{A necessary test on a single branch}
+
+\begin{theorem}\label{thm:readnecessary}
+Suppose a finite list of closed ordinary alternatives has
+no response. If it generates, some returning branch $B\ne R$
+admits fixed $c,d$ with unboundedly many positions passing
+$J_{c,d}$ on $B\,x_1\cdots x_n$ as $n$ varies.
+This applies to either switch at every positive hole count.
+For a single program, return together with this unboundedness
+for some $c,d$ is $\Sigma^0_1$-complete. The condition is
+insufficient for generation even against $R$.
+\end{theorem}
+
+The proof uses the number of paid selections as a bound on
+how often we may inspect a hidden argument. Free selections
+model a caller whose behaviour is not known in advance.
+
+\begin{lemma}\label{lem:price}
+Let $G$ be built from primitives, one red input and clear
+environment variables.
+If $L_j(G)$ fails, then after any filling of the environment
+avoiding the red name, changing the red input arbitrarily
+preserves success in every test of \cref{prop:support}
+of cost at most $j$.
+\end{lemma}
+\begin{proof}
+Use the built expressions of \cref{sec:support} with a
+single varying input. At level $j$ require each block
+template to fail $L_j$ for that input. Keep all fixed free names in ordinary fillings.
+An expression at level $j$ also qualifies at lower levels.
+
+Repeat the head exposure of \cref{lem:expose}.
+A move to an environment filling leaves blocks at the
+same level, since selection there is free. Appending
+environment variables and contracting a primitive also
+preserve failure at that level. At a stop with a primitive
+head and $j>0$ each internal argument now fails $L_{j-1}$.
+Otherwise selecting it at cost one gives $L_j$ at the stop.
+Thus keep each argument as a block at level $j-1$, with
+all the old fillings, without fixing the input. At an
+ordinary atom outside the blocks the argument expressions
+already qualify. The templates still have
+only primitive and coloured atoms.
+At an empty spine the same atom is reproduced at every
+level.
+
+Now induct on the test. At cost zero the atom and chain
+arguments of \cref{prop:support} apply since every block
+is safe. For a split expose the spine after factoring the
+path, retaining level $j-1$ for the two children, including
+the reconstructed function prefix. Each child test costs
+at most $j-1$. For a change of head apply the literal test
+to the indicated prefix and pass the trailing arguments
+to the new head, all at level $j-1$. Both tests again fit
+that level. As before the remaining argument reductions
+at the original assignment can be prepended to the tests.
+Taking $G$ as a single block with the stated environment
+fillings proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:readnecessary}]
+Take the branch and shape of \cref{thm:manyinputs}, with
+first split capped by $c$. Let $d$ be the cost of the
+shape. Factor a witnessing path to its first split into
+head steps followed by reductions of the arguments.
+Since $B$ never responds, these head steps lift to
+$B\,x_1\cdots x_n$ with exactly the same primitive head
+and arity. Indeed no intermediate head can be a variable,
+so substitution affects only arguments. Write the symbolic
+endpoint as $a\,u_1\cdots u_k$ with $1\le k\le c$.
+
+If marking $x_i$ fails $J_{c,d}$ then $L_d$ fails in
+\emph{every} $u_h$. Fill all other inputs by their current
+ordinary values. By \cref{lem:price} and its proof we can
+change $x_i$ to $R$ throughout the displayed application
+and retain success in the whole test. Each $u_h$ is a block
+at level $d$ and the outer application is built from them.
+The head path still works by substitution. Repeat for each
+failing position, using the same symbolic endpoint and the
+new fillings. The minimum in \cref{thm:manyinputs} is
+therefore bounded by the number of passing positions.
+That minimum is unbounded. Applied choices are included
+in nullary ones, and \cref{prop:counts} treats repeated
+holes.
+
+Enumerate $c,d$ and use \cref{thm:markreg,lem:margins}.
+For hardness take $T\,D$ with $T$ as in \cref{lem:machine}
+and $F=I$ in $D$. On halting use $D\,s_n$ as above, with
+$c=4,d=0$. Indeed $d$ in the definition of $D$ is a partial
+$S$ with two arguments, so $D\,s_n$ has four arguments
+on its spine. On divergence $T$ is dark, so all $n$ trailing
+inputs persist in every ordinary reduct. No fixed cap
+works at unbounded lengths.
+
+Finally take $D$ itself with $F=K\,I$. All positions pass
+with $c=4,d=1$. Select $s_n$ at $D\,s_n$, then, for any
+later input, select $K\,I\,x_i$ for free and $x_i$ at
+cost one. Yet \cref{thm:commands} excludes generation
+against $R$ for either switch. The separate reading paths
+need not implement a common computation.
+\end{proof}
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -5280,7 +5642,11 @@ This checks four delayed paths and 72 finite executions with
 $P=K$ and $G=I$. These do not test arbitrary filters or the
 negative direction.
 
-The counterexample to necessity of \cref{eq:applied} rules out
+\paragraph{Marked inputs.}
+The results in \cref{sec:readmarks} are paper proofs.
+The cap and the budget measure two different restrictions.
+Even together they only give a necessary condition on the
+nonresponding branches. The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28}{gap} from $\Sigma^0_1$-hardness to membership in
 $\Sigma^0_3$ remains open for each switch.
