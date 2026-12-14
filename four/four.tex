@@ -8175,6 +8175,451 @@ but cannot yet expose a variable. It may take more inputs
 later. In particular, the existence of a bare response in
 one alternative need not impose a bound on calls to the other.
 
+\section{Finite trees of later responses}\label{sec:resptree}
+
+A response can pass an earlier input to a new caller without
+ever making it available at the head. We now allow the
+returned operands themselves to answer, repeatedly. The
+proof needs to distinguish copies of a variable even before
+we see which copy will supply the answer.
+
+\begin{definition}\label{def:resptree}
+Use distinct variables $x_1,x_2,\ldots$. Given $s\ge0$ and
+$\fv(U)\subseteq\{x_1,\ldots,x_s\}$, admit a \emph{finite
+response tree} for $(U,s)$ by the following two clauses.
+\begin{enumerate}
+\item A leaf is allowed if $U\,x_{s+1}\cdots x_t$ has
+no variable response for any $t\ge s$. This excludes
+old as well as new variables.
+\item For some $t>s$, take an ordinary reduction
+\begin{equation}\label{eq:laterresponse}
+       U\,x_{s+1}\cdots x_t\steps x_t\,U_1\cdots U_l
+\end{equation}
+and a tree for each $(U_i,t)$. We call $t$ the length at
+this vertex. Allow $l=0$, a bare answer.
+\end{enumerate}
+\end{definition}
+
+The second clause forces a response on the \emph{last new}
+variable. No earlier response can occur, by confluence and
+persistence of its earlier head. The first clause is a semantic
+hypothesis. Finiteness of the tree does not make this a
+finite test for nonresponse.
+
+\begin{theorem}\label{thm:resptree}
+Let a closed ordinary $A$ have such a tree at $s=0$, with
+a responding root of length $r\ge2$. Take any nonempty
+finite list of closed ordinary competitors, each dark on a
+list of some positive length less than $r$. There is no
+generator, even with an open source and open fixed siblings.
+This holds for either arity and every positive hole count,
+including both switches at $M=E\,(E\,I\,A)\,B$ for one
+competitor $B$.
+\end{theorem}
+
+For a bare answer the result follows from
+\cref{thm:projection}. Already with one argument at the
+head, the surviving variable might have received that
+argument long before the whole call is exposed. We shall
+keep a second derivation for just the part that has already
+been supplied.
+
+\begin{example}\label{ex:treeheight}
+Put $J=[s,y]\,y\,s$, $F_0=S\,K$ and $F_{i+1}=S\,(K\,J)\,F_i$.
+Then
+\[
+      F_0\,v\,y\steps y,\qquad
+      F_{i+1}\,v\,y\steps y\,(F_i\,v).
+\]
+Starting with $x_1=v$, the tree for $F_n$ has one response
+at each length from $2$ through $n+2$. For instance
+$F_1\,v\,y\steps y\,(S\,K\,v)$, and the operand on the
+new $z$ returns $z$. None of these programs generates
+opposite $K\,\Omega$.
+
+Every subterm of $F_n$ responds. Use the hereditary bracket
+argument of \cref{lem:leftmark} on $y\,s$ for $J$. For
+$K\,J$ and $S\,(K\,J)$, supply enough variables to get to
+the final variable of $J$. The two displayed paths give
+the induction. Thus there is no closed nonresponding
+subprogram to designate in \cref{thm:shortguard}. Nor can
+$F_n\,v$ erase $v$. It reaches a normal form containing $v$,
+starting with $S\,K\,v$ and taking $u$ to $S\,I\,(K\,u)$
+at each successor. An erasing reduct could not join this
+normal form. For $n>0$ the first answer is applied, so the
+program is not a projection.
+\end{example}
+
+\subsection{The occurrence supplying the head}
+
+All reductions in this subsection are ordinary weak SKI.
+Suppose a term $X$ has a variable response. Stop its
+deterministic head run at
+\[
+                       y\,W_1\cdots W_l .
+\]
+Existence and the paths from the $W_i$ to the corresponding
+operands of any response follow by the head factorization
+of \cref{sec:filterdepth}. A variable head stops that run,
+so the head part of any such factorization is the same.
+
+In any reduct $Q$ of $X$, label each variable occurrence
+separately by a fresh variable. The deterministic head
+steps are independent of these names. The vertex of $Q$
+whose label supplies the head of the answer is called the
+\emph{selected occurrence}. Its original name is $y$.
+
+\begin{lemma}\label{lem:selectedcall}
+After one ordinary step the new selected occurrence descends
+from the previous one. If a variable-headed subtree contains
+the selected occurrence, that occurrence is its head. The
+subtree has the form
+\[
+            y\,T_1\cdots T_h,\qquad h\le l,\qquad
+            W_i\steps T_i\quad(1\le i\le h).
+\]
+\end{lemma}
+\begin{proof}
+Carry the old distinct labels through the step, allowing
+copies to have the same label. By confluence this labelled
+reduct still reaches the same head label, since a variable
+head persists. Distinguishing copies again does not affect
+the head computation. This proves descent.
+
+On the head run from $Q$, no head step can enter a variable
+call. Such a call may be copied, dropped, transported or given
+more arguments. A surviving copy that supplies a head label
+can do so only at its own head, with every argument it
+already had still present literally in the same position.
+Apply head factorization to the path from $X$ through $Q$
+to this answer. This gives $W_i\steps T_i$, as claimed.
+\end{proof}
+
+For example, $K\,(y\,(I\,K))\,(y\,S)\,I$ first answers
+on the head run with $y\,(I\,K)\,I$. Reducing inside the
+first argument instead gives $K\,(y\,K)\,(y\,S)\,I$.
+Of the two calls on $y$, the selected one is $y\,K$.
+Its first operand is a reduct of $I\,K$. The last $I$ is
+still outside this call, and the reverse path from $K$
+to $I\,K$ is impossible.
+
+\subsection{An image for each vertex}
+
+Use the given tree. At each vertex designate an actual
+closed program $D$ which on the first $s$ variables reaches
+the given $U$. Start with $D=A$. At a responding vertex of
+length $t$, take $X=D\,x_1\cdots x_t$, so $y=x_t$.
+For each child let its actual program be
+\[
+                  D_i=[x_1,\ldots,x_t]\,W_i .
+\]
+Indeed $D_i\,x_1\cdots x_t\steps W_i\steps U_i$.
+At a leaf with no variable response the actual program
+never responds. A response on a shorter list would persist
+on extension, and one on a list of length at least $s$
+would give a response of $U$ by ordinary confluence.
+
+Construct an image $P_D$ from the leaves upwards, indexing
+by vertices even when programs coincide. For nonresponding
+$D$ take a fresh letter $d_D$, inert for now. At a bare
+answer of length $t$ take $K^{t-1}I$. At an answer with
+$l>0$ take the following fixed ordinary expressions,
+writing $P_i$ for the image at child $i$.
+\begin{align*}
+ L_t&=[a_1,\ldots,a_l,y]\,y\,(a_1\,y)\cdots(a_l\,y),\\
+ L_k&=[a_1,\ldots,a_l,z]\,
+           L_{k+1}\,(a_1\,z)\cdots(a_l\,z) \qquad(1\le k<t),\\
+ P_D&=L_1\,P_1\cdots P_l .
+\end{align*}
+For a list $\vec V$ of length $k$ the brackets give
+\begin{equation}\label{eq:treestage}
+ P_D\cdot\vec V\steps
+ \begin{cases}
+ L_{k+1}\,(P_1\cdot\vec V)\cdots(P_l\cdot\vec V)&k<t,\\
+ V_t\,(P_1\cdot\vec V)\cdots(P_l\cdot\vec V)&k=t .
+ \end{cases}
+\end{equation}
+Here the dot means application to the list. Thus even a
+partial application can expose the entire list supplied
+so far to each child. A bare answer has the corresponding
+paths to $K^{t-1-k}I$ for $k<t$ and to $V_t$ at $t$.
+
+\subsection{Two derivations for one filling}
+
+Use \cref{def:frame} with image $P_A$ for $Z$ and for
+the competitors, whose frames use their given thresholds.
+Allow a frame for each actual program $D$ with image $P_D$.
+For nonresponding $D$ use the unbounded lengths of
+\cref{lem:unbounded}. For responding $D$ allow $k\le t$,
+require a primitive symbolic head and keep all the usual
+mark derivations. Below length $t$ the head must be
+primitive, since a variable head would precede $x_t$.
+At $k=t$ impose the following additional requirement.
+
+The mark covering the selected occurrence has symbolic
+call $x_t\,T_1\cdots T_h$ by \cref{lem:selectedcall}.
+For the same concrete filling require a second derivation,
+this time from
+\begin{equation}\label{eq:treeprefix}
+                 V_t\,(P_1\cdot\vec V)\cdots(P_h\cdot\vec V).
+\end{equation}
+When $h=0$ the ordinary mark derivation suffices.
+
+\begin{lemma}\label{lem:treeextend}
+The selected mark can be extended to any larger call on
+the same occurrence by adjoining its consecutive operands.
+If the symbolic head becomes a variable, the frame can be
+removed during construction.
+\end{lemma}
+\begin{proof}
+Suppose the next operand is $T_i$. For its concrete
+filling use a child frame from $P_i\cdot\vec V$ at length
+$t$. Its symbolic computation is
+\[
+                   D_i\cdot\vec x\steps W_i\steps T_i .
+\]
+The ordinary witnesses at the disjoint marks inside $T_i$
+are exactly the witnesses needed. This child either never
+responds or has a strictly greater length than $t$, so
+its head is primitive and no second witness is required
+there. Combine by structural application with
+\cref{eq:treeprefix}. For the ordinary witness to the
+enlarged mark instead assemble $T_i[\vec V/\vec x]$
+structurally using the same ordinary witnesses.
+These constructions can be repeated.
+
+At a variable head the length must be $t$ and the head
+$x_t$. Extend its mark to the whole call. It has exactly
+$l$ operands by head factorization. The second derivation,
+with the left path from \cref{eq:treestage} prepended,
+gives the required result. For a bare answer use the path
+to $V_t$. No removal is a node of the relation.
+\end{proof}
+
+\begin{lemma}\label{lem:treekeep}
+The relation is stable under concrete reduction. Each
+retained frame opens at its actual program on its saved
+inputs with structural root.
+\end{lemma}
+\begin{proof}
+Give leaves and competitors weight one, and any other
+vertex one plus the maximum child weight. Use induction
+on the maximum sum of weights down a path of nested frames
+in the derivation, then on derivation size. Count both
+derivations for a selected mark as separate branches.
+The structural cases are as in \cref{lem:keep}. A choice
+starts its frame at zero. Competitors and nonresponding
+programs have the usual frame proof, since all their
+mark subderivations have strictly lower weight sum.
+
+At a responding program a step within a mark uses induction
+on its ordinary witness and, for the selected mark, also
+on its second witness, with the same concrete contraction.
+At a symbolic contraction carry, copy or erase the marks.
+When a second witness is required, the new selected mark
+is a surviving copy of the old selected mark by
+\cref{lem:selectedcall}. At a redex using a marked proper
+function prefix, enlarge the mark over the redex. If this
+includes the selected occurrence, it was at the head of
+that very prefix. Apply \cref{lem:treeextend} and use
+induction on both witnesses for the contraction. Indeed
+the new child frames are parallel, each strictly lighter
+than the enclosing frame, and contain only its ordinary
+mark subderivations. Each path crosses at most one of these
+new roots. Application adds no weight. Thus both inputs to
+induction have strictly smaller maximum sum. For other marks
+only the ordinary construction is needed.
+
+For a crossing from outside, a partial primitive needs at
+most $t-k$ further operands. Otherwise it would remain
+partial at $t$, contradicting the variable answer. Append
+those operands with singleton marks. If length $t$ has just
+been reached, $x_t$ occurs only as the new last singleton,
+so its second witness is available. Contract symbolically
+and remove an answering frame as above. No recursive
+call uses this extended frame. Opening a retained frame
+uses only the ordinary witnesses, by substitution in its
+symbolic path. The head is primitive, so the result has a
+structural root.
+\end{proof}
+
+\subsection{Bounding the unfinished calls}
+
+\begin{proof}[Proof of \cref{thm:resptree}]
+Use immediate choice first. Interpret $d_D$ by $b$ at
+zero and by $[D]$ at each positive level, with the storage
+rule and budgets of \cref{sec:tworeturn}. The interpretations
+commute with projection down one level.
+
+\paragraph{A preliminary bound.}
+At level $j$, consider an image applied to a list shorter
+than its response length, or a nonresponding image on a
+list of bounded length. Given uniform sources of the inputs
+at all lower levels, it has a uniform exit at $j$.
+Induct upwards through the finite tree. At a nonresponding
+leaf, level zero erases all inputs. At a positive level
+absorb them into storage. The contents are $D$ applied to
+a bounded list with bounded sources at $j-1$, so have
+bounded source. Exchange the contents for a small ancestor
+by part~3 of \cref{def:compare}. For a bare answer the
+shorter prefix reduces to a fixed term for each length.
+In all other cases the first line of \cref{eq:treestage}
+combines child exits within fixed syntax. Every responding
+child is still short of its response length.
+
+\paragraph{Fixed trees.}
+For every fixed concrete tree the interpreted left sides
+of all its derivations have bounded exit at $j$ given
+bounded sources at every lower level. Induct first on $j$,
+then on the size of the concrete tree. Structural leaves
+have fixed images. At an application expose the application
+of the two child images. Working up through $i<j$, lower
+induction gives child exits using their previously obtained
+sources at levels below $i$. Combine the exits. The exposed
+application has source by reduction, so
+\cref{lem:budgetcompare} gives both child sources at $i$.
+Now apply tree induction to both children at $j$.
+
+At a frame the exposed image applied to its saved inputs
+has source at each $i<j$ by reduction. It has exit there
+by lower induction, taking the reflexive left path to the
+same exposed application with all the original witnesses.
+Thus every saved operand has bounded source at each lower
+level by \cref{lem:budgetcompare}.
+
+For a nonresponding vertex the list may be unbounded.
+Level zero erases it. For $j>0$ the exposed application
+at level $i+1$ absorbs to the storage of the opened
+application at level $i$. Thus for all $i<j-1$ the
+opened application has bounded source by
+\cref{lem:storedsource}. Lower induction on that opened
+derivation gives an exit at $j-1$. Lift it under storage
+to obtain the exit at $j$.
+
+For a competitor or a responding vertex below its length,
+the preliminary bound suffices. At full length a retained
+frame has a selected mark. Its second left side
+\cref{eq:treeprefix} has bounded sources at all lower levels,
+being fixed syntax on the bounded list of saved operands.
+Its filling is a proper subtree of the concrete tree since
+the enclosing frame has primitive head. Tree induction
+gives this prefix an exit at $j$. For the remaining
+$l-h$ operands in \cref{eq:treestage} apply the preliminary
+bound. Each responding child still needs at least one new
+input. Combining gives the required exit, even if $V_t$
+already erased everything it received. This is the use
+of strict increase along a branch.
+
+\paragraph{Recovering the test terms.}
+Use $N_n=K\,K\,(K^n I)$ in a one-hole context by
+\cref{prop:counts}. Each subterm responds. Thus no competitor
+or nonresponding frame fits a subterm. For $K$ and $K^n I$
+we claim literal recovery from any left side, by structural
+induction allowing also responding frames.
+
+At a retained frame these terms have partial primitive
+heads, so $k<t$. On the bare $K$ the symbolic term must be
+$K$, which cannot return the last remaining variable as
+head. It would select the first of at least two. On $K^n I$
+follow the chain as in \cref{lem:selchain}. Each unmarked
+$K$ link discards one remaining input. A mark reached at
+any link, even in function position with filling $K$, gives
+an earlier head. These assertions concern the symbolic run
+before filling, which must return the last variable by
+ordinary confluence. Thus the chain is unmarked and $I$
+must take the last input, with none left over. This requires
+$t-k=n+1$ and a bare answer. Our image on its prefix reduces
+literally to $K^n I$. This includes $n=0$.
+
+\paragraph{Descent.}
+By \cref{lem:treekeep} the fixed image of a proposed source
+is related to every $C[N_n]$. At every subcontext $C'$
+on the path the fixed-tree exit argument applies uniformly
+to $C'[N_n]$. Indeed on a separate path reduce the marker
+to $K$ and use stability to apply the assertion at $C'[K]$.
+It applies also to each exposed application by using a
+reflexive left path with the same witnesses.
+
+Start with sources at every level through the depth of the
+hole plus one. At a responding or competitor frame the
+exposed application has source and exit at each available
+level. By \cref{lem:budgetcompare} all operands have bounded
+sources, and their bounded number pays for the actual
+opened application. At a nonresponding vertex lose one
+level by absorption and \cref{lem:storedsource}. Opening
+always gives a structural root. At a structural application
+above the marker use the two child exits in increasing
+order of levels as for fixed trees. The sibling is fixed
+and the other child has the marker collapse just proved.
+Thus both children inherit the available bounds. At most
+one level is lost per edge.
+
+At the marker itself open once more if needed. Its two
+structural children recover $K\,K$ and $K^n I$ literally.
+Thus at level zero $N_n$ has a uniform source bound and
+exit $K$. A final use of \cref{lem:budgetcompare} bounds
+the sources of $K^n I$, impossible for infinitely many
+distinct ordinary normal forms by reflection of ordinary
+conversion and finiteness of the pool. Use unary inclusion
+for applied choice and \cref{lem:replace} on the two
+selector wrappers for the encoded pair.
+\end{proof}
+
+\subsection{The fixed eraser}
+
+\begin{corollary}\label{cor:treehalt}
+Fix $m\ge1$ and let $B=K^m\Omega$. Promise that a closed
+ordinary $A$ satisfies at least one of the following.
+\begin{enumerate}
+\item It has a finite response tree at zero with no root
+response or with root length strictly greater than $m$.
+\item For a fresh $v$ there are ordinary terms $t_i(v)$
+and an ordinary surrounding expression $H$ avoiding $v$
+such that
+\[
+                H[A\,t_1(v)\cdots t_m(v)]\steps
+                                  v\,a_1\cdots a_h .
+\]
+\end{enumerate}
+Generation holds exactly in the second case. For the
+literal pair and both switch encodings, at every positive
+hole count, the problem under this promise has the halting
+degree.
+\end{corollary}
+\begin{proof}
+A nonresponding root fails by \cref{thm:tworeturn} since
+$B$ cannot return, as in \cref{cor:fixedkiller}. Otherwise
+use \cref{thm:resptree} in the first case. For the second
+case close other variables by $I$ and replace $v$ by
+$K^h v$. Use the switch in place of $A$. One path gives
+$v$, and on the other path $B$ erases all $m$ inputs.
+Apply \cref{thm:applied}. These paths work also after
+the two selectors. Hence the cases are disjoint and
+enumerating the second gives a computably enumerable
+positive extension.
+
+Use the machine program of \cref{lem:machine} in
+\[
+           A=[x_1,\ldots,x_m,y]\,y\,(T_e\,x_1).
+\]
+On halting, take $t_1=v$, the other inputs $I$ and
+$H[u]=u\,I$. On divergence $T_e\,x_1$ is dark even on
+further arguments. The tree then ends at this one child.
+This gives the lower bound entirely within the promise
+and the exact degree on machine descriptions.
+\end{proof}
+
+In particular, suppose on $m+1$ inputs the answer is
+$x_{m+1}$ with operands each of which either never responds
+or can expose some $x_j$ with $j\le m$ on further inputs.
+A single such exposure suffices. Supply the corresponding
+selector for $x_{m+1}$ and append those further inputs.
+The other case gives a tree. This one-stage promise already
+contains the machine family above. In contrast, an operand
+which immediately calls $x_{m+1}$ itself need not meet
+either hypothesis. The proof also makes no assertion
+for an infinite branch of successively later responses.
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -8551,6 +8996,28 @@ bring the total to 768. Both kernels checked
 with the same three axioms. The complete frame simulation,
 uniform bound for switch endpoints and degree claims in
 \cref{sec:projection} are on paper.
+
+\paragraph{The selected call.}
+For \cref{lem:selectedcall}, the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fc81014541ce02773b034ecb1ff8f4789e18d3ad/weak/SelectedLabel.lean\#L8-L13}{label relation}
+replaces disjoint variable calls by named leaves. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fc81014541ce02773b034ecb1ff8f4789e18d3ad/weak/SelectedLabel.lean\#L17-L64}{reflection proof}
+lifts a head run to this labelled syntax. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fc81014541ce02773b034ecb1ff8f4789e18d3ad/weak/SelectedPrefix.lean\#L48-L61}{prefix theorem}
+finds one label that still supplies the head after every
+reduction of the labelled term. Its call is a componentwise
+reduct of a left prefix of the original head answer. Use
+distinct labels to distinguish different occurrences. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fc81014541ce02773b034ecb1ff8f4789e18d3ad/weak/SelectedControls.lean\#L6-L51}{controls}
+include the two calls on $y$, a copy, a forbidden primitive
+mark and failure of the reverse path. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/fc81014541ce02773b034ecb1ff8f4789e18d3ad/weak/FourAudit.lean\#L577-L591}{15 additional roots}
+give 783 in total. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/e642b552b2b187159937c58a57ded93c7d414300/results/selected.log}{dual replay}
+checked 6,195 declarations with the same three axioms.
+Changing marks during a concrete step, the two derivations
+for one filling, recursive images, exit bounds and degree
+in \cref{sec:resptree} are paper arguments.
 
 The counterexample
 to necessity of \cref{eq:applied} rules out
