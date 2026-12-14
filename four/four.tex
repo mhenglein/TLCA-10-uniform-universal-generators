@@ -3,7 +3,7 @@
 \usepackage{tlca}
 \title{How much choice does SKI need?}
 \author{TLCA 10 research notes}
-\date{13 December 2026}
+\date{14 December 2026}
 \newcommand{\grow}{\operatorname{Grow}}
 \newcommand{\Nat}{\mathbb N}
 \newcommand{\pair}{\operatorname{Pair}}
@@ -33,9 +33,9 @@ a necessary condition on prefixes without responses and prove
 halting hardness even when that condition holds.
 With one reset and simultaneous filtered updates, generation
 is equivalent to a directed cycle. With a live call and a separate
-filtered slot we give an exact readability test. Both switches can
-express repeated reachability of one finite term under ordinary
-iteration. The full degrees remain
+filtered slot we give an exact readability test. For filters chosen by the current iterate, both
+switches express literal recurrence even against a fixed primitive.
+The full degrees remain
 between $\Sigma^0_1$-hardness and membership in $\Sigma^0_3$.
 \end{abstract}
 
@@ -3769,6 +3769,262 @@ $W_i\steps y$. The latter still suffices by
 degree for recurrence. An upper bound for the general switches
 would require another argument.
 
+\section{A filter chosen by the current iterate}\label{sec:timed}
+
+The iterate can do more than record the number of inputs.
+Let it choose which information passes from one step to the
+next. We obtain the degree of ordinary recurrence even against
+a single fixed primitive. The reason is that a repeated literal
+output forces a period \emph{up to conversion}. This suffices
+to test readability in finitely many phases. For the clock
+itself we still need literal recurrence.
+
+Fix closed ordinary $A,D,t,G$. Keep $W_i=D^i t$ and set
+\begin{equation}\label{eq:timed}
+\begin{aligned}
+ d&=[r,f,g,s,q]\,S\,([x]\,r\,r\,f\,g\,(f\,s)\,(x\,(g\,s\,q))),\\
+ H&=d\,d\,D\,G,\qquad B=H\,t\,I\,A,\qquad M=E\,(E\,I\,A)\,B .
+\end{aligned}
+\end{equation}
+The three arguments of $H$ store the clock, the data and
+the live call. One instruction gives
+\[
+ H\,s\,q\,c\,x\steps H\,(D\,s)\,(x\,(G\,s\,q))\,(c\,x).
+\]
+
+The live call can be reset by a nonempty word in each of
+the three one-letter problems of \cref{cor:one}.
+For $I,K,S$ use respectively the words $(R)$, $(R,I)$ and
+$(K,I,R)$. In particular $S\,K\,I\,R\steps R$. More generally
+any responding $A$ works by \cref{thm:saved}.
+
+\begin{theorem}\label{thm:timed}
+Suppose $A\cdot w\steps R$ for a nonempty word of closed
+ordinary arguments. For $Z\to A\mid B$ and both switches
+at $M$, at each positive hole count, generation holds if
+and only if both of the following conditions hold.
+\begin{enumerate}
+\item $\operatorname{Rec}(D,t)$ holds, and
+\item $G\,W_i$ is readable for all sufficiently large $i$.
+\end{enumerate}
+For every such fixed $A$ the three predicates on $(D,t,G)$
+have the many-one degree of $\operatorname{Rec}$. Necessity
+of both conditions and failure of \cref{eq:applied} hold
+for every closed ordinary $A$.
+\end{theorem}
+
+\begin{example}\label{ex:phases}
+Take $t=K$ and $D=[z]\,z\,(K\,I)\,K$. The iterates reduce
+alternately to $K$ and $K\,I$. For $G=[z]\,z\,I\,(K\,I)$ the
+filters reduce alternately to $I$ and $K\,I$. The second
+phase prevents generation. With $G=[z]\,z\,I\,([v]\,v\,I)$
+the two filters admit the identity reader, with response
+arities zero and one. Now generation holds.
+
+A finite initial failure is harmless. With the same seed,
+$D=K\,(K\,I)$ and $G=[z]\,z\,(K\,I)\,I$, the first filter
+reduces to $K\,I$ but every later filter reduces to $I$.
+Generation holds after discarding the initial data. Finally,
+$G=K\,I$ makes every phase readable even for the expanding
+clock of \cref{ex:iter}, which still prevents generation.
+\end{example}
+
+\subsection{Passing the data through one period}
+
+\begin{proof}[Sufficiency in \cref{thm:timed}]
+Take a common literal reduct $e$ at unbounded times.
+There are $a\ge0$, $p>0$ with $W_a\simeq W_{a+p}$.
+Thus $W_i\simeq W_{i+p}$ for $i\ge a$. A reader
+$J[G\,W_i\,v]$ exposing $v$ with a given number of
+arguments works at every later time of that phase.
+Indeed, confluence preserves a variable head and its arity
+in any join. Increase $a$ if necessary so that all phases
+are readable.
+
+Choose a residue modulo $p$ with infinitely many hits of $e$.
+Pad $w$ with copies of $I$ to a length $m\ge a$ such that
+$m+2$ has this residue. Use one initializer, then $k$ blocks
+of $p$ instructions each, then a final read. The final
+clock index is $m+2+kp$.
+
+For $0\le j<p$ choose a reader $J_j$ at $m+1+j$ with arity
+$b_j$, closing unrelated variables by $I$. Put
+$L_j(y)=K^{b_j}y$ with nested partial $K$'s. For
+$i=m+1+j+kp$ we have
+\[
+              J_j[G\,W_i\,(L_j(y))]\steps y .
+\]
+Initialize with $K\,(L_0(z))$ for stack zero $z$.
+Using cyclic subscripts, let instruction $j$ of the block be
+\[
+         [v]\, L_{j+1}\bigl(P_j\,(J_j[v])\bigr),
+\]
+where $P_j=I$ except at $p-1$, where it pushes one symbol.
+After $k$ blocks the data can therefore be left as $L_0$
+of the stack of length $k$, including when $p=1$.
+
+Dovetail paths to $e$ on the indicated progression and
+select a computable strictly increasing subsequence of
+successful $k$. As in \cref{sec:iter}, let $Q$ read the tree
+whose index is the position of the first selected value at
+least $k$. For the final instruction use $J=[v]\,Q\,(J_0[v])$.
+Write $V$ for the block and $Y_k$ for $Z$ applied to the
+padded prefix, the initializer and $k$ blocks. Put
+$T=[r,y]\,K\,(r\,r\,(y\cdot V))\,(y\,J)$. From $T\,T\,Y_0$
+continue to any selected $k$ and choose $A$ on the first
+copy and $B$ on the second. The live calls absorb everything
+after $w$. For every closed tree $u$, including $Z$, this
+gives $K\,(T\,T\,R)\,(H\,e\,u\,R)$ literally. Both choices
+have an argument. Apply \cref{prop:counts}.
+\end{proof}
+
+\subsection{Recovering both the call and the clock}
+
+After $k$ formal inputs the live call is $c_k=A\,x_1\cdots x_k$.
+Let $q_0=I$ and $q_{i+1}=x_{i+1}\,(G\,W_i\,q_i)$.
+At this boundary expand to the partial application
+\begin{equation}\label{eq:timedbox}
+ S\,\bigl([x]\,d\,d\,D\,G\,(D\,W_k)\,(x\,(G\,W_k\,q_k))\bigr)\,c_k .
+\end{equation}
+Here the bracket is formed before substituting the parameters.
+In particular the subexpression for $D\,W_k$ is
+$S\,(K\,D)\,(K\,W_k)$. Its occurrence of $W_k$ lies at a
+fixed address under partial heads. The root also stays partial
+and retains $c_k$ as last argument. This rules out any response
+by $B$ and gives failure of \cref{eq:applied} by the retained
+call argument of \cref{thm:live}, including for the selectors.
+
+\begin{lemma}\label{lem:timedexit}
+The live prefix and finite exit conclusions of
+\cref{lem:liveprefix,lem:liveexit} hold for \cref{eq:timed}.
+\end{lemma}
+\begin{proof}
+Use the same projection onto $A$, framing only $B$.
+Stability in \cref{lem:livestable} needs only nonresponse.
+Factor the two formal head paths as in \cref{lem:liveprefix}.
+There are fixed expressions with
+\begin{align*}
+ d\,r\,f\,g\,s\,q&\to_h^* S\,P,&
+ P&\steps [x]\,r\,r\,f\,g\,(f\,s)\,(x\,(g\,s\,q)),\\
+ P\,x&\to_h^* r\,U_1\,U_2\,U_3\,U_4\,U_5,&
+ (U_1,U_2,U_3)&\to_h^*(r,f,g),\\
+ U_4&\steps f\,s,& U_5&\steps x\,(g\,s\,q).
+\end{align*}
+The triple denotes three separate head paths to atoms.
+Update the five parameters from $(d,D,G,t,I)$ by the $U_i$.
+The first three still head-reduce to $d,D,G$, and the fourth
+at time $i$ reduces to $W_i$. At the outer $S$ step the new
+call is literally $c_i\,x_{i+1}$. Every intervening head state
+has a prefix reducing to $S$ with one argument, followed by
+$c_j$ and the unused suffix for some $j$. That prefix cannot
+be an atom or a partial $K$ with one argument. These are
+exactly the facts used in the projection to the given symbolic
+reduct and the exit induction of
+\cref{lem:liveprefix,lem:liveexit}. In particular a selected
+argument cannot lie strictly inside $N_n$. Neither new slot
+enters the recorded live prefix.
+\end{proof}
+
+\begin{proof}[Necessity of recurrence]
+Work with the literal pair and request $N_n$ in a fixed one-hole
+context. At any frame on the marker path, including after
+openings, reduce the marker to $K$ on a separate path. This
+preserves the number $k$ of recorded inputs. As in
+\cref{thm:iter}, setting all formal inputs to $R$ gives a
+reduct of $B\cdot R^k$ in a fixed finite list.
+
+If the lengths are unbounded, color just $D,t$ black.
+A white calculation reaches \cref{eq:timedbox} with the
+first displayed $W_k$ entirely black. No filter or live call
+needs to run. The second copy of $W_k$ is immaterial.
+As in \cref{lem:clock}, one colored endpoint recurs, and
+white confluence identifies the black reducts at the fixed
+address. Thus $\operatorname{Rec}(D,t)$ holds.
+
+Otherwise use \cref{lem:timedexit} and the simultaneous
+estimate as in \cref{sec:live}. At each first frame the
+recorded $A\,a_1\cdots a_k$ has a finite choice of exits.
+All its arguments therefore have a common source bound.
+Since $k$ is bounded on the marker path this gives a bound
+for $B\,a_1\cdots a_k$. Opening to a structural root costs
+only a bounded increase before descending one edge. The
+marker would again bound the distinct normal forms $K^n I$.
+\end{proof}
+
+\subsection{One unreadable phase in every period}
+
+\begin{proof}[Necessity of eventual readability]
+We now have recurrence. Suppose the second condition fails.
+Mark the transitions $i\to i+1$ of one unreadable phase
+from time $a$ onwards. The gaps of unmarked transitions
+have length at most $a+p$.
+
+Use the comparison proof of \cref{sec:live} with
+\cref{lem:timedexit}. Each first frame at the marker path
+costs one level to match the whole spine of the live call.
+With the same reserve for exact finite exits and the initial
+arguments of $A$, we obtain $a_j\preceq_l b_j$ and a common
+source bound on all $b_j$ and all $A\,b_1\cdots b_j$.
+The symbolic spine length is bounded by the same context
+constant $c$. The path to that symbolic result can be taken
+through the boundary after $\max(0,k-c-1)$ updates. As
+before, until then too many untouched inputs remain, forcing
+the head steps. Substitute the $a_j$ after this factorization.
+
+Here is the change needed for the delayed parameters.
+Approximate the five components at all levels $0\le h\le l$.
+Start with the true initial tuple. Use the five templates
+of \cref{lem:timedexit} with matched inputs. At unmarked
+transitions use all old components at level $h$. At marked
+transitions use the first four at $h$ and the last at $h-1$,
+using $I$ for the last when $h=0$.
+
+Every true component is $\preceq_h$ its approximation. Indeed,
+at a marked step first vary the old data alone. With the true
+other parameters and a variable $v$ fresh for every input
+and template, the first four templates
+reduce to terms omitting $v$ and the fifth reduces to
+$a_{i+1}\,(G\,W_i\,v)$. None exposes $v$ in any surrounding
+expression. Thus \cref{lem:gain} supplies the comparison even
+at zero. Change the other parameters and input by compatibility.
+At unmarked steps compatibility alone suffices.
+
+Over finite representatives of the matched inputs, the first
+three approximate roots always reach $d,D,G$, and the fourth
+reaches $W_i$. These occupy finitely many classes by periodicity.
+Choose one representative per class before enumerating the
+template subexpressions. Conversion suffices here.
+At level zero each marked step replaces the dependence on
+previous data by $I$. At a higher level it uses only data
+one level down. Between such steps there are at most $a+p$
+updates on finitely many classes. Induction on the level
+therefore gives finitely many root classes for the fifth
+component as well. Include the initial segment, all template
+subexpressions on these classes, and subterms of the initial
+tuple and input representatives. Finite control and the input
+joins now give a uniform source bound as in \cref{lem:levelbudget}.
+
+Adjoin the actual matched live prefix and at most $c+1$
+remaining inputs. This gives a bounded right source for the
+comparison at the structural root of the opening. Match the
+children, use the sibling exit and descend one edge. This costs
+one further level. The same depth induction as in \cref{sec:live}
+forces the bound on $K^n I$, a contradiction. Use
+\cref{lem:replace} for the immediate encoding, then unary
+inclusion and \cref{prop:counts}.
+\end{proof}
+
+\begin{proof}[Degree in \cref{thm:timed}]
+Search for $a,p$ with $p>0$, a join of $W_a,W_{a+p}$ and
+readers at $a,\ldots,a+p-1$. Under recurrence the search
+succeeds exactly on eventual readability. Use the term $T_e$
+of \cref{lem:machine} for this search. The required single
+instance is $\operatorname{Rec}(T_e\,D,t)$. On termination
+use $T_e\,D\steps D$ and \cref{prop:parameters}. Otherwise
+$T_e\,D$ is dark and all $n$ nested applications survive.
+Conversely take $G=K\,I$ for the constant readable filter.
+\end{proof}
+
 \section{Verification and the remaining degree question}
 
 Run \texttt{./weak/verify.sh}~\cite{project} with Git, Python 3.9+ and
@@ -3919,6 +4175,10 @@ $D,t$ may even be open. The
 include \cref{ex:iter}. The sparse reader and frame argument
 in \cref{thm:iter}, and the further claims in
 \cref{sec:return,sec:certified}, are paper proofs.
+For \cref{thm:timed}, also on paper, run
+\texttt{python3 experiments/check\_live\_clock.py} to check
+the five head paths, the clock address and \cref{ex:phases}
+on two sample payloads.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
