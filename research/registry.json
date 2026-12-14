@@ -3687,6 +3687,63 @@
         "reviews/four.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A084",
+      "title": "Verify maximal calls and cuts for numbered inputs",
+      "status": "completed",
+      "path": "research/approaches/A084.md",
+      "owner": "mhenglein",
+      "next_step": "Use the cut to test how information can cross a fixed ordinary interface. The pair-language and switch results remain paper proofs.",
+      "depends_on": [
+        "C083"
+      ],
+      "evidence": [
+        "weak/ReadPath.lean",
+        "weak/ReadCover.lean",
+        "weak/ReadCut.lean",
+        "weak/ReadChecks.lean",
+        "weak/ReadFresh.lean",
+        "weak/ReadPositions.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/read-cut.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "Indexed cut theorem and propagation from a supplied pair family in Lean",
+      "status": "established",
+      "path": "research/claims/C084.md",
+      "owner": "mhenglein",
+      "next_step": "Use the cut to test how information can cross a fixed ordinary interface. The pair-language and switch results remain paper proofs.",
+      "depends_on": [
+        "A084",
+        "C083"
+      ],
+      "evidence": [
+        "weak/ReadPath.lean",
+        "weak/ReadCover.lean",
+        "weak/ReadCut.lean",
+        "weak/ReadChecks.lean",
+        "weak/ReadFresh.lean",
+        "weak/ReadPositions.lean",
+        "weak/FourAudit.lean",
+        "weak/four-axioms.txt",
+        "results/read-cut.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/four.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

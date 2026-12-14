@@ -144,3 +144,7 @@ For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../resea
 ## Prefixes containing few exceptions
 
 [Erasure](SparseReset.lean#L76-L110), [orbit bounds](SparseOrbit.lean#L55-L85) and [the scan](SparseWord.lean#L57-L101) prove [Lemma 28.1](../four/four.pdf#page=62). The continuation is arbitrary. The hypothesis remains a literal exit from a finite list. [Controls](SparseChecks.lean) · [Exact scope](../research/claims/C081.md) · [Fresh replay](../results/sparse.log). Lean 4.36.0 and Nanoda accepted 5,626 declarations. The combined audit has 596 roots and 191 upstream names. Run `./weak/verify.sh`.
+
+## Reading positions across a cut
+
+[ReadPath](ReadPath.lean) and [ReadFresh](ReadFresh.lean) describe free readings. [ReadCover](ReadCover.lean#L87-L131) characterizes their absence in maximal calls. [ReadCut](ReadCut.lean#L88-L105) proves the general cut. [ReadPositions](ReadPositions.lean#L106-L125) proves [Lemma 30.2](../four/four.pdf#page=71) and propagates the first marks of a supplied two-loop family. The existence of the loops and the necessity theorem are on paper. [Scope](../research/claims/C084.md) · [Controls](ReadChecks.lean) · [Indexed controls](ReadPositions.lean#L130-L162) · [Replay](../results/read-cut.log). Run `./weak/verify.sh` with Lean 4.36.0. Both kernels checked 5,777 declarations, with 639 audited roots and the same 191 upstream names.

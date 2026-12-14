@@ -338,6 +338,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Test whether the positions can transmit executable commands in one fixed output context opposite the reset.
 
+- [A084: Verify maximal calls and cuts for numbered inputs](../research/approaches/A084.md) (completed)
+  - Owner: mhenglein
+  - Next: Use the cut to test how information can cross a fixed ordinary interface. The pair-language and switch results remain paper proofs.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
@@ -615,6 +619,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C083: Permanent arithmetic progressions of inputs on a returning branch](../research/claims/C083.md) (established)
   - Owner: mhenglein
   - Next: Test whether the positions can transmit executable commands in one fixed output context opposite the reset.
+
+- [C084: Indexed cut theorem and propagation from a supplied pair family in Lean](../research/claims/C084.md) (established)
+  - Owner: mhenglein
+  - Next: Use the cut to test how information can cross a fixed ordinary interface. The pair-language and switch results remain paper proofs.
 
 ## Experiments
 

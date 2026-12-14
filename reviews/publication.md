@@ -305,3 +305,15 @@ At [the checked source](https://github.com/mhenglein/TLCA-10-uniform-universal-g
 | [LaTeX](../four/four.tex) | `bb3a25e9e44a6b715875e8acaa6e3d2ff5c4852c57aa96dd56852cd8ba4f3fcf` |
 | [PDF](../four/four.pdf) | `b6ed1a55ae35922e8b010cfc3dc049a8b2f80471319897fffd09df231ab0a7a0` |
 | [Archive](../papers/tlca-10-sources.zip) | `2c55eff71f3fd8ceb96bc3f4d5b7fd38b81801a05464bf85a2b836c74faa4b37` |
+
+## Linking the indexed cut, 14 December 2026
+
+[Issue 84](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/84) revises §31 and two notation points in §30 of [the previous paper](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/1a0484d499afe99b71597651a86b4c60b7432910). The verification section starts on p. 76 and links the cut and propagation proofs on p. 79. The first 72 pages match pixel for pixel at the comparison scale. Reinspected pp. 73–79. All ten articles passed, 134 A4 pages, 305 destinations counted per article, 145 pinned paths and 141 line checks. No old link or mathematical clause was removed. All unchanged articles retain the earlier clean builds.
+
+At [the verified source](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/c48ca92772049f1f18d66f36f6a74f45175f4d34) both a public clone and extracted package produced identical results with Tectonic 0.17.0 and `papers/build.sh four/four`. No significant warning. Python 3.12.5 regenerated the same ZIP. Only four/four.tex changed inside.
+
+| File | SHA-256 |
+| --- | --- |
+| [LaTeX](../four/four.tex) | `5af968d63f1e231122f02ff17cefd0bd0ba71401a7cb370043dae364274dd7a7` |
+| [PDF](../four/four.pdf) | `9aa1a1e67f8a5eecc56ea6cdb7d1e43c0bdaa2d0adf8506bc3b5d92865024d65` |
+| [Archive](../papers/tlca-10-sources.zip) | `03abcaf88965c8bca764d77a8c31a195da1c4401bbb19abc7afabe30f3477b8f` |
