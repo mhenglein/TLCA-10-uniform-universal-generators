@@ -6903,7 +6903,7 @@ $A,P$ satisfy
             \qquad(n\ge0)
 \]
 on distinct fresh variables, where $\approx$ denotes ordinary
-weak conversion. This holds for immediate and applied choice,
+weak conversion. In particular $A,P$ are distinct. The result holds for immediate and applied choice,
 in particular for both switches in \cref{sec:switch}. Open
 sources and open fixed siblings are allowed.
 \end{theorem}
@@ -6953,7 +6953,8 @@ Projection does not increase size. The pool up to any fixed
 size is finite. Write conversion for the equivalence generated
 by these reductions. It reflects ordinary conversion on ordinary
 terms, since sending every extra atom to $R$ preserves the
-rules up to conversion.
+rules up to conversion. Here $R=h\,h$,
+$h=[r,x]\,r\,r$, so $R\,u\steps R$.
 
 Run just the deterministic ordinary head steps, stopping at a
 head $b$ or $[f]$ even if arguments remain. Other stops are
@@ -7068,8 +7069,14 @@ uses the same budget throughout.
 \begin{lemma}\label{lem:storestop}
 Suppose $s,t$ differ by one generating comparison at budget
 $p$ in an applicative context, directed from $s$ to $t$.
-The head run on $s$ stops at a stored atom if and only if
-the run on $t$ does. In that case their records
+Their ordinary head runs align by pairing contractions of
+the same primitive, with residual comparisons at $p$ in
+all corresponding operands. The only unpaired steps are
+copies of the original contraction, skipped on one side.
+Both runs are infinite or both stop, with the same kind of
+stop (ordinary idle, $b$, or storage). In particular the
+head run on $s$ stops at a stored atom if and only if the run
+on $t$ does. In that case their records
 \[
                        (f\,;\,\pi u_1,\ldots,\pi u_k)
 \]
@@ -7124,8 +7131,12 @@ This proves the invariant at $n+1$. A block of consecutive
 skips has length at most the number of marks when it begins,
 by induction deleting one mark per skip. Thus an infinite
 marked run has an infinite partner, and a finite one ends
-with both sides stopped. For a reversed contraction read
-the paired states in the requested direction.
+with both sides stopped. In particular from any unpaired
+step a finite block leads either to the next pair or to the stop.
+Later copying can increase the mark count only at a pair.
+For a reversed contraction read the paired states in the
+requested direction. The comparisons in the operands then
+run in that direction too.
 
 At an ordinary idle head the marks can only change operands.
 At level zero a stop at $b$ also stays a stop at $b$,
@@ -7247,10 +7258,16 @@ $p$. All high sets are empty. Otherwise, assuming some path
 exists, fix one such path and a cutoff $a\ge p$ where its
 alignment is exact. For another path follow the inverse of the
 fixed match and then the new injection. This is an increasing
-self-map of the initial positions above $a$. Above a still
-larger cutoff it is an increasing bijection of the corresponding
-subset onto itself, fixing that subset pointwise. Those fixed
-positions are arbitrarily late. The high positions up to any
+self-map of the initial positions above $a$. To see why it has fixed points, take $b\ge a$ at least
+as large as the exact cutoff of the new path. On positions
+above $b$ both paths match exactly, since an exact match
+preserves values and hence restricts to every larger cutoff.
+Thus the self-map restricts to an increasing bijection of the
+positions above $b$ onto themselves. Such a bijection fixes
+the least position and successively each next one. This uses
+surjectivity at $b$, which a strict shift would lack.
+Since the initial word is unbounded, those fixed positions
+are arbitrarily late. The high positions up to any
 one of them form a finite ordered set mapped increasingly into
 itself, hence fixed pointwise. The new injection therefore
 agrees with the fixed match above $a$.
@@ -7362,10 +7379,13 @@ uses only the stability part of the lemma. Equivalently take
 an extra free variable, distinct from all formal inputs.
 Each concrete endpoint has a derivation with left term the
 fixed source with $z$ for $Z$. Interpret $z$ by $b$ at level
-zero and by $[P]$ at every positive level. Write $s_j$ for
-the interpretation of any left term $s$. Then
-$\pi(s_{j+1})=s_j$, and ordinary paths specialize at every
-level.
+zero and by $[P]$ at every positive level. More explicitly
+let $P_i$ be the same ordinary syntax in language $i$, so
+$\pi P_{i+1}=P_i$ by induction on $P$. Set $z_0=b$ and
+$z_{i+1}=[P_i]$. Then $\pi z_1=b$ and
+$\pi z_{i+2}=[\pi P_{i+1}]=z_{i+1}$. For any left term
+$s$ its interpretations therefore satisfy $\pi(s_{j+1})=s_j$,
+and ordinary paths specialize at every level.
 
 At a structural application the left term reduces to the
 application of the children's left terms. A frame exposes
@@ -7457,7 +7477,11 @@ exposed application. In particular, the operand bounds in
 item~\ref{it:storagelist} at $j-1$ are already available
 before any appeal to the opened derivation.
 
-For a short frame $U_{j-1}(P)$ now has bounded source.
+For a short frame use only item~\ref{it:storagelist}
+at $j-1$. If $q_0$ bounds each operand source there and
+$L$ bounds the short lengths, applying $P$ to that list
+gives $U_{j-1}(P)$ source at most $|P|+L(q_0+1)$.
+This step uses no source for $T_j$.
 Any such $f$ gives a bounded exit for $[f]$. Choose a small
 $g$ with $g\trianglelefteq_q f$ witnessing the source. They are
 convertible and both have lower source at $q$. Use part~3
@@ -7493,9 +7517,20 @@ through $j$. The exit assertion just proved gives every needed
 exit. The two observations therefore give the sources of the
 opened $U_i(A)$ at all $i<j$. This costs one level and the
 opened root is structural. Thus each loss is followed by
-descent of at least one edge before another loss. At the
-marker a level zero source remains with some uniform bound
-$q$. The structural projection there reaches $N_m$ literally.
+descent of at least one edge before another loss.
+
+Explicitly, set $d$ to the hole depth. After $l$ edges
+along its path, keep a bound $q_l$ on all sources through
+level $d-l$, uniform over the endpoints. At $l=0$ take
+the largest size of the $d+1$ source interpretations.
+For $l<d$, take the maximum of the child bounds just
+proved over structural descent and over opening followed
+by structural descent. Use only the current budgets $q_l$,
+the fixed collapsed shapes and the finite alternatives,
+discarding an unused top level in the structural case.
+This gives $q_{l+1}$. No step uses the size of $N_m$,
+since its exit uses only $K$. Thus $q=q_d$ works at
+level zero for every $m$, also when $d=0$. The structural projection there reaches $N_m$ literally.
 Thus $N_m$ has source at $\max\{q,1\}$ and exit at that same
 budget, since $N_m\to K$ and $K$ has size one. Its last
 argument $K^m I$ has bounded source by
