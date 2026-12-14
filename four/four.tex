@@ -6387,7 +6387,7 @@ a term $T$ and a set $A$ of distinguished names put
  W_p(T;A)=\max\{|V_A(u)|:\ u\text{ obtained from }T
                       \text{ with at most }p\text{ paid selections}\}.
 \]
-Include the empty path. There is no initial cap. Fresh
+Take $A$ finite. Include the empty path. There is no initial cap. Fresh
 appends are outside $A$. The set $V_A$ counts only names
 in $A$.
 
@@ -6682,6 +6682,49 @@ ordinary paths of that proposition. This gives membership
 in $\Sigma^0_1$ on input $F$. The computable family in
 \cref{thm:twoLists} supplies hardness.
 \end{proof}
+
+\begin{corollary}\label{cor:oneblock}
+A block can always be chosen with just one letter.
+More precisely, write
+\[
+         c_m=[a_1,\ldots,a_m,b]\,b\,a_1\cdots a_m\,I .
+\]
+If a block exists then, for every sufficiently large $m$,
+some ordinary $J(v,z)$ and closed $e'$ satisfy
+\[
+                  J(v,c_m)\steps v,\qquad J(v,F)\steps e'.
+\]
+\end{corollary}
+\begin{proof}
+Since $H(v,\vec c)\steps v$, the name $v$ is freely
+readable in $H(v,\vec z)$ by \cref{lem:price}. Fix such
+a path and take $m$ at least all its selected and terminal
+arities. In the tuple calculation of \cref{prop:address}
+give $v$ its own payload $v$ and give all other names
+payload $I$. Thus every $z_i$ receives the very same
+term $c_m$. Write $b_m(v)$ for the tuple with payload $v$.
+All extra arguments $\vec u$ for the reading are closed,
+including codes for fresh appends, padding and selectors.
+Hence take
+\[
+                 J(v,z)=H(b_m(v),z,\ldots,z)\cdot\vec u .
+\]
+On $c_m$ the selectors give $v$. On $F$ the original
+erasure, with $b_m(v)$ substituted for $v$, gives the
+closed $e\cdot\vec u$. The letter is single even if $z$
+occurs many times in $J$.
+\end{proof}
+
+This also synchronizes any finite nonempty list of parameters
+$F_1,\ldots,F_l$ for which blocks exist separately. Choose
+one sufficiently large $m$ and compose the expressions
+$J_i(-,z)$ in their first argument. At $z=c_m$ they all
+transmit $v$. At $z=F_i$ the $i$th expression erases its
+entire input, leaving a closed result under the outer
+expressions. Thus one common command works for every
+member of the list, with a possibly different closed
+exit for each. Conversely such a command supplies each
+individual block.
 
 For example, compare $F=\Omega$ with $F=K\,\Omega$.
 The former admits no block by \cref{thm:twoLists} and
