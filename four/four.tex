@@ -5369,15 +5369,23 @@ model a caller whose behaviour is not known in advance.
 \begin{lemma}\label{lem:price}
 Let $G$ be built from primitives, one red input and clear
 environment variables.
-If $L_j(G)$ fails, then after any filling of the environment
-avoiding the red name, changing the red input arbitrarily
-preserves success in every test of \cref{prop:support}
-of cost at most $j$.
+If $L_j(G)$ fails, then for every simultaneous substitution
+$\sigma$ of ordinary terms avoiding the red name $v$ for
+the environment, $L_j(G\sigma)$ fails as well. Moreover for
+every test of \cref{prop:support} of cost at most $j$ and
+any two ordinary terms $a,b$, success on $G\sigma[a/v]$
+implies success on $G\sigma[b/v]$. All occurrences are
+changed together. Substitution does not act inside an
+inserted term.
 \end{lemma}
 \begin{proof}
 Use the built expressions of \cref{sec:support} with a
 single varying input. At level $j$ require each block
-template to fail $L_j$ for that input. Keep all fixed free names in ordinary fillings.
+template to fail $L_j$ for that input. Keep fixed free
+names in ordinary fillings. Use fresh local names for
+the formal slots at each block, outside the test and both
+assignments. These slots indicate positions, even if a
+payload itself contains the name $v$.
 An expression at level $j$ also qualifies at lower levels.
 
 Repeat the head exposure of \cref{lem:expose}.
@@ -5395,15 +5403,36 @@ only primitive and coloured atoms.
 At an empty spine the same atom is reproduced at every
 level.
 
-Now induct on the test. At cost zero the atom and chain
+First give every private slot the value $v$ itself and
+keep $v$ out of all fixed parts. We claim that no expression
+built at level $j$ can reach a $v$ head at cost at most $j$.
+Factor the ordinary steps to the first selection or final
+head. Appends before it may be done first since reductions
+lift under application. The new variables are fixed atoms.
+At a variable head the exposure just described ends at
+an ordinary atom outside the blocks, after following
+any environment fillings. It cannot be $v$ and all
+operands are still built at level $j$. At a paid selection
+$j>0$ and all operands are built at level $j-1$.
+Continue on the chosen operand, prepending its remaining
+ordinary reductions. Induction on the number of selections
+proves the claim, including the case of no selection.
+Taking a single block gives the assertion about $\sigma$.
+
+For the second assertion use $a,b$ as the values of the
+private slot and induct on the test for all expressions
+built at level $j$. At cost zero the atom and chain
 arguments of \cref{prop:support} apply since every block
 is safe. For a split expose the spine after factoring the
 path, retaining level $j-1$ for the two children, including
-the reconstructed function prefix. Each child test costs
-at most $j-1$. For a change of head apply the literal test
-to the indicated prefix and pass the trailing arguments
-to the new head, all at level $j-1$. Both tests again fit
-that level. As before the remaining argument reductions
+the reconstructed function prefix. The child costs
+$p,q$ satisfy $1+p+q\le j$, so each fits that level.
+For a change of head apply the literal test to the prefix
+and pass the trailing arguments to the new head, all
+at level $j-1$. The costs satisfy $1+|W|+p\le j$ for
+prefix $W$ and remaining cost $p$. Use first the induction
+without changes of head for the literal test and then
+induct on the number of changes for the remaining test. As before the remaining argument reductions
 at the original assignment can be prepended to the tests.
 Taking $G$ as a single block with the stated environment
 fillings proves the assertion.
@@ -5435,9 +5464,11 @@ The head path still works by substitution. Repeat for each
 failing position, using the same symbolic endpoint and the
 new fillings. The minimum in \cref{thm:manyinputs} is
 therefore bounded by the number of passing positions.
-That minimum is unbounded. Applied choices are included
-in nullary ones, and \cref{prop:counts} treats repeated
-holes.
+That minimum is unbounded. Each applied step can be
+performed by a nullary choice in function position.
+Thus applied generation implies nullary generation on
+the same branches, which suffices for necessity.
+Use \cref{prop:counts} for repeated holes.
 
 Enumerate $c,d$ and use \cref{thm:markreg,lem:margins}.
 For hardness take $T\,D$ with $T$ as in \cref{lem:machine}
