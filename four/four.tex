@@ -4808,50 +4808,61 @@ runs on a filtered state.
 \subsection{A bound independent of the positions}
 
 \begin{lemma}\label{lem:sparse}
-Fix an ordinary $P$, a finite set of ordinary trees $E$ and
-bounds $b,j$. Consider applications $P\,a_1\cdots a_n$ reaching
-a member of $E$, with each $a_i$ of source budget at most $b$
-and at most $j$ positions different from $R$. The applications
-have a common source budget. No bound on $n$ or on the
-distances between the exceptional positions is needed.
+Fix ordinary $P,R$, a finite set of ordinary trees $E$ and
+bounds $b,j$. Assume $R\,u\steps R$ for all $u$. Consider
+the prefixes $P\,a_1\cdots a_n$ such that
+\[
+                 P\,a_1\cdots a_n\cdot w\steps e\in E
+\]
+for some word $w$ of ordinary terms. Suppose each $a_i$ has
+source budget at most $b$ and at most $j$ of them are
+inconvertible to $R$. These prefixes have a common source
+budget. The positions, the length $n$ and the continuation
+$w$ are unrestricted. In particular one may take $w$ empty
+and require literal $R$ outside the exceptional positions.
 \end{lemma}
 \begin{proof}
-First bound the conversion classes of all prefixes. With no
-exceptions the classes follow the single map $[u]\mapsto[u\,R]$.
-If successful lengths are bounded, there are finitely many
-relevant prefixes. Otherwise two lengths ending in the same
-exit give equal classes, and the entire orbit is ultimately
-periodic. This works also for a finite set of starting classes.
+At any cut $X=P\,a_1\cdots a_i$, $0\le i\le n$, replace
+\emph{all} remaining inputs, including $w$, by $R$. For some
+$k$ the term $X\cdot R^k$ then reaches a tree in one fixed
+finite set $E'$. Indeed mark the replaced inputs and read
+each mark as $R$. Ignore internal steps. In ordinary steps
+copy or drop marks. At a crossing where a mark supplies a
+proper function prefix of the redex, mark the entire
+contractum. In the reading $R$ absorbs the extra arguments.
+As in \cref{prop:record-return}, the resulting output is
+obtained by replacing disjoint subtrees of $e$ by $R$.
 
-Induct on $j$, allowing any finite exit set. In a word having an
-exception replace its last exception by $R$. The changed word
-still reaches a member of a finite set. To see this, mark that
-input and read each residual mark as $R$. Ignore internal
-steps, copy or drop marks in ordinary steps and, at a crossing
-where a mark supplies a proper function prefix of the redex,
-mark the whole contractum. In the reading $R$ absorbs the extra
-arguments. This is the projection of \cref{prop:record-return}.
-The new exit is obtained by replacing disjoint subtrees of an
-old exit by $R$.
+From any finite set of starting classes consider the orbits
+of the map $[u]\mapsto[u\,R]$ up to \emph{any} visit to a class
+in $E'$. Only finitely many classes occur on these initial
+segments. For one start and one exit either there is at most
+one visit or two visits give an ultimately periodic orbit.
+This argument concerns conversion classes only.
 
-Induction now bounds the prefix classes up to just before the
-last exception. Its actual value has bounded source, so restoring
-it gives only finitely many starting classes for the remaining
-homogeneous suffix. Apply the orbit argument to that suffix
-and the original exits. Include the fixed prefixes inside $P$.
+Start at $[P]$. Every cut before the first exception belongs
+to such an initial segment, by the projection at that cut.
+Indeed each letter convertible to $R$ follows the same map.
+The next exceptional letter has bounded source, hence finitely
+many possible classes. Applying it gives another finite set
+of starting classes. Repeat at most $j$ times. This bounds the
+classes of all prefixes, including the fixed ones inside $P$.
 Finally use the converse to the simultaneous estimate~\cite{project}.
-A finite set of prefix classes and a common source budget on the
-arguments suffice. Indeed, replace the arguments by their source
-pool representatives. All subtrees of the resulting terms are
-controlled up to conversion, by the prefix classes and the
-finite pool. Apply finite control and pass to the common joins
-as in the proof of \cref{thm:prefix}.
+Replace the arguments by their source pool representatives.
+Every subtree is now controlled up to conversion, by the
+prefix classes and the finite pool. Apply finite control
+and pass to the common joins as in the proof of \cref{thm:prefix}.
 \end{proof}
 
-The reset matters. In \cref{ex:activeletters} take the probe
-that always returns $I$. Even with a fixed final answer, the
-prefixes before the last instruction carry distinguishable
-stacks. The removal argument need not work for the push letter.
+Both restrictions matter. Without an exit, a free variable
+applied to $n$ resets has $n$ operands in every reduct.
+Without the bound on exceptions use \cref{ex:activeletters}
+with initial state $S$ and update $s\mapsto K\,s$. After $n$
+uses of $[r,s]\,r\,r\,(K\,s)$ a fixed stop instruction $[r,s]\,I$ gives $I$. A second
+fixed instruction $[r,s]\,s$ gives the distinct
+normal forms $K^n S$. A uniform source budget on the prefixes
+would persist after applying this one reader and reducing,
+which is impossible.
 
 \subsection{A necessary condition on all nonresponding choices}
 
@@ -5244,13 +5255,28 @@ include the guard. The proof for arbitrary machines uses
 confluence and the stack simulation above.
 
 \paragraph{Hidden inputs.}
-We prove \cref{sec:support,sec:commands} on paper, using
-the simultaneous estimate and its
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L271-L276}{converse}.
-For finite tests run \texttt{python3 experiments/check\_commands.py}.
-This checks four
-delayed paths and 72 finite executions with $P=K$ and $G=I$.
-These do not test arbitrary filters or the negative direction.
+The argument of \cref{sec:support} and the switch results in
+\cref{sec:commands} are on paper. For \cref{lem:sparse} see
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseReset.lean\#L76-L110}{projection and finite readings},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseReset.lean\#L130-L149}{erasure of the continuation},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseOrbit.lean\#L55-L85}{uniform orbit bounds},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseWord.lean\#L57-L91}{the induction on the input word}
+and the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseWord.lean\#L95-L101}{prefix theorem}.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/004cbd4bb07a3a2db34c8309ca2e54f1d63a8101/weak/SpineSource.lean\#L271-L276}{converse to the simultaneous estimate}
+turns the prefix bounds into a single source budget. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseChecks.lean\#L9-L32}{specialization}
+uses the concrete reset. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/SparseChecks.lean\#L58-L113}{negative controls}
+check the two lost hypotheses. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d88e7aa46dbc7560867c86bb50dc04c0e15c208f/weak/FourAudit.lean\#L371-L394}{24 further roots}
+give 596 roots in all. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/31d2d90eada497ddf499a1c0d603bbecd6d15fa5/results/sparse.log}{replay}
+checks 5,626 declarations with the same three axioms.
+For the filtered commands run
+\texttt{python3 experiments/check\_commands.py}.
+This checks four delayed paths and 72 finite executions with
+$P=K$ and $G=I$. These do not test arbitrary filters or the
+negative direction.
 
 The counterexample to necessity of \cref{eq:applied} rules out
 one route to an enumeration. Other finite tests may still exist.
