@@ -3805,7 +3805,8 @@ at $M$, at each positive hole count, generation holds if
 and only if both of the following conditions hold.
 \begin{enumerate}
 \item $\operatorname{Rec}(D,t)$ holds, and
-\item $G\,W_i$ is readable for all sufficiently large $i$.
+\item For some $N$, each $i\ge N$ admits a reader $J_i$
+for $G\,W_i$. The reader may depend on $i$.
 \end{enumerate}
 For every such fixed $A$ the three predicates on $(D,t,G)$
 have the many-one degree of $\operatorname{Rec}$. Necessity
@@ -3865,13 +3866,13 @@ of the stack of length $k$, including when $p=1$.
 
 Dovetail paths to $e$ on the indicated progression and
 select a computable strictly increasing subsequence of
-successful $k$. As in \cref{sec:iter}, let $Q$ read the tree
+successful block counts $k$. As in \cref{sec:iter}, let $Q$ read the tree
 whose index is the position of the first selected value at
 least $k$. For the final instruction use $J=[v]\,Q\,(J_0[v])$.
 Write $V$ for the block and $Y_k$ for $Z$ applied to the
 padded prefix, the initializer and $k$ blocks. Put
 $T=[r,y]\,K\,(r\,r\,(y\cdot V))\,(y\,J)$. From $T\,T\,Y_0$
-continue to any selected $k$ and choose $A$ on the first
+continue to a selected block count $k$ and choose $A$ on the first
 copy and $B$ on the second. The live calls absorb everything
 after $w$. For every closed tree $u$, including $Z$, this
 gives $K\,(T\,T\,R)\,(H\,e\,u\,R)$ literally. Both choices
@@ -3929,9 +3930,11 @@ enters the recorded live prefix.
 Work with the literal pair and request $N_n$ in a fixed one-hole
 context. At any frame on the marker path, including after
 openings, reduce the marker to $K$ on a separate path. This
-preserves the number $k$ of recorded inputs. As in
-\cref{thm:iter}, setting all formal inputs to $R$ gives a
-reduct of $B\cdot R^k$ in a fixed finite list.
+preserves the number $k$ of recorded inputs. Set all formal
+inputs to $R$. Each marked subtree now reduces to $R$.
+As in \cref{thm:iter}, $B\cdot R^k$ thus reaches a subcontext
+filled by $K$ with some disjoint subtrees replaced by $R$.
+There are only finitely many such trees.
 
 If the lengths are unbounded, color just $D,t$ black.
 A white calculation reaches \cref{eq:timedbox} with the
@@ -3939,7 +3942,9 @@ first displayed $W_k$ entirely black. No filter or live call
 needs to run. The second copy of $W_k$ is immaterial.
 As in \cref{lem:clock}, one colored endpoint recurs, and
 white confluence identifies the black reducts at the fixed
-address. Thus $\operatorname{Rec}(D,t)$ holds.
+address. Only the white expansion and its descendants need
+retain this address. The finite list itself need not show
+the clock. Thus $\operatorname{Rec}(D,t)$ holds.
 
 Otherwise use \cref{lem:timedexit} and the simultaneous
 estimate as in \cref{sec:live}. At each first frame the
@@ -4019,9 +4024,11 @@ Search for $a,p$ with $p>0$, a join of $W_a,W_{a+p}$ and
 readers at $a,\ldots,a+p-1$. Under recurrence the search
 succeeds exactly on eventual readability. Use the term $T_e$
 of \cref{lem:machine} for this search. The required single
-instance is $\operatorname{Rec}(T_e\,D,t)$. On termination
-use $T_e\,D\steps D$ and \cref{prop:parameters}. Otherwise
-$T_e\,D$ is dark and all $n$ nested applications survive.
+instance is $\operatorname{Rec}(T_e\,D,t)$. If the search
+halts, $T_e\,D\steps D$ and \cref{prop:parameters} gives
+exactly $\operatorname{Rec}(D,t)$, even on negative inputs.
+If it diverges, $T_e\,D$ is dark and all $n$ nested
+applications survive, so recurrence fails.
 Conversely take $G=K\,I$ for the constant readable filter.
 \end{proof}
 
