@@ -1,4 +1,4 @@
-Proof and verifier revision 836dd959d947748f944504aa01953d7895ca562f
+Proof and verifier revision b7ee48b54011ee02550ee3e6ffaaba82c7a7572b
 Upstream 075d307f1acc50eb6585c66221867a56ddab7cd6
 Fresh public clone of codex/tlca10-cut-lean, nice -n 15 ./weak/verify.sh, exit 0
 Build completed successfully (19 jobs).
@@ -634,7 +634,21 @@ Verified 228 roots, 3 axioms and 191 WeakCL names.
 'Reading.Checks.noPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.Checks.early' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Reading.Checks.resupply' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified 625 roots, 3 axioms and 191 WeakCL names.
+'Reading.fresh_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reading.v_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reading.visible_iff' depends on axioms: [propext]
+'Reading.g_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reading.View.select' does not depend on any axioms
+'Reading.View.inspect' depends on axioms: [propext]
+'Reading.word_avoid' depends on axioms: [propext]
+'Reading.word_suffix' depends on axioms: [propext, Quot.sound]
+'Reading.atCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reading.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reading.Indexed.identityWord' depends on axioms: [propext, Quot.sound]
+'Reading.Indexed.identityAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reading.Indexed.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reading.Indexed.erasedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 639 roots, 3 axioms and 191 WeakCL names.
 Lean default kernel accepts the solution
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
@@ -642,4 +656,4 @@ axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 5714 declarations with no errors
+Checked 5777 declarations with no errors
