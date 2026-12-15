@@ -3,6 +3,7 @@ import TerminalControls
 import TerminalConcrete
 import TerminalEvaluator
 import TerminalMatrixControls
+import TerminalNormalControls
 import RightSlot
 
 /-! The first 29 roots cover the two-command reduction and two ordinary
@@ -99,3 +100,37 @@ import RightSlot
 #print axioms Terminal.Matrix.Controls.nonzero
 #print axioms Terminal.Matrix.Controls.parameter
 #print axioms Terminal.Matrix.Controls.boundary
+
+#print axioms Terminal.NormalInput.chain_spec
+#print axioms Terminal.NormalInput.advance
+#print axioms Terminal.NormalInput.shift
+#print axioms Terminal.NormalInput.reader_closed
+#print axioms Terminal.NormalInput.decode
+#print axioms Terminal.NormalInput.certificate
+#print axioms Terminal.NormalInput.Delays.const
+#print axioms Terminal.NormalInput.Delays.app
+#print axioms Terminal.NormalInput.Delays.thenRed
+#print axioms Terminal.NormalInput.protect_spec
+#print axioms Terminal.NormalInput.shell_normal
+#print axioms Terminal.NormalInput.original
+#print axioms Terminal.NormalInput.literal
+#print axioms Terminal.NormalInput.normal
+#print axioms Terminal.NormalInput.choose
+#print axioms Terminal.NormalInput.reduction
+#print axioms Terminal.NormalInput.existence
+#print axioms Terminal.NormalInput.everyCount
+#print axioms Terminal.NormalInput.fixedSource
+#print axioms Terminal.NormalInput.fixedPair
+#print axioms Terminal.NormalInput.testing
+#print axioms Terminal.NormalInput.read
+#print axioms Terminal.NormalInput.nodes_apps
+#print axioms Terminal.NormalInput.apps_plug
+#print axioms Terminal.NormalInput.chain_apps
+#print axioms Terminal.NormalInput.size
+#print axioms Terminal.NormalInput.injective
+#print axioms Terminal.NormalInput.Controls.two
+#print axioms Terminal.NormalInput.Controls.start
+#print axioms Terminal.NormalInput.Controls.switches
+#print axioms Terminal.NormalInput.Controls.rejects
+#print axioms Terminal.NormalInput.Controls.nonzero
+#print axioms Terminal.NormalInput.Controls.parameter

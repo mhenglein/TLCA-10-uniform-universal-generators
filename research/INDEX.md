@@ -450,6 +450,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Preserve the direct computation when changing the outer selector.
 
+- [A116: One fixed context around a chain of S in normal form](../research/approaches/A116.md) (active)
+  - Owner: mhenglein
+  - Next: Build the normal input, check the exact term and justify both degrees for a single sequence.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)

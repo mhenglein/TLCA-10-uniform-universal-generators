@@ -1,6 +1,6 @@
 # Plan
 
-[A113](approaches/A113.md) records [the degree of the smallest pattern](claims/C113.md) with unrestricted source size. [A114](approaches/A114.md) supplies the [fixed column reader](claims/C114.md) and triple coding. [A115](approaches/A115.md) gives the [direct verified evaluator](claims/C115.md). [Issue 116](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/116) asks whether one sequence of normal SKI inputs suffices for both lower bounds.
+[A113](approaches/A113.md) records [the degree of the smallest pattern](claims/C113.md) with unrestricted source size. [A114](approaches/A114.md) supplies the [fixed column reader](claims/C114.md) and triple coding. [A115](approaches/A115.md) gives the [direct verified evaluator](claims/C115.md). [A116](approaches/A116.md) asks whether one sequence of normal SKI inputs suffices for both lower bounds.
 
 [The two-command proof](claims/C109.md) settles the degree for both switch rules and each positive hole count. [A112](approaches/A112.md) records the complete argument, formal boundary and review of the editable manuscript. Maintain all ten articles, their compiled PDFs and [the standalone package](../papers/README.md) together. The earlier approaches below retain their original scope. [The same-input question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/110) is separate.
 

@@ -22,8 +22,13 @@ theorem rejects (one : Bool) :
 
 /-- The state in an independent bracket can carry any specified number. -/
 theorem planted (j : Nat) : ∃ t : Term 4, t.Closed ∧ Reads (view t) j := by
-  let z : Plan := ⟨fun _ => K, loop ⬝ payload j, K,
-    fun _ => trivial,⟨loop_closed,payload_closed true j⟩,trivial⟩
+  let z : Plan := {
+    cmd := fun _ => K
+    start := loop ⬝ payload j
+    zero := K
+    cmds := fun _ => trivial
+    init := ⟨loop_closed,payload_closed true j⟩
+    base := trivial }
   refine ⟨put (initial z ⬝ K),put_closed _,?_⟩
   rw [view_put (show (initial z ⬝ K).Closed true from ⟨initial_closed z,trivial⟩)]
   exact ⟨z,[],[],⟨K,K,_,bracket z [] K K,.refl⟩,.refl _⟩

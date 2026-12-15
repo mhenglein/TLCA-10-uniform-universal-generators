@@ -5201,6 +5201,24 @@
         "reviews/matrix115.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A116",
+      "title": "One fixed context around a chain of S in normal form",
+      "status": "active",
+      "path": "research/approaches/A116.md",
+      "owner": "mhenglein",
+      "next_step": "Build the normal input, check the exact term and justify both degrees for a single sequence.",
+      "depends_on": [
+        "C109",
+        "C113",
+        "C115"
+      ],
+      "evidence": [
+        "weak/TerminalProgram.lean",
+        "weak/TerminalMatrix.lean"
+      ],
+      "reviews": []
     }
   ]
 }

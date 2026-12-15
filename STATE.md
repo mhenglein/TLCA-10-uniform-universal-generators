@@ -1,5 +1,7 @@
 # Research state
 
+**Normal inputs under review.** [A116](research/approaches/A116.md) asks whether the two degrees can be obtained on a single sequence of normal programs with only a chain of S changing. [Scope and owner](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/116#issuecomment-7732745516). The restriction has no bearing on the open comparison on arbitrary identical inputs.
+
 **Bounding pattern size.** [C113](research/claims/C113.md) distinguishes a total bound (third jump) from a procedure on positive inputs (second jump). [Statement and proof](four/four.pdf#page=142) · [Lean readout](weak/TerminalReadout.lean) · [Checks](reviews/pattern113.md). A successful pattern for the compiled family identifies a value with infinite preimage, independently of the size of the source. The oracle arguments are on paper. [C114](research/claims/C114.md) supplies the [fixed column reader](weak/TerminalColumn.lean) and proves its runs for all inputs.
 
 [A112](research/approaches/A112.md) includes the complete switch proof and [independent reviews](reviews/gates109.md#independent-reconstruction-15-december-2026). [Three clean kernel replays](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026) passed on 15 December 2026.

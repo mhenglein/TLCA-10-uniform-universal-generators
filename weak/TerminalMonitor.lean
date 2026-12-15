@@ -38,15 +38,23 @@ def D (b : Bool) := lam (instr b)
 private def ready (F : T) (n : Nat) := lam counter ⬝ lam counter ⬝ F ⬝ num n
 def seed (F : T) := ready F 0
 
+/-- The evaluator occurs at one fixed position in the initial state. -/
+def seedHead := lam counter ⬝ lam counter
+
+theorem seed_shape (F : T) : seed F = seedHead ⬝ F ⬝ num 0 := rfl
+
+theorem seedHead_closed : seedHead.Closed true := by
+  have a := lam_closed counter ⟨⟨⟨trivial,trivial⟩,trivial⟩,trivial⟩
+  exact ⟨a,a⟩
+
 theorem D_closed (b : Bool) : (D b).Closed true := by
   refine lam_closed (instr b) ⟨trivial,lam_closed (command b) ?_⟩
   cases b
   · exact ⟨⟨⟨trivial,trivial⟩,trivial⟩,push_closed,trivial⟩
   · exact ⟨loop_closed,trivial,trivial⟩
 
-theorem seed_closed {F : T} (c : F.Closed true) : (seed F).Closed true := by
-  have a := lam_closed counter ⟨⟨⟨trivial,trivial⟩,trivial⟩,trivial⟩
-  exact ⟨⟨⟨a,a⟩,c⟩,num_closed 0⟩
+theorem seed_closed {F : T} (c : F.Closed true) : (seed F).Closed true :=
+  ⟨⟨seedHead_closed,c⟩,num_closed 0⟩
 
 private theorem runD (b : Bool) (u : T) : Red (D b ⬝ u) (u ⬝ lam (command b)) :=
   fire (instr b) (fun _ => u)

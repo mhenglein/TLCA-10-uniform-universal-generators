@@ -7,6 +7,39 @@ namespace Terminal
 open WeakCL T Presentation Presentation.Choice Four
 open Machine (E v lam lam_closed fire x2 x3 x4)
 
+/- The arguments are r, f, g, w, q, x, c in this order. -/
+def child (j : Fin 7) : E 7 :=
+  v 6 ◆ v 6 ◆ v 5 ◆ v 4 ◆ (v j ◆ v 3) ◆ (v 1 ◆ v 2)
+def body : E 7 := v 0 ◆ child 5 ◆ child 4
+def d := lam body
+
+def resetBody : E 3 := v 0 ◆ (v 2 ◆ v 2) ◆ (v 2 ◆ v 2)
+def h := lam resetBody
+def reset := h ⬝ h
+
+theorem d_closed : d.Closed true := by
+  apply lam_closed
+  have c (j) : Machine.pureE (child j) :=
+    ⟨⟨⟨⟨⟨trivial,trivial⟩,trivial⟩,trivial⟩,trivial,trivial⟩,trivial,trivial⟩
+  exact ⟨⟨trivial,c _⟩,c _⟩
+
+theorem reset_closed : reset.Closed true := by
+  have f := lam_closed resetBody ⟨⟨trivial,trivial,trivial⟩,trivial,trivial⟩
+  exact ⟨f,f⟩
+
+/-- A selector need not be a particular bracket abstraction. Its literal
+    application must reach the choice offered to each argument. -/
+structure Selector (a : T) where
+  tree : T
+  closed : tree.Closed true
+  run : ∀ x, Red (tree ⬝ x) (x ⬝ a ⬝ reset)
+
+def ordinarySelector (a : T) (c : a.Closed true) : Selector a where
+  tree := extra (extra I a) reset
+  closed := extra_closed (extra_closed rfl c) reset_closed
+  run x := (extra_red _ _ _).trans (((extra_red _ _ _).left _).trans
+    (((show Red (I ⬝ x) x from .single (.i rfl)).left _).left _))
+
 structure Plan where
   cmd : Bool → T
   start : T
@@ -14,6 +47,8 @@ structure Plan where
   cmds : ∀ b, (cmd b).Closed true
   init : start.Closed true
   base : zero.Closed true
+  selector : Selector (d ⬝ d ⬝ cmd false ⬝ cmd true ⬝ start ⬝ zero) :=
+    ordinarySelector _ ⟨⟨⟨⟨⟨d_closed,d_closed⟩,cmds _⟩,cmds _⟩,init⟩,base⟩
 
 variable (p : Plan)
 
@@ -28,46 +63,25 @@ theorem state_closed (s : List Bool) : (stateWord p s).Closed true := by
 
 def Rare := ∀ t, ∃ N, ∀ s, Conv (stateWord p s) t → s.length < N
 
-/- The arguments are r, f, g, w, q, x, c in this order. -/
-def child (j : Fin 7) : E 7 :=
-  v 6 ◆ v 6 ◆ v 5 ◆ v 4 ◆ (v j ◆ v 3) ◆ (v 1 ◆ v 2)
-def body : E 7 := v 0 ◆ child 5 ◆ child 4
-def d := lam body
 def ctrl := d ⬝ d ⬝ p.cmd false ⬝ p.cmd true
 def stage (s : List Bool) (q : T) := ctrl p ⬝ stateWord p s ⬝ q
 def initial := stage p [] p.zero
 
-def resetBody : E 3 := v 0 ◆ (v 2 ◆ v 2) ◆ (v 2 ◆ v 2)
-def h := lam resetBody
-def reset := h ⬝ h
-
-theorem d_closed : d.Closed true := by
-  apply lam_closed
-  have c (j) : Machine.pureE (child j) :=
-    ⟨⟨⟨⟨⟨trivial,trivial⟩,trivial⟩,trivial⟩,trivial,trivial⟩,trivial,trivial⟩
-  exact ⟨⟨trivial,c _⟩,c _⟩
-
 theorem ctrl_closed : (ctrl p).Closed true := ⟨⟨⟨d_closed,d_closed⟩,p.cmds _⟩,p.cmds _⟩
 theorem initial_closed : (initial p).Closed true := ⟨⟨ctrl_closed p,p.init⟩,p.base⟩
 
-theorem reset_closed : reset.Closed true := by
-  have f := lam_closed resetBody ⟨⟨trivial,trivial,trivial⟩,trivial,trivial⟩
-  exact ⟨f,f⟩
-
-def program := extra (extra I (initial p)) reset
+def program := p.selector.tree
 def first := program p ⬝ K
 def second := program p ⬝ (K ⬝ I)
 def choices := alternatives (program p)
 
-theorem program_closed : (program p).Closed true :=
-  extra_closed (extra_closed rfl (initial_closed p)) reset_closed
+theorem program_closed : (program p).Closed true := p.selector.closed
 
 theorem first_closed : (first p).Closed true := ⟨program_closed p,trivial⟩
 theorem second_closed : (second p).Closed true := ⟨program_closed p,trivial,rfl⟩
 
 theorem select (x : T) : Red (program p ⬝ x) (x ⬝ initial p ⬝ reset) :=
-  (extra_red _ _ _).trans (((extra_red _ _ _).left _).trans
-    (((show Red (I ⬝ x) x from .single (.i rfl)).left _).left _))
+  p.selector.run x
 
 theorem first_run : Red (first p) (initial p) :=
   (select p _).trans (.single .k)
