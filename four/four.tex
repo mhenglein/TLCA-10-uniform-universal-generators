@@ -12019,30 +12019,78 @@ For construction, use \cref{eq:normalcert} on $K$ and $K\,I$.
 The two paths reach $A_e$ and $B$ and so give precisely the
 steps needed in \cref{prop:terminalpositive}.
 
-For exclusion, a competing path need not complete either of these
-reductions. Start the raw calculation of \cref{lem:terminalraw}
-at the actual tree $U_\varepsilon=m\,K$. Its initial ordinary
-path to $A_e$ is enough to apply head factorization to the partial
-brackets. In particular the two raw children are still the operands
-actually exposed by the head steps. Stops before their exposure
-are included. In the projection of \cref{sec:terminalprojection}
-an unchosen $Z$ has image $m\,(K\,I)$. On taking the active choice
-the empty record has projection $B$, reached from that image.
-On taking the other choice keep $m\,(K\,I)$ itself on both sides.
-This accounts also for a stop just after choosing. The reset
-calculation, the protected state in the last bracket and the two
-estimates for an interruption use the same $H,W_s,B$ as before.
-Thus \cref{lem:readlocal} applies to this literal switch.
+For exclusion pass to the immediate rule, which realizes every
+applied step. Fix an arbitrary path and its literal endpoint.
+We give the two invariants that allow the selector to change.
 
-In the search of \cref{lem:readrow} allow a plan $P$ also to give
-a closed selector and a finite ordinary path as in
-\cref{eq:normalcert} with $A_P$ for $A_e$. Use that selector
-in the mixed path. This defines a single partial computable
-reading function $\rho_+$ for all such plans. The proof of
-uniqueness joins ordinary reducts of the input tree. The protected
-address $2,1,2,2,1$ in the two brackets is independent of the
-selectors. The original certificates are still available.
-By the argument of \cref{lem:readrow}, for a successful pattern $C$, some
+\emph{Prefixes.} In the factorization of \cref{lem:terminalfactor}
+keep the actual reading of the current decoration at the start
+of each group of head steps. It still reaches the given endpoint.
+The projection at this boundary is an ordinary reduct of the
+preceding projection. Suppressing the common trailing arguments,
+we have the following transitions on pairs of actual and projected
+trees
+\[
+ (Z,m\,(K\,I))\quad\longmapsto\quad
+ (m\,K,B)\quad\text{or}\quad(m\,(K\,I),m\,(K\,I)).
+\]
+The first pair on the right uses the empty record, the second a
+plain ordinary tree. The projected step in the first case uses
+\cref{eq:normalcert} at $K\,I$. In the second case every subsequent
+ordinary head step acts on decorated operands in the usual way.
+
+For the empty record begin with $U_\varepsilon=m\,K$ itself.
+The path to $A_e$ gives the base of the induction in
+\cref{lem:terminalraw}. In particular, for a fresh $x$, factor
+the path from $U_\varepsilon\,x$ through $A_e\,x$ to
+\cref{eq:terminalcrown}. This yields the head prefix to $S\,a\,b$
+and separate paths of its actual operands, even if the certified
+path did work inside $m$. Repeat at the operands as in that lemma.
+The induction uses only $U_s\to_o^* H\,W_s\,Q_s$ at each stage.
+
+At each step of the resulting prefix the head is an enabled
+ordinary primitive. Substitution can create redexes in operands,
+but it leaves this head step enabled and unique. Thus, by induction
+on the shorter of the two segments, a factored mixed head run
+agrees with the prescribed steps until it stops or completes the
+call. With zero or one input the prefix ends at a partial $S$.
+With both inputs, omitting any suffix, every stop before the
+answer is of one of the forms
+\[
+       v\,c,\qquad v\,c\,(b\,c),\qquad v\,c\,(f\,c)\,(b\,c)
+\]
+with $b,f$ local to the calculation in \cref{lem:terminalraw}.
+In the first case $U_s\,x\to_h^*v$.
+In the other two the last operand is the literal $U_{s1}$.
+At such a stop retain the entry projection. The remaining
+operand paths may use all newly created redexes. The separate
+$c$ and the indicated prefix or child give exactly the exits and
+visibility estimates in \cref{lem:readlocal}. On completion use
+$B\,(\pi x)\,(\pi c)\to_o^*(\pi c)\,B\,B$ and start again with
+the two actual children. This proves the boundary invariant even
+for a stop inside the decoder.
+
+\emph{Reading.} In the search of \cref{lem:readrow} let a plan
+$P$ also give a closed ordinary selector and a finite path as in
+\cref{eq:normalcert} with $A_P$ for $A_e$. Use that selector in
+the mixed path. The protected address is required only in the
+bracket $L(P,s,Q,x)$ and its descendants. Indeed from the root
+the operand numbers $2,1,2,2,1$ select successively
+\[
+     L_1,\quad S\,P_*\,(S\,(K\,D_1)\,(K\,W_s^P)),\quad
+     S\,(K\,D_1)\,(K\,W_s^P),\quad K\,W_s^P,\quad W_s^P
+\]
+with parameters of $P$. The four partial $S$ heads and the
+partial $K$ head cannot contract. Each step therefore preserves
+the address and either leaves its content fixed or reduces it
+ordinarily, since $W_s^P$ is pure. This induction holds along
+each plan's mixed path and then along the ordinary join of the
+two reducts of the input tree. The states have a common ordinary
+reduct. No join between two different mixed systems is needed.
+
+Thus the same stripping argument gives a single partial computable
+function $\rho_+$ for all these plans, including the original
+ones. By \cref{lem:readrow}, for a successful pattern $C$, some
 subtree $u$ of $C[K]$ gives a productive row at $\rho_+(u)$
 or $\rho_+(u\,I)$. Other reports can be unproductive.
 \end{proof}
