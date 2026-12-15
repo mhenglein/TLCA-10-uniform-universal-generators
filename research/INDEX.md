@@ -454,9 +454,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Keep the input chain and pattern count separate when checking numerical certificates.
 
-- [A117: Executable numerical certificates for weak paths and generation](../research/approaches/A117.md) (active)
+- [A117: Executable numerical certificates for weak paths and generation](../research/approaches/A117.md) (completed)
   - Owner: mhenglein
-  - Next: Prove the two round trips, path equivalence and the exact numerical formulas.
+  - Next: Keep both audit outputs and the exact axiom lists visible when the scripts or examples change.
 
 ## Claims
 
@@ -847,6 +847,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C116: Both exact degrees on one sequence of closed normal forms](../research/claims/C116.md) (established)
   - Owner: mhenglein
   - Next: Preserve the same expression across the two lower bounds. Take care with competing selectors.
+
+- [C117: Numerical path tests for the two switch degrees](../research/claims/C117.md) (established)
+  - Owner: mhenglein
+  - Next: Preserve the distinction between a numerical test of one certificate and a decision about all targets.
 
 ## Experiments
 

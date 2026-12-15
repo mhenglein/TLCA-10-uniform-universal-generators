@@ -575,3 +575,30 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [packing/packing.pdf](../packing/packing.pdf) | `b1d8c172d3540b9d2fa89562552c131de5ee21d26d51ccf88fdbb5f5b3f48f2a` |
 | [papers/references.bib](../papers/references.bib) | `e26f68ec45037a4f678495d24558f2fe8394aca17a1db2f3bf7756fe0d397dd1` |
 | [papers/tlca-10-sources.zip](../papers/tlca-10-sources.zip) | `5082a8b0219825bff7db31ef5c5a9fe90503b8cb78076e2016ac6f7ff0a1b30e` |
+
+## Numerical path tests, 15 December 2026
+
+[Issue 117](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/117) · [First article sources](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/d1bbb124aac009f615b55cdf424e033ce9c292e1) · [Previous edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/99d88a839eaf3be29bc2a97cc298144c55919ab1) · [Formal scope and reviews](paths117.md)
+
+[Theorem 47.1](../four/four.pdf#page=154) gives the three numerical formulas. [Lemma 47.2](../four/four.pdf#page=155) handles every finite table. [Example 47.3](../four/four.pdf#page=156) follows copied switches with independent choices. Two earlier passages now point to the explicit coding and replay proofs. The other nine articles and the shared style and bibliography are unchanged.
+
+**PASS** from a clean public clone of `d1bbb124aac009f615b55cdf424e033ce9c292e1`. Python 3.12.5 regenerated the [source archive](../papers/tlca-10-sources.zip) byte for byte. All 17 entries matched the source files. Ran `papers/build.sh` using Tectonic 0.17.0 on the clean clone and separately from the extracted ZIP. All ten PDFs matched the committed copies and each other byte for byte. The first typesetting attempt had a slight overrun in the last quantifier formula. Aligning the three equivalences resolved it. Neither clean build produced significant warnings.
+
+**PASS** again after the [reader’s clarifications](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/a4fa8a7fc0b047d5d87d47749f1718afcc085530). Regenerated the ZIP and verified all 17 entries against this revision. Rebuilt the switch paper with `papers/build.sh four/four` from a new public clone and from its separate archive extraction. Both outputs matched the revised public PDF on the branch. The hash comparison confirmed the other nine articles and shared files did not change. Checked pp. 154–157 again.
+
+**PASS** for layout and links. Compared all 157 switch pages at a height of 1,220 pixels against the inspected earlier edition. Reviewed every new or changed page, pp. 132, 150 and 154–157, including the transition from §46 to §47 and the references. The other nine PDFs match their previous reviewed bytes. Across all ten papers the 211 numbered A4 pages have 1,129 internal links and 425 distinct URI destinations counted per article. They preserve all 417 earlier destinations. Checked all 241 revision and path pairs, 227 line targets and 54 pinned revisions in Git. All 18 external addresses returned HTTP 200 after redirects. Titles, authors, disclosures and prior credit are retained.
+
+| Reading copy | LaTeX SHA-256 | PDF SHA-256 |
+| --- | --- | --- |
+| [choice/binary.pdf](../choice/binary.pdf) | `f9979783a5012bdd122af97562cb894f81054b49605d872f06e5e73fbfb8be5d` | `460c7fb1a7995f49bc4eadb35b7a9cd56a8c0ac6ca537737705a0e706fa75dff` |
+| [choice/choice.pdf](../choice/choice.pdf) | `6d7a0dd04a73617f31998e03d878fc84f523de6a9b112d647f4e201a91cf203a` | `346ad9b07a62c453a1e25cfa68e8311ff97bf936bf935224e370a0877fcd5538` |
+| [classification/classification.pdf](../classification/classification.pdf) | `783bdc84de4d960a1d8ffe0be78b45070f860ecd379f07ad42a0423962454deb` | `0190ced8df7f58e34eee398726406b08e4cb4fceb6a9a7a6a0c260572c8f64e2` |
+| [degree/degree.pdf](../degree/degree.pdf) | `72ab7a1342c60b8161da58a692ccad7cf9cbd4e09107087832dbb60384916fb6` | `d1fbb32f83d3dd248bdac3c7e4e81f9d51b4d35a448e50496b005344e2ad1077` |
+| [degree/details.pdf](../degree/details.pdf) | `51834df9f7ff57ffeb499f51f1350070f2d176de6efdd268372ac8e807217916` | `5b2d98ee6054039947335997f3800a3a0535d2bb35909103a3fcb3786ef8ce16` |
+| [extensions/factors.pdf](../extensions/factors.pdf) | `5276acf4bbb4400fc967b09f4b585441f76548ccc4ba6964369574d3a52744e3` | `f3f5dce1e1cbefee8e4c78c5c9db5018ce415ee99b875452ae1c4c45b77d3cfa` |
+| [four/four.pdf](../four/four.pdf) | `c83a3ae841e40425d243cfa2f615665f8dc4c9e785ea76cc4ae5614e06d4b7a8` | `cabd887ecd76e178b5d29860bc1127260c2d3b96204fe501d5bcf5bf689ae135` |
+| [lambda/branch.pdf](../lambda/branch.pdf) | `93eabc75299722252d3abdd6fc39b075d6d4e346e1552d51c03d56f9be2c5f5a` | `f90e755242930152b52874dacb4281d2118d09c23b5d33c6e3565e849f2f3717` |
+| [negative/ranks.pdf](../negative/ranks.pdf) | `b0f7c17272076bca28b4aaaa962a0104713bfd30dbf237e2a59f4700bbc4d837` | `00e9b7ab5f6d18d0f9ec110fb1db36e564231c76a95fb1b2fc2c07b14768c581` |
+| [packing/packing.pdf](../packing/packing.pdf) | `2e42da481bfd2c0cc35f412e35b9cae2fc64d9d6dfd036decb65780b44fc0ce1` | `b1d8c172d3540b9d2fa89562552c131de5ee21d26d51ccf88fdbb5f5b3f48f2a` |
+
+[Standalone sources](../papers/tlca-10-sources.zip) SHA-256 `63bb526200424edb168c5be0880bef7a092a952e77d9fd37cbb1889fb6a112b1`.

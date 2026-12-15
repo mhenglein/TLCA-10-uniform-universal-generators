@@ -5282,18 +5282,77 @@
     {
       "id": "A117",
       "title": "Executable numerical certificates for weak paths and generation",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A117.md",
       "owner": "mhenglein",
-      "next_step": "Prove the two round trips, path equivalence and the exact numerical formulas.",
+      "next_step": "Keep both audit outputs and the exact axiom lists visible when the scripts or examples change.",
       "depends_on": [
         "C109",
         "C114",
         "C115",
         "C116"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "weak/TerminalSyntax.lean",
+        "weak/TerminalPaths.lean",
+        "weak/TerminalUpper.lean",
+        "weak/TerminalNumbers.lean",
+        "weak/TerminalPathControls.lean",
+        "weak/Choice.lean",
+        "weak/PlugOnce.lean",
+        "weak/TerminalCoding.lean",
+        "weak/TerminalNormalMatrix.lean",
+        "weak/TerminalAudit.lean",
+        "weak/terminal-axioms.txt",
+        "weak/terminal-names.txt",
+        "weak/verify-terminal.sh",
+        ".github/workflows/weak.yml",
+        "results/terminal-paths.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/paths117.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "Numerical path tests for the two switch degrees",
+      "status": "established",
+      "path": "research/claims/C117.md",
+      "owner": "mhenglein",
+      "next_step": "Preserve the distinction between a numerical test of one certificate and a decision about all targets.",
+      "depends_on": [
+        "A117",
+        "C109",
+        "C114",
+        "C115",
+        "C116"
+      ],
+      "evidence": [
+        "weak/TerminalSyntax.lean",
+        "weak/TerminalPaths.lean",
+        "weak/TerminalUpper.lean",
+        "weak/TerminalNumbers.lean",
+        "weak/TerminalPathControls.lean",
+        "weak/Choice.lean",
+        "weak/PlugOnce.lean",
+        "weak/TerminalCoding.lean",
+        "weak/TerminalNormalMatrix.lean",
+        "weak/TerminalAudit.lean",
+        "weak/terminal-axioms.txt",
+        "weak/terminal-names.txt",
+        "weak/verify-terminal.sh",
+        ".github/workflows/weak.yml",
+        "results/terminal-paths.log",
+        "four/four.tex",
+        "four/four.pdf"
+      ],
+      "reviews": [
+        "reviews/paths117.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Research state
 
-**Active.** [A117](research/approaches/A117.md) tests numerical certificates for both arithmetic upper bounds. [Scoped claim](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/117#issuecomment-7733578712) on `codex/tlca10-path-codes-1215`. Proof and publication audits pending.
+**Both upper bounds now have explicit numerical tests.** [C117](research/claims/C117.md) proves the path and generation equivalences, including a supplied source or pair, and composes them with the normal family. [Theorem 47.1](four/four.pdf#page=154) · [Numerical Lean statements](weak/TerminalNumbers.lean#L47-L143) · [164-root replay](results/terminal-paths.log) · [Reviews and limits](reviews/paths117.md). The earlier degree conclusions in C109 are unchanged.
 
 **One sequence of normal forms suffices.** [C116](research/claims/C116.md) establishes the same degrees under computable injections for a single fixed context filled with `K`, `S K`, `S (S K)`, and so on. [Theorem 46.1](four/four.pdf#page=150) · [Lean](weak/TerminalNormalMatrix.lean#L24-L103) · [Independent review](reviews/normal116.md) · [119-root replay](results/terminal-normal.log). [Corollary 46.5](four/four.pdf#page=153) transfers the pattern bounds to this family. The universal expression, parameter theorem, degree and growth arguments are on paper. The comparison outside the family remains open.
 
