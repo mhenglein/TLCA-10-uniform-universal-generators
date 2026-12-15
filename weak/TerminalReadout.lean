@@ -77,48 +77,71 @@ theorem needs_S {p : Plan} {x : Term 4} {q : Pattern 4} (u : 0 < holes q)
 
 variable {A : Code} {g : Nat → Nat} {x : Term 4} {q : Pattern 4}
 
+section Direct
+
+variable {p : Plan} {F : T}
+  (words : ∀ s, stateWord p s = track D (seed F) s)
+
+include words
+
 /-- The no-test and post-test estimates are local to one class.
     Other conversion classes may have unbounded word lengths. -/
-private theorem short_at (a : Realizes A g) {t : T}
+private theorem short_at (a : Computes F g) {t : T}
     (f : ∀ j, Reads t j → ∃ m, ∀ n, g n = j → n < m) :
-    ∃ m, ∀ s, OneInput (plan A) s t → s.length < m := by
-  by_cases h : ∃ u, OneInput (plan A) u t
+    ∃ m, ∀ s, OneInput p s t → s.length < m := by
+  by_cases h : ∃ u, OneInput p u t
   · obtain ⟨u,k⟩ := h
-    have fin : FiniteAt g (stateWord (plan A) u) :=
-      fun j bs r => f j ⟨plan A,u,bs,k,r.symm⟩
-    obtain ⟨m,b⟩ := rare_at (evaluator_run a) fin
+    have fin : FiniteAt g (stateWord p u) :=
+      fun j bs r => f j ⟨p,u,bs,k,r.symm⟩
+    obtain ⟨m,b⟩ := rare_at a fin
     refine ⟨m,fun s e => b s ?_⟩
-    rw [← word_eq]
+    rw [← words]
     exact e.compare k
   · exact ⟨0,fun s e => (h ⟨s,e⟩).elim⟩
 
 /-- Each successful pattern for either rule, with any positive
     multiplicity, identifies a value with unbounded preimage. -/
-theorem pattern_fibre (a : Realizes A g) (u : 0 < holes q)
-    (w : Once.Produces (Unary.system (inputTerm A)) x q ∨
-         Once.Produces (gate (inputTerm A)) x q) :
+theorem pattern_fibre_of (a : Computes F g) (u : 0 < holes q)
+    (w : Once.Produces (Unary.system (program p)) x q ∨
+         Once.Produces (gate (program p)) x q) :
     ∃ j, InPattern q j ∧ ∀ m, ∃ n, m ≤ n ∧ g n = j := by
   apply Classical.byContradiction
   intro none
   have few (j : Nat) (r : InPattern q j) : ∃ m, ∀ n, g n = j → n < m := by
     obtain ⟨m,b⟩ := Classical.not_forall.mp (fun l => none ⟨j,r,l⟩)
     exact ⟨m,fun n e => Nat.lt_of_not_ge fun k => b ⟨n,k,e⟩⟩
-  apply required (p := plan A) u w
+  apply required (p := p) u w
   intro t loc
-  exact length_bound_of (short_at a fun j r => few j ⟨t,loc,.inr r⟩)
-    (short_at a fun j r => few j ⟨t,loc,.inl r⟩)
+  exact length_bound_of (short_at words a fun j r => few j ⟨t,loc,.inr r⟩)
+    (short_at words a fun j r => few j ⟨t,loc,.inl r⟩)
 
 /-- In the triple coding of §42 the recovered value is productive.
     No assumption on the column reader or on other rows is needed. -/
-theorem pattern_row {c : Codes} {R : Nat → Nat → Nat → Prop}
-    [∀ j k s, Decidable (R j k s)] (a : Realizes A (value c R)) (u : 0 < holes q)
-    (w : Once.Produces (Unary.system (inputTerm A)) x q ∨
-         Once.Produces (gate (inputTerm A)) x q) :
+theorem pattern_row_of {c : Codes} {R : Nat → Nat → Nat → Prop}
+    [∀ j k s, Decidable (R j k s)] (a : Computes F (value c R)) (u : 0 < holes q)
+    (w : Once.Produces (Unary.system (program p)) x q ∨
+         Once.Produces (gate (program p)) x q) :
     ∃ j, InPattern q j ∧ Productive R j := by
-  obtain ⟨j,r,h⟩ := pattern_fibre a u w
+  obtain ⟨j,r,h⟩ := pattern_fibre_of words a u w
   refine ⟨j,r,Classical.byContradiction fun bad => ?_⟩
   obtain ⟨m,b⟩ := finite_fibre (c := c) bad
   obtain ⟨n,l,e⟩ := h m
   exact Nat.not_lt_of_ge l (b n e)
+
+end Direct
+
+/-- The original statements for a supplied value machine. -/
+theorem pattern_fibre (a : Realizes A g) (u : 0 < holes q)
+    (w : Once.Produces (Unary.system (inputTerm A)) x q ∨
+         Once.Produces (gate (inputTerm A)) x q) :
+    ∃ j, InPattern q j ∧ ∀ m, ∃ n, m ≤ n ∧ g n = j :=
+  pattern_fibre_of (word_eq A) (evaluator_run a) u w
+
+theorem pattern_row {c : Codes} {R : Nat → Nat → Nat → Prop}
+    [∀ j k s, Decidable (R j k s)] (a : Realizes A (value c R)) (u : 0 < holes q)
+    (w : Once.Produces (Unary.system (inputTerm A)) x q ∨
+         Once.Produces (gate (inputTerm A)) x q) :
+    ∃ j, InPattern q j ∧ Productive R j :=
+  pattern_row_of (word_eq A) (evaluator_run a) u w
 
 end Terminal
