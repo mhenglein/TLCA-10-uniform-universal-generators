@@ -26,10 +26,12 @@ for m in Budget Events SharedExecution Project Opaque Prune Observation Align Vi
     Carrier Silent Mixed Register Row RowPrint RowStage RowGuard RowCost RowTable RowResult PlugOnce \
     RightSlot TerminalProgram TerminalMonitor TerminalRows TerminalFactor TerminalExtract TerminalRaw \
     TerminalFinish TerminalFlight TerminalCall TerminalSimulation TerminalExit TerminalMarker \
-    TerminalDescent TerminalPositive TerminalMachine TerminalResult TerminalCandidate TerminalAudit; do
+    TerminalDescent TerminalPositive TerminalMachine TerminalResult TerminalCandidate \
+    TerminalReadout TerminalControls TerminalAudit; do
   lean -DwarningAsError=true -o "$out/$m.olean" "$m.lean" > "$out/$m.log" ||
     { cat "$out/$m.log"; exit 1; }
 done
+diff -u terminal-axioms.txt "$out/TerminalAudit.log"
 cat "$out/TerminalAudit.log"
 roots=$(awk '/^#print axioms /{print $3}' TerminalAudit.lean)
 leanexport TerminalAudit -- $roots > "$out/terminal.ndjson"
@@ -53,7 +55,7 @@ with open(sys.argv[1], encoding="utf-8") as stream:
         if "axiom" in item:
             axioms.add(names[item["axiom"]["name"]])
 
-if len(roots) != 29 or roots - theorems:
+if len(roots) != 42 or roots - theorems:
     raise SystemExit(f"Unexpected theorem inventory, missing {roots - theorems}")
 if axioms != {"propext", "Classical.choice", "Quot.sound"}:
     raise SystemExit(f"Unexpected axioms {axioms}")
@@ -65,6 +67,9 @@ for file in ["weakcl.txt", "extension-names.txt", "choice-names.txt", "four-name
 actual = {s for s in names.values() if s.startswith("WeakCL.")}
 if actual - approved or len(actual) != 150:
     raise SystemExit(f"Check {len(actual)} upstream names, new {sorted(actual - approved)}")
+expected = set(Path("terminal-names.txt").read_text(encoding="utf-8").splitlines())
+if actual != expected:
+    raise SystemExit(f"WeakCL names added {sorted(actual - expected)}, lost {sorted(expected - actual)}")
 print(f"Verified {len(roots)} roots, {len(axioms)} axioms and {len(actual)} WeakCL names.")
 PY
 leanchecker --from-export "$out/terminal.ndjson"

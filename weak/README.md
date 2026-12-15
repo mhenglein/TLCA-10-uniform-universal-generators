@@ -2,6 +2,12 @@
 
 Run `./weak/verify.sh` from the repository root with Git, Python 3.9+ and Lean 4.36.0 on PATH. The first run fetches [Peng's Lean library](https://github.com/Galuisss/double-fixed-points-and-uniform-universal-generators/tree/075d307f1acc50eb6585c66221867a56ddab7cd6). No mathlib is required. The [clean run](../results/weak.log) includes Lean kernel replay and Nanoda. The script rejects missing roots, changed upstream names and unexpected axioms.
 
+## Restricted SKI switches
+
+Run `./weak/verify-terminal.sh` separately. It checks [42 roots](TerminalAudit.lean), the [axioms of each root](terminal-axioms.txt), [150 upstream names](terminal-names.txt) and the export in both kernels. The historical 29-root log predates the local extraction result. The separate 794-root script covers the original weak obstruction, shared files and other extensions.
+
+[The degree reduction](TerminalResult.lean) assumes two finite machine specifications. [Pattern extraction](TerminalReadout.lean) assumes only a value machine. [The two concrete programs](TerminalControls.lean) have no machine hypotheses. They show how the same closed switch input can support a successful pattern with both a relevant and an irrelevant index. The arithmetic hierarchy and the implementation of effective machine families are paper arguments.
+
 ## What Lean checks
 
 [RankProof.markerBound](Lift.lean#L96-L101) gives one bound for every fixed pair X and C. The same bound covers both bases. Neither X nor C has to be closed. For every i at or above the bound, X cannot reduce to C[K K Pᵢ], where P₀ = S and Pᵢ₊₁ = K Pᵢ. [noSK and noSKI](Lift.lean#L110-L116) follow. One hole is built into the context type. The bare hole is allowed. Every step is a forward contraction.

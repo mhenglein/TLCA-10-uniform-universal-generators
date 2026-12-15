@@ -4988,6 +4988,25 @@
         "reviews/gates109.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A113",
+      "title": "Least successful pattern size for the two restricted switches",
+      "status": "active",
+      "path": "research/approaches/A113.md",
+      "owner": "mhenglein",
+      "next_step": "Test the local extraction of a productive row without any bound on the source.",
+      "depends_on": [
+        "C109",
+        "C067",
+        "C033"
+      ],
+      "evidence": [
+        "weak/TerminalExtract.lean",
+        "weak/TerminalDescent.lean",
+        "four/four.tex"
+      ],
+      "reviews": []
     }
   ]
 }

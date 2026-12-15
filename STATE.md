@@ -1,5 +1,7 @@
 # Research state
 
+**Under review.** [A113](research/approaches/A113.md) tests how much information is needed to bound the least successful pattern size. Its new claims are provisional.
+
 [A112](research/approaches/A112.md) includes the complete switch proof and [independent reviews](reviews/gates109.md#independent-reconstruction-15-december-2026). [Three clean kernel replays](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026) passed on 15 December 2026.
 
 **Four symbols suffice when their rules can be chosen.** [C034](research/claims/C034.md) proves Σ⁰₃-completeness for one hole and for repeated holes. [Proof](packing/packing.pdf) · [Independent readings](reviews/four.md) · [326-root replay](results/response.log). [C036](research/claims/C036.md) formalizes the four-symbol compiler operations. The history and cost proof for this alphabet is on paper.

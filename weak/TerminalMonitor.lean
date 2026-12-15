@@ -117,7 +117,7 @@ private theorem beforeTest (F t : T) : Bdd (fun n => Conv (ready F n) t) := by
 /- After a test a dark prefix separates every further argument. At an
    unequal suffix length the first unmatched command would have to be
    convertible to a payload. Each command has an idle partial S head. -/
-private def checked (j : Nat) : List Bool → T
+def checked (j : Nat) : List Bool → T
   | [] => loop ⬝ payload j
   | b :: bs => checked j bs ⬝ lam (command b)
 
@@ -166,7 +166,7 @@ private theorem mismatch (j : Nat) (b : Bool) : ¬ Conv (payload j) (lam (comman
   have clash := ((payload_normal j).red l).trans shape
   cases j <;> cases clash
 
-private theorem checked_unique {i j : Nat} {bs cs : List Bool}
+theorem checked_unique {i j : Nat} {bs cs : List Bool}
     (p : Conv (checked i bs) (checked j cs)) : i = j ∧ bs.length = cs.length := by
   induction bs generalizing cs with
   | nil =>
@@ -180,11 +180,15 @@ private theorem checked_unique {i j : Nat} {bs cs : List Bool}
       obtain ⟨v,l⟩ := ih (separate (checkedDark i bs) (checkedDark j cs) p).1
       exact ⟨v,congrArg Nat.succ l⟩
 
-private theorem afterTest {g : Nat → Nat} (f : FiniteFibres g) (t : T) :
+/-- Only rows visible at the given conversion class need finite fibres. -/
+def FiniteAt (g : Nat → Nat) (t : T) :=
+  ∀ j bs, Conv (checked j bs) t → ∃ N, ∀ n, g n = j → n < N
+
+private theorem afterTest {g : Nat → Nat} {t : T} (f : FiniteAt g t) :
     ∃ N, ∀ n bs, Conv (checked (g n) bs) t → bs.length + (n+1) < N := by
   by_cases e : ∃ i cs, Conv (checked (g i) cs) t
   · obtain ⟨i,cs,c⟩ := e
-    obtain ⟨M,h⟩ := f (g i)
+    obtain ⟨M,h⟩ := f (g i) cs c
     refine ⟨cs.length + (M+1),?_⟩
     intro n bs p
     obtain ⟨v,l⟩ := checked_unique (p.trans c.symm)
@@ -204,12 +208,10 @@ private theorem words (s : List Bool) :
       | true => exact .inr ⟨n,[],rfl⟩
     · exact .inr ⟨n,b::bs,rfl⟩
 
-/-- Every ordinary conversion class meets only bounded word lengths,
-    including words with further instructions after the first test. -/
-theorem rare {F : T} {g : Nat → Nat} (h : Computes F g) (f : FiniteFibres g) (t : T) :
+theorem rare_at {F t : T} {g : Nat → Nat} (h : Computes F g) (f : FiniteAt g t) :
     ∃ N, ∀ s, Conv (track D (seed F) s) t → s.length < N := by
   obtain ⟨A,a⟩ := beforeTest F t
-  obtain ⟨B,b⟩ := afterTest f t
+  obtain ⟨B,b⟩ := afterTest f
   refine ⟨max A B,?_⟩
   intro s p
   rcases words s with ⟨n,rfl⟩ | ⟨n,bs,rfl⟩
@@ -218,5 +220,11 @@ theorem rare {F : T} {g : Nat → Nat} (h : Computes F g) (f : FiniteFibres g) (
   · rw [List.length_append,List.length_cons,List.length_replicate]
     exact Nat.lt_of_lt_of_le (b n bs ((processed h n bs).conv.symm.trans p))
       (Nat.le_max_right ..)
+
+/-- Every ordinary conversion class meets only bounded word lengths,
+    including words with further instructions after the first test. -/
+theorem rare {F : T} {g : Nat → Nat} (h : Computes F g) (f : FiniteFibres g) (t : T) :
+    ∃ N, ∀ s, Conv (track D (seed F) s) t → s.length < N :=
+  rare_at h fun j _ _ => f j
 
 end Terminal

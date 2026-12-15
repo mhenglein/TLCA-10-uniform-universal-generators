@@ -1,5 +1,7 @@
 # Plan
 
+[A113](approaches/A113.md) tests the degree of bounding the smallest successful pattern. First isolate one productive row from a proposed witness. Require no size bound on the source.
+
 [The two-command proof](claims/C109.md) settles the degree for both switch rules and each positive hole count. [A112](approaches/A112.md) records the complete argument, formal boundary and review of the editable manuscript. Maintain all ten articles, their compiled PDFs and [the standalone package](../papers/README.md) together. The earlier approaches below retain their original scope. [The same-input question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/110) is separate.
 
 1. A001 tests whether direct branching preserves the exact syntax of each target, the single initial redex and the return property. Check by induction on the target SK tree, then replay the Lean proof.

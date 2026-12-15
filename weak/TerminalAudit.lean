@@ -1,8 +1,9 @@
 import TerminalCandidate
+import TerminalControls
 import RightSlot
 
-/-! Focused roots for the two-command reduction. The final two declarations
-    check the ordinary position lemmas of the separate fixed-M result. -/
+/-! The first 29 roots cover the two-command reduction and two ordinary
+    position lemmas of the separate fixed-M result. -/
 #print axioms Terminal.row_code
 #print axioms Terminal.finite_fibres_iff
 #print axioms Terminal.Output.compile_run
@@ -33,3 +34,18 @@ import RightSlot
 
 #print axioms RightSlot.persist
 #print axioms RightSlot.darkTail
+
+/- Local extraction, a necessary letter and two concrete machines. -/
+#print axioms Presentation.Choice.Four.oneMarkerAtK
+#print axioms Terminal.OneInput.compare
+#print axioms Terminal.checked_unique
+#print axioms Terminal.finite_fibre
+#print axioms Terminal.finite_markers_at
+#print axioms Terminal.Reads.unique
+#print axioms Terminal.partial_in_pattern
+#print axioms Terminal.needs_S
+#print axioms Terminal.pattern_fibre
+#print axioms Terminal.pattern_row
+#print axioms Terminal.success_on
+#print axioms Terminal.Controls.rejects
+#print axioms Terminal.Controls.accepts

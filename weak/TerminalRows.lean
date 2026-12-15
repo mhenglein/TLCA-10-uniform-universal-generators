@@ -75,9 +75,8 @@ theorem row_code (h : Productive R j) (k : Nat) :
     rw [c.row_index,c.col_index,c.bound_index] at bad
     exact (bad f).elim
 
-theorem finite_fibres (h : ¬ ∃ j, Productive R j) : FiniteFibres (value c R) := by
-  intro j
-  have fail : ¬ Productive R j := fun p => h ⟨j,p⟩
+/-- Only the row being read has to fail. Other rows may be productive. -/
+theorem finite_fibre (fail : ¬ Productive R j) : ∃ N, ∀ n, value c R n = j → n < N := by
   obtain ⟨i,miss⟩ := Classical.not_forall.mp fail
   have few : Bdd (fun n => ∃ k ∈ List.range i, ∃ a, valid R j k a ∧ n = c.index j k a) := by
     apply Bdd.list (p := fun k n => ∃ a, valid R j k a ∧ n = c.index j k a)
@@ -98,6 +97,9 @@ theorem finite_fibres (h : ¬ ∃ j, Productive R j) : FiniteFibres (value c R) 
     obtain ⟨s,_,w⟩ := ok.1 i (Nat.lt_succ_of_le l)
     exact miss ⟨s,w⟩
   · exact .inr e
+
+theorem finite_fibres (h : ¬ ∃ j, Productive R j) : FiniteFibres (value c R) :=
+  fun j => finite_fibre fun p => h ⟨j,p⟩
 
 theorem finite_fibres_iff : FiniteFibres (value c R) ↔ ¬ ∃ j, Productive R j := by
   refine ⟨?_,finite_fibres⟩

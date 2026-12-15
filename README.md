@@ -14,7 +14,7 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 The new proof uses two commands. One counts. The other checks the count. A successful row of the arithmetic problem supplies one fixed pattern. If every row fails, a bound on unfinished calls rules out every source and pattern.
 
-[Worked example](four/four.pdf#page=136) · [Proof notes](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean#L83-L98) · [Review and fresh replay](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026). Lean checks the reduction given two finite machine output specifications. The paper constructs those machines and proves the degree statements.
+[Worked example](four/four.pdf#page=136) · [Proof notes](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean#L89-L104) · [Review and fresh replay](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026). Lean checks the reduction given two finite machine output specifications. The paper constructs those machines and proves the degree statements.
 
 [Varying the source alone](research/claims/C104.md) also gives Π⁰₂-completeness at one fixed M and one fixed proper pattern for each count. [Lean checks the ordinary reduction bound](weak/RightSlot.lean).
 

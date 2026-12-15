@@ -25,7 +25,7 @@ def inputTerm (A : Code) := program (plan A)
 
 theorem closed (A : Code) : (inputTerm A).Closed true := program_closed _
 
-private theorem word_eq (A : Code) (s : List Bool) :
+theorem word_eq (A : Code) (s : List Bool) :
     stateWord (plan A) s = track D (seed (evaluator A)) s := by
   induction s with
   | nil => rfl
@@ -53,18 +53,24 @@ theorem negative (a : Realizes A g) (f : FiniteFibres g) (one : Bool) :
     (¬ Admits (Unary.system (inputTerm A)) one) ∧ (¬ Admits (gate (inputTerm A)) one) :=
   excludes (simulation _) (sparse a f) one
 
-variable {c : Codes} {R : Nat → Nat → Nat → Prop} [∀ j k s, Decidable (R j k s)]
-
-theorem successful {j : Nat} (a : Realizes A (value c R)) (r : Realizes J c.col)
-    (h : Productive R j) : Success (plan A) push (decoder J) (loop ⬝ payload j) := by
+/-- It suffices that the reader cover every index on one fibre. -/
+theorem success_on {col : Nat → Nat} {j : Nat} (a : Realizes A g) (r : Realizes J col)
+    (hits : ∀ k, ∃ n, g n = j ∧ col n = k) :
+    Success (plan A) push (decoder J) (loop ⬝ payload j) := by
   intro t d
   obtain ⟨k,w⟩ := decoder_run r t d
-  obtain ⟨n,e,z⟩ := row_code (c := c) h k
+  obtain ⟨n,e,z⟩ := hits k
   refine ⟨n,?_,?_⟩
   · rw [word_eq,← e]
     exact terminal (evaluator_run a) n
   · rw [stack_eq]
     exact w n z
+
+variable {c : Codes} {R : Nat → Nat → Nat → Prop} [∀ j k s, Decidable (R j k s)]
+
+theorem successful {j : Nat} (a : Realizes A (value c R)) (r : Realizes J c.col)
+    (h : Productive R j) : Success (plan A) push (decoder J) (loop ⬝ payload j) :=
+  success_on a r (row_code h)
 
 /-- The witness source is fixed by the column reader alone. The pattern
     also uses the successful row. Both precede the arbitrary target. -/

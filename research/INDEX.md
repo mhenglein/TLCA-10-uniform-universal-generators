@@ -438,6 +438,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Study the least successful pattern size when the source is unrestricted in issue 113.
 
+- [A113: Least successful pattern size for the two restricted switches](../research/approaches/A113.md) (active)
+  - Owner: mhenglein
+  - Next: Test the local extraction of a productive row without any bound on the source.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)

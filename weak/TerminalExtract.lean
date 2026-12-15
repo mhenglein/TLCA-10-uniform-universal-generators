@@ -45,20 +45,30 @@ private theorem splitK (r : Inert.Path ds (K ⬝ a) t) :
       obtain ⟨_,k,q⟩ := ih rfl
       exact ⟨_,k,.cons h q⟩
 
-private theorem excludes (r : Red x (S ⬝ a ⬝ b)) (g : Inert.Path ds x t)
-    (l : Link t) : False := by
-  obtain ⟨_,m,u⟩ := commute r g
-  obtain ⟨_,_,e,_⟩ := splitS m
-  rcases l with rfl | ⟨n,rfl⟩
-  · cases (normal_K.red u).trans e
-  · have k := ((payload_normal n).red u).trans e
-    cases n <;> cases k
+/-- At either arity, a displayed record has an ordinary reduct with
+    a partial S head. This excludes every proper subtree of the marker, even K K. -/
+theorem Shows.partialS (h : Shows p s t) : ∃ u v, Red t (S ⬝ u ⬝ v) := by
+  have head {z a b : T} (r : Red z (S ⬝ a ⬝ b)) (g : Inert.Path (choices p) z t) :
+      ∃ u v, Red t (S ⬝ u ⬝ v) := by
+    obtain ⟨_,m,w⟩ := commute r g
+    obtain ⟨_,_,rfl,_⟩ := splitS m
+    exact ⟨_,_,w⟩
+  obtain ⟨z,q,x,r,g | g⟩ := h
+  · obtain ⟨_,_,f⟩ := partial_stage p s q
+    exact head (r.trans f) g
+  · exact head ((r.left x).trans (bracket p s q x)) g
 
 theorem no_link (h : Shows p s t) (l : Link t) : False := by
-  obtain ⟨a,q,x,r,g | g⟩ := h
-  · obtain ⟨_,_,f⟩ := partial_stage p s q
-    exact excludes (r.trans f) g l
-  · exact excludes ((r.left x).trans (bracket p s q x)) g l
+  obtain ⟨_,_,w⟩ := h.partialS
+  rcases l with rfl | ⟨n,rfl⟩
+  · cases normal_K.red w
+  · have eq := (payload_normal n).red w
+    cases n <;> cases eq
+
+theorem no_partial_K (h : Shows p s (K ⬝ x)) : False := by
+  obtain ⟨_,_,w⟩ := h.partialS
+  obtain ⟨_,e,_⟩ := splitK (ds := []) (Inert.ordinary w)
+  cases e
 
 private theorem pureRed (r : Inert.Path ds x y) (c : x.Closed true) : Red x y := by
   induction r with
@@ -81,14 +91,15 @@ private theorem recover {q x : T}
   obtain ⟨_,rfl,r⟩ := splitK j
   exact pureRed r (state_closed p s)
 
-/-- Any two one-input records reaching the same tree have convertible
-    ordinary states. Join only the ordinary paths from the shared tree. -/
-private def OneInput (p : Plan) (s : List Bool) (t : T) :=
+/-- A finite mixed path from a one-input bracket to an ordinary reduct of t. -/
+def OneInput (p : Plan) (s : List Bool) (t : T) :=
   ∃ q x, ∃ z, Red t z ∧
     Inert.Path (choices p) (crown (arm p s q x false) (arm p s q x true)) z
 
-private theorem compare {u : List Bool} (f : OneInput p s t) (g : OneInput p u t) :
-    Conv (stateWord p s) (stateWord p u) := by
+/-- Plans and choice relations can differ. Join only the ordinary paths
+    from the shared tree, then recover the two pure states. -/
+theorem OneInput.compare {r : Plan} {u : List Bool} (f : OneInput p s t) (g : OneInput r u t) :
+    Conv (stateWord p s) (stateWord r u) := by
   obtain ⟨_,_,_,a,b⟩ := f
   obtain ⟨_,_,_,c,d⟩ := g
   obtain ⟨_,m,n⟩ := a.join c
@@ -99,7 +110,7 @@ private theorem oneBound (r : Rare p) (t : T) :
   by_cases h : ∃ u, OneInput p u t
   · obtain ⟨u,g⟩ := h
     obtain ⟨N,e⟩ := r (stateWord p u)
-    exact ⟨N,fun _ f => e _ (compare f g)⟩
+    exact ⟨N,fun _ f => e _ (f.compare g)⟩
   · exact ⟨0,fun s f => False.elim (h ⟨s,f⟩)⟩
 
 private theorem reveal {q : T} (r : Red a (stage p s q))
@@ -109,14 +120,19 @@ private theorem reveal {q : T} (r : Red a (stage p s q))
 
 /-- For the zero-input case supply I to both ends. This leaves just one
     protected address to analyse, independently of the saved inputs. -/
-theorem length_bound (r : Rare p) (t : T) :
+theorem length_bound_of (a : ∃ N, ∀ s, OneInput p s (t ⬝ I) → s.length < N)
+    (b : ∃ N, ∀ s, OneInput p s t → s.length < N) :
     ∃ N, ∀ s, Shows p s t → s.length < N := by
-  obtain ⟨n,e⟩ := oneBound r (t ⬝ I)
-  obtain ⟨m,f⟩ := oneBound r t
+  obtain ⟨n,e⟩ := a
+  obtain ⟨m,f⟩ := b
   refine ⟨max n m,?_⟩
   rintro s ⟨a,q,x,g,k | k⟩
   · exact Nat.lt_of_lt_of_le (e s (reveal g (k.map (· ⬝ I) (fun u => .left u))))
       (Nat.le_max_left ..)
   · exact Nat.lt_of_lt_of_le (f s (reveal g k)) (Nat.le_max_right ..)
+
+theorem length_bound (r : Rare p) (t : T) :
+    ∃ N, ∀ s, Shows p s t → s.length < N :=
+  length_bound_of (oneBound r _) (oneBound r _)
 
 end Terminal

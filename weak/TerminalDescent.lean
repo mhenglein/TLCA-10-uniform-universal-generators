@@ -36,12 +36,12 @@ private theorem uniformSlots (sim : Simulation p) (C : Ctx) (b : Nat) :
 
 /-- Structural splitting uses the current bound. At an interrupted call
     first bound the length of the visible word and expand only that frame. -/
-private theorem cuts (sim : Simulation p) (h : Rare p) (C : Ctx) (b : Nat) :
+private theorem cuts (sim : Simulation p) (C : Ctx) (h : LocalBound p (C.plug K)) (b : Nat) :
     ∃ k, ∀ (n : Nat) (u v : T), C.plug (marker n) = u ⬝ v →
       Reaches p b (C.plug (marker n)) →
       ∃ z, Source k z ∧ Cut p (Source k) z (u ⬝ v) := by
   obtain ⟨j,le,slots⟩ := uniformSlots sim C b
-  obtain ⟨m,small⟩ := visible_bound h C
+  obtain ⟨m,small⟩ := visible_local C h
   obtain ⟨k,expand⟩ := expansion_bound p j m
   refine ⟨max j k,?_⟩
   rintro n u v eq ⟨x,y,d,src,w⟩
@@ -67,10 +67,10 @@ private theorem cuts (sim : Simulation p) (h : Rare p) (C : Ctx) (b : Nat) :
 /-- An expanded frame need not be a projected reduct of the entering term.
     It has its own uniform source bound. At its split the actual components
     still reach the two children, so the same fixed exit estimate applies. -/
-private theorem descend (sim : Simulation p) (h : Rare p) (C : Ctx) (b : Nat) :
+private theorem descend (sim : Simulation p) (C : Ctx) (h : LocalBound p (C.plug K)) (b : Nat) :
     ∃ j, ∀ (n : Nat) (u v : T), C.plug (marker n) = u ⬝ v →
       Reaches p b (C.plug (marker n)) → Reaches p j u ∧ Reaches p j v := by
-  obtain ⟨k,split⟩ := cuts sim h C b
+  obtain ⟨k,split⟩ := cuts sim C h b
   obtain ⟨j,le,slots⟩ := uniformSlots sim C k
   refine ⟨j,?_⟩
   intro n u v eq g
@@ -91,44 +91,57 @@ private theorem payloadBound (b : Nat) : Bdd (fun n => Source b (payload n)) := 
 
 /-- The final bound is uniform in every actual source whose projection
     and stored inputs meet the entering bound. -/
-private theorem marker_bound (sim : Simulation p) (h : Rare p) (C : Ctx) (b : Nat) :
+private theorem marker_bound (sim : Simulation p) (C : Ctx) (h : LocalBound p (C.plug K)) (b : Nat) :
     Bdd (fun n => Reaches p b (C.plug (marker n))) := by
   induction C generalizing b with
   | hole =>
-    obtain ⟨j,next⟩ := descend sim h .hole b
+    obtain ⟨j,next⟩ := descend sim .hole h b
     refine (payloadBound j).mono ?_
     intro n g
     obtain ⟨_,_,d,s,w⟩ := (next n (K ⬝ K) (payload n) rfl g).2
     exact s.red (literal sim d w (.inr ⟨n,rfl⟩))
   | left C a ih =>
-    obtain ⟨j,next⟩ := descend sim h (.left C a) b
-    exact (ih j).mono fun n g => (next n _ a rfl g).1
+    obtain ⟨j,next⟩ := descend sim (.left C a) h b
+    exact (ih h.left j).mono fun n g => (next n _ a rfl g).1
   | right a C ih =>
-    obtain ⟨j,next⟩ := descend sim h (.right a C) b
-    exact (ih j).mono fun n g => (next n a _ rfl g).2
+    obtain ⟨j,next⟩ := descend sim (.right a C) h b
+    exact (ih h.right j).mono fun n g => (next n a _ rfl g).2
 
 /-- No fixed open or closed source can realize arbitrarily many markers
     in one fixed context, even allowing choices before and after copying. -/
-theorem finite_markers (sim : Simulation p) (h : Rare p) (x : T) (C : Ctx) :
+theorem finite_markers_at (sim : Simulation p) (x : T) (C : Ctx) (h : LocalBound p (C.plug K)) :
     Bdd (fun n => Walk p x (C.plug (marker n))) := by
   obtain ⟨y,d⟩ := Dec.plain p (Source 0) x
   obtain ⟨b,m⟩ := covered y
-  exact (marker_bound sim h C b).mono fun _ w =>
+  exact (marker_bound sim C h b).mono fun _ w =>
     ⟨_,_,d.mono (fun _ s => s.mono (Nat.zero_le _)),Source.ofMem m,w⟩
 
-private theorem nullary (sim : Simulation p) (h : Rare p) (one : Bool) :
-    ¬ Admits (gate (program p)) one := by
-  rintro ⟨x,q,u,_,g⟩
-  obtain ⟨C,f⟩ := oneMarker (choices p) q ((uses q).mpr u)
+theorem finite_markers (sim : Simulation p) (h : Rare p) (x : T) (C : Ctx) :
+    Bdd (fun n => Walk p x (C.plug (marker n))) :=
+  finite_markers_at sim x C fun u _ => length_bound h u
+
+/-- A successful pattern must carry unbounded observations at a subtree
+    of its own collapse. The source does not enter this finite set. -/
+theorem not_local (sim : Simulation p) {x : Presentation.Term 4} {q : Presentation.Pattern 4}
+    (u : 0 < holes q) (g : ∀ t : Presentation.Term 4, t.Closed → Path (gate (program p)) x (q.fill t)) :
+    ¬ LocalBound p (atK q) := by
+  intro h
+  obtain ⟨C,e,f⟩ := oneMarkerAtK (choices p) q ((uses q).mpr u)
+  rw [← e] at h
   have pure : ∀ d ∈ choices p, d.Closed true := by
     intro d hd
     rcases List.mem_cons.mp hd with rfl | hd
     · exact first_closed p
     · cases List.mem_singleton.mp hd
       exact second_closed p
-  obtain ⟨N,bound⟩ := finite_markers sim h (view x) C
+  obtain ⟨N,bound⟩ := finite_markers_at sim (view x) C h
   have w := (viewPath pure (g _ (put_closed (marker N)))).trans (f N)
   exact Nat.lt_irrefl N (bound N w)
+
+private theorem nullary (sim : Simulation p) (h : Rare p) (one : Bool) :
+    ¬ Admits (gate (program p)) one := by
+  rintro ⟨x,q,u,_,g⟩
+  exact not_local sim u g fun t _ => length_bound h t
 
 theorem excludes (sim : Simulation p) (h : Rare p) (one : Bool) :
     (¬ Admits (Unary.system (program p)) one) ∧ (¬ Admits (gate (program p)) one) :=

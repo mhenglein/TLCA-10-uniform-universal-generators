@@ -146,21 +146,28 @@ private theorem allK (p : Pattern 4) (i : Nat) :
     exact .single .k
   | app _ _ l r => exact both l r
 
-theorem oneMarker (ds : List T) (p : Pattern 4) (h : p.uses) :
-    ∃ C : Ctx, ∀ i, Inert.Path ds (view (p.fill (put (marker i)))) (C.plug (marker i)) := by
+/-- Retaining one occurrence does not change the tree after collapse. -/
+theorem oneMarkerAtK (ds : List T) (p : Pattern 4) (h : p.uses) :
+    ∃ C : Ctx, C.plug K = atK p ∧
+      ∀ i, Inert.Path ds (view (p.fill (put (marker i)))) (C.plug (marker i)) := by
   induction p with
   | fixed => cases h
   | hole =>
-    refine ⟨.hole,fun i => ?_⟩
+    refine ⟨.hole,rfl,fun i => ?_⟩
     change Inert.Path ds (view (put (marker i))) (marker i)
     rw [view_put (marker_closed true i)]
     exact .refl
   | app p q l r =>
     rcases h with h|h
-    · obtain ⟨C,g⟩ := l h
-      exact ⟨.left C (atK q),fun i => both (g i) (allK q i)⟩
-    · obtain ⟨C,g⟩ := r h
-      exact ⟨.right (atK p) C,fun i => both (allK p i) (g i)⟩
+    · obtain ⟨C,e,g⟩ := l h
+      exact ⟨.left C (atK q),congrArg (· ⬝ atK q) e,fun i => both (g i) (allK q i)⟩
+    · obtain ⟨C,e,g⟩ := r h
+      exact ⟨.right (atK p) C,congrArg (atK p ⬝ ·) e,fun i => both (allK p i) (g i)⟩
+
+theorem oneMarker (ds : List T) (p : Pattern 4) (h : p.uses) :
+    ∃ C : Ctx, ∀ i, Inert.Path ds (view (p.fill (put (marker i)))) (C.plug (marker i)) := by
+  obtain ⟨C,_,g⟩ := oneMarkerAtK ds p h
+  exact ⟨C,g⟩
 
 theorem impossible (safe : Inert.Safe ds) (s : Bool) : ¬ Admits (table ds) s := by
   rintro ⟨a,p,u,_,g⟩
