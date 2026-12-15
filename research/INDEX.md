@@ -446,9 +446,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use the reader and both projections to compute the matrix value in issue 115.
 
-- [A115: Compile primitive recursive matrices to the literal switch input](../research/approaches/A115.md) (active)
+- [A115: Compile primitive recursive matrices to the literal switch input](../research/approaches/A115.md) (completed)
   - Owner: mhenglein
-  - Next: Check bounded tests and the compiler on all finite expressions, then remove the last machine premise.
+  - Next: Preserve the direct computation when changing the outer selector.
 
 ## Claims
 
@@ -831,6 +831,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C114: The literal triple coding and a fixed column reader](../research/claims/C114.md) (established)
   - Owner: mhenglein
   - Next: Retain the abstract specification when verifying the separate direct implementation of the matrix.
+
+- [C115: Direct reduction from primitive recursive expressions to both SKI switches](../research/claims/C115.md) (established)
+  - Owner: mhenglein
+  - Next: Use the single parameter to test whether a sequence of normal inputs already suffices.
 
 ## Experiments
 

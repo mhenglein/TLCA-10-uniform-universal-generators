@@ -4,9 +4,11 @@ Run `./weak/verify.sh` from the repository root with Git, Python 3.9+ and Lean 4
 
 ## Restricted SKI switches
 
-Run `./weak/verify-terminal.sh` separately. It checks [54 roots](TerminalAudit.lean), the [axioms of each root](terminal-axioms.txt), [150 upstream names](terminal-names.txt) and the export in both kernels. The historical 29-root log predates local extraction. The next 42-root log predates [the concrete reader](../reviews/column114.md). The separate 794-root script covers the original weak obstruction, shared files and other extensions.
+Run `./weak/verify-terminal.sh` separately. It checks [86 roots](TerminalAudit.lean), the [axioms of each root](terminal-axioms.txt), [150 upstream names](terminal-names.txt) and the export in both kernels. The historical 29-root log predates local extraction. The next 42-root log predates [the concrete reader](../reviews/column114.md). The 54-root check predates [the direct reduction](../reviews/matrix115.md). The separate 794-root script covers the original weak obstruction, shared files and other extensions.
 
-[The general degree reduction](TerminalResult.lean) assumes two finite machine specifications. [The concrete reduction](TerminalConcrete.lean) supplies the [coding](TerminalCoding.lean) and the [fixed reader](TerminalColumn.lean), leaving just the value machine. [Pattern extraction](TerminalReadout.lean) assumes only a value machine. [The two concrete programs](TerminalControls.lean) have no machine hypotheses. They show how the same closed switch input can support a successful pattern with both a relevant and an irrelevant index. The arithmetic hierarchy and the implementation of effective machine families are paper arguments.
+[The direct reduction](TerminalMatrix.lean#L137-L171) starts from [finite primitive recursive syntax](TerminalPrimitive.lean). [Compilation](TerminalPrimitiveSKI.lean), [bounded tests](TerminalBounded.lean) and [the evaluator](TerminalEvaluator.lean) supply the exact calculation. [Controls](TerminalMatrixControls.lean) include a nonzero row and failure at a later column. [Extraction](TerminalReadout.lean#L102-L130) uses only the computed value. The paper supplies arithmetic normal form, numerical encodings and the degree calculation.
+
+[The general degree reduction](TerminalResult.lean) assumes two finite machine specifications. [The concrete reduction](TerminalConcrete.lean) supplies the [coding](TerminalCoding.lean) and the [fixed reader](TerminalColumn.lean), leaving just the value machine. [The two concrete programs](TerminalControls.lean) have no machine hypotheses. They show how the same closed switch input can support a successful pattern with both a relevant and an irrelevant index.
 
 ## What Lean checks
 

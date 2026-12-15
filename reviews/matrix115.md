@@ -24,3 +24,13 @@ Starting from a clean public clone of `9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c`
 | Incremental and clean export | `1e2e16ac6ba88cb385479491651c01a4c347cf10da8401ad7378a9d9a0ae0f3a` |
 
 The initial compiler-only checkpoint exported 69 roots. The complete proof extends it. The earlier 794-root weak script and lambda audit do not import any changed modules. The repository's optional 4.33.1 infrastructure check is separate.
+
+## Independent readings, 15 December 2026
+
+These were separate read-only Codex reviews. The readers did not run the kernel checks.
+
+- **Compiler review, PASS with two earlier gaps.** At [the compiler checkpoint](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/9f1b74b3464e376b6c900100e9037172684a9ad7) the evaluator computed the right value but the machine-specific interface did not consume it. The row-zero test had yet to be connected. At [the reduction checkpoint](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c) the same reader confirmed that `pattern_row_of` takes a direct computation, `assemble` supplies it and `rowZeroTest` proves the prescribed test. The remaining step from a general decidable predicate to primitive recursive syntax is explicitly mathematical.
+- **Independent Lean interface review, PASS.** At the reduction checkpoint a second reader traced the input coordinates, bounded tests, stack, productive-row witnesses, legal fixed source, multiplicities, unrestricted recovery and controls. In particular the inert variable of the internal decoder is sent to the fourth letter by `put`. The result concerns weak SKI extended with the specified switch. The compiler establishes a particular forward path.
+- **Independent paper reading, PASS.** Using the statement and the manuscript before any Lean, another reader reconstructed the least-bound calculation, the infinite-preimage criterion, the literal target path for each switch and the recovery argument, including the open cases. The reader accepted the use of Kleene’s theorem for the two lower bounds and asked for clearer separation of the fixed source and varying M, the test function and the procedure number, and the inputs and computation record. [The revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/211dfbdab1b5543db1cdc7f05e2249a05aab7e43) spells out all three distinctions. The reader rechecked the diff and reported no remaining concern.
+
+No unresolved objection to C115. See [publication checks](publication.md#direct-arithmetic-compiler-15-december-2026).

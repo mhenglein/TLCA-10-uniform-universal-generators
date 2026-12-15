@@ -536,3 +536,20 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [four/four.tex](../four/four.tex) | `ecebb945e4dd9e2b91564c2c69acd546f58a982aebe7ecaaa8da3df1f76d3131` |
 | [four/four.pdf](../four/four.pdf) | `2174dfebc31426a898f50277c77bc117303dd71e38e06d7464c9c42e84383ec8` |
 | [papers/tlca-10-sources.zip](../papers/tlca-10-sources.zip) | `d33488db8c99e6084f59fc3963cf025e7e719f358c9d126e57453aeb8cd05ca1` |
+
+## Direct arithmetic compiler, 15 December 2026
+
+[Issue 115](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/115) · [First article revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/e315673a301a69bcd12270bb8d8ab91d8bc0bb38) · [Previous edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/b1ab8b2141a36440a43f5cffb8dd362586112c75) · [Formal checks](matrix115.md)
+
+[Section 45](../four/four.pdf#page=147) gives the direct compiler. Theorem 45.1 on p. 148 replaces the supplied value machine by a finite expression. Section 45.3 distinguishes this reduction from the use of Kleene’s theorem. Sections 42 and 44 retain the original machine formulations and the earlier audits. Added [Dean on recursive functions](../sources/README.md#a-direct-evaluator-for-the-arithmetic-predicate-15-december-2026) to the references. The earlier results, citations, disclosures and revision links remain.
+
+**PASS** from a clean public checkout of `e315673a301a69bcd12270bb8d8ab91d8bc0bb38`. Python 3.12.5 reproduced all 17 ZIP entries and the archive itself. Built all ten articles twice with `papers/build.sh` and Tectonic 0.17.0, from the checkout and from an independent extraction. Both sets of PDFs matched the published files byte for byte. After the paper review, the [clarified text](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/211dfbdab1b5543db1cdc7f05e2249a05aab7e43) changed only the switch article and archive. Both clean builds of `four/four` and the ZIP check passed again at `211dfbdab1b5543db1cdc7f05e2249a05aab7e43`. The other nine PDFs and sources have identical hashes to the full build. No significant warnings.
+
+**PASS** on the rendered pages. Compared all 151 switch pages with the previous rendering at a height of 1,220 pixels. Inspected pp. 147–151 and every changed line on pp. 1, 3, 11, 21, 24, 42, 43, 59, 63, 79, 128, 133, 141, 142 and 145. The other nine PDFs are unchanged. Across the ten articles there are 205 numbered A4 pages, 1,086 internal links and 405 distinct URI destinations counted per article. All 395 earlier destinations remain. Checked 224 revision and path pairs, 212 line references and 50 pinned revisions. All 17 external addresses returned HTTP 200 after redirects.
+
+| File | SHA-256 |
+| --- | --- |
+| [four/four.tex](../four/four.tex) | `60f7afd6c7cdfe369bad849f96e891c537b8eeb8fb5670a278625e7e063e1dce` |
+| [four/four.pdf](../four/four.pdf) | `157d6493cafbbe3e6086068166cc0bdbe8dec0f625f99fd872d30b2600a2916b` |
+| [papers/references.bib](../papers/references.bib) | `e5d971d2a4dfff3acd63a18b4865f8a18aedc87897f7d2ae69e2c1f0a70f728e` |
+| [papers/tlca-10-sources.zip](../papers/tlca-10-sources.zip) | `484d5e0d4566efe73fd8669a8a59cecde745b9dd4dcce792b7f6e89c28112b6a` |

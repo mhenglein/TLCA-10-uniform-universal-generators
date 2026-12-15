@@ -14,9 +14,11 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 The new proof uses two commands. One counts. The other checks the count. A successful row of the arithmetic problem supplies one fixed pattern. If every row fails, a bound on unfinished calls rules out every source and pattern.
 
-[Worked example](four/four.pdf#page=136) · [Proof notes](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean#L89-L104) · [Review and fresh replay](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026). [Lean checks the fixed reader](weak/TerminalColumn.lean) and [the reduction](weak/TerminalConcrete.lean) given the output of the value machine. The paper constructs that machine and proves the degree statements.
+[Worked example](four/four.pdf#page=136) · [Proof notes](notes/2026-12-14-gates-terminal.md) · [Review of §42](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026)
 
-**How big must the pattern be?** [Theorem 43.1](four/four.pdf#page=142) allows an arbitrarily large source. The worst-case minimum pattern size eventually exceeds every total function computable with the second jump. A bound that must return on all inputs needs the third jump. If given only positive inputs, the second jump is necessary and sufficient. [Exact statement](research/claims/C113.md) · [Lean extraction](weak/TerminalReadout.lean#L95-L124) · [Checks](reviews/pattern113.md)
+[Lean checks the direct reduction](weak/TerminalMatrix.lean#L137-L171) from any primitive recursive expression to a closed SKI input. [Theorem 45.1](four/four.pdf#page=148) gives the construction. The paper uses Kleene’s normal form theorem to obtain such an expression and proves the degree statements. [Scope and replay](reviews/matrix115.md)
+
+**How big must the pattern be?** [Theorem 43.1](four/four.pdf#page=142) allows an arbitrarily large source. The worst-case minimum pattern size eventually exceeds every total function computable with the second jump. A bound that must return on all inputs needs the third jump. If given only positive inputs, the second jump is necessary and sufficient. [Exact statement](research/claims/C113.md) · [Lean extraction](weak/TerminalReadout.lean#L102-L130) · [Checks](reviews/pattern113.md)
 
 [Varying the source alone](research/claims/C104.md) also gives Π⁰₂-completeness at one fixed M and one fixed proper pattern for each count. [Lean checks the ordinary reduction bound](weak/RightSlot.lean).
 
