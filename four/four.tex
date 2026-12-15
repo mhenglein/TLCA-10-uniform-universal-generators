@@ -21,12 +21,13 @@ fixed pattern filled with every closed four-letter tree, literally?
 For either switch and every positive hole count, existence is
 $\Sigma^0_3$-complete and testing a pair is $\Pi^0_2$-complete
 (\cref{sec:terminal}). One closed source suffices for the first
-lower bound. A pattern can be arbitrarily hard to find even if
-the source has no size limit. Its least size in the worst case
-dominates every function computable in the second jump and has
-degree $\mathbf 0^{(3)}$ (\cref{sec:patternsize}). The proof
-recovers a value with infinite preimage from a subtree of any
-successful pattern.
+lower bound. Even with an unrestricted source,
+the worst-case minimum pattern size dominates every total function
+computable in the second jump and has degree $\mathbf 0^{(3)}$.
+With a promise of existence, the second jump is necessary and
+sufficient to find a pair (\cref{sec:patternsize}). We recover a
+value with infinite preimage from a subtree of any successful
+pattern for the constructed inputs.
 We also give smaller tests for special cases. Direct generation
 and an erasure certificate are $\Sigma^0_1$-complete. Generation
 remains halting-hard when both fail. We study fixed competitors,
@@ -11247,9 +11248,9 @@ syntax in \cref{eq:terminalmachines}.
 The effective pairing, the uniform construction of the tables
 and the hierarchy deductions are ordinary mathematics.
 
-From the repository root, with Lean 4.36.0, run \texttt{./weak/verify-terminal.sh}
-for the
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{earlier 29-root audit} in Lean and Nanoda.
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{original 29-root audit}
+is included in the larger check of \cref{sec:readverify}.
 The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/experiments/records/E109.md}{finite examples} illustrate
 literal paths.
@@ -11269,8 +11270,8 @@ most of the solution, leaving only a small pattern to find.
 We will show that even an upper bound on the pattern alone can
 carry the full information of the decision problem.
 
-Fix either switch and either a prescribed number $q\ge1$ of
-identical holes or an arbitrary positive count. Count one node
+Choose a switch. Prescribe $q\ge1$ identical holes or allow
+the pattern to choose any positive count. Count one node
 per leaf (including each hole) and one per application. For a
 positive input $M$ let $h(M)$ be the least size of a successful
 proper pattern, minimizing over all sources. Set
@@ -11305,8 +11306,8 @@ $2(a+q)-1$. We use full tree size when $q$ is unrestricted.
 
 Use the programs of \cref{sec:terminal}. First allow an arbitrary
 total computable $g$ in place of $g_e$. Fix a machine for $g$ and
-form $F$ and $M$ by the same construction. We use only
-$F\,N_n\to_o^* K^{g(n)}S$ in the next lemma.
+form $F$ and $M$ by the same construction. The only run specification we need
+is $F\,N_n\to_o^* K^{g(n)}S$ for every $n$.
 
 \begin{lemma}\label{lem:readrow}
 There is one partial computable function $\rho$ on trees, independent
@@ -11328,7 +11329,7 @@ Write $P$ for a choice of four closed ordinary trees replacing
 $D_0,D_1,W_\varepsilon,N_0$ in the controller, with the initial
 data tree used in $A$. Form the states $W^P_s$ by iterating
 the two chosen operators. Use the corresponding $M_P$ in the
-immediate switch. For any $s,Q,x$ let $L(P,s,Q,x)$ be the
+immediate switch. For any word $s$ and trees $Q,x$ let $L(P,s,Q,x)$ be the
 right side of \cref{eq:terminalcrown} formed with these parameters
 and with $Q$ in the data position. In particular the protected
 copy of the state lies below the same partial heads for all $P$.
@@ -11342,10 +11343,11 @@ word $b_1\cdots b_\ell$, and finite paths witnessing
      W^P_s &\mathrel{=_o}
        \Omega\,(K^j S)\,C_{b_1}\cdots C_{b_\ell}.
 \end{align*}
-Here $=_o$ means existence of a common ordinary reduct. The
+Here $=_o$ means the existence of a common ordinary reduct. The
 mixed path uses $M_P$. The suffix commands $C_b$ are always those
 of \cref{sec:terminalwords}. The trees $Q,x$ need not be closed.
-All checks are finite. Return $j$ at the first certificate found.
+Enumerate finite data, including the paths, in order of total
+code length. Check every step and return $j$ on the first success.
 
 If two certificates are found, join the two ordinary reducts
 of $t$. From either bracket the residual at the protected address
@@ -11543,7 +11545,7 @@ at most $m$ work. This is still a $\Sigma^0_3$ test since the
 source is unbounded. Taking the finite maximum computes $\mathcal B(n)$.
 \end{proof}
 
-\subsection{Scope of the formal verification}
+\subsection{Scope of the formal verification}\label{sec:readverify}
 
 The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalReadout.lean\#L13-L25}{reading relation}
@@ -11563,10 +11565,12 @@ takes coverage of a fibre as a hypothesis.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalControls.lean\#L9-L54}{two machines and extra sibling}
 in \cref{ex:plant} are checked without any machine hypotheses.
 
-With Lean 4.36.0, \texttt{./weak/verify-terminal.sh} now audits
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalAudit.lean}{42 roots}, including
-the earlier 29. It compares each axiom list and the upstream names
-before replay in the Lean kernel and Nanoda. The enumeration of
+With Lean 4.36.0, run \texttt{./weak/verify-terminal.sh} from
+the repository root. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalAudit.lean}{42 roots}
+include the earlier 29. The script compares each axiom list and
+the upstream names before
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/35d5c4ffd7527729898ff6d96c7b44aaf6e66814/results/terminal-pattern.log}{replay in the Lean kernel and Nanoda}. The enumeration of
 certificates, effective construction of the rank reader, complexity
 of $\mathcal H$ and proof of \cref{thm:patternsize} are ordinary mathematics.
 
