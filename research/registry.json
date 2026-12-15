@@ -5278,6 +5278,22 @@
         "reviews/normal116.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A117",
+      "title": "Executable numerical certificates for weak paths and generation",
+      "status": "active",
+      "path": "research/approaches/A117.md",
+      "owner": "mhenglein",
+      "next_step": "Prove the two round trips, path equivalence and the exact numerical formulas.",
+      "depends_on": [
+        "C109",
+        "C114",
+        "C115",
+        "C116"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

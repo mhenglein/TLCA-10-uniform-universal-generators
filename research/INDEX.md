@@ -454,6 +454,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Keep the input chain and pattern count separate when checking numerical certificates.
 
+- [A117: Executable numerical certificates for weak paths and generation](../research/approaches/A117.md) (active)
+  - Owner: mhenglein
+  - Next: Prove the two round trips, path equivalence and the exact numerical formulas.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)
