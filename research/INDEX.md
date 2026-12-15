@@ -890,6 +890,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Replay after any change in the controllers, selectors or brackets.
 
+- [E114: A finite comparison of the unary reader and integer factorization](../experiments/records/E114.md) (completed)
+  - Owner: mhenglein
+  - Next: Repeat if the control table or entry points change. Use the universal proof for totality.
+
 ## Questions
 
 No records yet.

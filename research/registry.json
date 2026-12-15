@@ -5066,6 +5066,23 @@
         "weak/TerminalCandidate.lean"
       ],
       "reviews": []
+    },
+    {
+      "id": "E114",
+      "title": "A finite comparison of the unary reader and integer factorization",
+      "status": "completed",
+      "path": "experiments/records/E114.md",
+      "owner": "mhenglein",
+      "next_step": "Repeat if the control table or entry points change. Use the universal proof for totality.",
+      "depends_on": [
+        "A114"
+      ],
+      "evidence": [
+        "experiments/column.py",
+        "weak/TerminalColumn.lean",
+        "results/column.log"
+      ],
+      "reviews": []
     }
   ]
 }
