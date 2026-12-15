@@ -11309,6 +11309,85 @@ total computable $g$ in place of $g_e$. Fix a machine for $g$ and
 form $F$ and $M$ by the same construction. The only run specification we need
 is $F\,N_n\to_o^* K^{g(n)}S$ for every $n$.
 
+Call a word $s$ \emph{visible at $u$} if, for some $a,Q,x$,
+\[
+ a\to_o^* H\,W_s\,Q
+ \quad\text{and}\quad
+ (a\steps u\ \text{or}\ a\,x\steps u).
+\]
+Here the mixed paths use the immediate switch. The data and inputs
+are arbitrary, including unresolved choices. Instances of $U_s$
+satisfy the first condition by \cref{lem:terminalraw}.
+
+\begin{lemma}[Local marker bound]\label{lem:readlocal}
+Let $C$ have a positive number of holes. Suppose that at each
+subtree of $C[K]$ the visible words have bounded length.
+Then for every fixed $X$ only finitely many $n$ satisfy
+$X\steps C[\mu_n]$. No hypothesis on the fibres of $g$ is needed.
+\end{lemma}
+\begin{proof}
+We isolate the two uses of the global hypothesis in the earlier
+argument. First, the \emph{shape} part of \cref{lem:terminalextract}
+is unconditional. Both $a$ and $a\,x$ have an ordinary path to a
+partial $S$ with exactly two operands. Commute it past the mixed
+path by \cref{lem:terminalfactor}. A mixed reduct of this partial
+$S$ still has that form, so $u$ has such an ordinary reduct.
+This excludes $K\,K$, $K$ and $K^iS$, all normal. The proof of
+\cref{lem:terminalexits} therefore still applies. At a structural
+stop it uses induction on proper subtrees. At an interruption it
+uses the reset with zero or one input, or induction on the separate
+continuation and suffix with two. The literal exit assertion uses
+only the shape exclusion and the enabled head step before an answer.
+
+Second, we need a \emph{length} estimate in place of
+\cref{lem:terminalinterrupt}. Take the maximum $m$ of the finitely
+many local bounds. Retain one occurrence of the marker and contract
+the others to $K$. At every descent the current target has the
+form $L[\mu_n]$ with $L[K]$ a subtree of $C[K]$. At an interruption
+with fewer than two inputs the current word is visible at the whole
+target. With two inputs, before the first consuming $S$ step,
+removing the untouched suffix beginning with $c$ gives visibility
+at a spine prefix. After that step and before the answer, the last
+operand $U_{s1}$ gives visibility of $s1$ at a subtree. These
+are the forced steps of \cref{lem:terminalraw} followed by the
+separate operand paths. If the observed subtree contains the marker,
+contract it there, preserving visibility by composition. If it
+misses the marker, keep it. Either way we have a subtree of $C[K]$.
+The only other possibility, a proper subtree of $\mu_n$, was
+excluded by shape. Thus $m$ bounds $|s|$ in all cases.
+
+For clarity, fix the names of $X,C$ throughout. Slots in $U_s$
+are filled with actual inputs. No contraction creates a free name.
+At a given depth take a common source bound $b$ for the entering
+projection and the projections of \emph{all} saved inputs, including
+those nested in other inputs. Initially the projection is fixed
+and there are no records. Each boundary projection reduces from
+the entering one. Its actual reading still reaches $L[K]$ by a
+separate collapse. The finite exits just proved and
+\cref{lem:budgetcompare} give one bound $b'$ for every projected
+prefix and argument at every boundary. Newly saved inputs are
+arguments at such a boundary. Previously saved inputs can be
+inherited, copied or erased. Thus $\max(b,b')$ works for all
+stored inputs through the entire head segment, regardless of
+the number of completed calls or nesting depth.
+
+At a structural split or with a trailing operand, $b'$ bounds
+the projected children. At a split inside the interrupted call,
+expand only its outer record. There are finitely many raw templates
+since $|s|\le m$. Substitution of the bounded inputs gives a bound
+on the expanded projection, preserved up to the stop. Nested
+records stay intact. Using the same exit $L[K]$ on the actual side
+gives a second simultaneous estimate on both projected children.
+Enlarge the bound to cover the saved inputs and proceed to the
+child containing the marker. Only the fixed number of edges in
+the retained context and one last split are needed.
+
+At that split the actual target is still $K\,K\,(K^n S)$.
+The projected last argument has bounded source and reduces to
+$K^n S$ by the literal exit assertion. Only finitely many of those
+pairwise inequivalent normal forms can have that bound.
+\end{proof}
+
 \begin{lemma}\label{lem:readrow}
 There is one partial computable function $\rho$ on trees, independent
 of the machine, with the following property. If a source succeeds
@@ -11350,60 +11429,32 @@ Enumerate finite data, including the paths, in order of total
 code length. Check every step and return $j$ on the first success.
 
 If two certificates are found, join the two ordinary reducts
-of $t$. From either bracket the residual at the protected address
-is an ordinary reduct of its state. Indeed the ancestors are
-partial $S$ and $K$ heads, and the state itself has no switch.
-This holds through the mixed path and the subsequent ordinary join.
-Consequently the two states have a common ordinary reduct even
-when the two switch rules differ. Stripping last arguments as in
-\cref{lem:terminalrare} gives the same suffix length and the same
-$j$. Thus the search defines a single partial function.
-
-\emph{Where an unbounded family must occur.}
-Return to the actual machine. Call a word $s$ visible at $u$ if
-some instance of $U_s$ or $U_s\,x$ reaches $u$ by mixed steps.
-We may use the immediate switch for either hypothesis.
-We claim that some subtree of $C[K]$ has visible words of
-unbounded length. We give the details since the assumption
-of global nonproductivity in \cref{sec:terminalheads} is no longer
-available.
-
-Suppose instead that each subtree had a bound. Their maximum is finite. In the
-marker argument of \cref{prop:terminalnegative} retain one hole
-and collapse all other markers to $K$. Collapsing the last one
-gives exactly $C[K]$, even when several holes lie
-along one application spine. At an interruption the prefix before
-the consuming step or the last operand after it, as appropriate
-in \cref{lem:terminalinterrupt}, reaches a subtree of the current
-marked tree. With fewer inputs use the whole current tree.
-If this subtree contains the marker, contract the marker there.
-If it misses the marker, keep it. Both operations give subtrees
-of $C[K]$. A proper subtree of the marker cannot occur here.
-Indeed any endpoint of such an observation has an ordinary reduct
-with head $S$ and exactly two operands, by the commuting argument
-in \cref{lem:terminalextract}. This excludes $K\,K$ as well as
-$K$ and $K^i S$.
-
-These local bounds suffice at every interruption, including a stop
-exposing the word $s1$ instead of $s$. The exit argument in
-\cref{lem:terminalexits} uses only the forced head steps and the
-last head-shape exclusion, never finiteness of a fibre. We may
-therefore repeat the descent of \cref{prop:terminalnegative}.
-The projections at instruction boundaries have a common bound
-on saved operands from the collapsed exit. Expanding a stopped
-call uses finitely many templates by the local bounds. Applying
-the same exit estimate to the expansion bounds the two children.
-After the finitely many splits down to and through the actual
-marker, all the distinct normal forms $K^n S$ would have bounded
-source. This is impossible.
+of $t$. In a bracket, number the operands at each head starting
+at one. From the root follow the operand numbers
+\[
+                       2,\ 1,\ 2,\ 2,\ 1 .
+\]
+By \cref{eq:terminalcrown} the first four heads are $S$ with two
+operands and the fifth is $K$ with one. The selected tree is
+$W^P_s$. At each of these heads every step is internal to an
+operand. Induction on the path preserves the address, and the
+steps inside the selected tree are ordinary by purity. This
+applies along the mixed path and the subsequent ordinary join.
+The final tree therefore exhibits a common ordinary reduct of the
+two states, even when their plans differ. Stripping last arguments
+as in \cref{lem:terminalrare} gives the same suffix length and
+the same $j$. Thus the search defines a single partial function.
 
 \emph{Recovering a value.}
-At one subtree $u$ we now have unbounded word lengths, for one
+A successful pattern reaches all the marked targets, also under
+the immediate rule. By \cref{lem:readlocal}, at one subtree $u$
+we have unbounded word lengths. They are unbounded for one
 fixed number of inputs, zero or one. Since $u$ has a partial $S$
 reduct and ordinary steps cannot introduce a missing $S$, the
 pattern contains $S$. In the zero-input case append $I$. Put
-$t=u\,I$ in that case and $t=u$ otherwise. Commute each path with
-\cref{eq:terminalcrown}. This gives the first two paths in the
+$t=u\,I$ in that case and $t=u$ otherwise. Commute each mixed path with
+$a\,x\to_o^*H\,W_s\,Q\,x$ followed by the bracket reduction
+in \cref{eq:terminalcrown}, taking $x=I$ for the added input. This gives the first two paths in the
 certificate for the same $t$ and the actual plan. The protected
 states all belong to one ordinary conversion class. At most one
 all-zero word belongs to that class, by the counting probe of
