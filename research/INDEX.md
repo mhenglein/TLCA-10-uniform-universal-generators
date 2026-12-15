@@ -438,9 +438,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Study the least successful pattern size when the source is unrestricted in issue 113.
 
-- [A113: Least successful pattern size for the two restricted switches](../research/approaches/A113.md) (active)
+- [A113: Least successful pattern size for the two restricted switches](../research/approaches/A113.md) (completed)
   - Owner: mhenglein
-  - Next: Check the independent readings and the proof of the two distinct oracle requirements.
+  - Next: Use the fixed reader of issue 114 to discharge the column hypothesis.
 
 ## Claims
 
@@ -816,9 +816,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Do the two arities agree for every closed M? Applied success implies immediate success.
 
-- [C113: The degree of bounding the least successful pattern](../research/claims/C113.md) (supported)
+- [C113: The degree of bounding the least successful pattern](../research/claims/C113.md) (established)
   - Owner: mhenglein
-  - Next: Review the proof of extraction, domination and recovery of the three jumps.
+  - Next: Keep oracle and hierarchy arguments separate from the direct Lean computation in issue 115.
 
 ## Experiments
 

@@ -4992,10 +4992,10 @@
     {
       "id": "A113",
       "title": "Least successful pattern size for the two restricted switches",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A113.md",
       "owner": "mhenglein",
-      "next_step": "Check the independent readings and the proof of the two distinct oracle requirements.",
+      "next_step": "Use the fixed reader of issue 114 to discharge the column hypothesis.",
       "depends_on": [
         "C109",
         "C067",
@@ -5010,16 +5010,17 @@
         "results/terminal-pattern.log"
       ],
       "reviews": [
-        "reviews/pattern113.md"
+        "reviews/pattern113.md",
+        "reviews/publication.md"
       ]
     },
     {
       "id": "C113",
       "title": "The degree of bounding the least successful pattern",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C113.md",
       "owner": "mhenglein",
-      "next_step": "Review the proof of extraction, domination and recovery of the three jumps.",
+      "next_step": "Keep oracle and hierarchy arguments separate from the direct Lean computation in issue 115.",
       "depends_on": [
         "A113",
         "C109",
@@ -5045,7 +5046,8 @@
         "results/terminal-pattern.log"
       ],
       "reviews": [
-        "reviews/pattern113.md"
+        "reviews/pattern113.md",
+        "reviews/publication.md"
       ]
     }
   ]

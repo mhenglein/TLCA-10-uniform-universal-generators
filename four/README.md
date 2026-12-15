@@ -4,6 +4,8 @@
 
 **15 December 2026.** [Theorem 42.1 and proof](four.pdf#page=132) give Σ⁰₃-complete existence and Π⁰₂-complete testing for either switch, for one hole and every positive count. A [worked example](four.pdf#page=136) prints the literal switch. The [negative proof](four.pdf#page=140) rules out every source when there is no productive row. [Precise claim](../research/claims/C109.md) · [Proof notes](../notes/2026-12-14-gates-terminal.md) · [Lean reduction](../weak/TerminalResult.lean) · [Checks and assumptions](../reviews/gates109.md).
 
+[Theorem 43.1](four.pdf#page=142) gives the degree of bounding the least successful pattern with unrestricted source size. A bound required to return on all inputs needs the third jump. Under a promise of generation a procedure needs just the second jump. [Corollary 43.4](four.pdf#page=144) characterizes the compiled family for a total function g. Some value must occur infinitely often. [Lean extraction](../weak/TerminalReadout.lean) · [Two concrete programs](../weak/TerminalControls.lean) · [Verification boundary](../reviews/pattern113.md). These results concern the extensions. Peng solved the original question.
+
 The [same-input question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/110) remains open. Can the immediate switch work for a closed M when the applied switch fails for that same M?
 
 [The unary problem reduces to the immediate one](four.pdf#page=7). The [remaining comparison](four.pdf#page=8) uses three fixed letters. [Requiring complete erasure fails](four.pdf#page=10).

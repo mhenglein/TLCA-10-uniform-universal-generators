@@ -504,3 +504,19 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [packing/packing.pdf](../packing/packing.pdf) | `2e42da481bfd2c0cc35f412e35b9cae2fc64d9d6dfd036decb65780b44fc0ce1` | `b41f4de693553e769cd1168959da928a498b004abf69ab930b90de63295d1989` |
 
 [Standalone sources](../papers/tlca-10-sources.zip) SHA-256 `53806ca7419ee67d10dce2598ee5c99bc585315227a9dc73f6c2555092691c93`.
+
+## Least pattern size, 15 December 2026
+
+[Issue 113](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/113) · [Article revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/bbbefd98e30c40c853a3423fdf45dd96c69a7dc0) · [Previous complete set](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/9d03c07cd3c065c062e476be106f885dea236d86) · [Formal review and proof exports](pattern113.md)
+
+[Theorem 43.1](../four/four.pdf#page=142) and [its editable source](../four/four.tex) cover the information needed to bound a successful pattern. The article gives the infinite-fibre characterization, an example showing why one irrelevant reading does not suffice, and a separate oracle proof. The abstract now leads with the degree and size statements. Sections 1–41 are unchanged. The last subsection of §42 distinguishes the earlier 29-root audit from the current one.
+
+**PASS** on a fresh public clone of `bbbefd98e30c40c853a3423fdf45dd96c69a7dc0`. Regenerating the archive with Python 3.12.5 matched every byte. All 17 members agree with Git. Ran `papers/build.sh four/four` from clean Git and again in an independent archive extraction using Tectonic 0.17.0. Both PDFs match the committed copy without significant warnings. The remaining nine sources, PDFs, style and bibliography have the same hashes as in [the preceding check](#complete-switch-proof-15-december-2026).
+
+**PASS** for the rendered pages and links. Rendered the revised article at 1,220 pixels per page. Pages 2–141 have identical pixels to the previous edition. Inspected the new first page and pp. 142–147. Across all ten articles there are 201 numbered A4 pages. All 376 previous URI destinations remain, with 387 now, counting distinct addresses per article. Checked 209 revision and file pairs, 201 line references, 46 pinned revisions in the Git history and 1,057 internal PDF links. All 16 distinct external URLs outside pinned files returned HTTP 200 after redirects.
+
+| File | SHA-256 |
+| --- | --- |
+| [four/four.tex](../four/four.tex) | `26c9c6e903dd4711dd33a19d59349908054873799a1a5b2718eb857fa29d9cd7` |
+| [four/four.pdf](../four/four.pdf) | `1838876ea87a432326c6e2668254e542dc11f426522261c76923ee0724119a6d` |
+| [Standalone sources](../papers/tlca-10-sources.zip) | `64fc109125a0f807c2e0510a35a9c6f61b60d80c25ccc7a91b941711c4436755` |
