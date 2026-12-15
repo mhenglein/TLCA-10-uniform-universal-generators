@@ -4,6 +4,7 @@ import TerminalConcrete
 import TerminalEvaluator
 import TerminalMatrixControls
 import TerminalNormalControls
+import TerminalPathControls
 import RightSlot
 
 /-! The first 29 roots cover the two-command reduction and two ordinary
@@ -134,3 +135,49 @@ import RightSlot
 #print axioms Terminal.NormalInput.Controls.rejects
 #print axioms Terminal.NormalInput.Controls.nonzero
 #print axioms Terminal.NormalInput.Controls.parameter
+
+#print axioms Terminal.Cert.unpack_pack
+#print axioms Terminal.Cert.pack_unpack
+#print axioms Terminal.Cert.scan_emit
+#print axioms Terminal.Cert.scan_write
+#print axioms Terminal.Cert.term_encode
+#print axioms Terminal.Cert.pattern_encode
+#print axioms Terminal.Cert.candidate_encode
+#print axioms Terminal.Cert.emit_eq
+#print axioms Terminal.Cert.closed_iff
+#print axioms Terminal.Cert.collect_apply
+#print axioms Terminal.Cert.of_collect
+#print axioms Terminal.Cert.next_iff
+#print axioms Terminal.Cert.replay_sound
+#print axioms Terminal.Cert.replay_iff
+#print axioms Terminal.Cert.target_closed
+#print axioms Terminal.Cert.target_encode
+#print axioms Terminal.Cert.checkEnd_iff
+#print axioms Terminal.Cert.test_iff
+#print axioms Terminal.Cert.accept_iff
+#print axioms Terminal.Cert.proper_iff
+#print axioms Terminal.Cert.withSource_iff
+#print axioms Terminal.Cert.generate_iff
+#print axioms Terminal.Cert.admits_iff
+#print axioms Terminal.Cert.exactly_iff
+#print axioms Terminal.Cert.ordinary_iff
+#print axioms Terminal.Cert.ordinary_program
+#print axioms Terminal.Cert.program_number
+#print axioms Terminal.Cert.canonical
+#print axioms Terminal.Cert.supplied
+#print axioms Terminal.Cert.fixedSource
+#print axioms Terminal.Cert.existence
+#print axioms Terminal.Cert.everyCount
+#print axioms Terminal.Cert.lower
+#print axioms Terminal.Cert.lowerSource
+#print axioms Terminal.Cert.lowerAdmits
+#print axioms Terminal.Cert.fixedLegal
+#print axioms Terminal.Cert.lowerTest
+#print axioms Terminal.Cert.Controls.branches
+#print axioms Terminal.Cert.Controls.arities
+#print axioms Terminal.Cert.Controls.copies
+#print axioms Terminal.Cert.Controls.literal
+#print axioms Terminal.Cert.Controls.separate
+#print axioms Terminal.Cert.Controls.numeric
+#print axioms Terminal.Cert.Controls.codes
+#print axioms Terminal.Cert.Controls.digits

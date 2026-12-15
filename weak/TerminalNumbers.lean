@@ -17,8 +17,8 @@ theorem ordinary_iff (m : T) : ordinary m = true ↔ m.Closed true := by
 
 def number (m : T) := encode (Four.put m)
 
-/-- Free names and occurrences of Z disqualify a program, but not a
-    candidate. Decode every invalid program as the fixed letter K. -/
+/-- A decoded tree containing a free name or Z is replaced by K
+    in the program position only. -/
 def programAt (i : Nat) : T :=
   let m := Four.view (term i)
   if ordinary m then m else .K
@@ -113,6 +113,24 @@ theorem lowerSource (f : Prim 4) (e k : Nat) :
   cases applied
   · exact r.2.symm
   · exact r.1.symm
+
+theorem lowerAdmits (f : Prim 4) (e : Nat) (single : Bool) :
+    (∃ j, ∀ t, ∃ s, Prim.holds f e j t s) ↔
+      ∃ w, ∀ n, ∃ c, findPair applied (mode single)
+        (number (NormalInput.input f e)) w n c = true := by
+  rw [← existence applied (NormalInput.normal f e).1]
+  have r := NormalInput.existence f e single
+  cases applied
+  · exact r.2.symm
+  · exact r.1.symm
+
+/-- The fixed testing pair passes the separate legality tests. -/
+theorem fixedLegal (k : Nat) :
+    Concrete.source.Closed ∧ legal (some k) (Concrete.pattern 0 k) = true ∧
+      ∀ t : Term 4, t.Closed → ((Concrete.pattern 0 k).fill t).Closed := by
+  obtain ⟨c,h,⟨p,q,e⟩,g⟩ := Concrete.legal 0 k
+  have a : proper (Concrete.pattern 0 k) = true := by rw [e]; rfl
+  exact ⟨c,Bool.and_eq_true_iff.mpr ⟨a,decide_eq_true h⟩,g⟩
 
 theorem lowerTest (q : Prim 3) (e k : Nat) :
     (∀ t, ∃ s, q.run (Prim.args3 e t s) = 0) ↔

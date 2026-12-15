@@ -2,7 +2,7 @@ name: Weak SK and SKI
 on:
   push:
     branches: [main]
-    paths: ["weak/*.lean", "weak/lean-toolchain", "weak/verify.sh", "weak/dependencies.py", "weak/*.txt", "trace/*.lean", "trace/nanoda.json", ".github/workflows/weak.yml"]
+    paths: ["weak/*.lean", "weak/lean-toolchain", "weak/verify.sh", "weak/verify-terminal.sh", "weak/dependencies.py", "weak/*.txt", "trace/*.lean", "trace/nanoda.json", ".github/workflows/weak.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +26,5 @@ jobs:
           echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
           echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
       - run: ./weak/verify.sh
+      - name: Replay the restricted switch proofs in both kernels
+        run: ./weak/verify-terminal.sh
