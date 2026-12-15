@@ -1,5 +1,6 @@
 import TerminalCandidate
 import TerminalControls
+import TerminalConcrete
 import RightSlot
 
 /-! The first 29 roots cover the two-command reduction and two ordinary
@@ -49,3 +50,16 @@ import RightSlot
 #print axioms Terminal.success_on
 #print axioms Terminal.Controls.rejects
 #print axioms Terminal.Controls.accepts
+
+#print axioms Terminal.Coding.formula
+#print axioms Terminal.Coding.unpair_pair
+#print axioms Terminal.Coding.pair_unpair
+#print axioms Terminal.Coding.examples
+#print axioms Terminal.Column.first_run
+#print axioms Terminal.Column.tail_run
+#print axioms Terminal.Column.column_run
+#print axioms Terminal.Concrete.legal
+#print axioms Terminal.Concrete.existence
+#print axioms Terminal.Concrete.counts
+#print axioms Terminal.Concrete.fixed
+#print axioms Terminal.Concrete.test

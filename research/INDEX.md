@@ -442,6 +442,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use the fixed reader of issue 114 to discharge the column hypothesis.
 
+- [A114: A fixed column reader on two unary stacks](../research/approaches/A114.md) (active)
+  - Owner: mhenglein
+  - Next: Verify the halving loop, the output side and the fixed witnesses without a reader premise.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)

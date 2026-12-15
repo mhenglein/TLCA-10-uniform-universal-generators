@@ -5049,6 +5049,23 @@
         "reviews/pattern113.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A114",
+      "title": "A fixed column reader on two unary stacks",
+      "status": "active",
+      "path": "research/approaches/A114.md",
+      "owner": "mhenglein",
+      "next_step": "Verify the halving loop, the output side and the fixed witnesses without a reader premise.",
+      "depends_on": [
+        "C109",
+        "C113"
+      ],
+      "evidence": [
+        "weak/TerminalMachine.lean",
+        "weak/TerminalCandidate.lean"
+      ],
+      "reviews": []
     }
   ]
 }
