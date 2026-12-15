@@ -11726,8 +11726,8 @@ checks the control against integer factorization for $0\le n<1024$.
 \section{Compiling the arithmetic predicate}\label{sec:matrix}
 
 We now remove the last machine premise of \cref{sec:columncheck}.
-The program for $g_e$ can be written directly in SKI. Its only
-varying argument is the Scott numeral $N_e$. The construction uses
+We write the program for $g_e$ directly in SKI. For a fixed test
+only the Scott numeral $N_e$ varies. The construction uses
 a finite expression for a primitive recursive function. We test
 whether its value is zero.
 
@@ -11752,8 +11752,9 @@ $j$ satisfying $P_f(e,j)$.
 \end{enumerate}
 Consequently existence, even with $X_*$ prescribed, is equivalent
 to $\exists j\,P_f(e,j)$. For any three-argument primitive
-recursive expression $q$ one can also fix the row-zero pattern
-and obtain the exact test $\forall k\,\exists s\ q(e,k,s)=0$.
+recursive expression $q$ choose $f$ so that, at each positive count,
+$X_*$ and the row-zero pattern work on $M_f(e)$ exactly when
+$\forall k\,\exists s\ q(e,k,s)=0$.
 \end{theorem}
 
 The first statement includes literal targets with unresolved choices.
@@ -11872,7 +11873,7 @@ preferred reduction strategy for the source entered the proof.
 For the last assertion use the primitive recursive conjunction of
 the tests $j=0$ and $q(e,k,s)=0$. If the row-zero pattern works,
 some row is productive, so row zero is productive. Conversely that
-row supplies the prescribed pair. This proves both directions.
+row supplies the prescribed pair.
 \end{proof}
 
 \begin{example}\label{ex:matrix}
@@ -11888,9 +11889,11 @@ An arbitrary decidable matrix need not be primitive recursive.
 For \cref{eq:terminalrow} fix a procedure on $(e,j,k)$ that searches
 for $s$ satisfying $R(e,j,k,s)$ and halts on success.
 Kleene's normal form theorem~\cite[Theorem 2.3]{deanPR}
-gives a primitive recursive predicate $T_3(d,e,j,k,t)$, with
-$d$ the fixed index of that procedure, for which existence of $t$
-is equivalent to halting. Choose a primitive recursive expression
+gives a primitive recursive predicate $T_3(r_0,e,j,k,t)$, where
+$r_0$ is the fixed index of that procedure. The tuple $(e,j,k)$
+occupies three argument places and $t$ codes a finite computation.
+Such a $t$ exists exactly when the procedure halts.
+Choose a primitive recursive expression
 zero exactly on this predicate, complementing its characteristic
 function if needed. Thus the last witness can be a computation
 record without changing the row quantifiers. Use $T_2$ in the
