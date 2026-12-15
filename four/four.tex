@@ -11219,7 +11219,7 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 use the same chronological order of commands. In the formal
 development the newest command is first in the list.
 
-Lean proves a conditional result. The
+The general Lean proof is conditional. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalRows.lean\#L8-L16}{coding laws}
 give inverse functions on triples. Two
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalMachine.lean\#L28-L29}{machine specifications}
@@ -11245,8 +11245,8 @@ For every closed four-letter tree the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/InertTable.lean\#L37-L53}{inverse identity}
 $\operatorname{put}(\operatorname{view}(t_k))=t_k$ restores its literal
 syntax in \cref{eq:terminalmachines}.
-The effective pairing, the uniform construction of the tables
-and the hierarchy deductions are ordinary mathematics.
+The pairing and reader are verified in \cref{sec:column}.
+The general machine construction and hierarchy deductions are on paper.
 
 The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{original 29-root audit}
@@ -11624,6 +11624,103 @@ the upstream names before
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/35d5c4ffd7527729898ff6d96c7b44aaf6e66814/results/terminal-pattern.log}{replay in the Lean kernel and Nanoda}. The enumeration of
 certificates, effective construction of the rank reader, complexity
 of $\mathcal H$ and proof of \cref{thm:patternsize} are ordinary mathematics.
+
+\section{A fixed reader on unary stacks}\label{sec:column}
+
+The source in \cref{thm:terminal} uses the same reader for every
+instance. We give its finite control explicitly. It suffices to
+remove factors of two by passing pairs of zeros between the stacks.
+The same operations also give the other two coordinates needed
+to compute $g_e$.
+
+\begin{proposition}\label{prop:column}
+Write $n=p(j,p(k,a))$. There are fixed programs of the model of
+\cref{sec:terminalmachines} that return $j$, $p(k,a)$ and $k$,
+respectively, on unary input $n$. They use only digits $0,1$ and
+at most $24$ instruction addresses. Two calls of the second give $a$.
+\end{proposition}
+\begin{proof}
+Use the identities
+\[
+     p(0,m)=2m,\qquad p(i+1,m)=2p(i,m)+1 .
+\]
+They give the stated formula for $p$ by induction on $i$. Conversely
+on an odd input remove one zero and divide by two. This decreases
+the number. The first even input is twice the second coordinate.
+The number of odd inputs is the first coordinate. Thus the two
+operations invert $p$ in both directions, including at zero.
+
+Write stacks with the top on the left. The following instructions
+describe the control, starting with $(\varepsilon,0^n)$. A division
+takes two zeros at a time from the right, swaps, pushes one zero
+and swaps back. If the left stack was $w$ and the right stack
+was $0^{2m+b}$ with $b\in\{0,1\}$, the result is
+$(0^m w,\varepsilon)$ with bit $b$ in the control. The bit is zero if the first pop finds the empty stack,
+and one if the second does.
+Induct on $m$, allowing any $w$.
+
+\emph{Discarding the first coordinate.}
+Start with $w=\varepsilon$. On an odd division swap and repeat.
+On an even division the left stack contains the second coordinate
+in unary. Swap and halt to return it, or continue as follows to
+read the column.
+
+\emph{Counting the next coordinate.}
+Push digit $1$ on the empty right stack and swap. At the start of
+a division the configuration now has the form
+\[
+              (1\,0^c,\ 0^{p(i,a)}),\qquad c+i=k.
+\]
+Initially $c=0$. After division swap. On an even result pop
+the transferred zeros and the first $1$, then halt. The output
+is $0^c=0^k$. On an odd result transfer the zeros back one at a
+time up to the first $1$, using a pop, swap, push and swap for
+each zero. Pop the $1$, push a zero followed by a $1$, and swap.
+The invariant holds with $c+1$ and $i-1$. The run terminates by
+induction on $i$. Starting this counting pass directly on $n$
+returns $j$.
+
+For the address count, the first division and its odd return
+use addresses $0$--$5$. Address $6$ selects the fixed version
+of the program. It swaps to halt or pushes the separator.
+Address $7$ swaps. The second division uses $8$--$12$,
+the even exit and halt use $13$--$15$, and the odd return
+uses $16$--$22$. A swap at $23$ gives direct entry to the
+counting pass through $6$.
+\end{proof}
+
+\begin{example}
+On input $571$ the first pass divides $571,285,142$ and leaves
+$71$ on the left. The second pass divides $71,35,17,8$. The
+counter has reached $3$ when the last division leaves four zeros
+above the separator. This reads column $3$ of row $2$ with
+bound $4$. Returning the last quotient here would give an
+incorrect reader.
+\end{example}
+
+\subsection{Consequences for verification}\label{sec:columncheck}
+
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalCoding.lean\#L26-L53}{inverse laws}
+supply the triple coding. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalColumn.lean\#L12-L41}{instruction table}
+and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalColumn.lean\#L126-L147}{three run proofs}
+supply \cref{prop:column}. Compiling the column program with
+the stream decoder of \cref{sec:terminalmachines} gives the same
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalConcrete.lean\#L12-L20}{closed source}
+for all rows and all instances. The selected row and hole count
+determine the pattern. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalConcrete.lean\#L24-L47}{specialized equivalences}
+therefore need just the run specification for the machine computing
+$g_e$. The statement for a fixed pair uses row zero. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalAudit.lean}{54-root audit}
+includes the 42 roots of \cref{sec:readverify}.
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ea111ea056abf7d67ac899b6f14de969650ce124/results/terminal-column.log}{kernel replay}
+covers the proofs for all input lengths. A separate
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ea111ea056abf7d67ac899b6f14de969650ce124/experiments/records/E114.md}{finite comparison}
+checks the control against integer factorization for $0\le n<1024$.
 
 Codex assisted with research, writing and review.
 
