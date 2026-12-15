@@ -11219,7 +11219,7 @@ The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob
 use the same chronological order of commands. In the formal
 development the newest command is first in the list.
 
-The general Lean proof is conditional. The
+The initial Lean proof is conditional. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalRows.lean\#L8-L16}{coding laws}
 give inverse functions on triples. Two
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalMachine.lean\#L28-L29}{machine specifications}
@@ -11616,10 +11616,10 @@ takes coverage of a fibre as a hypothesis.
 The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalControls.lean\#L9-L54}{two machines and extra sibling}
 in \cref{ex:plant} are checked without any machine hypotheses.
 
-With Lean 4.36.0, run \texttt{./weak/verify-terminal.sh} from
-the repository root. The
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalAudit.lean}{42 roots}
-include the earlier 29. The script compares each axiom list and
+Run \texttt{./weak/verify-terminal.sh} with Lean 4.36.0.
+The historical
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalAudit.lean}{42-root audit}
+includes the earlier 29. The script checks each axiom list and
 the upstream names before
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/35d5c4ffd7527729898ff6d96c7b44aaf6e66814/results/terminal-pattern.log}{replay in the Lean kernel and Nanoda}. The enumeration of
 certificates, effective construction of the rank reader, complexity
