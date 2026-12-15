@@ -473,3 +473,34 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [LaTeX](../four/four.tex) | `2e00f12e8c4c947873d1cd202d7464ee2f025ed84704b1acbe9396f7ae0c1e2b` |
 | [PDF](../four/four.pdf) | `7eadc27b6e466be15e8194dafc764a9b6bcd04745e56841c585cfa740025f741` |
 | [Archive](../papers/tlca-10-sources.zip) | `19b7c3e20cff4e693d0d1aea775743378c1e4fe47bef94826f3a9c620ddbebc6` |
+
+## Complete switch proof, 15 December 2026
+
+[Issue 112](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/112) · [Final article sources](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/f542233fe36944e529c4a91291cd17eea4ea9a79) · [Preceding edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/b45df4668e49db6d8fc56fd6acc26ad15b7e1cae) · [Mathematical review and three kernel replays](gates109.md#clean-replay-for-the-full-article-15-december-2026)
+
+[Theorem 42.1](../four/four.pdf#page=132) now has its full proof in the source package, including [the literal example](../four/four.pdf#page=136) and [the formal boundary](../four/four.pdf#page=141). The earlier sentence in §4 that called the lower bound missing is corrected. The proof still concerns a varying closed ordinary input with two fixed alternative rules. It does not answer the pointwise comparison. The new proof text retains the notes and their review as a historical record. The [general paper](../degree/degree.pdf#page=5) links to the precise restricted result. Edits in the [general appendix](../degree/details.pdf#page=7) keep the last reference with the others and preserve the size argument and attribution. The other seven papers are byte-identical to the previous edition.
+
+### Checks
+
+* **PASS** from a clean public clone of `26a69281cb7e389f2d31c9380ba471a53d023793`. Python 3.12.5 regenerated the [archive](../papers/tlca-10-sources.zip) byte for byte. All 17 entries matched their Git sources, including the build script, shared style and BibTeX database. With Tectonic 0.17.0, `papers/build.sh` produced ten matching PDFs without significant warnings. Running the same command in a separate fresh extraction under `tlca-10` yielded the same ten byte sequences. No Lean or network source files are required to read the proofs. A first build may download TeX packages.
+* **PASS** after the [reader’s clarifications](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/f542233fe36944e529c4a91291cd17eea4ea9a79). Repeated the clean Git and archive builds for the revised article. The other nine LaTeX files and PDFs, the style and bibliography were unchanged. Rechecked all 17 archive entries and all links, rendered the full article and inspected the four changed pages again.
+* **PASS** for `python3.12 -B scripts/reproduce.py --formal` on clean `26a6928`. All 49 tests and 16 registered experiments passed. `python3.12 -B packing/check.py` passed its eight checks. The reproduction script checks one Lean 4.33.1 infrastructure example. The [three mathematical audits](gates109.md#clean-replay-for-the-full-article-15-december-2026) use Lean 4.36.0 and Nanoda.
+* **PASS** for visual inspection of every rendered page, including the changed pages after revision. The final set has 196 numbered A4 pages. Checked the alignment, page transitions, title, attribution, disclosures, references, fonts and all new mathematical displays. At 1,220 pixels per page height, all pages before §42 of the switch paper except pp. 1, 3, 4, 11, 21, 24, 42, 43, 59, 63, 79 and 128 matched the previous rendering. Those differences reflect the introduction, date, correction in §4 and citation numbers. All 41 earlier sections are retained.
+* **PASS** for link preservation. The ten articles retain all 364 previous URI destinations and have 376 destinations, counting each destination once per article. Checked 200 distinct revision and path pairs in Git and 192 line references against the pinned sources. All 44 linked revisions are ancestors of this release. The 16 distinct external pages outside those paths returned HTTP 200 after redirects. The PDF inspection also checked 1,020 internal link occurrences and the named destinations. The Cornell notes on two stacks are dated 4 November 2020 on p. 1 of the PDF hosted under the 2025 course URL. The machine proof here includes the input and output conventions specific to this reduction.
+
+### Source and output hashes
+
+| Reading copy | LaTeX SHA-256 | PDF SHA-256 |
+| --- | --- | --- |
+| [choice/binary.pdf](../choice/binary.pdf) | `f9979783a5012bdd122af97562cb894f81054b49605d872f06e5e73fbfb8be5d` | `460c7fb1a7995f49bc4eadb35b7a9cd56a8c0ac6ca537737705a0e706fa75dff` |
+| [choice/choice.pdf](../choice/choice.pdf) | `6d7a0dd04a73617f31998e03d878fc84f523de6a9b112d647f4e201a91cf203a` | `346ad9b07a62c453a1e25cfa68e8311ff97bf936bf935224e370a0877fcd5538` |
+| [classification/classification.pdf](../classification/classification.pdf) | `783bdc84de4d960a1d8ffe0be78b45070f860ecd379f07ad42a0423962454deb` | `0190ced8df7f58e34eee398726406b08e4cb4fceb6a9a7a6a0c260572c8f64e2` |
+| [degree/degree.pdf](../degree/degree.pdf) | `72ab7a1342c60b8161da58a692ccad7cf9cbd4e09107087832dbb60384916fb6` | `e2c7af21302b80c1e96ba2956b675aac21f54b4e65b3f2f1087e8996e4eb4ac1` |
+| [degree/details.pdf](../degree/details.pdf) | `51834df9f7ff57ffeb499f51f1350070f2d176de6efdd268372ac8e807217916` | `ca2e89546dc65e0294af946cd7cf01a1e361f88fdb16b538e26ca8e4018d9e09` |
+| [extensions/factors.pdf](../extensions/factors.pdf) | `5276acf4bbb4400fc967b09f4b585441f76548ccc4ba6964369574d3a52744e3` | `f3f5dce1e1cbefee8e4c78c5c9db5018ce415ee99b875452ae1c4c45b77d3cfa` |
+| [four/four.pdf](../four/four.pdf) | `18a078267fbc102b16f4b6eed9510822587070d86ed63290f8281824094c0336` | `7d3175ff15d08fd79a3f7d9f1d998b0270ad4608dd7ad3a8f9e61beae2955493` |
+| [lambda/branch.pdf](../lambda/branch.pdf) | `93eabc75299722252d3abdd6fc39b075d6d4e346e1552d51c03d56f9be2c5f5a` | `f90e755242930152b52874dacb4281d2118d09c23b5d33c6e3565e849f2f3717` |
+| [negative/ranks.pdf](../negative/ranks.pdf) | `b0f7c17272076bca28b4aaaa962a0104713bfd30dbf237e2a59f4700bbc4d837` | `00e9b7ab5f6d18d0f9ec110fb1db36e564231c76a95fb1b2fc2c07b14768c581` |
+| [packing/packing.pdf](../packing/packing.pdf) | `2e42da481bfd2c0cc35f412e35b9cae2fc64d9d6dfd036decb65780b44fc0ce1` | `b41f4de693553e769cd1168959da928a498b004abf69ab930b90de63295d1989` |
+
+[Standalone sources](../papers/tlca-10-sources.zip) SHA-256 `53806ca7419ee67d10dce2598ee5c99bc585315227a9dc73f6c2555092691c93`.

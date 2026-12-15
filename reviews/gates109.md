@@ -77,3 +77,30 @@ The focused log differs from [the archived run](../results/terminal.log) only in
 | Lambda export | `13bc675809946a44cfa286fb2ce663fed5684c3d67930bc5a1101969f9426c00` |
 
 To reproduce from the root with the pinned toolchains and the [export tools](../weak/README.md), run `./weak/verify-terminal.sh`, `./weak/verify.sh` and `./lambda/verify.sh`. These checks establish the audited implications from the stated hypotheses. The compiler input tables and the computability-theoretic interpretation still require the paper proof.
+
+## Reading the new article against Lean, 15 December 2026
+
+An independent Codex reader started from the statement and proof note. The reader checked that `Choice.Admits` fixes the source and context before quantifying over closed literal targets. Mixed reduction is a forward path, possibly empty. The negative proof allows open sources and arbitrary fixed parts. In the positive proof the two copies already have arguments when they choose. The reader checked the unary inclusion, positive counts, arbitrary command suffixes, both selector wrappers, independent reductions after copying, the protected address, both stops around the first consuming S step, and descent through the marker. No soundness defect was reported.
+
+The reader raised two interface concerns before reading the revision. Both are addressed in §42.10 of [the revised text](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/26a69281cb7e389f2d31c9380ba471a53d023793/four/four.tex#L11208).
+
+* [Codes](../weak/TerminalRows.lean#L8-L16) states algebraic laws. [Realizes](../weak/TerminalMachine.lean#L28-L29) requires output runs. Lean does not supply computability of the coding functions or compile the decision procedures from a universal index. The paper fixes the computable pairing, constructs the finite controls and applies the hierarchy facts.
+* The stronger finite list in Lemma 42.8 is a paper statement. [Terminal.exits](../weak/TerminalExit.lean#L79-L82) provides an [exit budget](../weak/BoundsExt.lean#L12-L16), which suffices for the formal descent. A finite set of ordinary exits provides such a budget, by reflexivity on the pool side.
+
+After the first review of the manuscript, we made the choice of complete predicates explicit, explained how [put_view](../weak/InertTable.lean#L37-L53) restores each literal closed target and checked the Cornell publication date against p. 1. The last check confirmed the 2020 date despite the later hosting path. The formal reader accepted all three clarifications in LaTeX SHA-256 `61aa581c56bef4aabaefb4ccaf124f803c08df7c1c5ee5dc6cb1a17d6af39637` and the changes in [the degree appendix](../degree/details.tex). The reader approved the proposed scope sentence in the short degree paper. [The following commit](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/26a69281cb7e389f2d31c9380ba471a53d023793) applied that sentence. We retained mathematical trees in equation (37) and explained their Lean representation in the verification subsection.
+
+**Scope.** This was a source readback, without executing the check scripts. The separate replay above covers the kernels. The code and assumptions are unchanged by issue 112.
+
+## Independent reconstruction, 15 December 2026
+
+A second Codex reader started from the question and [the article](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/26a69281cb7e389f2d31c9380ba471a53d023793/four/four.pdf#page=132). This was a paper-only reconstruction before consulting any implementation or earlier proof report. The reader recovered the finite-fibre coding, the first test and all-zero alternatives, the protected state comparison, projection at completed calls, descent at unfinished calls, the final normal forms and the two different lower bounds. The reader found no blocking error.
+
+The first reading identified three passages where the argument was too compressed.
+
+1. Separate completed answers from interruptions before using the proper subtree containing the continuation.
+2. After the first consuming S step, use the final operand to bound the length even if the descent follows a different child.
+3. Split the actual marker before taking the reduct K used for the budget. The right operand must still reach the literal normal form.
+
+The reader accepted these clarifications in source SHA-256 `901805b0b60258dd34f743565f176b733c6e5837f0aeebe9fb5dedc30189ed8a` and asked about subsequent erasure of the last operand. The [final text](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/f542233fe36944e529c4a91291cd17eea4ea9a79/four/four.tex#L11066-L11077) explicitly confines survival to the interval before the answer. Lemma 42.6 forces survival throughout that interval. A later erasure by the continuation belongs to the completed case. Compare [the early, middle and late stops](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/f542233fe36944e529c4a91291cd17eea4ea9a79/weak/TerminalCall.lean#L58-L80). The ordinary evaluator is pure. The reader of the target index can carry the inert letter Z. Only the former occurs inside M.
+
+These changes leave the theorem, both inputs to the machine reduction and the Lean files unchanged. [Publication checks](publication.md#complete-switch-proof-15-december-2026) record the final hashes. No mathematical dissent remains on the stated scope.

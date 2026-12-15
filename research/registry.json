@@ -4933,10 +4933,13 @@
         "weak/TerminalAudit.lean",
         "weak/verify-terminal.sh",
         "results/terminal.log",
-        "experiments/records/E109.md"
+        "experiments/records/E109.md",
+        "four/four.tex",
+        "four/four.pdf"
       ],
       "reviews": [
-        "reviews/gates109.md"
+        "reviews/gates109.md",
+        "reviews/publication.md"
       ]
     },
     {
@@ -4961,10 +4964,10 @@
     {
       "id": "A112",
       "title": "Full proof and independent replay of both restricted switch degrees",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A112.md",
       "owner": "mhenglein",
-      "next_step": "Check the full article against the proof and verify the public source package.",
+      "next_step": "Study the least successful pattern size when the source is unrestricted in issue 113.",
       "depends_on": [
         "C109",
         "C033",
@@ -4974,10 +4977,16 @@
         "notes/2026-12-14-gates-terminal.md",
         "weak/verify-terminal.sh",
         "weak/verify.sh",
-        "lambda/verify.sh"
+        "lambda/verify.sh",
+        "four/four.tex",
+        "four/four.pdf",
+        "degree/degree.tex",
+        "degree/details.tex",
+        "papers/tlca-10-sources.zip"
       ],
       "reviews": [
-        "reviews/gates109.md"
+        "reviews/gates109.md",
+        "reviews/publication.md"
       ]
     }
   ]
