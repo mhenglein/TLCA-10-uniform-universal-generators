@@ -11246,7 +11246,7 @@ For every closed four-letter tree the
 $\operatorname{put}(\operatorname{view}(t_k))=t_k$ restores its literal
 syntax in \cref{eq:terminalmachines}.
 The pairing and reader are verified in \cref{sec:column}.
-The general machine construction and hierarchy deductions are on paper.
+For a direct compiler see \cref{sec:matrix}. The hierarchy is treated on paper.
 
 The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{original 29-root audit}
@@ -11714,7 +11714,7 @@ for all rows and all instances. The selected row and hole count
 determine the pattern. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalConcrete.lean\#L24-L47}{specialized equivalences}
 therefore need just the run specification for the machine computing
-$g_e$. The statement for a fixed pair uses row zero. The
+$g_e$. The statement for a fixed pair uses row zero. The earlier
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalAudit.lean}{54-root audit}
 includes the 42 roots of \cref{sec:readverify}.
 The
@@ -11722,6 +11722,207 @@ The
 covers the proofs for all input lengths. A separate
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/ea111ea056abf7d67ac899b6f14de969650ce124/experiments/records/E114.md}{finite comparison}
 checks the control against integer factorization for $0\le n<1024$.
+
+\section{Compiling the arithmetic predicate}\label{sec:matrix}
+
+We now remove the last machine premise of \cref{sec:columncheck}.
+The program for $g_e$ can be written directly in SKI. Its only
+varying argument is the Scott numeral $N_e$. The construction uses
+a finite expression for a primitive recursive function. We test
+whether its value is zero.
+
+\begin{theorem}\label{thm:matrix}
+From a four-argument primitive recursive expression $f$ and $e\in\Nat$
+one can effectively form a closed ordinary SKI tree $M_f(e)$.
+Write
+\[
+         P_f(e,j) \quad\Longleftrightarrow\quad
+                   \forall k\,\exists s\quad f(e,j,k,s)=0 .
+\]
+For either switch the following statements hold.
+\begin{enumerate}
+\item If $P_f(e,j)$ holds, then the fixed $X_*$ of
+\cref{prop:terminalpositive} works with $\mathcal C_j$ of
+\cref{eq:terminalpattern} for every closed four-letter target.
+The hole can be replaced by a bundle of any prescribed positive
+number of identical holes.
+\item If any source and pattern with at least one hole work,
+then some test in \cref{eq:readtests} on that pattern reports a
+$j$ satisfying $P_f(e,j)$.
+\end{enumerate}
+Consequently existence, even with $X_*$ prescribed, is equivalent
+to $\exists j\,P_f(e,j)$. For any three-argument primitive
+recursive expression $q$ one can also fix the row-zero pattern
+and obtain the exact test $\forall k\,\exists s\ q(e,k,s)=0$.
+\end{theorem}
+
+The first statement includes literal targets with unresolved choices.
+The second includes open sources, open fixed parts and the bare hole.
+The reported row need not be the only value read from the pattern,
+as in \cref{ex:plant}.
+
+\subsection{Primitive recursion in ordinary reduction}
+
+Take zero at any arity, successor, projections, composition and
+primitive recursion~\cite[Definitions 2.1--2.3]{deanPR}.
+Use the last argument for recursion and put the previous result
+last in the step. Thus $h=\operatorname{Rec}(b,s)$ means
+\begin{align*}
+ h(\vec x,0)&=b(\vec x),\\
+ h(\vec x,i+1)&=s(\vec x,i,h(\vec x,i)).
+\end{align*}
+An expression is a finite tree. A composition with $k$ inner
+functions has an ordered list of $k$ subexpressions. This includes
+$k=0$.
+
+\begin{lemma}\label{lem:matrixpr}
+Each expression $a$ yields a closed pure SKI tree $\widehat a$ with
+\[
+  \widehat a\,N_{x_1}\cdots N_{x_m}\to_o^* N_{a(\vec x)}
+\]
+for every tuple of the declared arity $m$.
+\end{lemma}
+\begin{proof}
+Induct on the expression. Abstract the inputs over $N_0$ for
+zero and over the selected input for a projection. Use $V$ of
+\cref{sec:terminalmachines} for successor. For composition
+abstract over the application of the outer program to the inner
+calls on the same inputs. After bracket substitution, reduce
+each call in its own argument position. The resulting literal
+numerals permit the outer reduction.
+
+For recursion, form the closed trees
+\begin{align*}
+   T&=[d,i,r,b,s]\,s\,i\,(r\,r\,b\,s\,i),\\
+   R&=[r,b,s,n]\,n\,(K\,(K\,(K\,b)))\,T\,r\,b\,s .
+\end{align*}
+In these brackets $d$ is the unused digit tag. For the given
+parameters write $B=\widehat b\,N_{x_1}\cdots N_{x_m}$ and
+$U=\widehat s\,N_{x_1}\cdots N_{x_m}$. Abstract the parameters and
+the final argument over $R\,R\,B\,U\,n$, with the parameter slots
+in place of the numerals. The two Scott clauses give
+\begin{align*}
+ R\,R\,B\,U\,N_0 &\to_o^* B,\\
+ R\,R\,B\,U\,N_{i+1}
+   &\to_o^* T\,\overline 0\,N_i\,R\,B\,U\\
+   &\to_o^* U\,N_i\,(R\,R\,B\,U\,N_i).
+\end{align*}
+The three $K$'s at zero discard $R,B,U$. Induction on $i$
+reduces the recursive call in the last position. Now use the
+induction hypothesis for the step expression. Only ordinary
+contractions occur. No claim of termination for other orders
+of contraction is needed.
+\end{proof}
+
+\subsection{The least bound and the literal program}
+
+Use zero for true and any positive value for false. The primitive
+recursive function $d(x,y,t)$ is $x$ at $t=0$ and $y$ otherwise.
+Its base and step are projections. Thus $d(1,0,t)$ negates the
+test $t$, and $d(u,1,t)$ tests the conjunction of $t$ and $u$.
+The constant $1$ is the successor of zero.
+
+For a test $a(\vec x,i)$ form its bounded universal test by
+\[
+ B_a(\vec x,0)=0,\qquad
+ B_a(\vec x,i+1)=d\bigl(a(\vec x,i),1,B_a(\vec x,i)\bigr).
+\]
+Induction gives $B_a(\vec x,m)=0$ just when every index below $m$
+passes. Using $m+1$ instead includes $m$. Negating the test
+and its universal closure gives bounded existence. Interchanging
+the last two arguments uses only composition and projections.
+Consequently there are primitive recursive tests $b,c$ with
+\begin{align*}
+ b(e,j,k,a)=0 &\iff
+      \forall i\le k\,\exists s\le a\quad f(e,j,i,s)=0,\\
+ c(e,j,k,a)=0 &\iff b(e,j,k,a)=0
+                 \ \land\ \forall i<a\quad b(e,j,k,i)\ne 0 .
+\end{align*}
+To form $b$ first quantify over $s$, exchange the last two slots,
+quantify over the column and exchange back. To form $c$ conjoin
+$b$ with the strict test on its negation. At $a=0$ that strict
+test always succeeds.
+
+\begin{proof}[Proof of \cref{thm:matrix}]
+Let $P_1,P_2,P_c$ be the compiled programs returning the first
+projection, second projection and column in \cref{prop:column}.
+Write $L_K$ for the fold that sends $N_j$ to $K^j S$. Form
+\begin{align*}
+    U(x,y)&=\widehat c\,x\,(P_1\,y)\,(P_c\,y)\,(P_2\,(P_2\,y)),\\
+    G_f&=[x,y]\,L_K\,
+            \bigl(\widehat d\,(P_1\,y)\,y\,(U(x,y))\bigr),\\
+    F_e&=G_f\,N_e .
+\end{align*}
+Here $U(x,y)$ abbreviates syntax inside the bracket.
+On $n=p(j,p(k,a))$, reduce the coordinates in
+$U(N_e,N_n)$ separately. By \cref{lem:matrixpr}, the test
+gives $N_{c(e,j,k,a)}$. The selector therefore gives $N_j$ on a
+valid code and $N_n$ on every other code. Folding proves
+$F_e\,N_n\to_o^* K^{g_e(n)}S$.
+
+Use this $F_e$ in the literal controller of
+\cref{sec:terminalwords,sec:terminalpositive}. The reader stays
+fixed. \Cref{prop:terminalpositive} and the bundling in
+\cref{thm:terminal} prove the first assertion. For the converse,
+\cref{lem:readrow} uses only the displayed computation of $F_e$.
+It reports a value with infinite preimage. By \cref{sec:terminalrow}
+that row is productive. In particular no assumption about a
+preferred reduction strategy for the source entered the proof.
+
+For the last assertion use the primitive recursive conjunction of
+the tests $j=0$ and $q(e,k,s)=0$. If the row-zero pattern works,
+some row is productive, so row zero is productive. Conversely that
+row supplies the prescribed pair. This proves both directions.
+\end{proof}
+
+\begin{example}\label{ex:matrix}
+Take a test true exactly for $s>0$. In row $2$ and column $0$,
+the bounds $0,1,2$ give codes $3,19,35$. Only the middle code has
+the least successful bound. The outputs before folding are therefore
+$3,2,35$. Testing success alone would give $2$ in the last case.
+\end{example}
+
+\subsection{Arithmetic normal form and formal scope}\label{sec:matrixcheck}
+
+An arbitrary decidable matrix need not be primitive recursive.
+For \cref{eq:terminalrow} fix a procedure on $(e,j,k)$ that searches
+for $s$ satisfying $R(e,j,k,s)$ and halts on success.
+Kleene's normal form theorem~\cite[Theorem 2.3]{deanPR}
+gives a primitive recursive predicate $T_3(d,e,j,k,t)$, with
+$d$ the fixed index of that procedure, for which existence of $t$
+is equivalent to halting. Choose a primitive recursive expression
+zero exactly on this predicate, complementing its characteristic
+function if needed. Thus the last witness can be a computation
+record without changing the row quantifiers. Use $T_2$ in the
+same way for testing a pair. This proves that \cref{thm:matrix}
+suffices for both lower bounds in \cref{thm:terminal}.
+
+In Lean, the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalPrimitive.lean\#L5-L13}{expression grammar}
+uses a family indexed by a finite type for the list of inner
+expressions. Slot zero is the last argument. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalPrimitiveSKI.lean\#L76-L136}{compiler and reduction proof}
+cover every arity. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalBounded.lean\#L108-L141}{bounds and minimality}
+and the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalEvaluator.lean\#L48-L69}{literal output computation}
+feed the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalMatrix.lean\#L137-L171}{two switch equivalences}.
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalReadout.lean\#L102-L130}{local reading proof}
+now applies to any evaluator with the displayed computation.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalMatrixControls.lean}{examples}
+include success, failure, two unresolved copies of $Z$ and
+\cref{ex:matrix}.
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9d0b4ba86ff7381bcf19ae96f14c599efd55ea7c/weak/TerminalAudit.lean}{86-root check}
+extends the earlier one. Both
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0f6918a6ad6a1bb7f7e0b3b7e8c97705b8633553/results/terminal-matrix.log}{kernel replays}
+use the command of \cref{sec:readverify}. The formal statements
+start with the expression $f$ or $q$ and require no machine
+hypothesis. The choice of an expression by the normal form
+theorem, the numerical coding of finite syntax, the path
+enumeration and the degree conclusions are on paper.
 
 Codex assisted with research, writing and review.
 
