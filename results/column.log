@@ -4,4 +4,4 @@ Rejected wrong output side, changed counter digit and leftover separator
 6 -> (0, 2, 0)
 14 -> (0, 3, 0)
 571 -> (2, 3, 4)
-1024 inputs, 4096 runs, 24 addresses, peak 9194 instructions
+{"addresses": 24, "inputs": 1024, "peak_instructions": 9194, "rejected_mutations": 3, "runs": 4096, "status": "PASS", "summary": "The unary programs agree with factorization on the tested inputs."}

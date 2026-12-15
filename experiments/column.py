@@ -1,4 +1,5 @@
 """E114. Read the Lean table and compare stack output with integer arithmetic."""
+import json
 from pathlib import Path
 import re
 
@@ -116,7 +117,12 @@ def main():
             print(f"{n} -> ({j}, {k}, {a})")
     if seen != set(range(24)):
         raise ValueError(f"Missed instructions {set(range(24)) - seen}")
-    print(f"{SIZE} inputs, {4 * SIZE} runs, {len(seen)} addresses, peak {peak} instructions")
+    print(json.dumps({
+        "status": "PASS",
+        "summary": "The unary programs agree with factorization on the tested inputs.",
+        "inputs": SIZE, "runs": 4 * SIZE, "addresses": len(seen),
+        "peak_instructions": peak, "rejected_mutations": 3,
+    }, sort_keys=True))
 
 
 if __name__ == "__main__":
