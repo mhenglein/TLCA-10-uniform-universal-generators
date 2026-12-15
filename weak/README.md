@@ -123,7 +123,7 @@ Run `./weak/verify.sh`. The [paper](../degree/degree.pdf) classifies the two exi
 | [Mixed](Mixed.lean) | The common-ancestor obstruction and an idle family with no direct generator. |
 | [Pack](Pack.lean) | Literal affine substitution, two-library lookup and token reductions. |
 
-For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../research/claims/C044.md) refutes necessity of the finite erasure test on paper. The exact context degrees remain open. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.
+For the [SKI switches](../four/four.pdf), the [two-copy counterexample](../research/claims/C044.md) refutes necessity of the finite erasure test on paper. [C109](../research/claims/C109.md) later determined both degrees. For [four arbitrary rows](../packing/packing.pdf), the rest of the reduction uses the history, cost and hierarchy arguments in the paper. The formal table in RowResult has a different alphabet.
 
 ### Distinct identity implementations
 
