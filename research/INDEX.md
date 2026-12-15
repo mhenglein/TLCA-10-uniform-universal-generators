@@ -442,9 +442,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use the fixed reader of issue 114 to discharge the column hypothesis.
 
-- [A114: A fixed column reader on two unary stacks](../research/approaches/A114.md) (active)
+- [A114: A fixed column reader on two unary stacks](../research/approaches/A114.md) (completed)
   - Owner: mhenglein
-  - Next: Verify the halving loop, the output side and the fixed witnesses without a reader premise.
+  - Next: Use the reader and both projections to compute the matrix value in issue 115.
 
 ## Claims
 
@@ -823,6 +823,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C113: The degree of bounding the least successful pattern](../research/claims/C113.md) (established)
   - Owner: mhenglein
   - Next: Keep oracle and hierarchy arguments separate from the direct Lean computation in issue 115.
+
+- [C114: The literal triple coding and a fixed column reader](../research/claims/C114.md) (established)
+  - Owner: mhenglein
+  - Next: Retain the abstract specification when verifying the separate direct implementation of the matrix.
 
 ## Experiments
 

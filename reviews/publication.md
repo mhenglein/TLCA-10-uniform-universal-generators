@@ -520,3 +520,19 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [four/four.tex](../four/four.tex) | `26c9c6e903dd4711dd33a19d59349908054873799a1a5b2718eb857fa29d9cd7` |
 | [four/four.pdf](../four/four.pdf) | `1838876ea87a432326c6e2668254e542dc11f426522261c76923ee0724119a6d` |
 | [Standalone sources](../papers/tlca-10-sources.zip) | `64fc109125a0f807c2e0510a35a9c6f61b60d80c25ccc7a91b941711c4436755` |
+
+## A fixed reader, 15 December 2026
+
+[Issue 114](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/114) · [Article revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/33a4e90c8df9acc4e8767dfb8cb4a0fc400c4701) · [Previous edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/93fa2f6f424d6e1d2d5ff16a6903087bf84f437e) · [Formal checks](column114.md)
+
+[Section 44](../four/four.pdf#page=146) gives the fixed reader for the degree theorem. [Proposition 44.1](../four/four.tex) proves both divisions and the entry points for both projections. Example 44.2 distinguishes the column from the final quotient. Section 42.10 points to the new verification. No earlier theorem, premise, link, disclosure or citation was removed.
+
+**PASS** from a fresh public checkout of `33a4e90c8df9acc4e8767dfb8cb4a0fc400c4701`. Python 3.12.5 reproduced [the archive](../papers/tlca-10-sources.zip) exactly, including all 17 entries. Ran `papers/build.sh four/four` independently in clean Git and in the unpacked source package with Tectonic 0.17.0. Both builds matched the committed PDF byte for byte without significant warnings. The other nine articles, bibliography and style have unchanged hashes.
+
+**PASS** for the rendered files. Compared all 148 switch pages at a height of 1,220 pixels with the previous edition and inspected pp. 141–142 and 146–148, the only revised or new pages. The ten articles now have 202 numbered A4 pages, 1,063 internal links and 395 distinct URI destinations counted per article, retaining all 387 earlier ones. Checked 215 revision and path pairs, 206 line references, 48 pinned revisions and equality of the 16 external addresses with those as in [the previous check](#least-pattern-size-15-december-2026).
+
+| File | SHA-256 |
+| --- | --- |
+| [four/four.tex](../four/four.tex) | `ecebb945e4dd9e2b91564c2c69acd546f58a982aebe7ecaaa8da3df1f76d3131` |
+| [four/four.pdf](../four/four.pdf) | `2174dfebc31426a898f50277c77bc117303dd71e38e06d7464c9c42e84383ec8` |
+| [papers/tlca-10-sources.zip](../papers/tlca-10-sources.zip) | `d33488db8c99e6084f59fc3963cf025e7e719f358c9d126e57453aeb8cd05ca1` |

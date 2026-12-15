@@ -4,9 +4,9 @@ Run `./weak/verify.sh` from the repository root with Git, Python 3.9+ and Lean 4
 
 ## Restricted SKI switches
 
-Run `./weak/verify-terminal.sh` separately. It checks [42 roots](TerminalAudit.lean), the [axioms of each root](terminal-axioms.txt), [150 upstream names](terminal-names.txt) and the export in both kernels. The historical 29-root log predates the local extraction result. The separate 794-root script covers the original weak obstruction, shared files and other extensions.
+Run `./weak/verify-terminal.sh` separately. It checks [54 roots](TerminalAudit.lean), the [axioms of each root](terminal-axioms.txt), [150 upstream names](terminal-names.txt) and the export in both kernels. The historical 29-root log predates local extraction. The next 42-root log predates [the concrete reader](../reviews/column114.md). The separate 794-root script covers the original weak obstruction, shared files and other extensions.
 
-[The degree reduction](TerminalResult.lean) assumes two finite machine specifications. [Pattern extraction](TerminalReadout.lean) assumes only a value machine. [The two concrete programs](TerminalControls.lean) have no machine hypotheses. They show how the same closed switch input can support a successful pattern with both a relevant and an irrelevant index. The arithmetic hierarchy and the implementation of effective machine families are paper arguments.
+[The general degree reduction](TerminalResult.lean) assumes two finite machine specifications. [The concrete reduction](TerminalConcrete.lean) supplies the [coding](TerminalCoding.lean) and the [fixed reader](TerminalColumn.lean), leaving just the value machine. [Pattern extraction](TerminalReadout.lean) assumes only a value machine. [The two concrete programs](TerminalControls.lean) have no machine hypotheses. They show how the same closed switch input can support a successful pattern with both a relevant and an irrelevant index. The arithmetic hierarchy and the implementation of effective machine families are paper arguments.
 
 ## What Lean checks
 
