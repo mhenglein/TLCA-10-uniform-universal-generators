@@ -8,13 +8,13 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Four symbols suffice** when we can choose their rules. The [four-symbol proof](packing/packing.pdf) works with positive arities and without copying an argument. It covers any prescribed positive hole count. The minimum alphabet size remains open. Lean checks the [compiler operations](weak/Pack.lean). The argument about every possible reduction order and the degree calculation are ordinary mathematics.
 
-**Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. [Working paper](four/four.pdf) · [LaTeX](four/four.tex) · [Guide](four/README.md)
+**Restricted switches.** Keep S, K and I fixed. Let Z choose between `M K` and `M (K I)` for a closed SKI input M, either immediately or after receiving an argument. [Theorem 42.1 and proof](four/four.pdf#page=132) · [LaTeX](four/four.tex) · [Guide](four/README.md)
 
 **Both restricted problems are [Σ⁰₃-complete](research/claims/C109.md)** for [every positive hole count](weak/PlugOnce.lean). Even one fixed closed source suffices for hardness when the pattern can be chosen. With both source and pattern fixed, [testing can already be Π⁰₂-complete](weak/TerminalCandidate.lean) as M varies.
 
 The new proof uses two commands. One counts. The other checks the count. A successful row of the arithmetic problem supplies one fixed pattern. If every row fails, a bound on unfinished calls rules out every source and pattern.
 
-[Proof](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean) · [Review](reviews/gates109.md) · [Kernel replay](results/terminal.log). Lean takes two finite machine specifications as inputs. The computability and hierarchy arguments are on paper. See [the theorem and reduction outline](four/four.pdf#page=132).
+[Worked example](four/four.pdf#page=136) · [Proof notes](notes/2026-12-14-gates-terminal.md) · [Lean equivalences](weak/TerminalResult.lean#L83-L98) · [Review and fresh replay](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026). Lean checks the reduction given two finite machine output specifications. The paper constructs those machines and proves the degree statements.
 
 [Varying the source alone](research/claims/C104.md) also gives Π⁰₂-completeness at one fixed M and one fixed proper pattern for each count. [Lean checks the ordinary reduction bound](weak/RightSlot.lean).
 
@@ -51,7 +51,7 @@ With **one rule per symbol**, a nonempty finite system works exactly when its ru
 
 ## Reproduce
 
-Use Git, Lean 4.36.0 and Python 3.10+. The first two commands fetch [Peng’s pinned library](sources/README.md). For the papers use [Tectonic 0.17.0](papers/README.md).
+Use Git, Lean 4.36.0 and Python 3.10+. The three Lean scripts fetch [Peng’s pinned library](sources/README.md). For the papers use [Tectonic 0.17.0](papers/README.md).
 
 ```sh
 ./weak/verify-terminal.sh

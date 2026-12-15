@@ -2,7 +2,9 @@
 
 [Read the PDF](four.pdf) · [Edit the LaTeX](four.tex) · [Build](../papers/README.md)
 
-**Update, 14 December 2026.** Both switches have [Σ⁰₃-complete existence and Π⁰₂-complete testing](../research/claims/C109.md). [Two-command proof](../notes/2026-12-14-gates-terminal.md) · [Lean reduction](../weak/TerminalResult.lean) · [Scope and checks](../reviews/gates109.md). [The final section](four.pdf#page=132) resolves [the degree question](../research/claims/C028.md). Whether the two switches agree on every individual input remains open. A [separate proof](../packing/packing.pdf) allows the four symbols to have different rules.
+**15 December 2026.** [Theorem 42.1 and proof](four.pdf#page=132) give Σ⁰₃-complete existence and Π⁰₂-complete testing for either switch, for one hole and every positive count. A [worked example](four.pdf#page=136) prints the literal switch. The [negative proof](four.pdf#page=140) rules out every source when there is no productive row. [Precise claim](../research/claims/C109.md) · [Proof notes](../notes/2026-12-14-gates-terminal.md) · [Lean reduction](../weak/TerminalResult.lean) · [Checks and assumptions](../reviews/gates109.md).
+
+The [same-input question](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/110) remains open. Can the immediate switch work for a closed M when the applied switch fails for that same M?
 
 [The unary problem reduces to the immediate one](four.pdf#page=7). The [remaining comparison](four.pdf#page=8) uses three fixed letters. [Requiring complete erasure fails](four.pdf#page=10).
 

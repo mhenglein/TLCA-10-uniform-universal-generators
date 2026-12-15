@@ -8,7 +8,7 @@
 
 \title{Proof details for the degree of uniform generation}
 \author{TLCA 10 research notes}
-\date{13 December 2026}
+\date{15 December 2026}
 
 \begin{document}
 \maketitle
@@ -413,49 +413,44 @@ $A_2$ makes input zero productive. Nonmembership makes every input
 unproductive, so even this pair fails. This does not assert that input zero is
 the only successful input for arbitrary programs.
 
-For upper bounds, encode variables by natural indices and add a hole tag for
-a pattern. Reject malformed tables or invalid supplied pairs. Ignore strings
-that do not encode closed targets in the specified alphabet. A derivation
-certificate is a finite list of pairs consisting of a binary tree address and
-a rule index. For each step inspect the function prefix for the exact left
-side at that address, perform the indicated substitution, and compare the
-final tree with the filled pattern. Invalid steps fail. These finite tests
-also cover an empty path and an empty signature. The resulting quantifiers are
-an existential pair followed by a universal target and an existential
-certificate, or just the latter two for a supplied pair. Completeness and
-Post's theorem~\cite[Theorem~16.7]{marks} give degrees $\mathbf 0'''$ and $\mathbf 0''$.
+For the upper bounds, index variables by naturals and add a hole tag.
+Reject invalid tables and pairs. Quantify over codes for closed targets
+in the given alphabet. A path certificate lists a tree address and a
+rule index for each step. Match the exact left side there, substitute
+and check the final tree against the filled pattern. All checks are
+decidable, including for an empty path or alphabet. Existence asks for
+a pair, then for every target a certificate. Testing fixes the pair.
+Completeness and Post's theorem~\cite[Theorem~16.7]{marks} give
+degrees $\mathbf 0'''$ and $\mathbf 0''$.
 
-There is no total computable bound on minimum pattern size. If such a bound
-dominated the fixed non-$B$ count $K$, it would bound the least productive
-input on every positive table. Denote the computed bound by $f$. For every
-$b$, ask whether some $i\leq f$ has a finite run with more than $b$ pulses.
-This is a $\Pi^0_2$ test because the input and run are finite existential
-data. A productive input in range gives a positive answer. Conversely, when
-none in range is productive, the maximum of their finitely many bounds refutes
-the test. This would put $A_3$ in $\Pi^0_2$, contradicting strictness.
+Consider any measure of pattern size at least the fixed non-$B$
+count $K$. A total computable bound $f$ on the minimum would
+bound the least productive input on every positive table. For each
+$b$, ask for an $i\leq f$ and a finite run from $i$ with more than
+$b$ pulses. This $\Pi^0_2$ test detects a productive input in range.
+Indeed, if none exists, the maximum of their finitely many pulse
+bounds refutes the test. Thus $A_3$ would be $\Pi^0_2$, contradicting
+strictness.
 
 \section{Attribution and verification}\label{orig:5}
 
-\href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman's original question}
-concerns the standard calculi~\cite{statman}. Peng's Theorem~1.3 on \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{page 2},
-proves the two lambda answers by a recurrent closed $\beta$ generator and the
-negative answer for weak SK with or without primitive $I$
-\cite{peng}. The present table classification is separate. The
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/sources/README.md}{source notes}
-record the precise version and reading limits.
+For \href{https://tlca.di.unito.it/opltlca/problem10.pdf}{Statman's original question}~\cite{statman},
+Peng's \href{https://hexagonmath.org/pdf/2612.01327v1\#page=2}{Theorem~1.3}~\cite{peng}
+gives a recurrent closed $\beta$ generator for both lambda cases and
+rules out generation for weak SK with or without primitive $I$.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56d7decec207de7a12bd1180959e8b0fb716bf1f/sources/README.md}{source notes}
+record the version and scope. The table classification here is separate.
 
-Lean proves the program-to-table implications and their local estimate. The
-effective coding, fixed controller, arithmetic hierarchy, and pattern-size
-noncomputability arguments in Section~\ref{subsec:details-reductions} are
-ordinary proofs.
-
-Run \texttt{./weak/verify.sh} at the repository root~\cite{project} with Git,
-Python 3.9 or later and Lean 4.36.0. The script fetches Peng's pinned
-library~\cite{upstream}, checks the dependency and axiom inventories and
-replays the exports with Lean and Nanoda. The
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
-lists the exact assumptions by root. The combined inventory is
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Lean checks the program-to-table implications and their local estimate.
+The effective coding, fixed controller, hierarchy and pattern-size
+arguments in \cref{subsec:details-reductions} are ordinary proofs.
+With Git, Python 3.9 or later and Lean 4.36.0, run
+\texttt{./weak/verify.sh} at the repository root~\cite{project}.
+It fetches Peng's pinned library~\cite{upstream}, checks dependencies
+and axioms, and replays the exports with Lean and Nanoda.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/9e96c259496b2cd1bf03220e927522a91d690e4e/results/response.log}{audit}
+lists assumptions by root. Their union is \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
 
 Codex assisted with research, writing and review.
 

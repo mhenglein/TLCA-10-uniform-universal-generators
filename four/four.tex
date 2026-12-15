@@ -3,7 +3,7 @@
 \usepackage{tlca}
 \title{How much choice does SKI need?}
 \author{TLCA 10 research notes}
-\date{14 December 2026}
+\date{15 December 2026}
 \newcommand{\grow}{\operatorname{Grow}}
 \newcommand{\Nat}{\mathbb N}
 \newcommand{\pair}{\operatorname{Pair}}
@@ -49,12 +49,12 @@ The input is a closed ordinary SKI term $M$. Compare
  N(M):\quad Z&\to M\,K\mid M\,(K\,I),\label{eq:null}\\
  U(M):\quad Z\,x&\to M\,K\,x\mid M\,(K\,I)\,x.\label{eq:unary}
 \end{align}
-Each use makes a fresh choice. This differs from freely choosing
-all the rules of a four-letter system. The first row can commit
-before use. To simulate it with the second, we wait for the first
-external argument. Conversely a carefully delayed implementation of
-the second row has to cope with partially evaluated copies. These two
-ideas give the degree comparison in \cref{thm:queries}.
+Each use makes a fresh choice. Only $M$ varies. The first rule can
+commit before use. Waiting for an argument and handling partially
+evaluated copies give the degree comparison in \cref{thm:queries}.
+The sharp lower bound in \cref{sec:terminal} uses two commands.
+One counts, the other checks. An interrupted call still exposes
+a copy of the calculation.
 
 \begin{definition}
 Terms are finite application trees with variables and $S,K,I,Z$.
@@ -257,8 +257,8 @@ finite control. This tape coding and the hierarchy deductions are
 ordinary arguments. Direct generation is enumerable by searching for
 one closed $X$ reaching each atom and $X\,X$, sufficient by induction.
 The context question has form $\exists X,C\ \forall t\ \exists$ a
-finite path, with decidable syntax and path checks. No matching
-third-jump lower bound is established for these restricted rows.
+finite path, with decidable syntax and path checks. The matching
+lower bound for both switches is proved in \cref{sec:terminal}.
 \end{proof}
 
 \section{Two ways to return an argument}\label{sec:identity}\label{orig:5}
@@ -10551,64 +10551,699 @@ For existence the order of choices is
 \]
 Checking a path to the literal tree is decidable. Testing a given
 pair drops the first quantifier. This proves both upper bounds.
-The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/notes/2026-12-14-gates-terminal.md}{full lower-bound proof}
-controls unfinished calls as well as successful ones. We outline
-the reduction here.
 
-\paragraph{One row determines the pattern.}
-Start with $\exists j\,\forall k\,\exists s\,R(e,j,k,s)$ for decidable $R$.
-Code $(j,k,a)$ by $n$. Put $g_e(n)=j$ if $a$ is the least bound
-with $\forall i\le k\,\exists s\le a\,R(e,j,i,s)$, and put $g_e(n)=n$
-otherwise. Each successful row $j$ gives one valid code per column
-$k$. A failed row gives finitely many, and the fallback adds at
-most one preimage per value.
+For the converse we make both branches give the same kind of answer.
+Each takes two arguments $x,c$ and returns $c$ applied to two children.
+One branch resets. The other keeps a calculation and a separate data
+value. To generate, we can count for a chosen number of rounds and
+then check the count. To rule out generation, we interpret every
+completed call by the reset. A reduction can, however, stop in the
+middle of a call. We will locate a copy of the calculation that is
+still visible at such a stop.
 
-Choose $M=E\,(E\,I\,A)\,B$ so that the selectors reach $A$ and $B$.
-Both branches answer two inputs $x,c$ by applying $c$ to two children.
-The reset $B$ offers $B$ twice. The other branch stores $x$ applied
-to its previous data and appends a binary command to a separate
-calculation. Command zero counts and the first one evaluates $g_e$
-at the count. For the word $0^n1$ the calculation reaches
-$\Omega\,(K^{g_e(n)} S)$. On a successful row this is independent
-of $k$. A fixed reader recovers target number $k$ from the other
-slot. One closed source can continue for $n$ rounds and then choose
-the reset and the calculation independently in two copies. Both
-choices have operands, so either arity works. The row fixes the
-pattern before the target is known. Use \cref{prop:counts} for copies.
+We work with the immediate rule for exclusion. Every applied choice
+is an immediate choice inside an application. For the positive
+direction we exhibit paths already using the applied rule.
+Write $\to_o^*$ for ordinary reduction, with $Z$ inert, and
+$\steps$ for reduction allowing the switch. We use the brackets of
+\cref{sec:cert}, treating each named closed program in a bracket as
+an atom and abstracting the rightmost variable first. In particular
+we use $S$ for \emph{every} displayed application. The shape of an
+unfinished bracket will matter.
 
-\paragraph{Why no other source succeeds.}
-If all fibres are finite, the ordinary calculations in any one
-conversion class have bounded word lengths. This requires checking
-every suffix after the first one, since it can remain unevaluated.
-Project completed calls to the reset. For an interrupted call a
-protected calculation bounds the command length at a fixed exit.
-The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C067.md}{simultaneous source bound}
-then controls the saved arguments independently of the number of
-completed calls. Expanding an interrupted call leaves finitely many
-templates. Applying the bound again controls both children.
-Descending one fixed pattern to its marker would give a bounded
-source for infinitely many distinct normal forms $K^n S$.
-This contradiction covers even open sources and fixed parts.
+\subsection{One value for every successful row}\label{sec:terminalrow}
 
-For testing, take decidable $Q$ and let $R(e,j,k,s)$ hold iff
-$j=0$ and $Q(e,k,s)$.
-Only row zero can succeed, so its pattern is fixed independently
-of $e$. This reduces $\forall k\,\exists s\,Q(e,k,s)$ with only
-$M$ varying. A \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C104.md}{separate argument}
+Choose a decidable relation $R$ giving a $\Sigma^0_3$-complete
+set of indices $e$ in the usual normal form~\cite[Section~16]{marks},
+\begin{equation}\label{eq:terminalrow}
+          \exists j\,\forall k\,\exists s\, R(e,j,k,s).
+\end{equation}
+Call $j$ productive if it witnesses \cref{eq:terminalrow}.
+Let $p(u,v)=2^u(2v+1)-1$. Each natural number, starting at zero,
+has a unique form $n=p(j,p(k,a))$. Write $\operatorname{col}(n)=k$.
+The code is valid for $e$ if $a$ is the least natural number with
+\[
+            \forall i\le k\,\exists s\le a\, R(e,j,i,s).
+\]
+This is a bounded test. Define $g_e(n)=j$ on valid codes and
+$g_e(n)=n$ otherwise. Thus $g_e$ is total and computable uniformly
+in $e$. Each productive $j$ has one valid code for every $k$.
+If $i$ fails in row $j$, only $k<i$ can have valid codes in that
+row, at most one per column. The fallback adds at most one preimage
+to each value. Hence $g_e^{-1}(j)$ is infinite exactly for productive
+$j$. In the negative case the fibres are individually finite. We do
+not need a bound common to them.
+
+\subsection{The two finite computations}\label{sec:terminalmachines}
+
+Write $K^0 S=S$ and $K^{i+1}S=K\,(K^i S)$. Encode a stack by a
+Scott list, using $\Nil,\Cons$ of \cref{sec:copies} on digit tags.
+Put $V=\Cons\,\overline{0}$, $N_0=\Nil$ and $N_{n+1}=V\,N_n$
+as literal trees. We need a pure program $F_e$ and a fixed reader $J$
+such that, for $k=\operatorname{col}(n)$,
+\begin{equation}\label{eq:terminalmachines}
+       F_e\,N_n\to_o^* K^{g_e(n)} S,\qquad
+       J\,N_n\to_o^* t_k .
+\end{equation}
+Here $t_0,t_1,\ldots$ lists all closed four-letter trees, with
+repetitions. The data of $J$ may include $Z$. Only $F_e$ enters
+the input $M$.
+
+\paragraph{From a decision procedure to a finite table.}
+Use two machines, computing $g_e$ and $\operatorname{col}$.
+Repeated division of $n+1$ by two recovers the first coordinate
+and the odd part gives the remaining code. Repeat on that code.
+For $g_e$ put $e$ in the finite initialization, perform the bounded
+tests above using the fixed decider for $R$, and write the answer
+in unary. The other machine is independent of $e$.
+
+For precision, the initial stacks are empty on the left and unary
+on the right. A program can swap the stacks, push on the right,
+pop there with branches for empty and for each digit, or halt with
+the right stack as output. Simulate a tape by storing the reversed
+left half on the first stack and the current cell followed by the
+right half on the second~\cite[p.~12]{cornellTM}. Use fixed-width
+binary blocks and keep the symbol in transit in finite control.
+A missing block reads as blank. For a right move pop the old cell
+and push its replacement on the left. For a left move replace the
+cell, pop the left neighbour and push it on the right. Swaps give
+access to either side. Two digits for bits, a unary digit and a
+delimiter fit in the five-digit alphabet. Initially transfer the
+unary input to the left and encode it back onto the right. At the
+end put the head at the start of a delimited unary answer, empty
+the left stack, decode onto it up to the delimiter and swap.
+These operations give finite tables effectively, including for
+empty input or output.
+
+\paragraph{From a table to SKI.}
+Represent each member of a finite set by the bracket selecting
+its own position in a list of arguments. Use these tags for digits
+and instruction addresses. If $E_i$ is the entry at address $i$,
+let $D=[r,u]\,u\,E_1\cdots E_m\,r$. A configuration is
+$D\,D\,\overline{i}\,l\,w$, where $l,w$ encode the stacks.
+It reduces to $E_i\,D\,l\,w$. Each entry abstracts $r,l,w$.
+At halt return $w$. With $A_j=r\,r\,\overline{j}$, a swap gives
+$A_j\,w\,l$ and a push gives $A_j\,l\,(\Cons\,\bar b\,w)$.
+For a pop with empty address $j$ and digit addresses $i_b$ use
+\[
+   w\,(A_j\,l\,\Nil)\,
+     \bigl([b,t]\,r\,r\,(b\,\overline{i_0}\cdots\overline{i_4})\,l\,t\bigr).
+\]
+The empty branch receives an empty right stack. The other branch
+receives the literal tail $t$. Bracket substitution therefore
+realizes every finite run, by induction on its length.
+
+Fold a unary result with constructor $U$ and base $z$ by
+$L\,L$, where
+\[
+        L=[r,w]\,w\,(K\,z)\,\bigl([b,t,a]\,U\,(a\,a\,t)\bigr)\,r .
+\]
+On $N_0$ this gives $z$. On $N_{i+1}$ it gives $U\,(L\,L\,N_i)$.
+Take $U=K,z=S$ after the first machine. For the second, concatenate
+the finite levels $L_i$ of \cref{sec:cert} into a stream. Explicitly,
+use a cell $C=[v,w,c]\,c\,v\,w$ and put
+\[
+   D'=[r,l]\,l\,C\,(r\,r\,(\grow\,l)),\qquad
+   p_0=D'\,D'\,L_0,\qquad P=[u]\,u\,(K\,I),\quad G=[u]\,u\,K .
+\]
+Fold with $U=P,z=p_0$ and apply $G$ to the result. Each $P$ takes
+one tail and $G$ takes the next entry. Each level retains the
+previous level and adds all applications of two of its entries.
+Induction on trees gives coverage. Starting with $K,S,I,Z$ and
+leaving every displayed entry untouched gives the literal
+$t_k$, including redexes and unchosen switches. This proves
+\cref{eq:terminalmachines} by forward reductions alone.
+
+
+\subsection{Counting and checking}\label{sec:terminalwords}
+
+Put $\delta=S\,I\,I$ and $\Omega=\delta\,\delta$. Define pure
+programs and a family of unreduced terms indexed by binary words.
+We write the last command on the right.
+\begin{align*}
+ Y&=[r,f,n,c]\,c\,r\,f\,n,           & D_b&=[u]\,u\,C_b \quad(b=0,1),\\
+ C_0&=[r,f,n]\,r\,r\,f\,(V\,n),      & W_\varepsilon&=Y\,Y\,F_e\,N_0,\\
+ C_1&=[r,f,n]\,\Omega\,(f\,n),       & W_{sb}&=D_b\,W_s .
+\end{align*}
+The calculation before the first $1$ counts. The first $1$ performs
+the check. Every later command merely appends an operand.
+Substitution and \cref{eq:terminalmachines} give
+\begin{align}
+ W_{0^n}&\to_o^*Y\,Y\,F_e\,N_n,\label{eq:terminalzeros}\\
+ W_{0^n1b_1\cdots b_l}
+   &\to_o^*\Omega\,(K^{g_e(n)}S)\,C_{b_1}\cdots C_{b_l}.
+       \label{eq:terminalchecked}
+\end{align}
+Indeed applying $D_b$ to the first right-hand side passes $C_b$
+to $Y$. After the check it suffices to perform the outer $D_b$
+substitution, leaving its argument in function position.
+
+\begin{lemma}\label{lem:terminalrare}
+If no row is productive, each ordinary conversion class contains
+$W_s$ for only finitely many words $s$.
+\end{lemma}
+\begin{proof}
+For the words in \cref{eq:terminalzeros} apply $[r,f,n]\,n$
+and then the fold with constructor $K$ and base $S$. This recovers
+$K^n S$. Ordinary confluence separates these normal forms.
+
+For \cref{eq:terminalchecked} write $L_i=I^i\delta$ with unary
+nesting. Every reduct of $\Omega$ is $L_i\,L_j$. A step in a
+child shortens a chain and a root step with $i=0$ gives
+$L_{j+1}\,L_{j+1}$. The head is always active, so no contraction
+can take an argument from outside this application. If two checked
+words give convertible terms, join the two displayed outputs by
+ordinary confluence. Their last operands must join separately.
+Strip them in pairs. At unequal suffix lengths a payload $K^m S$
+would have to join a command $C_b$. Each command has head $S$ with
+exactly two operands throughout reduction, by the outer bracket.
+This is impossible even for $m=0$. At equal lengths the two payloads
+must agree. There are finitely many $n$ with that value of $g_e(n)$
+and finitely many suffixes of the given length. The two cases each
+give a finite set in a given class, which suffices for their union.
+\end{proof}
+
+In a productive row $j$, by contrast, all valid codes $n$ of that
+row give the same literal exit $\Omega\,(K^j S)$ for $W_{0^n1}$.
+The words used here are pairwise incomparable in prefix order.
+
+\subsection{A fixed source for both arities}\label{sec:terminalpositive}
+
+Define the two branches by
+\begin{align*}
+ d&=[r,f,g,w,q,x,c]\,
+      c\,(r\,r\,f\,g\,(f\,w)\,(x\,q))\,(r\,r\,f\,g\,(g\,w)\,(x\,q)),\\
+ H&=d\,d\,D_0\,D_1,\qquad A=H\,W_\varepsilon\,N_0,\\
+ h&=[r,x,c]\,c\,(r\,r)\,(r\,r),\qquad B=h\,h .
+\end{align*}
+Keep the commands as separate parameters in $d$. The two branches
+satisfy
+\begin{align}
+ H\,W_s\,q\,x\,c &\to_o^*
+     c\,(H\,W_{s0}\,(x\,q))\,(H\,W_{s1}\,(x\,q)),\label{eq:terminalanswer}\\
+ B\,x\,c &\to_o^* c\,B\,B .\label{eq:terminalreset}
+\end{align}
+With $E\,f\,a$ abbreviating $S\,f\,(K\,a)$, the required input is
+\[
+                M=E\,(E\,I\,A)\,B .
+\]
+This is a closed pure tree. We have $M\,u\to_o^*u\,A\,B$, so
+$M\,K\to_o^* A$ and $M\,(K\,I)\to_o^* B$. We will retain the actual
+selector applications when analysing arbitrary paths.
+
+\begin{proposition}\label{prop:terminalpositive}
+One closed source $X_*$, independent of $e$ and $j$, works for
+each productive $j$ with a pattern depending only on $j$.
+\end{proposition}
+\begin{proof}
+Take
+\[
+ T=[r,y]\,K\,(r\,r\,(y\,V\,K))\,(y\,J\,(K\,I)),\qquad X_*=T\,T\,Z .
+\]
+Write $Y'_0=Z$ and $Y'_{n+1}=Y'_n\,V\,K$. At stage $n$ unfold
+\[
+    T\,T\,Y'_n \to_o^*
+           K\,(T\,T\,Y'_{n+1})\,(Y'_n\,J\,(K\,I)).
+\]
+Contracting this $K$ continues the run. To stop, keep the $K$ and
+resolve the copies of $Z$ independently. On the left choose the
+reset. Each of the $n+1$ input pairs $(V,K)$ returns $B$ by
+\cref{eq:terminalreset}. On the right choose $A$. The first $n$
+pairs select the first child by $K$, building $N_n$ in the data
+position. The last pair $(J,K\,I)$ selects the second child by
+$K\,I$. Thus by \cref{eq:terminalanswer},
+\[
+            X_*\steps K\,(T\,T\,B)\,(H\,W_{0^n1}\,(J\,N_n)).
+\]
+Both choices have a first operand, including when $n=0$.
+
+Given a closed $t$, choose $k$ with $t_k=t$ and the valid code $n$
+of column $k$ in row $j$. By \cref{eq:terminalmachines,eq:terminalchecked}
+we reach the literal instance of
+\begin{equation}\label{eq:terminalpattern}
+             \mathcal C_j[\hole]=K\,(T\,T\,B)\,
+                           (H\,(\Omega\,(K^j S))\,\hole).
+\end{equation}
+The pattern is proper. Its fixed parts are closed and contain no
+$F_e$. Data occurrences of $Z$ in $T$ and in the target can all
+be left unchosen.
+\end{proof}
+
+\begin{example}\label{ex:terminal}
+Suppose $R(e,j,i,s)$ holds exactly when $j=s=0$. In row zero
+each least bound is zero. The first four codes are $0,2,6,14$.
+For the target $Z=t_3$ continue fourteen times, then take the two
+different branches. Since $\operatorname{col}(14)=3$ and $g_e(14)=0$,
+the data position yields $Z$ and the check yields $\Omega\,S$.
+The resulting term is $K\,(T\,T\,B)\,(H\,(\Omega\,S)\,Z)$.
+Its outer $K$ remains uncontracted.
+\end{example}
+
+
+\subsection{Head steps and arbitrary stopping points}\label{sec:terminalheads}
+
+We now assume that no row is productive. The source and the
+pattern are arbitrary. For the rest of the proof mixed reduction
+uses the immediate rule. A \emph{spine} is the decomposition of a
+term into its head leaf and its successive arguments, in order.
+A head step contracts the shortest redex prefix, if one exists.
+An unchosen $Z$ at the head may be contracted by either rule.
+Ordinary head steps, written $\to_h$, ignore this possibility.
+
+\begin{lemma}\label{lem:terminalfactor}
+A mixed path to a specified term can be factored into head steps
+followed by separate reductions in the arguments of the resulting
+spine. The head segment may stop at an active head. The same is
+true of ordinary paths. Furthermore, if $p\to_o^* u$ and
+$p\steps t$, there is a $v$ with $u\steps v$ and $t\to_o^*v$.
+\end{lemma}
+\begin{proof}
+For factorization induct on path length. Factor the tail after the
+first step. Mark the first redex in the original term, recording the
+contraction chosen there. Follow the factored head segment of the
+tail, maintaining disjoint marks whose contraction gives its current
+term. Before matching a head step, fire any mark at the head. Such
+steps remove marks, so consecutive firings terminate. A redex cannot
+be a proper partial prefix of a primitive redex. All remaining marks
+are therefore in operands. Match the step with the indicated rule,
+carrying, erasing or duplicating these marks with their operands.
+After the last step clear head marks once more. The remaining marks
+and the factored argument paths act separately inside the operands.
+The same argument works with $Z$ inert.
+
+For the last assertion commute a round of disjoint ordinary
+contractions past a round of disjoint mixed contractions. Equal
+sites have the same ordinary rule. Nested sites lie in operands
+of the outer redex, as a $Z$ redex is a leaf. Carry each inner
+contraction to all surviving copies. The resulting sites are
+disjoint on each side and the two orders give the identical tree.
+In particular the steps from the mixed endpoint are ordinary.
+Iteration gives the claimed square. This argument also gives
+ordinary confluence by taking both paths ordinary.
+\end{proof}
+
+\paragraph{Literal children of a call.}
+For each new command take fresh variables $x,c$ and keep all
+previous input variables as parameters. Write $Q_\varepsilon=N_0$
+and $Q_{sb}=x\,Q_s$. Set $U_\varepsilon=M\,K$. Recursively define
+$U_{s0},U_{s1}$ to be the \emph{actual operands} when the ordinary
+head run of $U_s\,x\,c$ first exposes $c$. There are no reductions
+in the operands after this exposure. The following proof both
+justifies this definition and describes every earlier stop.
+
+\begin{lemma}\label{lem:terminalraw}
+For every word $s$,
+\[
+ U_s\to_o^* H\,W_s\,Q_s,\qquad
+ U_s\,x\,c\to_h^* c\,U_{s0}\,U_{s1}.
+\]
+With zero or one input the ordinary head run ends at $S$ with
+two arguments. With both inputs, $c$ remains a separate spine
+argument up to the answer. After the first $S$ contraction consuming
+$c$, the last argument of the call is $U_{s1}$ until the answer.
+The prescribed head steps remain valid after substitution for the
+inputs and addition of an arbitrary trailing list.
+\end{lemma}
+\begin{proof}
+The first assertion at the empty word is the selector reduction
+$M\,K\to_o^*A$. Assume it for $s$. Through $H\,W_s\,Q_s$ we can
+reach the remaining brackets on $x,c$ in $d$, a partial $S$ with
+two arguments. With $x$ supplied we can reach the last bracket
+on $c$. More precisely,
+\begin{align}
+ U_s\,x &\to_o^* S\,(S\,I\,L_0)\,L_1,\label{eq:terminalcrown}\\
+ L_i &= S\,\bigl(S\,P_*\,(S\,(K\,D_i)\,(K\,W_s))\bigr)\,
+                 \bigl(S\,(K\,x)\,(K\,Q_s)\bigr),\qquad i=0,1 .
+                 \notag
+\end{align}
+Here $P_*$ is $[c](r\,r\,f\,g)$ after replacing $r,f,g$ by
+$d,D_0,D_1$. These are exactly the two child brackets obtained
+by abstracting $c$ first. In particular the copy of $W_s$ in $L_1$
+lies at a fixed address below partial $S$ and $K$ heads.
+
+Apply ordinary factorization in \cref{lem:terminalfactor} first to
+\cref{eq:terminalcrown}, then to the path in its first operand and
+again in the first operand of that term. We obtain
+\[
+ \begin{gathered}
+ U_s\,x\to_h^* S\,a\,b,\qquad
+ a\to_h^* S\,u\,f,\qquad u\to_h^* I,\\
+ b\to_o^* L_1,\qquad f\to_o^* L_0 .
+ \end{gathered}
+\]
+The zero-input case ends at the same head and arity by the first
+factorization applied to the two remaining brackets.
+Ordinary head reduction is deterministic. With $c$ supplied its
+continuation must be
+\begin{align*}
+ S\,a\,b\,c &\to_h a\,c\,(b\,c)
+        \to_h^* S\,u\,f\,c\,(b\,c)\\
+    &\to_h u\,c\,(f\,c)\,(b\,c)
+        \to_h^* I\,c\,(f\,c)\,(b\,c)
+        \to_h c\,(f\,c)\,(b\,c).
+\end{align*}
+Thus $U_{s0}=f\,c$ and $U_{s1}=b\,c$. Reducing through the
+corresponding $L_i\,c$ gives $H\,W_{si}\,(x\,Q_s)$, completing
+the induction. The intermediate runs on $a$ and $u$ leave their
+trailing operands intact. Every prescribed step has a primitive
+head, with no test of an input. Substitution therefore preserves
+the steps even for terms containing switches. Extra arguments
+are left alone until the answer.
+\end{proof}
+
+\begin{lemma}\label{lem:terminalextract}
+Fix a finite set of trees. If any instance of $U_s$ or $U_s\,x$
+reaches one of them by mixed reduction, then $|s|$ is bounded
+independently of the substituted terms. Neither type of instance
+can reach $K$ or $K^i S$ for any $i$.
+\end{lemma}
+\begin{proof}
+For one input commute the ordinary path in \cref{eq:terminalcrown}
+past a mixed path to a fixed $t$. By \cref{lem:terminalfactor}
+the common result is an ordinary reduct of $t$. On the other side,
+every partial ancestor of the displayed $W_s$ in the second child
+survives. At that address we therefore have an ordinary reduct of
+$W_s$, which contains no switch. For two paths to the same $t$,
+join the two ordinary reducts of $t$ by ordinary confluence. The
+same protected address survives both joins. Hence all words seen
+for this $t$ have states in one ordinary conversion class. Apply
+\cref{lem:terminalrare}. For zero inputs append $I$ on both sides
+and use the result for $t\,I$. Take the maximum over the finite set.
+
+For either input length commute the path to a partial $S$ with
+two arguments past the proposed path to the normal form. Its head
+and arity persist, which rules out $K$ and every $K^i S$.
+\end{proof}
+
+
+\subsection{Recording a call and projecting it to the reset}\label{sec:terminalprojection}
+
+A finite \emph{decorated term} is an application tree over the
+usual leaves and records $[s;\vec a]$. Here $\vec a$ consists of
+$2|s|$ earlier decorated inputs, in order. A record may itself
+occur in a saved input. Give a decoration $D$ two readings.
+The actual reading $|D|$ and the projection $\pi D$ preserve
+applications, ordinary leaves and free names. Their other clauses
+are
+\[
+\begin{array}{c@{\qquad}cc}
+ D & |D| & \pi D\\
+ \midrule
+ Z & Z & M\,(K\,I)\\
+ {[s;\vec a]} & U_s\text{ with inputs }|\vec a| & B .
+\end{array}
+\]
+The entries in the list substitute for earlier variables. They
+are not additional exterior arguments of the call. A projection
+is an ordinary term.
+
+\paragraph{Following a factored path.}
+Start with a mixed path from $|D|$ to a specified tree $t$.
+Factor it by \cref{lem:terminalfactor}. Follow its head segment
+in the following groups of steps, keeping the remaining arguments
+on the spine.
+\begin{enumerate}
+\item Perform an ordinary head step on decorated operands. For
+a choice of $M\,K$ at $Z$ introduce the empty record. For a choice
+of $M\,(K\,I)$ use that ordinary term. In the first case the
+projection reduces from $M\,(K\,I)$ to $B$ and in the second it is
+unchanged. At an ordinary leaf or a plain $Z$, stop structurally
+if the head segment has ended.
+\item At a record take the first two exterior operands $x,c$ if
+available. By \cref{lem:terminalraw} the head steps to the answer
+are forced while the segment continues. On completion replace
+the decorated call by
+\[
+              c\,[s0;\vec a,x,c]\,[s1;\vec a,x,c].
+\]
+Do this even if the last step ends the head segment. The projection
+follows \cref{eq:terminalreset}. With fewer operands follow the
+prescribed steps as far as the segment goes. No earlier input is
+exposed at the head along this shorter run.
+\item If the segment ends at a record before the answer, call this
+an \emph{interrupted call}. The number $k$ of supplied inputs is
+the lesser of two and the number of exterior operands at entry.
+What remains at the stop is an ordinary expression in the saved
+and supplied inputs, followed by any untouched suffix. The expression
+is fixed by $s,k$ and the stopping point. At this stage we keep the
+decoration from entry to the interrupted call.
+\end{enumerate}
+Every completed group spends at least one actual head step. In
+particular an answer consumes $c$ by an $S$ step. The procedure
+therefore terminates. At all group boundaries the actual term still
+reaches $t$, and each projection reduces ordinarily from the preceding
+one. An ordinary contraction can copy a decoration. The two copies
+can later make different choices. There is no requirement that $B$
+reduce to an intermediate expression inside an interrupted call.
+
+\begin{lemma}\label{lem:terminalexits}
+For each fixed $t$ there is a finite set $P_t$ such that
+$|D|\steps t$ implies $\pi D\to_o^*v$ for some $v\in P_t$.
+If $t$ is $K$ or any $K^i S$, one may take $P_t=\{t\}$.
+\end{lemma}
+\begin{proof}
+Induct on the size of $t$. At a structural stop the head has a
+fixed projection. Apply induction to the individual arguments,
+which reach proper subtrees of $t$. There are only finitely many
+combinations.
+
+At an interruption with zero inputs take $B$. With one input
+$B\,(\pi x)$ reduces to the same last bracket on $c$ for every
+$x$, since $x$ is absent from the body of $h$. With both inputs
+\cref{lem:terminalraw} keeps $c$ as a separate argument. It and
+all exterior suffix arguments reach proper subtrees of $t$.
+Their number is bounded by the spine length of $t$. Apply induction
+to them and use $B\,(\pi x)\,(\pi c)\to_o^*(\pi c)\,B\,B$ with
+the suffix retained. This uses no exit for $x$ or for any saved
+input. Prepend the reductions between boundaries.
+
+For the literal assertion a structural stop must have the specified
+primitive head and arity. Apply the literal assertion recursively to
+its child if present. An interruption with fewer than two inputs
+is excluded by \cref{lem:terminalextract}. With both inputs there is
+still an enabled primitive head step before the answer. Separate
+operand reductions preserve that head and arity, whereas each
+requested form has an idle head.
+\end{proof}
+
+\subsection{An interrupted call at a marked target}\label{sec:terminalinterrupt}
+
+Use the markers
+\[
+                           \mu_n=K\,K\,(K^n S).
+\]
+Each has the common one-step reduct $K$. Let $L$ range over a
+fixed finite set of one-hole patterns, allowing the empty pattern
+$\hole$. Every subtree of $L[\mu_n]$ either lies away from the
+marker, contains it whole, or lies strictly inside it. In the
+first two cases the subtree has an exit in a fixed finite set,
+by contracting the marker where present. In the last case it is
+$K\,K$, $K$ or some $K^i S$. This list applies to spine prefixes
+too, since every prefix is a subtree.
+
+\begin{lemma}\label{lem:terminalinterrupt}
+For paths to $L[\mu_n]$, the length of the word at an interrupted
+call is bounded independently of $n$, the initial decoration and
+all actual inputs.
+\end{lemma}
+\begin{proof}
+With at most one input the instance of $U_s$ or $U_s\,x$ reaches
+the whole target. Contract the marker there and apply
+\cref{lem:terminalextract}. With two inputs distinguish the $S$
+step consuming $c$ in \cref{lem:terminalraw}.
+
+Before this step the untouched suffix beginning with $c$ can be
+removed. The preceding head steps are steps of $U_s\,x$, including
+$x$ in this prefix even when it has yet to be consumed. The separate
+operand paths show that this instance of $U_s\,x$ reaches a spine
+prefix of the target. If the prefix contains the marker, contract
+it inside the prefix. Of the proper subtrees of the marker, $K\,K$
+is fixed and the others are impossible by \cref{lem:terminalextract}.
+This leaves a fixed finite set of exits.
+
+After the step the untouched last operand of the call is the
+instance of $U_{s1}=b\,c$. The separate argument paths take it to
+a subtree of the target. Apply the same subtree analysis and
+\cref{lem:terminalextract} to $s1$. This also bounds $|s|$.
+In particular the argument covers a marker on the function side
+of further applications. It never requires a contraction across
+the boundary of the chosen subtree.
+\end{proof}
+
+
+\subsection{Excluding every source}\label{sec:terminaldescent}
+
+We recall the precise source estimate used below. Work at level zero
+of \cref{def:compare} with finitely many names, enough for the
+proposed source and pattern. A term has source at $p$ if it can
+be obtained from a tree of size at most $p$ by the allowed comparisons.
+These include forward steps and, for $p>0$, reversals with the
+consumed operands of source at most $p-1$. They are closed under
+application and composition. Forward reduction preserves an upper
+bound on source. Applying two terms of source at most $p,q$ gives
+one of source at most $p+q+1$. Thus a fixed finite expression on
+inputs of bounded source has bounded source.
+
+At a given bound only finitely many ordinary conversion classes
+of ordinary terms occur. The pool is finite and comparison preserves
+conversion. The auxiliary level-zero atom with rule $b\,u\to b$
+can be interpreted by $R_*=r_*\,r_*$, $r_*=[r,x]\,r\,r$, since
+$R_*\,u\to_o^*R_*$. Thus it induces no new ordinary conversions.
+The crucial consequence of \cref{lem:budgetcompare} is
+\begin{quote}
+If the source is bounded and the term reduces ordinarily to a member
+of a fixed finite set, \emph{all} its spine prefixes and \emph{all}
+its individual arguments have one source bound, independent of the
+spine length.
+\end{quote}
+Indeed take the larger of the source bound and the maximum size
+of the exits. This gives both hypotheses of that lemma. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C067.md}{ordinary simultaneous bound}
+used in the formal proof gives the same implication.
+
+\begin{proposition}\label{prop:terminalnegative}
+If no row is productive, no source and no pattern with a positive
+number of holes work, even with free names and even allowing the
+bare hole.
+\end{proposition}
+\begin{proof}
+Suppose $X\steps C[t]$ for every closed $t$. Request $\mu_n$ and
+collapse all but one fixed occurrence to $K$. The resulting
+one-hole pattern is fixed independently of $n$. Descend its unique
+path to the marker, then split the marker once more. At each depth
+we have a decorated term $D$ whose actual reading reaches the
+current subtree containing the marker. We maintain two bounds
+uniform in $n$.
+\begin{enumerate}
+\item The projection $\pi D$ has bounded source.
+\item Every saved input in every record of $D$, including records
+inside other inputs, has projection of bounded source.
+\end{enumerate}
+At the root use $X$ undecorated, so its projection is fixed and
+there are no records.
+
+For one descent use the head procedure of
+\cref{sec:terminalprojection}. All projections at group boundaries
+reduce from the entering projection. At each boundary the actual
+reading still reaches the current subtree, hence also the fixed
+tree obtained by collapsing its marker. By \cref{lem:terminalexits}
+the projections have exits in one finite set. The simultaneous
+bound therefore applies at \emph{every} boundary with the same
+parameters. When two inputs are saved in a child record they are
+spine arguments at entry to the call. Their projections have this
+one bound. Old inputs are inherited and other records are only
+carried, erased or copied. Taking the maximum with the entering
+bound for saved inputs proves the second invariant through the
+entire head segment. There is no iteration of the estimate with
+the number of calls.
+
+We now obtain decorated children whose actual readings reach
+the respective children of the required application.
+\begin{itemize}
+\item At a structural stop take the prefix omitting the last
+argument, and the last argument. Their projections have the bound
+just obtained. The same split works if an interrupted call has
+a nonempty untouched suffix. Use the decoration at entry to that
+call. The prefix can follow the interrupted steps up to the stopping
+point, and the final argument reduces separately. In either case
+the separate reductions of the factored path give the two required
+paths.
+\item If an interrupted call has no exterior suffix, the split
+may be inside the call. By \cref{lem:terminalinterrupt} there are
+only finitely many possible words $s$, hence finitely many
+expressions $U_s$ up to the fixed ordering of input variables.
+Expand the head record using its decorated saved inputs and keep
+all nested records intact. The old inputs have the second bound
+and the supplied ones have the simultaneous bound at entry.
+The projection of this expanded expression therefore has bounded
+source. Perform the prescribed ordinary head steps to the stopping
+point in both readings. The projected bound persists and no new
+records are created. The stopped application still reaches the
+fixed collapsed tree in its actual reading. Apply
+\cref{lem:terminalexits} to this \emph{expanded} decoration, then
+apply the simultaneous bound a second time. This bounds both
+projected children. The remaining operand reductions give their
+actual paths.
+\end{itemize}
+In both cases we may pass to the child containing the chosen hole.
+Only finitely many descents are needed. At the final application
+$\mu_n$ the fixed exit is $K$. Its right child now has a projection
+of bounded source reaching $K^n S$ literally by
+\cref{lem:terminalexits}. These normal forms lie in pairwise
+distinct ordinary conversion classes. This contradicts finiteness
+at a fixed source bound.
+\end{proof}
+
+\subsection{Completeness and the fixed pair}
+
+\begin{proof}[Completion of the proof of \cref{thm:terminal}]
+The map from $e$ to the tree $M$ is computable. By
+\cref{prop:terminalpositive,prop:terminalnegative} the same map
+reduces \cref{eq:terminalrow} to each existence problem, including
+existence with the single fixed $X_*$. For exactly $q\ge1$ holes
+replace the hole of \cref{eq:terminalpattern} by a right-associated
+application of $q$ holes and request the corresponding closed tree
+as one target, as in \cref{prop:counts}. The negative proof allows
+all positive counts together.
+
+For testing, choose a decidable $Q$ for which
+$\forall k\,\exists s\,Q(e,k,s)$ is $\Pi^0_2$-complete. Put
+\[
+       R(e,j,k,s)\quad\Longleftrightarrow\quad j=0\ \land\ Q(e,k,s).
+\]
+The only possible productive row is zero. For each count fix
+$\mathcal C_0$ with the indicated replacement. Both $X_*$ and
+this pattern are now independent of $e$. They work exactly when
+$\forall k\,\exists s\,Q(e,k,s)$, since in the negative case
+every pair fails. This proves both lower bounds. The path checks
+at the start of the section give the corresponding upper bounds.
+\end{proof}
+
+By Post's hierarchy theorem and strictness~\cite[Theorem~16.7 and
+Corollary~16.9]{marks}, the Turing degrees are respectively
+$\mathbf{0}^{(3)}$ and $\mathbf{0}^{(2)}$. A
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/research/claims/C104.md}{separate argument}
 fixes $M$ and the pattern and varies the source alone.
 
-\paragraph{Proof boundary.}
-Lean takes two finite machine output specifications as hypotheses.
-It checks
+\subsection{Verification and limits}
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/notes/2026-12-14-gates-terminal.md}{proof notes}
+use the same chronological order of commands. In the formal
+development the newest command is first in the list.
+
+Lean proves a conditional result. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalRows.lean\#L8-L16}{coding laws}
+give inverse functions on triples. Two
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalMachine.lean\#L28-L29}{machine specifications}
+require finite runs on every unary input, returning the values
+of $g_e$ and $\operatorname{col}$ respectively. Under these
+hypotheses Lean checks
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalResult.lean\#L83}{both equivalences},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalResult.lean\#L94}{each positive count},
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalCandidate.lean\#L49}{the fixed source} and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalCandidate.lean\#L61}{testing}.
-From the repository root run \texttt{./weak/verify-terminal.sh}
+In the negative proof Lean verifies the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalFactor.lean\#L142}{factorization} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalFactor.lean\#L219}{commuting square}.
+Where \cref{lem:terminalexits} gives a finite list of possible
+exits, the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalExit.lean\#L79-L82}{formal lemma}
+proves the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/BoundsExt.lean\#L12-L16}{bounded exit}
+needed for \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalDescent.lean\#L112}{descent}.
+A fixed ordinary exit gives such a bound by taking the exit itself
+in the pool and using a reflexive path on that side.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/TerminalMachine.lean\#L171-L174}{decoder}
+uses $\operatorname{view}(t_k)$, representing $Z$ by an inert name.
+For every closed four-letter tree the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/weak/InertTable.lean\#L37-L53}{inverse identity}
+$\operatorname{put}(\operatorname{view}(t_k))=t_k$ restores its literal
+syntax in \cref{eq:terminalmachines}.
+The effective pairing, the uniform construction of the tables
+and the hierarchy deductions are ordinary mathematics.
+
+From the repository root, with Lean 4.36.0, run \texttt{./weak/verify-terminal.sh}
 for the
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{separate replay} in Lean and Nanoda.
-The effective choice of machines and the hierarchy arguments are
-ordinary mathematics. The
+The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/experiments/records/E109.md}{finite examples} illustrate
 literal paths.
 
