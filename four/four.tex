@@ -12254,6 +12254,8 @@ For the upper bounds in \cref{thm:terminal} the whole reduction
 need not be given as a list of trees. A list of indices suffices.
 It tells the verifier which step to take at each successive tree.
 Even when a step copies a redex, each copy can be selected separately.
+We deal here with application trees without binders. The lower
+bounds were proved in \cref{sec:terminal}.
 
 \begin{theorem}\label{thm:pathcodes}
 Fix either switch. Write $i$ for the code of the closed ordinary
@@ -12261,16 +12263,17 @@ input $M$. Let $q$ prescribe a positive hole count or allow any
 positive count. There are uniform decidable predicates $V,F_q,G_q$
 on numbers. Write $P(X,C)$ for $X\steps C[t]$ for every closed
 $t$, and $P_q(X,C)$ for the conjunction of $P(X,C)$ with the
-requirement that $C$ be proper and meet $q$. For a supplied
-source $X$ of code $a$ and pair $(X,C)$ of code $b$ we have
+requirement that $C$ have an application at the root and meet $q$.
+If $a$ codes $X$ and $b$ codes $(X,C)$, then
 \begin{align*}
  P(X,C) &\iff \forall n\,\exists c\ V(i,b,n,c),\\
  \exists C'\ P_q(X,C') &\iff \exists w\,\forall n\,\exists c\ F_q(i,a,w,n,c),\\
  \exists X',C'\ P_q(X',C') &\iff \exists w\,\forall n\,\exists c\ G_q(i,w,n,c).
 \end{align*}
 Here $n$ specifies one closed four-letter tree and $c$ one finite
-path certificate. Sources and fixed parts may be open. For a
-supplied pair legality can be checked separately.
+path certificate. Sources and fixed parts may be open. The first
+formula tests only reachability, even for a bare hole or a pattern
+with no holes. Legality is a separate decidable condition.
 \end{theorem}
 
 \subsection{Trees and lists}
@@ -12283,17 +12286,20 @@ Use the pairing of \cref{sec:column} to code a finite list by
 For a positive number strip off the factors of two and remove the
 last binary digit of the odd part. This recovers $j$ and the tail
 code, which is strictly smaller. Thus decoding terminates and the
-two operations are inverse by induction. Each entry $j$ adds
-one binary digit followed by $j$ zeros to the tail code. Thus
-a nonempty list $[j_1,\dots,j_d]$ takes $\sum_{r=1}^d(j_r+1)$ bits.
+two operations are inverse by induction. Each entry $j$ appends
+a one and $j$ zeros to the binary tail code, with zero represented
+by the empty string. The length in bits is $\sum_{r=1}^d(j_r+1)$
+for the list $[j_1,\dots,j_d]$.
 
 To encode syntax, first write a list of tokens in postfix order.
 The letters $K,S,I,Z$ have tokens $3,4,5,6$ respectively. A variable
 of index $j$ has token $7+j$. Each pushes a fixed leaf on a stack.
 Token $2$ pushes a hole. Write the left operand first, then the
 right operand, then the application token. Token $0$ combines two
-fixed trees into one fixed tree. Token $1$ combines two patterns
-into a pattern. This distinction preserves the given decomposition
+fixed trees into one fixed tree. A fixed tree is itself a pattern
+with no holes. Token $1$ combines two patterns into a pattern.
+For example, $[3,2,1]$ represents $K\,\hole$.
+This distinction preserves the given decomposition
 of fixed parts, even when two different patterns would give the
 same fillings.
 
@@ -12325,9 +12331,10 @@ from $x$ to $y$ exists if and only if some list of successive
 indices in $D$ takes $x$ to $y$.
 \end{lemma}
 \begin{proof}
-At the root try each symbol in order. For arity $d$ peel off
-exactly $d$ arguments, starting at the right. Check the remaining
-tree is that symbol alone. By induction on $d$ this succeeds
+A root match requires exactly the declared number of arguments.
+Try each symbol in order. For arity $d$ peel off $d$ arguments
+from the right, failing if there are too few. Require that the
+remaining tree be the symbol alone. By induction on $d$ this succeeds
 exactly on the indicated application with slot zero the last
 argument. At zero it tests a single leaf. Substitute the recovered
 arguments into every body of the row in order. A row with no
@@ -12348,7 +12355,7 @@ path. The empty list ends at the source.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:pathcodes}]
-For $V$, decode $M,(X,C),t$ and the list coded by $c$. Replay
+For $V$, decode $i,b,n,c$ as $M,(X,C),t$ and a list. Replay
 from $X$ with the chosen table for $M$. Accept precisely when
 replay succeeds and the result is the tree $C[t]$. Compare
 postfix term lists, which are injective by the decoding argument.
@@ -12383,16 +12390,16 @@ of code $69$ gives
      \longrightarrow K\,b\,(I\,d).
 \]
 At the second step the root erasure has index zero. The first
-choice on the left has index one. After it the remaining list
-starts with the erasure and the $I$ step, followed by the two
-choices on the right. Taking index zero instead of three gives
-the list $[0,1,0]$ of code $13$ and returns $b$.
+choice on the left has index one. The new list of steps
+starts with erasure and the $I$ step, followed by the two
+choices on the right. The list $[0,1,0]$ of code $13$ erases the right copy
+and returns $b$.
 
 For a zero-step example let $C=\hole\,\hole$, $t=Z$. The codes
 of $M,t$ are $16,64$. The pairs $(Z\,Z,C)$ and $(Z\,K,C)$ have
 codes $5\,398\,592$ and $674\,880$. For two holes either switch
 accepts the first pair and rejects the second at this target and
-$c=0$. This tests just one certificate.
+$c=0$. Both verdicts concern just the empty path.
 \end{example}
 
 \subsection{Formal scope}
