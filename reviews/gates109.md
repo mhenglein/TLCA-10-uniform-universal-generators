@@ -52,3 +52,28 @@ Local revision `dae086e0f4e03ffe9a9e52bcd7c7755e4c78b772`, 14 December 2026, arm
 * **NOT RUN** for the unrelated optional infrastructure smoke proof (the formal field of the Python receipt), the larger historical audit, and manuscript builds. The check above is the dedicated proof audit. No manuscript was edited.
 
 The next question is the same-input comparison in [C109](../research/claims/C109.md). It remains open.
+
+## Clean replay for the full article, 15 December 2026
+
+[Issue 112](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/112) · [Source revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/b45df4668e49db6d8fc56fd6acc26ad15b7e1cae) · [Execution refactor](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/82c5c7681dc76c3310ba939cfd0fc1f894c1a842)
+
+Started from a clean public clone without upstream sources or compiled objects. Both upstream checkouts used revision `075d307f1acc50eb6585c66221867a56ddab7cd6`. Used Lean 4.36.0, macOS arm64 and Python 3.12.5. Ran the three proof checks in sequence, using one Lean thread. For the latter two the only change in the executed shell text was setting `LEAN_NUM_THREADS=1` in place of 2. The working tree stayed clean. Each proof check compiled with warnings fatal. Lean's default kernel and Nanoda independently accepted each export.
+
+| Check | Roots | WeakCL names | Nanoda declarations | Exact axiom union |
+| --- | ---: | ---: | ---: | --- |
+| [Terminal reduction](../weak/verify-terminal.sh) | 29 | 150 | 3,042 | propext, Classical.choice, Quot.sound |
+| [Weak and extension proofs](../weak/verify.sh) | 794 | 193 | 6,219 | propext, Classical.choice, Quot.sound |
+| [Lambda witness](../lambda/verify.sh) | 3 | — | 1,745 | propext, Quot.sound |
+
+The exports overlap. The 29 roots include two right-slot results. The 794-root check is separate. A second read of all three JSON exports confirmed the exact axiom sets and the presence of the four terminal equivalences, `RankProof.noSK`, `RankProof.noSKI`, `Branch.sharedStage`, `Branch.cycle` and `Branch.both` in their respective exports. The lambda witness uses Peng's syntax and library. Peng retains priority for all three original answers. The reduction in [C109](../research/claims/C109.md) concerns the two added switch rules only.
+
+The focused log differs from [the archived run](../results/terminal.log) only in its final declaration count, 3,042 in place of 3,035. This agrees with [issue 111](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/111). Between the archived proof and this replay the shared execution layer and its consumers changed. No terminal theorem or axiom list changed. The archived record stays tied to its own revision.
+
+| Local evidence | SHA-256 of this run |
+| --- | --- |
+| Focused standard output | `3b24bf8bc84b4e565d1daa69ce0e4a5afe252a4f338e339d14a27b440ff70f1c` |
+| Focused export | `eb4934d9f9741fe492977e3e53c8b3c40d70c568a489252eb1a25c4689c25328` |
+| Full weak export | `f2d5c4baf5bed0aacb5a8f69a61711a750e7bc0eeb752f21b46a66baae92246c` |
+| Lambda export | `13bc675809946a44cfa286fb2ce663fed5684c3d67930bc5a1101969f9426c00` |
+
+To reproduce from the root with the pinned toolchains and the [export tools](../weak/README.md), run `./weak/verify-terminal.sh`, `./weak/verify.sh` and `./lambda/verify.sh`. These checks establish the audited implications from the stated hypotheses. The compiler input tables and the computability-theoretic interpretation still require the paper proof.

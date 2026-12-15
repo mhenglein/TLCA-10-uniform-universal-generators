@@ -1,5 +1,7 @@
 # Research state
 
+[A112](research/approaches/A112.md) is checking the complete switch proof for publication. [Three clean kernel replays](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026) passed on 15 December 2026.
+
 **Four symbols suffice when their rules can be chosen.** [C034](research/claims/C034.md) proves Σ⁰₃-completeness for one hole and for repeated holes. [Proof](packing/packing.pdf) · [Independent readings](reviews/four.md) · [326-root replay](results/response.log). [C036](research/claims/C036.md) formalizes the four-symbol compiler operations. The history and cost proof for this alphabet is on paper.
 
 **Both restricted SKI switches are Σ⁰₃-complete for existence.** [C109](research/claims/C109.md) closes [A028](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/28) for arbitrary closed M and every positive count. Source and pattern precede the target. Hardness persists with one fixed source. Testing a supplied pair is Π⁰₂-complete even with both fixed and M varying. Whether the arities agree for each individual M is open.

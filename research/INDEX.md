@@ -434,6 +434,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Do the two arities agree for every closed M? Applied success implies immediate success.
 
+- [A112: Full proof and independent replay of both restricted switch degrees](../research/approaches/A112.md) (active)
+  - Owner: mhenglein
+  - Next: Check the full article against the proof and verify the public source package.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)

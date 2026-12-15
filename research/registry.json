@@ -4957,6 +4957,28 @@
       "reviews": [
         "reviews/gates109.md"
       ]
+    },
+    {
+      "id": "A112",
+      "title": "Full proof and independent replay of both restricted switch degrees",
+      "status": "active",
+      "path": "research/approaches/A112.md",
+      "owner": "mhenglein",
+      "next_step": "Check the full article against the proof and verify the public source package.",
+      "depends_on": [
+        "C109",
+        "C033",
+        "C067"
+      ],
+      "evidence": [
+        "notes/2026-12-14-gates-terminal.md",
+        "weak/verify-terminal.sh",
+        "weak/verify.sh",
+        "lambda/verify.sh"
+      ],
+      "reviews": [
+        "reviews/gates109.md"
+      ]
     }
   ]
 }
