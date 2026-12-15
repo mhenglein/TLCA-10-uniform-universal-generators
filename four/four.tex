@@ -15,28 +15,25 @@
 \maketitle
 
 \begin{abstract}
-We add a switch to weak SKI, choosing before or after a first
-argument. For either arity and every positive hole count, existence
-is $\Sigma^0_3$-complete and testing a pair is $\Pi^0_2$-complete
-(\cref{sec:terminal}).
-Direct generation and a weaker erasure test are
-$\Sigma^0_1$-complete. Generation is still halting-hard when
-both tests fail. One closed source works in both conventions
-on a common counterexample to necessity of erasure.
-The nullary degree is the Turing join of the unary degree and three fixed-letter degrees, with one
-idle competitor giving hardness for all three. Allowing
-applied variables to survive gives a $\Sigma^0_1$-complete
-sufficient test, exact against a fixed letter if the competitor
-has no idle reduct on a fresh input. It can fail when a
-live call survives beside a separate output. Without responses
-two programs must return and disagree at every arity.
-Filtered updates admit a cycle test. Readability decides
-filtered commands against a reset and stored values beside
-a live call. A finite bound makes ordinary recurrence and the
-associated clock families $\Sigma^0_1$-complete. For returning
-programs, finite tree tests on symbolic reducts give regular
-word languages. Infinitude is $\Sigma^0_1$-complete with return
-and $\Pi^0_2$-complete without that requirement.
+We add a switch to weak SKI. It can choose either immediately or
+on receiving its first argument. Can a single source reach one
+fixed pattern filled with every closed four-letter tree, literally?
+For either switch and every positive hole count, existence is
+$\Sigma^0_3$-complete and testing a pair is $\Pi^0_2$-complete
+(\cref{sec:terminal}). One closed source suffices for the first
+lower bound. A pattern can be arbitrarily hard to find even if
+the source has no size limit. Its least size in the worst case
+dominates every function computable in the second jump and has
+degree $\mathbf 0^{(3)}$ (\cref{sec:patternsize}). The proof
+recovers a value with infinite preimage from a subtree of any
+successful pattern.
+We also give smaller tests for special cases. Direct generation
+and an erasure certificate are $\Sigma^0_1$-complete. Generation
+remains halting-hard when both fail. We study fixed competitors,
+cycles and the effect of allowing a variable to survive an
+application. For returning programs, finite tree tests on symbolic
+reducts give regular word languages. Infinitude is
+$\Sigma^0_1$-complete with return and $\Pi^0_2$-complete without it.
 \end{abstract}
 
 \section{The two switches}\label{sec:switch}\label{orig:1}
@@ -11252,7 +11249,7 @@ and the hierarchy deductions are ordinary mathematics.
 
 From the repository root, with Lean 4.36.0, run \texttt{./weak/verify-terminal.sh}
 for the
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{separate replay} in Lean and Nanoda.
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/results/terminal.log}{earlier 29-root audit} in Lean and Nanoda.
 The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/56b2743b6ea2583669b8501652aaa9f3a317c4a3/experiments/records/E109.md}{finite examples} illustrate
 literal paths.
@@ -11264,6 +11261,314 @@ both arities if the two branches have $\beta\eta$-convertible lambda
 interpretations. Every unary success is a nullary success. Equality
 of degrees leaves one question open. Is there an $M$ with $N(M)$
 but not $U(M)$?
+
+\section{How large must the pattern be?}\label{sec:patternsize}
+
+Suppose the source can be arbitrarily large. It might then store
+most of the solution, leaving only a small pattern to find.
+We will show that even an upper bound on the pattern alone can
+carry the full information of the decision problem.
+
+Fix either switch and either a prescribed number $q\ge1$ of
+identical holes or an arbitrary positive count. Count one node
+per leaf (including each hole) and one per application. For a
+positive input $M$ let $h(M)$ be the least size of a successful
+proper pattern, minimizing over all sources. Set
+\[
+ \mathcal B(n)=\max\bigl(\{h(M): |M|\le n,\ M\text{ positive}\}\cup\{0\}\bigr).
+\]
+Here $M$ ranges over closed ordinary trees. Write $\mathbf 0^{(i)}$
+for the $i$th Turing jump of the computable degree, with
+$\mathbf 0^{(0)}=\mathbf 0$.
+
+\begin{theorem}\label{thm:patternsize}
+For each of the above choices the following hold.
+\begin{enumerate}
+\item $\mathcal B$ has Turing degree $\mathbf 0^{(3)}$. For every total
+$f\le_T\mathbf 0^{(2)}$ we have $\mathcal B(n)>f(n)$ for all sufficiently
+large $n$.
+\item Every total function $b$ on inputs with $b(M)\ge h(M)$
+on positive inputs computes $\mathbf 0^{(3)}$.
+\item If a procedure need only halt and return a bound on positive
+inputs, the least sufficient oracle degree is $\mathbf 0^{(2)}$.
+The same oracle can return a successful pair on that promise.
+\end{enumerate}
+\end{theorem}
+
+The distinction in the last two assertions is termination on
+negative inputs. No correctness condition is imposed there.
+For fixed $q$, counting just the leaves outside the holes gives
+the same conclusions. If there are $a$ such leaves, the size is
+$2(a+q)-1$. We use full tree size when $q$ is unrestricted.
+
+\subsection{Reading a row without the source}
+
+Use the programs of \cref{sec:terminal}. First allow an arbitrary
+total computable $g$ in place of $g_e$. Fix a machine for $g$ and
+form $F$ and $M$ by the same construction. We use only
+$F\,N_n\to_o^* K^{g(n)}S$ in the next lemma.
+
+\begin{lemma}\label{lem:readrow}
+There is one partial computable function $\rho$ on trees, independent
+of the machine, with the following property. If a source succeeds
+with pattern $C$ for this $M$, at least one of the tests
+\begin{equation}\label{eq:readtests}
+       \rho(u),\quad \rho(u\,I)
+       \qquad (u\text{ a subtree of }C[K])
+\end{equation}
+returns a $j$ with $g^{-1}(j)$ infinite. This holds for open
+sources and patterns and even for the bare hole. In fact, every
+successful pattern for this family contains a literal $S$ outside
+its holes.
+\end{lemma}
+
+\begin{proof}
+\emph{A finite certificate.}
+Write $P$ for a choice of four closed ordinary trees replacing
+$D_0,D_1,W_\varepsilon,N_0$ in the controller, with the initial
+data tree used in $A$. Form the states $W^P_s$ by iterating
+the two chosen operators. Use the corresponding $M_P$ in the
+immediate switch. For any $s,Q,x$ let $L(P,s,Q,x)$ be the
+right side of \cref{eq:terminalcrown} formed with these parameters
+and with $Q$ in the data position. In particular the protected
+copy of the state lies below the same partial heads for all $P$.
+No totality test is made on these trees.
+
+On input $t$, search for $P,s,Q,x,z$, a number $j$, a binary
+word $b_1\cdots b_\ell$, and finite paths witnessing
+\begin{align*}
+     t &\to_o^* z, &
+     L(P,s,Q,x)&\steps z,\\
+     W^P_s &\mathrel{=_o}
+       \Omega\,(K^j S)\,C_{b_1}\cdots C_{b_\ell}.
+\end{align*}
+Here $=_o$ means existence of a common ordinary reduct. The
+mixed path uses $M_P$. The suffix commands $C_b$ are always those
+of \cref{sec:terminalwords}. The trees $Q,x$ need not be closed.
+All checks are finite. Return $j$ at the first certificate found.
+
+If two certificates are found, join the two ordinary reducts
+of $t$. From either bracket the residual at the protected address
+is an ordinary reduct of its state. Indeed the ancestors are
+partial $S$ and $K$ heads, and the state itself has no switch.
+This holds through the mixed path and the subsequent ordinary join.
+Consequently the two states have a common ordinary reduct even
+when the two switch rules differ. Stripping last arguments as in
+\cref{lem:terminalrare} gives the same suffix length and the same
+$j$. Thus the search defines a single partial function.
+
+\emph{Where an unbounded family must occur.}
+Return to the actual machine. Call a word $s$ visible at $u$ if
+some instance of $U_s$ or $U_s\,x$ reaches $u$ by mixed steps.
+We may use the immediate switch for either hypothesis.
+We claim that some subtree of $C[K]$ has visible words of
+unbounded length. We give the details since the assumption
+of global nonproductivity in \cref{sec:terminalheads} is no longer
+available.
+
+Suppose instead that each subtree had a bound. Their maximum is finite. In the
+marker argument of \cref{prop:terminalnegative} retain one hole
+and collapse all other markers to $K$. Collapsing the last one
+gives exactly $C[K]$, even when several holes lie
+along one application spine. At an interruption the prefix before
+the consuming step or the last operand after it, as appropriate
+in \cref{lem:terminalinterrupt}, reaches a subtree of the current
+marked tree. With fewer inputs use the whole current tree.
+If this subtree contains the marker, contract the marker there.
+If it misses the marker, keep it. Both operations give subtrees
+of $C[K]$. A proper subtree of the marker cannot occur here.
+Indeed any endpoint of such an observation has an ordinary reduct
+with head $S$ and exactly two operands, by the commuting argument
+in \cref{lem:terminalextract}. This excludes $K\,K$ as well as
+$K$ and $K^i S$.
+
+These local bounds suffice at every interruption, including a stop
+exposing the word $s1$ instead of $s$. The exit argument in
+\cref{lem:terminalexits} uses only the forced head steps and the
+last head-shape exclusion, never finiteness of a fibre. We may
+therefore repeat the descent of \cref{prop:terminalnegative}.
+The projections at instruction boundaries have a common bound
+on saved operands from the collapsed exit. Expanding a stopped
+call uses finitely many templates by the local bounds. Applying
+the same exit estimate to the expansion bounds the two children.
+After the finitely many splits down to and through the actual
+marker, all the distinct normal forms $K^n S$ would have bounded
+source. This is impossible.
+
+\emph{Recovering a value.}
+At one subtree $u$ we now have unbounded word lengths, for one
+fixed number of inputs, zero or one. Since $u$ has a partial $S$
+reduct and ordinary steps cannot introduce a missing $S$, the
+pattern contains $S$. In the zero-input case append $I$. Put
+$t=u\,I$ in that case and $t=u$ otherwise. Commute each path with
+\cref{eq:terminalcrown}. This gives the first two paths in the
+certificate for the same $t$ and the actual plan. The protected
+states all belong to one ordinary conversion class. At most one
+all-zero word belongs to that class, by the counting probe of
+\cref{lem:terminalrare}. For every remaining word, the first test
+gives the final certificate by \cref{eq:terminalchecked}. Hence
+all these words have the same value $j=\rho(t)$ and the same
+suffix length. Their initial zero counts are unbounded. Each is
+an $n$ with $g(n)=j$.
+\end{proof}
+
+\begin{corollary}\label{cor:infibre}
+For a machine computing a total $g$, its $M$ admits generation
+exactly when $g$ has an infinite fibre.
+\end{corollary}
+\begin{proof}
+For sufficiency choose such a value $j$. Let the reader compute
+\[
+          r(n)=|\{i<n:g(i)=j\}|.
+\]
+In increasing order, the members of the fibre have ranks
+$0,1,\ldots$. Use $r$ in place of $\operatorname{col}$ in
+\cref{eq:terminalmachines}. The reader can depend on $g,j$ here
+and does not occur in $M$. The proof of \cref{prop:terminalpositive}
+now works with the member of rank $k$ for the target $t_k$.
+Bundle the targets for any required count. Necessity is
+\cref{lem:readrow}.
+\end{proof}
+
+\begin{example}\label{ex:plant}
+Halt immediately on the two input stacks. This gives $g(n)=n$,
+so no pair works. Swap first and then halt. This gives $g(n)=0$.
+The immediate halt program now serves as the reader of the rank.
+Its successful pattern must report zero in \cref{eq:readtests}.
+
+It can also report any prescribed $j>0$. Choose $P$ with both
+operators and initial data equal to $K$, and initial state
+$\Omega\,(K^j S)$. Put $v=A_P\,K$. The ordinary bracket path
+with $s=\varepsilon$ and the empty mixed path give $\rho(v)=j$.
+Replace the successful pair $X,C$ by $X\,v,C[\hole]\,v$, leaving
+the extra argument untouched. This preserves success and adds
+$v$ to the test trees, although the fibre of $j$ is empty.
+\end{example}
+
+\subsection{Bounds that carry information}
+
+Apply \cref{lem:readrow} to $g_e$ of \cref{sec:terminalrow}. A
+successful pattern must report a productive row. The converse
+needed below is existence of a pair given a productive row, by
+\cref{prop:terminalpositive}. We need no converse for a specified
+pattern or a particular report.
+
+In a successful pair substitute $I$ for all free names. This
+preserves each contraction since the rules are closed apart from
+their input slots. Targets are closed. The new pair is closed
+and the pattern size is unchanged. Thus it suffices to tabulate
+closed patterns. Define $\mathcal H(m)$ as the maximum of zero and all
+defined values in \cref{eq:readtests} for closed patterns of at
+most $m$ nodes, allowing all counts. Each such pattern supplies at
+most $2m$ tests, each on a tree of size at most $m+2$. With the
+first jump decide which searches halt and run just those. Thus
+$\mathcal H\le_T\mathbf 0^{(1)}$. The essential implication is
+\begin{equation}\label{eq:patternbound}
+ h(M_e)\le m \quad\Longrightarrow\quad
+ \text{some productive row }j\text{ satisfies }j\le \mathcal H(m)
+\end{equation}
+on positive instances of the reduction. In particular there is
+no bound here on the size of the source.
+
+\paragraph{Always positive inputs.}
+Fix a numbering of oracle programs and write $\varphi_i^{(2)}$
+for program $i$ with the second jump as oracle. Its partial graph,
+uniformly in $i$, is computably enumerable relative to that jump.
+By Post's theorem and the arithmetical normal form
+\cite[Section~16, Theorem~16.7]{marks}, there is a single decidable
+relation $R_*$ such that
+\[
+ \varphi_i^{(2)}(n)\mathord\downarrow=v
+   \quad\Longleftrightarrow\quad
+   \exists a\,\forall k\,\exists s\; R_*(i,n,v,a,k,s).
+\]
+In \cref{eq:terminalrow} use the input $(i,n)$ and row $j=p(v,a)$.
+Then $j\ge v$. Compile this fixed relation as in
+\cref{sec:terminalmachines}, obtaining $M(i,n)$. This is a total
+computable map of $i,n$ to ordinary trees. Constructing the finite
+control requires no oracle and does not run program $i$.
+For any total $d\le_T\mathbf 0^{(2)}$, take an index $i$ computing
+$n\mapsto 1+\mathcal H(d(n))$ with that oracle. For every $n$ a productive
+row exists and all productive rows exceed $\mathcal H(d(n))$. Hence
+\begin{equation}\label{eq:forcedsize}
+        M(i,n)\text{ is positive},\qquad h(M(i,n))>d(n).
+\end{equation}
+The same inputs work for both arities and all hole conventions.
+
+\begin{proof}[Proof of \cref{thm:patternsize}]
+\emph{Domination.}
+Define the strictly increasing computable function
+\[
+      L(n)=n+1+\max_{i,t\le n}|M(i,t)|.
+\]
+For the given $f$ put $d(n)=\max_{r\le L(n+1)} f(r)$ and
+choose $i$ by \cref{eq:forcedsize}. The function $L$ was fixed
+before this choice. For $n\ge i$ and $L(n)\le r<L(n+1)$,
+\[
+        |M(i,n)|\le L(n),\qquad
+        \mathcal B(r)\ge h(M(i,n))>d(n)\ge f(r).
+\]
+These intervals cover every $r\ge L(i)$. No efficiency assumption
+on the compiler is required.
+
+\emph{Bounds on the promise.}
+Suppose an oracle permits a procedure that supplies an upper bound
+on every positive input. For $a=0,1$ let $T_a(n)$ be the largest
+halting time among the first $n$ programs run on their own indices
+with oracle $\mathbf 0^{(a)}$, counting zero if none halt. We have
+$T_a\le_T\mathbf 0^{(a+1)}$ by deciding which programs halt and
+simulating them. Apply \cref{eq:forcedsize} to each $T_a$. The
+procedure halts on all the resulting inputs. Its answers exceed
+the respective time bounds. Using the first family, simulate the
+first $n$ ordinary programs up to the returned time. This decides
+the first jump. Using it in the simulations for the second family
+decides the second jump. Conversely, with the second jump one
+can test a pair by \cref{thm:terminal}. Enumerate legal pairs
+until one succeeds. On positive inputs its pattern size is a bound.
+
+\emph{Total bounds.}
+With a total $b$ as in the theorem we already have the second
+jump. For the complete family of \cref{eq:terminalrow} compute
+$\mathcal H(b(M_e))$, then use the second jump to test productivity of
+each row up to this number. By \cref{eq:patternbound} at least
+one passes on positive inputs. On negative inputs none passes,
+and totality gives termination there too. This decides a
+$\Sigma^0_3$-complete set, hence computes the third jump.
+
+Finally $M\mapsto \mathcal B(|M|)$ is such a total bound. In the other
+direction use the third jump to select the positive inputs of
+size at most $n$. For each, search increasing $m$ for the first
+true assertion that some source and some legal pattern of size
+at most $m$ work. This is still a $\Sigma^0_3$ test since the
+source is unbounded. Taking the finite maximum computes $\mathcal B(n)$.
+\end{proof}
+
+\subsection{Scope of the formal verification}
+
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalReadout.lean\#L13-L25}{reading relation}
+quantifies over all finite plans and finite paths. Lean proves
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalExtract.lean\#L93-L107}{comparison across plans},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalMonitor.lean\#L169-L182}{uniqueness after a test}
+and the \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalDescent.lean\#L110-L139}{local marker bound}.
+The proof tracks the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/InertTable.lean\#L149-L167}{exact collapsed tree}
+for repeated holes. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalReadout.lean\#L63-L76}{necessary occurrence of $S$}
+does not require a value specification.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalReadout.lean\#L95-L124}{infinite fibre and productive row}
+require the value machine to return the stated function.
+The positive \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalResult.lean\#L56-L66}{reader lemma}
+takes coverage of a fibre as a hypothesis.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalControls.lean\#L9-L54}{two machines and extra sibling}
+in \cref{ex:plant} are checked without any machine hypotheses.
+
+With Lean 4.36.0, \texttt{./weak/verify-terminal.sh} now audits
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/91b7883af0b23aacb2d9e71887ac8f1bd5e1b5eb/weak/TerminalAudit.lean}{42 roots}, including
+the earlier 29. It compares each axiom list and the upstream names
+before replay in the Lean kernel and Nanoda. The enumeration of
+certificates, effective construction of the rank reader, complexity
+of $\mathcal H$ and proof of \cref{thm:patternsize} are ordinary mathematics.
 
 Codex assisted with research, writing and review.
 

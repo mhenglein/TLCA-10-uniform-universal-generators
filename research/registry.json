@@ -4995,7 +4995,7 @@
       "status": "active",
       "path": "research/approaches/A113.md",
       "owner": "mhenglein",
-      "next_step": "Test the local extraction of a productive row without any bound on the source.",
+      "next_step": "Check the independent readings and the proof of the two distinct oracle requirements.",
       "depends_on": [
         "C109",
         "C067",
@@ -5004,9 +5004,49 @@
       "evidence": [
         "weak/TerminalExtract.lean",
         "weak/TerminalDescent.lean",
-        "four/four.tex"
+        "four/four.tex",
+        "weak/TerminalReadout.lean",
+        "weak/TerminalControls.lean",
+        "results/terminal-pattern.log"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/pattern113.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "The degree of bounding the least successful pattern",
+      "status": "supported",
+      "path": "research/claims/C113.md",
+      "owner": "mhenglein",
+      "next_step": "Review the proof of extraction, domination and recovery of the three jumps.",
+      "depends_on": [
+        "A113",
+        "C109",
+        "C067",
+        "C033"
+      ],
+      "evidence": [
+        "four/four.tex",
+        "four/four.pdf",
+        "weak/TerminalReadout.lean",
+        "weak/TerminalControls.lean",
+        "weak/TerminalDescent.lean",
+        "weak/TerminalExtract.lean",
+        "weak/TerminalMarker.lean",
+        "weak/TerminalMonitor.lean",
+        "weak/TerminalRows.lean",
+        "weak/TerminalResult.lean",
+        "weak/InertTable.lean",
+        "weak/TerminalAudit.lean",
+        "weak/terminal-axioms.txt",
+        "weak/terminal-names.txt",
+        "weak/verify-terminal.sh",
+        "results/terminal-pattern.log"
+      ],
+      "reviews": [
+        "reviews/pattern113.md"
+      ]
     }
   ]
 }

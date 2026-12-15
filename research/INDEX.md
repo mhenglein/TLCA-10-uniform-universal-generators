@@ -440,7 +440,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A113: Least successful pattern size for the two restricted switches](../research/approaches/A113.md) (active)
   - Owner: mhenglein
-  - Next: Test the local extraction of a productive row without any bound on the source.
+  - Next: Check the independent readings and the proof of the two distinct oracle requirements.
 
 ## Claims
 
@@ -815,6 +815,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C109: Both restricted SKI switches have Σ⁰₃-complete existence and Π⁰₂-complete testing](../research/claims/C109.md) (established)
   - Owner: mhenglein
   - Next: Do the two arities agree for every closed M? Applied success implies immediate success.
+
+- [C113: The degree of bounding the least successful pattern](../research/claims/C113.md) (supported)
+  - Owner: mhenglein
+  - Next: Review the proof of extraction, domination and recovery of the three jumps.
 
 ## Experiments
 
