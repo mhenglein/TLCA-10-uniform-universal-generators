@@ -11675,7 +11675,8 @@ Initially $c=0$. After division swap. On an even result pop
 the transferred zeros and the first $1$, then halt. The output
 is $0^c=0^k$. On an odd result transfer the zeros back one at a
 time up to the first $1$, using a pop, swap, push and swap for
-each zero. Pop the $1$, push a zero followed by a $1$, and swap.
+each zero. Pop the $1$. Push $0$ and then $1$, giving $1\,0^{c+1}$
+on the right. Swap.
 The invariant holds with $c+1$ and $i-1$. The run terminates by
 induction on $i$. Starting this counting pass directly on $n$
 returns $j$.
@@ -11708,7 +11709,7 @@ and
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalColumn.lean\#L126-L147}{three run proofs}
 supply \cref{prop:column}. Compiling the column program with
 the stream decoder of \cref{sec:terminalmachines} gives the same
-\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalConcrete.lean\#L12-L20}{closed source}
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalConcrete.lean\#L12-L20}{closed generator source} $X_*$
 for all rows and all instances. The selected row and hole count
 determine the pattern. The
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/3fb2d406d3abfe164ab37fdb3cf7a761a1e15b8a/weak/TerminalConcrete.lean\#L24-L47}{specialized equivalences}
