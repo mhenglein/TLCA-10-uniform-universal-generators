@@ -10549,7 +10549,7 @@ For existence the order of choices is
   \exists\text{ a finite path }X\steps C[t].
 \]
 Checking a path to the literal tree is decidable. Testing a given
-pair drops the first quantifier. This proves both upper bounds.
+pair drops the first quantifier. See \cref{sec:pathcodes} for the numerical tests.
 
 For the converse we make both branches give the same kind of answer.
 Each takes two arguments $x,c$ and returns $c$ applied to two children.
@@ -11924,9 +11924,9 @@ extends the earlier one. Both
 \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/0f6918a6ad6a1bb7f7e0b3b7e8c97705b8633553/results/terminal-matrix.log}{kernel replays}
 use the command of \cref{sec:readverify}. The formal statements
 start with the expression $f$ or $q$ and require no machine
-hypothesis. The choice of an expression by the normal form
-theorem, the numerical coding of finite syntax, the path
-enumeration and the degree conclusions are on paper.
+hypothesis. See \cref{sec:pathcodes} for the formal coding of syntax and
+paths. The choice of an expression by the normal form theorem
+and the degree conclusions are on paper.
 
 \section{One normal form at each large odd size}\label{sec:normalinput}
 
@@ -12247,6 +12247,179 @@ include the previous 86. Both
 use the command in \cref{sec:readverify}. The choice of the
 universal expression, parameter specialization, tree language,
 degree arguments and \cref{cor:normalgrowth} are proved on paper.
+
+\section{Numerical certificates for arbitrary paths}\label{sec:pathcodes}
+
+For the upper bounds in \cref{thm:terminal} the whole reduction
+need not be given as a list of trees. A list of indices suffices.
+It tells the verifier which step to take at each successive tree.
+Even when a step copies a redex, each copy can be selected separately.
+
+\begin{theorem}\label{thm:pathcodes}
+Fix either switch. Write $i$ for the code of the closed ordinary
+input $M$. Let $q$ prescribe a positive hole count or allow any
+positive count. There are uniform decidable predicates $V,F_q,G_q$
+on numbers. Write $P(X,C)$ for $X\steps C[t]$ for every closed
+$t$, and $P_q(X,C)$ for the conjunction of $P(X,C)$ with the
+requirement that $C$ be proper and meet $q$. For a supplied
+source $X$ of code $a$ and pair $(X,C)$ of code $b$ we have
+\begin{align*}
+ P(X,C) &\iff \forall n\,\exists c\ V(i,b,n,c),\\
+ \exists C'\ P_q(X,C') &\iff \exists w\,\forall n\,\exists c\ F_q(i,a,w,n,c),\\
+ \exists X',C'\ P_q(X',C') &\iff \exists w\,\forall n\,\exists c\ G_q(i,w,n,c).
+\end{align*}
+Here $n$ specifies one closed four-letter tree and $c$ one finite
+path certificate. Sources and fixed parts may be open. For a
+supplied pair legality can be checked separately.
+\end{theorem}
+
+\subsection{Trees and lists}
+
+Use the pairing of \cref{sec:column} to code a finite list by
+\[
+   \ell([])=0,\qquad
+   \ell(j::r)=1+p(j,\ell(r))=2^j(2\ell(r)+1).
+\]
+For a positive number strip off the factors of two and remove the
+last binary digit of the odd part. This recovers $j$ and the tail
+code, which is strictly smaller. Thus decoding terminates and the
+two operations are inverse by induction. Each entry $j$ adds
+one binary digit followed by $j$ zeros to the tail code. Thus
+a nonempty list $[j_1,\dots,j_d]$ takes $\sum_{r=1}^d(j_r+1)$ bits.
+
+To encode syntax, first write a list of tokens in postfix order.
+The letters $K,S,I,Z$ have tokens $3,4,5,6$ respectively. A variable
+of index $j$ has token $7+j$. Each pushes a fixed leaf on a stack.
+Token $2$ pushes a hole. Write the left operand first, then the
+right operand, then the application token. Token $0$ combines two
+fixed trees into one fixed tree. Token $1$ combines two patterns
+into a pattern. This distinction preserves the given decomposition
+of fixed parts, even when two different patterns would give the
+same fillings.
+
+By induction, reading the tokens for a term pushes precisely
+that fixed term above any previous stack. The analogous induction
+on patterns uses this assertion at each fixed part. Hence writing
+a source and then a pattern leaves the pattern on top of the
+source. Apply $\ell$ to the whole token list in each case.
+
+For total decoding start with an empty stack. A failed operation
+clears it and scanning continues. Require a single fixed tree,
+a single pattern, or a pattern above a single fixed tree according
+to the requested type. Default respectively to $K$, $\hole$, or
+$(K,\hole)$ on any other final stack. In the target position
+replace a tree containing a variable by $K$. In the program
+position also replace a tree containing $Z$ by $K$. Every admissible
+object is recovered on its own code. To reject a noncanonical
+instance it suffices to encode the result and compare with the
+original number. Redundant codes of quantified objects do not
+affect the formulas.
+
+\subsection{Replaying the choices}
+
+\begin{lemma}\label{lem:pathlist}
+For any finite table of competing rules with one arity per symbol
+there is an effective finite list $D(x)$ containing exactly the
+one-step reducts of $x$, with repetitions allowed. A finite path
+from $x$ to $y$ exists if and only if some list of successive
+indices in $D$ takes $x$ to $y$.
+\end{lemma}
+\begin{proof}
+At the root try each symbol in order. For arity $d$ peel off
+exactly $d$ arguments, starting at the right. Check the remaining
+tree is that symbol alone. By induction on $d$ this succeeds
+exactly on the indicated application with slot zero the last
+argument. At zero it tests a single leaf. Substitute the recovered
+arguments into every body of the row in order. A row with no
+bodies contributes nothing.
+
+For $x=u\,v$ append to the root list first the terms $u'\,v$
+for $u'$ in $D(u)$ and then $u\,v'$ for $v'$ in $D(v)$. These
+are the two allowed context steps. Induction on the tree gives
+soundness. Induction on the step, distinguishing a root from the
+two context cases, gives completeness. In particular a saturated
+call with extra arguments is found inside the function subtree.
+
+Use indices starting at zero. Reject a missing entry. Each
+successful selection gives a step, so induction on the index list
+gives a path. Conversely, for each first step choose an index
+of the prescribed reduct and use induction on the remaining
+path. The empty list ends at the source.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:pathcodes}]
+For $V$, decode $M,(X,C),t$ and the list coded by $c$. Replay
+from $X$ with the chosen table for $M$. Accept precisely when
+replay succeeds and the result is the tree $C[t]$. Compare
+postfix term lists, which are injective by the decoding argument.
+The comparison does no further reduction. By \cref{lem:pathlist}
+an accepting certificate exists precisely for a reachable filling.
+Quantifying over $n$ visits all and only the closed targets.
+
+For $F_q$ decode $w$ as a pattern and use the supplied source.
+For $G_q$ decode $w$ as a pair. In both cases require the same
+replay test and check that the pattern has an application at
+the root and meets the hole count. This condition is independent
+of $n,c$. Conversely any legal witness gives its code before
+$n$ is chosen. If a formulation allows the bare hole, a source
+working for it already reaches $K\,t$ for each closed $t$ by
+asking for that target. The pattern $K\,\hole$ keeps the same
+source and count. This replacement is only for existence.
+
+All decodings terminate. Filling and the step lists use finite
+tree recursions. Replay recurses on the proposed list, with no
+bound on the list quantified over. Thus the three predicates
+are decidable.
+\end{proof}
+
+\begin{example}\label{ex:pathcopies}
+Take $M=S$. In the immediate case put
+$(a,b,d)=(Z,S\,K,S\,(K\,I))$. In the applied case append $K$
+to each member of this triple. In either table the list $[0,1,3]$
+of code $69$ gives
+\[
+  S\,K\,I\,a \longrightarrow K\,a\,(I\,a)
+     \longrightarrow K\,b\,(I\,a)
+     \longrightarrow K\,b\,(I\,d).
+\]
+At the second step the root erasure has index zero. The first
+choice on the left has index one. After it the remaining list
+starts with the erasure and the $I$ step, followed by the two
+choices on the right. Taking index zero instead of three gives
+the list $[0,1,0]$ of code $13$ and returns $b$.
+
+For a zero-step example let $C=\hole\,\hole$, $t=Z$. The codes
+of $M,t$ are $16,64$. The pairs $(Z\,Z,C)$ and $(Z\,K,C)$ have
+codes $5\,398\,592$ and $674\,880$. For two holes either switch
+accepts the first pair and rejects the second at this target and
+$c=0$. This tests just one certificate.
+\end{example}
+
+\subsection{Formal scope}
+
+The Lean
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/38c42ed4df168702720c5fe8e29df15cf845957e/weak/TerminalSyntax.lean\#L8-L124}{syntax codes} and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/38c42ed4df168702720c5fe8e29df15cf845957e/weak/TerminalPaths.lean\#L88-L134}{path equivalence}
+give the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/38c42ed4df168702720c5fe8e29df15cf845957e/weak/TerminalUpper.lean\#L35-L143}{three tests}.
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/38c42ed4df168702720c5fe8e29df15cf845957e/weak/TerminalNumbers.lean\#L47-L92}{numerical switch theorems}
+identify them with the original quantified properties. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/38c42ed4df168702720c5fe8e29df15cf845957e/weak/TerminalNumbers.lean\#L95-L143}{compositions}
+also put these same predicates on the right of the reductions
+for every supplied primitive recursive expression, using the
+normal inputs of \cref{sec:normalinput}. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/38c42ed4df168702720c5fe8e29df15cf845957e/weak/TerminalPathControls.lean\#L19-L89}{examples}
+include \cref{ex:pathcopies}.
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/38c42ed4df168702720c5fe8e29df15cf845957e/weak/TerminalAudit.lean\#L139-L183}{45 additional statements}
+bring the focused audit to 164. Both
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/da4765874e2d422f9ff0e2f1b9acd2ab75b8ae0e/results/terminal-paths.log}{kernel replays}
+use the command of \cref{sec:readverify}. The four upper
+equivalences use propositional extensionality and quotient
+soundness. The composed lower reductions also use classical
+choice. The proof of computability of the finite operations and
+the passage to the arithmetic hierarchy are on paper.
 
 Codex assisted with research, writing and review.
 
