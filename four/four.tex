@@ -15,19 +15,20 @@
 \maketitle
 
 \begin{abstract}
-We add a switch to weak SKI. It can choose either immediately or
-on receiving its first argument. Can a single source reach one
-fixed pattern filled with every closed four-letter tree, literally?
-For either switch and every positive hole count, existence is
+We add a switch to weak SKI. It chooses immediately or on
+receiving its first argument. Can one source reach a fixed
+pattern filled literally by each closed four-letter tree?
+For either switch and each positive hole count, existence is
 $\Sigma^0_3$-complete and testing a pair is $\Pi^0_2$-complete
-(\cref{sec:terminal}). One closed source suffices for the first
-lower bound. Even with an unrestricted source,
-the worst-case minimum pattern size dominates every total function
-computable in the second jump and has degree $\mathbf 0^{(3)}$.
-With a promise of existence, the second jump is necessary and
-sufficient to find a pair (\cref{sec:patternsize}). We recover a
-value with infinite preimage from a subtree of any successful
-pattern for the constructed inputs.
+(\cref{sec:terminal}). Both bounds hold with one fixed source
+on a single family of normal forms in which only the length of
+a chain of $S$ varies (\cref{sec:normalinput}). On a successful
+pattern at least one of our tests reports a value with infinite
+preimage.
+Even with unrestricted sources, the worst-case minimum pattern
+size has degree $\mathbf 0^{(3)}$ and dominates every total function
+computable in the second jump. On positive inputs the second jump
+is necessary and sufficient to find a pair (\cref{sec:patternsize}).
 We also give smaller tests for special cases. Direct generation
 and an erasure certificate are $\Sigma^0_1$-complete. Generation
 remains halting-hard when both fail. We study fixed competitors,
@@ -11926,6 +11927,278 @@ start with the expression $f$ or $q$ and require no machine
 hypothesis. The choice of an expression by the normal form
 theorem, the numerical coding of finite syntax, the path
 enumeration and the degree conclusions are on paper.
+
+\section{One normal form at each large odd size}\label{sec:normalinput}
+
+The calculation in \cref{sec:matrix} can be stored in a normal
+form. Only a chain of single letters needs to vary. Put
+\[
+             R_0=K,\qquad R_{e+1}=S\,R_e .
+\]
+A node is one letter or one application. A weak normal form has
+no ordinary redex at any position.
+
+\begin{theorem}\label{thm:normalinput}
+There is a fixed proper one-hole context $\mathcal D$ over ordinary
+SKI such that every $M_e=\mathcal D[R_e]$ is closed and normal.
+For some constant $a$ we have $|M_e|=2(a+e)+1$. On this one
+sequence, for the immediate and the applied switch alike,
+\begin{enumerate}
+\item existence is $\Sigma^0_3$-complete, even with the same
+closed source $X_*$ prescribed,
+\item testing the particular pair consisting of $X_*$ and the
+row-zero pattern is $\Pi^0_2$-complete.
+\end{enumerate}
+Both classifications hold under computable one-to-one reductions
+for each prescribed positive hole count. Existence also allows
+the pattern to choose any positive count. One may use $e$, $M_e$
+or $|M_e|$ as the instance.
+\end{theorem}
+
+The hole of $\mathcal D$ belongs to the \emph{input program}.
+The holes of the tested pattern belong to the \emph{output}.
+Normality is required of $M_e$ alone. Both $M_e\,K$ and
+$M_e\,(K\,I)$ will perform ordinary contractions.
+
+\subsection{Decoding a chain}
+
+We use the SK numerals described by Tromp~\cite{trompSK}, who
+relates the representation to Wolfram and credits Felgenhauer
+for conversion by pairs. We give the pair calculation with the
+Scott numerals of \cref{sec:terminalmachines} in place of Church
+numerals. We need a path to the exact tree $N_e$.
+
+\begin{lemma}\label{lem:normalchain}
+There is a closed ordinary $J_0$ such that
+$J_0\,R_e\to_o^* N_e$ for all $e$.
+\end{lemma}
+\begin{proof}
+With $V\,N_i=N_{i+1}$ as trees, put
+\begin{align*}
+ P&=[b,n,x]\,x\,b\,n,&
+ L&=[b,n,m]\,P\,b\,(V\,n),\\
+ \Gamma_i&=P\,L\,N_i,& J_0&=[z]\,z\,\Gamma_0\,\Gamma_1\,(K\,I).
+\end{align*}
+Applying one cell to the next gives
+\[
+ \Gamma_i\,\Gamma_{i+1}\to_o^* \Gamma_{i+1}\,L\,N_i
+     \to_o^* L\,L\,N_{i+1}\,N_i
+     \to_o^* P\,L\,(V\,N_{i+1})=\Gamma_{i+2}.
+\]
+Thus $R_{e+1}\,\Gamma_i\,\Gamma_{i+1}$ takes one $S$ step to
+$R_e\,\Gamma_{i+1}\,(\Gamma_i\,\Gamma_{i+1})$ and reduces to
+$R_e\,\Gamma_{i+1}\,\Gamma_{i+2}$. At zero, $K$ returns $\Gamma_i$. Induction
+on $e$ gives $R_e\,\Gamma_i\,\Gamma_{i+1}\to_o^* \Gamma_{i+e}$. Now take $i=0$
+and apply $K\,I$ as the final argument. The result is $N_e$.
+\end{proof}
+
+\begin{example}
+For $S\,(S\,K)$ the consecutive pairs are
+$(\Gamma_0,\Gamma_1),(\Gamma_1,\Gamma_2),(\Gamma_2,\Gamma_3)$. The last $K$ selects $\Gamma_2$,
+so the decoder returns $N_2$.
+\end{example}
+
+\subsection{Changing the selector}
+
+Fix the expression $f$ of \cref{thm:matrix}. Write $A_e$ for
+$H\,W_\varepsilon\,N_0$ with $F_e=G_f\,N_e$, and keep the reset
+$B$ of \cref{sec:terminalpositive}. Suppose a closed ordinary
+tree $m$ satisfies
+\begin{equation}\label{eq:normalcert}
+             m\,x\to_o^* x\,A_e\,B
+\end{equation}
+for a fresh variable $x$. Substitution gives the same path with
+any argument in place of $x$.
+
+\begin{lemma}\label{lem:normalselector}
+The two assertions of \cref{thm:matrix} hold with $m$ as switch
+input, using the extended reading test below.
+\end{lemma}
+\begin{proof}
+For construction, use \cref{eq:normalcert} on $K$ and $K\,I$.
+The two paths reach $A_e$ and $B$ and so give precisely the
+steps needed in \cref{prop:terminalpositive}.
+
+For exclusion, a competing path need not complete either of these
+reductions. Start the raw calculation of \cref{lem:terminalraw}
+at the actual tree $U_\varepsilon=m\,K$. Its initial ordinary
+path to $A_e$ is enough to apply head factorization to the partial
+brackets. In particular the two raw children are still the operands
+actually exposed by the head steps. Stops before their exposure
+are included. In the projection of \cref{sec:terminalprojection}
+an unchosen $Z$ has image $m\,(K\,I)$. On taking the active choice
+the empty record has projection $B$, reached from that image.
+On taking the other choice keep $m\,(K\,I)$ itself on both sides.
+This accounts also for a stop just after choosing. The reset
+calculation, the protected state in the last bracket and the two
+estimates for an interruption use the same $H,W_s,B$ as before.
+Thus \cref{lem:readlocal} applies to this literal switch.
+
+In the search of \cref{lem:readrow} allow a plan $P$ also to give
+a closed selector and a finite ordinary path as in
+\cref{eq:normalcert} with $A_P$ for $A_e$. Use that selector
+in the mixed path. This defines a single partial computable
+reading function $\rho_+$ for all such plans. The proof of
+uniqueness joins ordinary reducts of the input tree. The protected
+address $2,1,2,2,1$ in the two brackets is independent of the
+selectors. The original certificates are still available.
+By the argument of \cref{lem:readrow}, for a successful pattern $C$, some
+subtree $u$ of $C[K]$ gives a productive row at $\rho_+(u)$
+or $\rho_+(u\,I)$. Other reports can be unproductive.
+\end{proof}
+
+\subsection{Storing the program in normal form}
+
+Say a closed normal tree $u$ stores $t$ if $u\,x\to_o^* t$ for
+each argument $x$. A closed normal $t$ can be stored as $K\,t$.
+If $u,v$ store $t,w$, then $S\,u\,v$ is normal and stores $t\,w$.
+So every closed ordinary tree has a fixed storage form
+\[
+       [b]_* = K\,b\quad (b=S,K,I),\qquad
+       [t\,w]_* = S\,[t]_*\, [w]_* .
+\]
+Here each bracket on the right denotes storage of its own operand.
+
+In the tree
+\[
+    H\,\bigl(Y\,Y\,(G_f\,(J_0\,R_e))\,N_0\bigr)\,N_0
+\]
+apply the storage construction, using $K\,R_e$ directly at the
+indicated occurrence. Call the resulting tree $Q_e$. This is permissible
+since $R_e$ is normal. By \cref{lem:normalchain}, $Q_e$ stores
+$A_e$. Define
+\[
+          m_f(e)=S\,(S\,I\,Q_e)\,[B]_* .
+\]
+Both outer $S$ heads have just two operands. All their operands
+are normal. Moreover
+\[
+ m_f(e)\,x\to_o^* (I\,x)\,(Q_e\,x)\,([B]_*\,x)
+              \to_o^* x\,A_e\,B .
+\]
+Each storage clause uses each operand once. The marked occurrence
+of $R_e$ therefore gives just one hole. Thus
+$m_f(e)=\mathcal D_f[R_e]$ for a fixed proper one-hole context,
+and \cref{lem:normalselector} applies.
+
+\subsection{One expression for both lower bounds}
+
+\begin{proof}[Proof of \cref{thm:normalinput}]
+Fix a numbering of programs with a universal machine and the
+injective parameter theorem~\cite[Theorems 2.11 and 2.13]{marks}.
+Let $W(e,j,k)$ mean that program $e$ halts on the coded pair
+$(j,k)$. By \cref{sec:matrixcheck} applied to this one interpreter,
+fix a single primitive recursive expression $f$ with
+\[
+             W(e,j,k)\iff\exists s\quad f(e,j,k,s)=0 .
+\]
+The index of the interpreter in the normal form theorem is fixed.
+The number $e$ is one of its three data arguments. Use
+$\mathcal D=\mathcal D_f$ and $M_e=m_f(e)$ throughout.
+
+Given $L\in\Sigma^0_3$, write
+\[
+             z\in L\iff\exists j\,\forall k\,\exists s\ \Phi(z,j,k,s)
+\]
+with $\Phi$ decidable. Fix a program which, given $z$ and the pair
+$(j,k)$, searches for such an $s$ and halts exactly on success. Specializing its first argument gives an
+injective computable map $z\mapsto e(z)$ with
+\[
+       W(e(z),j,k)\iff\exists s\ \Phi(z,j,k,s).
+\]
+By \cref{lem:normalselector} a productive row gives the fixed
+source with the pattern of that row and any required bundling.
+Conversely every successful pair gives a productive row. This
+proves the first lower bound.
+
+For a $\Pi^0_2$ set defined by $\forall k\,\exists s\ \Phi'(z,k,s)$
+with $\Phi'$ decidable,
+specialize instead a program that runs forever at $j\ne0$ and
+searches for $s$ at $j=0$. This changes the index map, leaving
+$f$ and $\mathcal D$ fixed. On these indices any productive row
+must be zero. Hence success of the chosen pair implies membership.
+Membership supplies that very pair. Both constructions apply to
+both switches and retain all four letters in the target language.
+
+The family is a regular tree language. The grammar
+$R\to K\mid S\,R$ generates the fillings, with the start rule
+inserting $R$ in the fixed context. Membership is decidable by
+matching the context and checking the chain. Write $a$ for the
+number of applications in $M_0$. Increasing $e$ by one adds one
+application and one leaf, whence $|M_e|=2(a+e)+1$. All three representations
+are computably interconvertible on the family, with decidable
+ranges and no collisions. Reject invalid instances. The upper
+bounds follow by the finite path test of \cref{thm:terminal}.
+\end{proof}
+
+These are sets of sizes for this family, with one designated
+program per size in the range. No quantification over other
+programs of equal size is intended. In particular the agreement
+of the two existence tests here leaves open their agreement for
+an arbitrary fixed ordinary $M$.
+
+\begin{corollary}\label{cor:normalgrowth}
+All three conclusions of \cref{thm:patternsize} hold when only
+the inputs $M_e$ of \cref{thm:normalinput} are allowed.
+\end{corollary}
+\begin{proof}
+Use $\rho_+$ to form $\mathcal H_+$ as in \cref{eq:patternbound}.
+This maximum over bounded patterns is again computable in the
+first jump. A successful pattern of size at most $m$ now gives a
+productive row at most $\mathcal H_+(m)$.
+
+Take the fixed graph predicate $R_*$ of \cref{sec:patternsize}.
+Given $i,n$, specialize a program which on $(j,k)$ unpairs
+$j=p(v,b)$ and searches for $s$ with $R_*(i,n,v,b,k,s)$.
+Write $E(i,n)$ for its index. The map $(i,n)\mapsto M_{E(i,n)}$
+is total computable and fixed before any function to be dominated
+is chosen. For a total $d\le_T\mathbf 0^{(2)}$ choose $i$ computing
+$n\mapsto 1+\mathcal H_+(d(n))$ with that oracle. At each $n$
+there is a productive row and every productive row has
+$j\ge v>\mathcal H_+(d(n))$. This proves \cref{eq:forcedsize}
+within the family.
+
+The interval argument of \cref{thm:patternsize} now uses
+$|M_{E(i,t)}|$ in $L$. Applying the same construction to the two
+halting-time bounds yields the second jump from a procedure
+on the positive inputs. A total bound further decides existence
+by testing the finitely many rows up to the reported limit
+$\mathcal H_+(b(M_e))$. The reverse bounds by pair testing and
+finite maximization still apply because family membership is
+decidable.
+\end{proof}
+
+\subsection{Formal scope}
+
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalNormalChain.lean\#L30-L73}{chain decoder},
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalNormalShell.lean\#L12-L61}{finite certificate and storage rules}
+and
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalNormalMatrix.lean\#L14-L56}{literal input}
+are checked in Lean. The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalProgram.lean\#L30-L53}{general selector}
+leaves the original expansion as the default. Its
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalRaw.lean\#L112-L118}{initial call}
+and the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalSimulation.lean\#L26-L48}{choice at the head}
+use the unreduced terms.
+The
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalNormalSize.lean\#L16-L45}{size and injectivity proofs}
+and the
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalNormalMatrix.lean\#L60-L103}{reduction theorems}
+hold for every supplied $f$. The fixed-pair implication for a
+common $f$ assumes that all productive rows at the chosen index
+are zero. The program specialization above ensures that premise.
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalNormalControls.lean}{examples}
+include failure, a nonzero productive row and two literal copies
+of $Z$.
+
+The \href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/d67ab1cae9e270753be8de90da0121a8e5e68c8d/weak/TerminalAudit.lean}{119 audited statements}
+include the previous 86. Both
+\href{https://github.com/mhenglein/TLCA-10-uniform-universal-generators/blob/63f4a975bbc2f45ec40ff39ddf5802d558e845b4/results/terminal-normal.log}{kernel checks}
+use the command in \cref{sec:readverify}. The choice of the
+universal expression, parameter specialization, tree language,
+degree arguments and \cref{cor:normalgrowth} are proved on paper.
 
 Codex assisted with research, writing and review.
 
