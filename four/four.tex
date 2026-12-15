@@ -11007,7 +11007,9 @@ fixed projection. Apply induction to the individual arguments,
 which reach proper subtrees of $t$. There are only finitely many
 combinations.
 
-At an interruption with zero inputs take $B$. With one input
+A completed call has already passed to its continuation by
+\cref{eq:terminalreset}. We only need to analyse interruptions
+\emph{before} that answer. With zero inputs take $B$. With one input
 $B\,(\pi x)$ reduces to the same last bracket on $c$ for every
 $x$, since $x$ is absent from the body of $h$. With both inputs
 \cref{lem:terminalraw} keeps $c$ as a separate argument. It and
@@ -11061,10 +11063,15 @@ it inside the prefix. Of the proper subtrees of the marker, $K\,K$
 is fixed and the others are impossible by \cref{lem:terminalextract}.
 This leaves a fixed finite set of exits.
 
-After the step the untouched last operand of the call is the
-instance of $U_{s1}=b\,c$. The separate argument paths take it to
-a subtree of the target. Apply the same subtree analysis and
-\cref{lem:terminalextract} to $s1$. This also bounds $|s|$.
+After the step and before the answer, $U_{s1}=b\,c$ survives as
+the last operand of the call. Only a later continuation can erase
+it. Its separate path reaches a subtree of the target. This bounds
+the word whichever child we follow in the descent.
+If the marker is elsewhere, for example inside the first child
+or the separate copy of $c$, the selected subtree is fixed.
+If the marker and subtree overlap, contract a whole marker inside the subtree or
+use the list of proper subtrees as above. In each case
+\cref{lem:terminalextract} bounds $|s1|$, hence $|s|$.
 In particular the argument covers a marker on the function side
 of further applications. It never requires a contraction across
 the boundary of the chosen subtree.
@@ -11167,9 +11174,12 @@ actual paths.
 \end{itemize}
 In both cases we may pass to the child containing the chosen hole.
 Only finitely many descents are needed. At the final application
-$\mu_n$ the fixed exit is $K$. Its right child now has a projection
-of bounded source reaching $K^n S$ literally by
-\cref{lem:terminalexits}. These normal forms lie in pairwise
+$\mu_n=K\,K\,(K^n S)$ use $K$ as the fixed exit for the bound.
+For the actual paths, split at the \emph{uncollapsed} application.
+The two cases above factor the path into a prefix reaching $K\,K$
+and a last argument reaching $K^n S$. This last argument has
+bounded projected source. By \cref{lem:terminalexits} its projection
+reaches $K^n S$ literally. These normal forms lie in pairwise
 distinct ordinary conversion classes. This contradicts finiteness
 at a fixed source bound.
 \end{proof}
