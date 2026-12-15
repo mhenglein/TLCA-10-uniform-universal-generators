@@ -5126,6 +5126,25 @@
         "reviews/column114.md",
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A115",
+      "title": "Compile primitive recursive matrices to the literal switch input",
+      "status": "active",
+      "path": "research/approaches/A115.md",
+      "owner": "mhenglein",
+      "next_step": "Check bounded tests and the compiler on all finite expressions, then remove the last machine premise.",
+      "depends_on": [
+        "C109",
+        "C113",
+        "C114"
+      ],
+      "evidence": [
+        "weak/TerminalRows.lean",
+        "weak/TerminalConcrete.lean",
+        "weak/TerminalReadout.lean"
+      ],
+      "reviews": []
     }
   ]
 }

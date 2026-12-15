@@ -17,10 +17,10 @@ structure Codes where
 
 def Productive (R : Nat → Nat → Nat → Prop) (j : Nat) := ∀ k, ∃ a, R j k a
 
-private def complete (R : Nat → Nat → Nat → Prop) (j k a : Nat) :=
+def complete (R : Nat → Nat → Nat → Prop) (j k a : Nat) :=
   ∀ i < k+1, ∃ s < a+1, R j i s
 
-private def valid (R : Nat → Nat → Nat → Prop) (j k a : Nat) :=
+def valid (R : Nat → Nat → Nat → Prop) (j k a : Nat) :=
   complete R j k a ∧ ∀ b < a, ¬ complete R j k b
 
 def value (c : Codes) (R : Nat → Nat → Nat → Prop)

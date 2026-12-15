@@ -28,7 +28,8 @@ for m in Budget Events SharedExecution Project Opaque Prune Observation Align Vi
     TerminalFinish TerminalFlight TerminalCall TerminalSimulation TerminalExit TerminalMarker \
     TerminalDescent TerminalPositive TerminalMachine TerminalResult TerminalCandidate \
     TerminalReadout TerminalControls \
-    TerminalCoding TerminalColumn TerminalConcrete TerminalAudit; do
+    TerminalCoding TerminalColumn TerminalConcrete \
+    TerminalPrimitive TerminalPrimitiveSKI TerminalBounded TerminalEvaluator TerminalAudit; do
   lean -DwarningAsError=true -o "$out/$m.olean" "$m.lean" > "$out/$m.log" ||
     { cat "$out/$m.log"; exit 1; }
 done
@@ -56,7 +57,7 @@ with open(sys.argv[1], encoding="utf-8") as stream:
         if "axiom" in item:
             axioms.add(names[item["axiom"]["name"]])
 
-if len(roots) != 54 or roots - theorems:
+if len(roots) != 69 or roots - theorems:
     raise SystemExit(f"Unexpected theorem inventory, missing {roots - theorems}")
 if axioms != {"propext", "Classical.choice", "Quot.sound"}:
     raise SystemExit(f"Unexpected axioms {axioms}")

@@ -446,6 +446,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Use the reader and both projections to compute the matrix value in issue 115.
 
+- [A115: Compile primitive recursive matrices to the literal switch input](../research/approaches/A115.md) (active)
+  - Owner: mhenglein
+  - Next: Check bounded tests and the compiler on all finite expressions, then remove the last machine premise.
+
 ## Claims
 
 - [C001: One branching term works for both lambda reductions](../research/claims/C001.md) (established)

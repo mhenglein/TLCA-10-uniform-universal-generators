@@ -130,15 +130,17 @@ def evaluator (A : Code) := after (foldNum K S) (compile A)
 theorem evaluator_closed (A : Code) : (evaluator A).Closed true :=
   after_closed (fold_closed trivial trivial) (compile_closed A)
 
-theorem evaluator_run {A : Code} {g : Nat → Nat} (r : Realizes A g) :
-    Computes (evaluator A) g := by
-  have tagEq (n : Nat) : iterate K S n = payload n := by
-    induction n with
+theorem fold_payload (n : Nat) : Red (foldNum K S ⬝ num n) (payload n) := by
+  have tagEq (i : Nat) : iterate K S i = payload i := by
+    induction i with
     | zero => rfl
     | succ _ ih => exact congrArg (K ⬝ ·) ih
-  intro n
   rw [← tagEq]
-  exact (after_run _ _ _).trans (((compile_run r n).right _).trans (fold_run _ _ _))
+  exact fold_run _ _ _
+
+theorem evaluator_run {A : Code} {g : Nat → Nat} (r : Realizes A g) :
+    Computes (evaluator A) g :=
+  fun n => (after_run _ _ _).trans (((compile_run r n).right _).trans (fold_payload _))
 
 private theorem later (V : T) {a b : T} (r : Red a b) (n : Nat) :
     Red (iterate V a n) (iterate V b n) := by
