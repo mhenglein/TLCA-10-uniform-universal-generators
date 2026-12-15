@@ -450,9 +450,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: mhenglein
   - Next: Preserve the direct computation when changing the outer selector.
 
-- [A116: One fixed context around a chain of S in normal form](../research/approaches/A116.md) (active)
+- [A116: One fixed context around a chain of S in normal form](../research/approaches/A116.md) (completed)
   - Owner: mhenglein
-  - Next: Build the normal input, check the exact term and justify both degrees for a single sequence.
+  - Next: Keep the input chain and pattern count separate when checking numerical certificates.
 
 ## Claims
 
@@ -839,6 +839,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C115: Direct reduction from primitive recursive expressions to both SKI switches](../research/claims/C115.md) (established)
   - Owner: mhenglein
   - Next: Use the single parameter to test whether a sequence of normal inputs already suffices.
+
+- [C116: Both exact degrees on one sequence of closed normal forms](../research/claims/C116.md) (established)
+  - Owner: mhenglein
+  - Next: Preserve the same expression across the two lower bounds. Take care with competing selectors.
 
 ## Experiments
 

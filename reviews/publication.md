@@ -553,3 +553,25 @@ Clean Git and independent ZIP builds with Tectonic 0.17.0 and `papers/build.sh f
 | [four/four.pdf](../four/four.pdf) | `157d6493cafbbe3e6086068166cc0bdbe8dec0f625f99fd872d30b2600a2916b` |
 | [papers/references.bib](../papers/references.bib) | `e5d971d2a4dfff3acd63a18b4865f8a18aedc87897f7d2ae69e2c1f0a70f728e` |
 | [papers/tlca-10-sources.zip](../papers/tlca-10-sources.zip) | `484d5e0d4566efe73fd8669a8a59cecde745b9dd4dcce792b7f6e89c28112b6a` |
+
+## Normal input family, 15 December 2026
+
+[Issue 116](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/issues/116) · [First article revision](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/4f4edba34c112503dbbbfff55368ec146076bc4f) · [Previous edition](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/431670bc60a7146e819d7db9341abf8c229d2cb1) · [Proof and scope](normal116.md)
+
+[Theorem 46.1](../four/four.pdf#page=150) and [Corollary 46.5](../four/four.pdf#page=153) concern the two switch degrees and pattern size on the same normal family. The abstract states the restriction. The [reference list](../papers/references.bib) adds Tromp’s prior account of the chain and pair calculation and extends the pointer to Marks to include the injective parameter theorem. No earlier result, reference, disclosure or external destination was removed.
+
+**PASS** on clean public revision `4f4edba34c112503dbbbfff55368ec146076bc4f`. Python 3.12.5 reproduced [all 17 archive entries](../papers/tlca-10-sources.zip) and the ZIP exactly. With Tectonic 0.17.0 ran `papers/build.sh` twice, once from clean Git and once from an independent extraction. All ten PDFs agreed with Git and with each other byte for byte. Only the switch text and the shared references changed. The other three PDF changes are confined to their bibliographies. A line overran the column in the first draft of the specialization proof. Displaying the quantifiers resolved it. Neither clean build produced significant warnings.
+
+**PASS** at the [revised proof](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/90245bd3bbf3dfba7911ddf62e802efd9a52b24d). After a paper reader’s objection we expanded [Lemma 46.4](../four/four.pdf#page=151) to cover the prefixes of a factored path and the protected address in the last bracket. Verified all 17 entries again and rebuilt the revised article byte for byte in both clean environments. Compared all unchanged files against the earlier clean build.
+
+**PASS** for rendering and links. Rendered at a height of 1,220 pixels. Compared to earlier inspected renders. Checked all changed pages including pp. 1 and 150–155 of the switch paper, p. 6 of the short degree paper, p. 7 of its companion and p. 6 of the four-symbol paper. Across ten articles there are 209 numbered A4 pages, 1,119 internal links and 417 distinct URI destinations counted per article, retaining all 405 earlier ones. Verified 234 revision and path pairs, 220 line targets and 52 pinned revisions. All 18 external addresses returned HTTP 200 after redirects.
+
+| File | SHA-256 |
+| --- | --- |
+| [four/four.tex](../four/four.tex) | `802f8ac5bb5a1fc1d61fea1138bf859096aceab2179089c33cd022cdbaf3d226` |
+| [four/four.pdf](../four/four.pdf) | `e1494be172b184478b3eb3174fc346755b3782cbafda4f9a0b572fc461452160` |
+| [degree/degree.pdf](../degree/degree.pdf) | `d1fbb32f83d3dd248bdac3c7e4e81f9d51b4d35a448e50496b005344e2ad1077` |
+| [degree/details.pdf](../degree/details.pdf) | `5b2d98ee6054039947335997f3800a3a0535d2bb35909103a3fcb3786ef8ce16` |
+| [packing/packing.pdf](../packing/packing.pdf) | `b1d8c172d3540b9d2fa89562552c131de5ee21d26d51ccf88fdbb5f5b3f48f2a` |
+| [papers/references.bib](../papers/references.bib) | `e26f68ec45037a4f678495d24558f2fe8394aca17a1db2f3bf7756fe0d397dd1` |
+| [papers/tlca-10-sources.zip](../papers/tlca-10-sources.zip) | `5082a8b0219825bff7db31ef5c5a9fe90503b8cb78076e2016ac6f7ff0a1b30e` |

@@ -5205,20 +5205,79 @@
     {
       "id": "A116",
       "title": "One fixed context around a chain of S in normal form",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A116.md",
       "owner": "mhenglein",
-      "next_step": "Build the normal input, check the exact term and justify both degrees for a single sequence.",
+      "next_step": "Keep the input chain and pattern count separate when checking numerical certificates.",
       "depends_on": [
         "C109",
         "C113",
         "C115"
       ],
       "evidence": [
+        "weak/TerminalNormalChain.lean",
+        "weak/TerminalNormalShell.lean",
+        "weak/TerminalNormalMatrix.lean",
+        "weak/TerminalNormalSize.lean",
+        "weak/TerminalNormalControls.lean",
         "weak/TerminalProgram.lean",
-        "weak/TerminalMatrix.lean"
+        "weak/TerminalMonitor.lean",
+        "weak/TerminalMatrix.lean",
+        "weak/TerminalReadout.lean",
+        "weak/TerminalRaw.lean",
+        "weak/TerminalSimulation.lean",
+        "weak/TerminalAudit.lean",
+        "weak/terminal-axioms.txt",
+        "weak/terminal-names.txt",
+        "weak/verify-terminal.sh",
+        "results/terminal-normal.log",
+        "four/four.tex",
+        "four/four.pdf",
+        "sources/README.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/normal116.md",
+        "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Both exact degrees on one sequence of closed normal forms",
+      "status": "established",
+      "path": "research/claims/C116.md",
+      "owner": "mhenglein",
+      "next_step": "Preserve the same expression across the two lower bounds. Take care with competing selectors.",
+      "depends_on": [
+        "A116",
+        "C109",
+        "C113",
+        "C115"
+      ],
+      "evidence": [
+        "weak/TerminalNormalChain.lean",
+        "weak/TerminalNormalShell.lean",
+        "weak/TerminalNormalMatrix.lean",
+        "weak/TerminalNormalSize.lean",
+        "weak/TerminalNormalControls.lean",
+        "weak/TerminalProgram.lean",
+        "weak/TerminalMonitor.lean",
+        "weak/TerminalMatrix.lean",
+        "weak/TerminalReadout.lean",
+        "weak/TerminalRaw.lean",
+        "weak/TerminalSimulation.lean",
+        "weak/TerminalAudit.lean",
+        "weak/terminal-axioms.txt",
+        "weak/terminal-names.txt",
+        "weak/verify-terminal.sh",
+        "results/terminal-normal.log",
+        "four/four.tex",
+        "four/four.pdf",
+        "sources/README.md"
+      ],
+      "reviews": [
+        "reviews/normal116.md",
+        "reviews/publication.md"
+      ]
     }
   ]
 }

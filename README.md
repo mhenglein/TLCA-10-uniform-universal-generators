@@ -12,7 +12,9 @@ Can one term reach a fixed expression containing **any closed term** you choose?
 
 **Both restricted problems are [Σ⁰₃-complete](research/claims/C109.md)** for [every positive hole count](weak/PlugOnce.lean). Even one fixed closed source suffices for hardness when the pattern can be chosen. With both source and pattern fixed, [testing can already be Π⁰₂-complete](weak/TerminalCandidate.lean) as M varies.
 
-The new proof uses two commands. One counts. The other checks the count. A successful row of the arithmetic problem supplies one fixed pattern. If every row fails, a bound on unfinished calls rules out every source and pattern.
+**Even the input can be in normal form.** In [Theorem 46.1](four/four.pdf#page=150) one fixed context receives `K`, `S K`, `S (S K)`, and so on. No part of the resulting program can reduce until an argument arrives. Both degrees already occur on this one sequence, with one input at each sufficiently large odd size. [Claim](research/claims/C116.md) · [Lean](weak/TerminalNormalMatrix.lean#L24-L103) · [Checks and prior work](reviews/normal116.md)
+
+The proof uses two commands. One counts. The other checks the count. A successful row of the arithmetic problem supplies one fixed pattern. If every row fails, a bound on unfinished calls rules out every source and pattern.
 
 [Worked example](four/four.pdf#page=136) · [Proof notes](notes/2026-12-14-gates-terminal.md) · [Review of §42](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026)
 
@@ -66,4 +68,4 @@ python3 -B scripts/check.py --experiments
 papers/build.sh
 ```
 
-[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Kernel replay](results/old.log) · [Contributing](CONTRIBUTING.md)
+[Exact problem](research/problem.md) · [Results and limits](STATE.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Reviews](reviews/four.md) · [Switch replay](results/terminal-normal.log) · [Weak replay](reviews/pattern113.md#clean-replay-on-15-december-2026) · [Lambda replay](reviews/gates109.md#clean-replay-for-the-full-article-15-december-2026) · [Earlier weak log](results/old.log) · [Contributing](CONTRIBUTING.md)

@@ -24,3 +24,17 @@ A second inventory pass compared all [119 theorem roots](../weak/TerminalAudit.l
 | --- | --- |
 | [Clean log](../results/terminal-normal.log) | `8f579deaddb7d3f5b288e0df8454cda6844755dde25ec8dcae5493f06c2d4968` |
 | Incremental and clean export | `bcf4d1ee9144364a3f4e88979b3fc73d8ff59265369c34cd502d895365eda6ae` |
+
+## Independent readings, 15 December 2026
+
+These were separate read-only Codex reviews. The reviewers did not run the replay scripts.
+
+**Formal review, PASS** on [d67ab1c](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/d67ab1cae9e270753be8de90da0121a8e5e68c8d). The reader checked closedness and normality below every application, the one marked occurrence in a proper input context, the old expansion, the two actual paths and the exact size. The [simulation](../weak/TerminalSimulation.lean#L132-L166) and [analysis of interrupted calls](../weak/TerminalCall.lean#L95-L161) cover alternative paths. The two fixed-source existence statements quantify over patterns separately, but [the construction](../weak/TerminalMatrix.lean#L14-L21) supplies the same pattern to both switches. The reader found no invalid inference.
+
+The reader distinguished the formula for the size from its immediate arithmetic consequence about odd sizes, and one context for each supplied expression from the use of one fixed universal expression. The latter steps are on paper. The earlier arbitrary value-machine family is separate. We do not claim that those inputs already have this normal form.
+
+**Paper review** of [4f4edba](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/4f4edba34c112503dbbbfff55368ec146076bc4f). The independent reader reconstructed the numeral calculation, storage, size, single universal expression, parameter specialization and transfer of the pattern bounds from the article alone. The reader found no counterexample but requested a proof that a single selector certificate covers all interrupted paths and that the protected address survives across different selectors. This was a gap in the exposition of the converse.
+
+[The reply](https://github.com/mhenglein/TLCA-10-uniform-universal-generators/commit/90245bd3bbf3dfba7911ddf62e802efd9a52b24d) expands [Lemma 46.4](../four/four.pdf#page=151). Factoring the actual path leaves a forced prefix with an enabled ordinary head and a separate continuation before the answer. Its three possible two-input interruptions agree with [the finite cases in Lean](../weak/TerminalCall.lean#L8-L82). At each completed group the projection reduces from the previous one. The fixed address lies in the bracket reached on a separate path. Its four partial S heads and one partial K head survive the mixed path of that plan and the subsequent ordinary join. It need not occur inside the selector itself.
+
+**Paper recheck, PASS** on `802f8ac5bb5a1fc1d61fea1138bf859096aceab2179089c33cd022cdbaf3d226`. The same reader confirmed that the two additions close both concerns, using §§42–43 as established lemmas. The reader found the reference back to the exit and visibility estimates concise. To spell out that step, before the consuming S step remove the separate suffix starting at c and use the resulting prefix. After the step take the last child of the call. It reaches a subtree by its operand path and bounds the length of the parent word. In either case any suffix stays outside the call. See [the local estimate](../four/four.pdf#page=143).
